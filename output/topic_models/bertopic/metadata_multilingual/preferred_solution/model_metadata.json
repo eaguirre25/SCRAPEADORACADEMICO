@@ -1,13 +1,13 @@
 {
   "model": "BERTopic-METADATA-MULTILINGUAL",
   "seed": 42,
-  "generated_at_utc": "2026-11-26T01:30:11.961695+00:00",
-  "git_commit": "e5eb640df47a0762d4c27096c1d5099ab3abe072",
+  "generated_at_utc": "2026-11-28T23:18:45.820125+00:00",
+  "git_commit": "2be027a68e9edddea18489c0fbf52f1a1a4db985",
   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
-  "documents": 7849,
+  "documents": 7863,
   "discarded_documents": 0,
-  "elapsed_seconds": 1264.891,
+  "elapsed_seconds": 1143.477,
   "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "configuration": {
     "project": {
@@ -173,7 +173,7 @@
         "sentence-transformers/distiluse-base-multilingual-cased-v2"
       ],
       "batch_size": 64,
-      "min_topic_size": "50",
+      "min_topic_size": "35",
       "min_samples": "10",
       "nr_topics": null,
       "calculate_probabilities": true,
@@ -195,8 +195,8 @@
       "merge_candidate_similarity": 0.8,
       "umap": {
         "n_neighbors": "10",
-        "n_components": "10",
-        "min_dist": "0.0",
+        "n_components": "5",
+        "min_dist": "0.1",
         "metric": "cosine"
       },
       "hdbscan": {
@@ -310,11 +310,11 @@
   "output_name": "metadata_multilingual/preferred_solution",
   "validation_status": "exploratory",
   "embedding_cache": {
-    "fingerprint": "96f65fb1d7e33f4cc44493d9a53a6cc7d312e05c9f7dce8e0689ca0c1fd59d9b",
+    "fingerprint": "b2f081995ad4f7e8d6c08f37f756068345f621e38f17d6581d15e5e551111ba0",
     "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "dimension": 768,
-    "documents": 7849,
-    "created_at_utc": "2026-11-26T00:57:59.395682+00:00",
+    "documents": 7863,
+    "created_at_utc": "2026-11-28T22:53:53.507118+00:00",
     "combination": "weighted_field_average",
     "variant": "weighted_fields",
     "weights": {
@@ -328,33 +328,33 @@
     "text_cleaning_version": "unicode-nfc-v2",
     "field_embedding_manifests": {
       "title_text": {
-        "fingerprint": "245eef53a412e6c54163c309321f53544d2b99a951309d18e33e203293ad075d",
+        "fingerprint": "10b72498b94d5eed394340c2db349477ddde6e78c6350527c22ac54ab4da90fd",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7849,
-        "created_at_utc": "2026-11-26T00:37:48.533937+00:00",
+        "documents": 7863,
+        "created_at_utc": "2026-11-28T22:36:12.103222+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "abstract_text": {
-        "fingerprint": "6a8ca15dd4428d5290815c78fc10c2dc5c3039966ef931a906e068fd410e5562",
+        "fingerprint": "d1b0670e9cf9e945e12c635972511773c66ac790fb1a8c2533a24ae2b9df9715",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7849,
-        "created_at_utc": "2026-11-26T00:52:37.463915+00:00",
+        "documents": 7863,
+        "created_at_utc": "2026-11-28T22:49:09.569455+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "keywords_text": {
-        "fingerprint": "0453ba6ecb195fb96e9940e37b53f9fcadc0638d55f77bf07d4f26efadcac1cb",
+        "fingerprint": "d17a0d12e054bf7eef407a3617e782f5eaef4ea5db6b160027d61067b9c86c6d",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7849,
-        "created_at_utc": "2026-11-26T00:57:59.322352+00:00",
+        "documents": 7863,
+        "created_at_utc": "2026-11-28T22:53:53.448890+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
@@ -362,20 +362,20 @@
       }
     },
     "available_field_counts": {
-      "title_text": 7848,
-      "abstract_text": 7053,
-      "keywords_text": 7847
+      "title_text": 7862,
+      "abstract_text": 7067,
+      "keywords_text": 7861
     }
   },
-  "outlier_count": 3300,
-  "outlier_percentage": 42.0436,
+  "outlier_count": 3383,
+  "outlier_percentage": 43.0243,
   "model_save_mode": "safetensors_without_ctfidf",
   "warnings": [
     "c-TF-IDF state was not serialized: Object of type int64 is not JSON serializable"
   ],
   "outliers_reassigned_in_alternative": 0,
   "effective_configuration_path": "effective_configuration.json",
-  "macro_topics": 30,
-  "subtopics": 60,
+  "macro_topics": 34,
+  "subtopics": 50,
   "ambiguity_rule": "outlier OR low semantic margin OR low HDBSCAN membership OR low centroid similarity OR high outlier score"
 }

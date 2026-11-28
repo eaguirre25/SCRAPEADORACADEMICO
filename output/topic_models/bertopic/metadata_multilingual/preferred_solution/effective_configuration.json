@@ -12,15 +12,15 @@
   "umap_class": "umap.umap_.UMAP",
   "umap_parameters": {
     "n_neighbors": 10,
-    "n_components": 10,
-    "min_dist": 0.0,
+    "n_components": 5,
+    "min_dist": 0.1,
     "metric": "cosine",
     "random_state": 42,
     "low_memory": true
   },
   "hdbscan_class": "hdbscan.hdbscan_.HDBSCAN",
   "hdbscan_parameters": {
-    "min_cluster_size": 50,
+    "min_cluster_size": 35,
     "min_samples": 10,
     "metric": "euclidean",
     "cluster_selection_method": "eom",
@@ -257,7 +257,7 @@
     "numpy": "2.4.6",
     "pandas": "2.3.3"
   },
-  "corpus_hash": "83b088113d8dd6cd81e37ecd4428bfb5af68f3dd172f7aee7148804621a323e3",
+  "corpus_hash": "d0ecf5bdb478fafc8f121dca3b6fd05a182114a0cf80aecfb791522d5cd0ed31",
   "text_cleaning_version": "unicode-nfc-v2",
-  "embedding_cache_hash": "96f65fb1d7e33f4cc44493d9a53a6cc7d312e05c9f7dce8e0689ca0c1fd59d9b"
+  "embedding_cache_hash": "b2f081995ad4f7e8d6c08f37f756068345f621e38f17d6581d15e5e551111ba0"
 }
