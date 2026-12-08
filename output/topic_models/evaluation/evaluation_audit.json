@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:59:01.593192+00:00",
+  "generated_at": "2026-12-08T06:01:48.653606+00:00",
   "mode": "evaluation_only",
   "corrections_applied": true,
   "correction_details": [
@@ -97,7 +97,7 @@
   ],
   "files": {
     "heterogeneity.csv": {
-      "rows": 34,
+      "rows": 15,
       "columns": [
         "model",
         "corpus",
@@ -198,16 +198,16 @@
         "documents_with_country": 0,
         "country_coverage": 0,
         "country_metadata_coverage": 0,
-        "dominant_country": 34,
-        "dominant_country_share_known": 34,
-        "country_entropy": 34,
+        "dominant_country": 15,
+        "dominant_country_share_known": 15,
+        "country_entropy": 15,
         "country_status": 0,
         "documents_with_source": 0,
         "source_coverage": 0,
         "source_metadata_coverage": 0,
         "dominant_source": 0,
         "dominant_source_share_known": 0,
-        "source_entropy": 23,
+        "source_entropy": 10,
         "source_status": 0,
         "dominant_source_global_share": 0,
         "source_concentration_excess": 0,
@@ -215,8 +215,8 @@
         "borderline_relevance_share": 0,
         "excluded_candidate_share": 0,
         "manual_review_share": 0,
-        "domain_similarity_mean": 34,
-        "domain_similarity_min": 34,
+        "domain_similarity_mean": 15,
+        "domain_similarity_min": 15,
         "domain_similarity_status": 0,
         "relevance_score_mean": 0,
         "relevance_score_min": 0,
@@ -224,8 +224,8 @@
         "contamination_share": 0,
         "relevance_metadata_coverage": 0,
         "contamination_status": 0,
-        "representative_contamination_candidates": 16,
-        "borderline_relevance_documents": 34,
+        "representative_contamination_candidates": 6,
+        "borderline_relevance_documents": 15,
         "review_status": 0,
         "status": 0,
         "status_reasons": 0
@@ -300,7 +300,7 @@
       "constant_columns": []
     },
     "language_dependence.csv": {
-      "rows": 34,
+      "rows": 15,
       "columns": [
         "model",
         "corpus",
@@ -347,16 +347,16 @@
         "documents_with_country": 0,
         "country_coverage": 0,
         "country_metadata_coverage": 0,
-        "dominant_country": 34,
-        "dominant_country_share_known": 34,
-        "country_entropy": 34,
+        "dominant_country": 15,
+        "dominant_country_share_known": 15,
+        "country_entropy": 15,
         "country_status": 0,
         "documents_with_source": 0,
         "source_coverage": 0,
         "source_metadata_coverage": 0,
         "dominant_source": 0,
         "dominant_source_share_known": 0,
-        "source_entropy": 23,
+        "source_entropy": 10,
         "source_status": 0,
         "dominant_source_global_share": 0,
         "source_concentration_excess": 0,
@@ -414,7 +414,7 @@
       ]
     },
     "topic_metrics.csv": {
-      "rows": 79,
+      "rows": 59,
       "columns": [
         "model",
         "model_path",
@@ -450,23 +450,23 @@
         "corpus": 0,
         "language": 0,
         "topic_id": 0,
-        "coherence_cv": 45,
-        "coherence_npmi": 45,
-        "coherence_umass": 45,
+        "coherence_cv": 44,
+        "coherence_npmi": 44,
+        "coherence_umass": 44,
         "coherence_status": 0,
-        "coherence_terms_used_count": 45,
-        "coherence_terms_missing_count": 45,
-        "coherence_document_count": 45,
-        "topic_unique_term_share": 45,
-        "topic_shared_term_share": 45,
-        "mean_lexical_similarity_to_other_topics": 45,
-        "maximum_lexical_similarity_to_other_topics": 45,
-        "most_similar_topic": 45,
-        "topic_term_entropy": 45,
+        "coherence_terms_used_count": 44,
+        "coherence_terms_missing_count": 44,
+        "coherence_document_count": 44,
+        "topic_unique_term_share": 44,
+        "topic_shared_term_share": 44,
+        "mean_lexical_similarity_to_other_topics": 44,
+        "maximum_lexical_similarity_to_other_topics": 44,
+        "most_similar_topic": 44,
+        "topic_term_entropy": 44,
         "document_count": 0,
         "prevalence_or_cluster_share": 0,
-        "contamination_candidate_count": 45,
-        "contamination_share": 45,
+        "contamination_candidate_count": 44,
+        "contamination_share": 44,
         "human_validation_status": 0,
         "run_id": 0,
         "is_latest_for_model": 0,
@@ -479,7 +479,7 @@
       ]
     },
     "topic_review_priority.csv": {
-      "rows": 34,
+      "rows": 15,
       "columns": [
         "topic_id",
         "review_priority_score",
@@ -511,7 +511,7 @@
       ]
     },
     "document_metrics.csv": {
-      "rows": 15733,
+      "rows": 15761,
       "columns": [
         "model",
         "model_path",
@@ -548,15 +548,15 @@
         "topic_id": 0,
         "assignment_confidence": 0,
         "probability_margin": 0,
-        "silhouette": 10534,
-        "distance_to_centroid": 10534,
-        "local_consistency": 7859,
+        "silhouette": 8702,
+        "distance_to_centroid": 8702,
+        "local_consistency": 7873,
         "ambiguous": 0,
         "is_outlier": 0,
         "language": 0,
         "relevance_status": 0,
         "relevance_score": 0,
-        "contamination_candidate": 7859
+        "contamination_candidate": 7873
       },
       "constant_columns": [
         "corpus",
@@ -565,7 +565,7 @@
       ]
     },
     "metadata_coverage.csv": {
-      "rows": 34,
+      "rows": 15,
       "columns": [
         "model",
         "topic_id",
@@ -600,25 +600,25 @@
         "documents_with_country": 0,
         "country_coverage": 0,
         "country_metadata_coverage": 0,
-        "dominant_country": 34,
-        "dominant_country_share_known": 34,
-        "country_entropy": 34,
+        "dominant_country": 15,
+        "dominant_country_share_known": 15,
+        "country_entropy": 15,
         "country_status": 0,
         "documents_with_source": 0,
         "source_coverage": 0,
         "source_metadata_coverage": 0,
         "dominant_source": 0,
         "dominant_source_share_known": 0,
-        "source_entropy": 23,
+        "source_entropy": 10,
         "source_status": 0,
         "dominant_source_global_share": 0,
         "source_concentration_excess": 0,
-        "country_field": 34,
+        "country_field": 15,
         "country_semantics": 0,
         "source_field": 0,
         "source_semantics": 0,
-        "journal_field": 34,
-        "affiliation_field": 34
+        "journal_field": 15,
+        "affiliation_field": 15
       },
       "constant_columns": [
         "model",
@@ -642,7 +642,7 @@
       ]
     },
     "coherence_diagnostics.csv": {
-      "rows": 34,
+      "rows": 15,
       "columns": [
         "model",
         "topic_id",
@@ -662,12 +662,12 @@
         "model": 0,
         "topic_id": 0,
         "coherence_terms_used": 0,
-        "coherence_terms_missing": 34,
+        "coherence_terms_missing": 15,
         "coherence_terms_used_count": 0,
         "coherence_terms_missing_count": 0,
         "coherence_document_count": 0,
         "coherence_status": 0,
-        "coherence_error": 34,
+        "coherence_error": 15,
         "coherence_cv": 0,
         "coherence_npmi": 0,
         "coherence_umass": 0,
@@ -685,7 +685,7 @@
       ]
     },
     "stability.csv": {
-      "rows": 15,
+      "rows": 17,
       "columns": [
         "model",
         "model_path",
@@ -712,7 +712,7 @@
         "candidate": 0,
         "stability_ari": 4,
         "stability_nmi": 13,
-        "convergence_rate": 6,
+        "convergence_rate": 8,
         "selection_status": 0,
         "validation_status": 0
       },
@@ -729,24 +729,24 @@
     "All topic states remain candidates pending human review."
   ],
   "frozen_hashes_before": {
-    "document_topics.csv": "5f2600537eac489e5c38d87f318f80637d2e634f807fb3c2665b74e8c4ada6f5",
-    "topics.csv": "7b1b8cb94481f318691bd1303a0f6fc9a970f2fd7383402bb852827015abb62e",
-    "topic_words.csv": "206063be8d98f2fadbd87b4eec97caf209746021d22b2759270afff048a20d22",
-    "document_topic_hierarchy.csv": "ad700be8f1da39a34a9d541b95c032852a79724141257d04714ce6891aacb7bd",
-    "subtopics.csv": "c3af386e1e51bad20aff8033298249f516b2332f40f5f57adeb2eea6e9fd03b8",
-    "outliers.csv": "655ff0591f6577ccd7aee5e5e62610f387afb56d3cdb24f8807a6734f053c8b5"
+    "document_topics.csv": "8e5606a5cb501320e78efc934cda7a0513a8bae87af9d9b40665ef65206f14bc",
+    "topics.csv": "f90ad3421d258a637b37bda0aacb1191e514122ce251424ab5be74111a4522e4",
+    "topic_words.csv": "31cf49a890962a8fb42020ddb8ce2fcc2fdfe2af1dfc8be52629e74f515eed1a",
+    "document_topic_hierarchy.csv": "467b398e0ecb16db5bd5b0f1d584d22ce76ed18f05d84c4bc0f054befc1a87a9",
+    "subtopics.csv": "9e6772f2a76fd89a6494ad878889e5f5aa0733e6964f04728c5bc187958dd9b5",
+    "outliers.csv": "8ff44a274e41e5f3824a8eaff324cd850e4134d0708b0516059358c2b8c8103f"
   },
   "frozen_hashes_after": {
-    "document_topics.csv": "5f2600537eac489e5c38d87f318f80637d2e634f807fb3c2665b74e8c4ada6f5",
-    "topics.csv": "7b1b8cb94481f318691bd1303a0f6fc9a970f2fd7383402bb852827015abb62e",
-    "topic_words.csv": "206063be8d98f2fadbd87b4eec97caf209746021d22b2759270afff048a20d22",
-    "document_topic_hierarchy.csv": "ad700be8f1da39a34a9d541b95c032852a79724141257d04714ce6891aacb7bd",
-    "subtopics.csv": "c3af386e1e51bad20aff8033298249f516b2332f40f5f57adeb2eea6e9fd03b8",
-    "outliers.csv": "655ff0591f6577ccd7aee5e5e62610f387afb56d3cdb24f8807a6734f053c8b5"
+    "document_topics.csv": "8e5606a5cb501320e78efc934cda7a0513a8bae87af9d9b40665ef65206f14bc",
+    "topics.csv": "f90ad3421d258a637b37bda0aacb1191e514122ce251424ab5be74111a4522e4",
+    "topic_words.csv": "31cf49a890962a8fb42020ddb8ce2fcc2fdfe2af1dfc8be52629e74f515eed1a",
+    "document_topic_hierarchy.csv": "467b398e0ecb16db5bd5b0f1d584d22ce76ed18f05d84c4bc0f054befc1a87a9",
+    "subtopics.csv": "9e6772f2a76fd89a6494ad878889e5f5aa0733e6964f04728c5bc187958dd9b5",
+    "outliers.csv": "8ff44a274e41e5f3824a8eaff324cd850e4134d0708b0516059358c2b8c8103f"
   },
   "coherence_global": {
     "status": "computed",
-    "documents": 7874,
+    "documents": 7888,
     "vocabulary": 50000,
     "ngram_strategy": "literal_vectorizer_tokens"
   },
