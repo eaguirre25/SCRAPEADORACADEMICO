@@ -1,19 +1,19 @@
 {
-  "generated_at_utc": "2026-12-11T10:16:27.132996+00:00",
+  "generated_at_utc": "2026-12-14T04:25:17.974806+00:00",
   "dashboard": {
     "path": "docs/index.html",
     "exists": true,
-    "size_bytes": 564106
+    "size_bytes": 564120
   },
   "article_table": {
     "path": "docs/articulos.html",
     "exists": true,
-    "size_bytes": 29295931
+    "size_bytes": 29334151
   },
   "records": {
-    "master_high_relevance": 9596,
+    "master_high_relevance": 9607,
     "review": 0,
-    "rejected": 2567
+    "rejected": 2570
   },
   "stm_inputs_outputs": {
     "corpus": {
@@ -45,7 +45,7 @@
   "stm_status": "ok",
   "note": "El workflow operativo genera docs/index.html desde data/master_records.csv. El STM requiere data/corpus.csv.gz y salida R en output/. Si esos archivos faltan, el dashboard de tres columnas funciona, pero la capa STM no queda actualizada.",
   "integrity": {
-    "records": 9596,
+    "records": 9607,
     "duplicate_identifiers": {
       "doi": 0,
       "record_id": 0
@@ -55,51 +55,51 @@
     "missing_titles": 0,
     "missing_years": 0,
     "export_counts": {
-      "dashboard": 9596,
-      "article_table": 9596,
-      "library": 9596
+      "dashboard": 9607,
+      "article_table": 9607,
+      "library": 9607
     },
     "models": {
       "bertopic-macros": {
         "modeled": 7896,
         "assigned": 4505,
         "outliers": 3391,
-        "not_modeled": 1700,
+        "not_modeled": 1711,
         "unlinked": 0
       },
       "bertopic-subtopics": {
         "modeled": 7896,
         "assigned": 3208,
         "outliers": 0,
-        "not_modeled": 6388,
+        "not_modeled": 6399,
         "unlinked": 0
       },
       "stm-es": {
         "modeled": 2828,
         "assigned": 2828,
         "outliers": 0,
-        "not_modeled": 6768,
+        "not_modeled": 6779,
         "unlinked": 0
       },
       "stm-en": {
         "modeled": 3988,
         "assigned": 3988,
         "outliers": 0,
-        "not_modeled": 5608,
+        "not_modeled": 5619,
         "unlinked": 0
       },
       "stm-pt": {
         "modeled": 1065,
         "assigned": 1065,
         "outliers": 0,
-        "not_modeled": 8531,
+        "not_modeled": 8542,
         "unlinked": 0
       },
       "legacy-stm": {
         "modeled": 863,
         "assigned": 777,
         "outliers": 0,
-        "not_modeled": 8819,
+        "not_modeled": 8830,
         "unlinked": 82
       }
     },
