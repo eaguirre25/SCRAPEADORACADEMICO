@@ -11,16 +11,16 @@
   },
   "umap_class": "umap.umap_.UMAP",
   "umap_parameters": {
-    "n_neighbors": 30,
-    "n_components": 10,
-    "min_dist": 0.1,
+    "n_neighbors": 10,
+    "n_components": 5,
+    "min_dist": 0.0,
     "metric": "cosine",
     "random_state": 42,
     "low_memory": true
   },
   "hdbscan_class": "hdbscan.hdbscan_.HDBSCAN",
   "hdbscan_parameters": {
-    "min_cluster_size": 35,
+    "min_cluster_size": 50,
     "min_samples": 5,
     "metric": "euclidean",
     "cluster_selection_method": "eom",
@@ -257,7 +257,7 @@
     "numpy": "2.4.6",
     "pandas": "2.3.3"
   },
-  "corpus_hash": "c32711768d12559418c019c4db5fefeee2f758641146010a6edd1d67e379c0b1",
+  "corpus_hash": "02d88ad0c20791672b6d221d93036f1ba8f3cabf905da09c366ba469f7147f91",
   "text_cleaning_version": "unicode-nfc-v2",
-  "embedding_cache_hash": "2525961d664eada893ff2d5c41a983c7f6f4bf02a680518ad7c18f5d013f338a"
+  "embedding_cache_hash": "fbb593e88c2757c3d4093576da2301deaf5696e84a727d145d0a9ced55f14679"
 }
