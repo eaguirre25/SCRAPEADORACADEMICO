@@ -1,13 +1,13 @@
 {
   "model": "BERTopic-METADATA-MULTILINGUAL",
   "seed": 42,
-  "generated_at_utc": "2026-12-11T10:12:05.880623+00:00",
-  "git_commit": "be3a0e0c6e0bf322ba81dbd1d673bdfaabd3becf",
+  "generated_at_utc": "2026-12-22T23:58:16.138815+00:00",
+  "git_commit": "e51e0b996e1711454d8bd07d7547807f29a9756c",
   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
-  "documents": 7896,
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "documents": 8461,
   "discarded_documents": 0,
-  "elapsed_seconds": 1356.551,
+  "elapsed_seconds": 1635.337,
   "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "configuration": {
     "project": {
@@ -224,6 +224,16 @@
         ],
         "subcluster_minimum_documents": 60
       },
+      "new_documents": {
+        "minimum_precision": 0.8,
+        "similarity_floor_quantile": 0.05
+      },
+      "version_alignment": {
+        "keep_id_jaccard": 0.5,
+        "split_merge_share": 0.5,
+        "minimum_agreement": 0.6,
+        "largest_topic_share": 0.25
+      },
       "ambiguity": {
         "margin_below": 0.08,
         "membership_below": 0.35,
@@ -279,6 +289,10 @@
     },
     "evaluation": {
       "mode": "evaluation_only",
+      "frozen_model": {
+        "minimum_fit_coverage": 0.95,
+        "maximum_drift_share": 0.1
+      },
       "recompute_model": false,
       "metadata": {
         "minimum_known_documents": 10,
@@ -310,11 +324,11 @@
   "output_name": "metadata_multilingual/preferred_solution",
   "validation_status": "exploratory",
   "embedding_cache": {
-    "fingerprint": "aefa1ff6c21f078bbb4fa7997665e4cd431010e50648d3d86637d7e1d2b12527",
+    "fingerprint": "e9f5601ba863481c373bd48133e7428161d74551d4789c88ec0151ca4c93eaf7",
     "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "dimension": 768,
-    "documents": 7896,
-    "created_at_utc": "2026-12-11T09:36:04.217393+00:00",
+    "documents": 8461,
+    "created_at_utc": "2026-12-22T23:45:22.834817+00:00",
     "combination": "weighted_field_average",
     "variant": "weighted_fields",
     "weights": {
@@ -328,33 +342,33 @@
     "text_cleaning_version": "unicode-nfc-v2",
     "field_embedding_manifests": {
       "title_text": {
-        "fingerprint": "d9053a657129e2d935dc3a88236e0adccee99aae11862a3883f4842709972710",
+        "fingerprint": "817d105686c693834f08c15e17a9ad18cc2663058ded7138b45bdb613ed83e50",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7896,
-        "created_at_utc": "2026-12-11T09:14:11.784265+00:00",
+        "documents": 8461,
+        "created_at_utc": "2026-12-22T23:33:43.124922+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "abstract_text": {
-        "fingerprint": "545e312afcb2ea296ba6ea9f5b0161e587245c221f33d152219b7fcf613c52b7",
+        "fingerprint": "7edcb0ccd49759b9556d9fe17a43cb049e678c9011c9547e092db1c195a64180",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7896,
-        "created_at_utc": "2026-12-11T09:30:18.482546+00:00",
+        "documents": 8461,
+        "created_at_utc": "2026-12-22T23:42:16.956596+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "keywords_text": {
-        "fingerprint": "bf61010f3d4ec1017375a397013a50b99229370d98c6e95436c74d6eca4e579b",
+        "fingerprint": "f27ff6e70082f45d317981275c2583db83dce9e1356052a402e162766229becf",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 7896,
-        "created_at_utc": "2026-12-11T09:36:04.112275+00:00",
+        "documents": 8461,
+        "created_at_utc": "2026-12-22T23:45:22.762308+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
@@ -362,20 +376,20 @@
       }
     },
     "available_field_counts": {
-      "title_text": 7895,
-      "abstract_text": 7098,
-      "keywords_text": 7894
+      "title_text": 8459,
+      "abstract_text": 7643,
+      "keywords_text": 8459
     }
   },
-  "outlier_count": 3391,
-  "outlier_percentage": 42.9458,
+  "outlier_count": 3421,
+  "outlier_percentage": 40.4326,
   "model_save_mode": "safetensors_without_ctfidf",
   "warnings": [
     "c-TF-IDF state was not serialized: Object of type int64 is not JSON serializable"
   ],
   "outliers_reassigned_in_alternative": 0,
   "effective_configuration_path": "effective_configuration.json",
-  "macro_topics": 35,
-  "subtopics": 70,
+  "macro_topics": 42,
+  "subtopics": 55,
   "ambiguity_rule": "outlier OR low semantic margin OR low HDBSCAN membership OR low centroid similarity OR high outlier score"
 }
