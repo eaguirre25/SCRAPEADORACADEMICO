@@ -1,8 +1,8 @@
 <!doctype html>
 <html data-page="argentina" lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Argentina 2020–2026 · Dirección y gestión escolar</title>
+<title>Argentina desde 2020 · Dirección y gestión escolar</title>
 <link rel="stylesheet" href="stellar-network.css"><link rel="stylesheet" href="argentina.css">
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+<script src="vendor/d3-7.8.5.min.js" defer></script>
 <script src="stellar-network.js" defer></script><script src="argentina.js" defer></script><!-- pwa:start -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0D1117">
@@ -18,7 +18,7 @@
 <!-- pwa:end -->
 </head>
 <body><header><a href="index.html">← Dashboard general</a><span>Dirección y gestión escolar · Atlas temático</span></header>
-<main><section class="hero"><div class="eyebrow">UNA LECTURA TERRITORIAL DEL CORPUS</div><h1>Argentina<span>2020 — 2026</span></h1><p>Investigaciones con evidencia territorial argentina. Un análisis propio de BERTopic, construido sobre el barrido bibliográfico del proyecto.</p><div class="hero-actions"><button id="method">Criterios y método ↗</button><a href="argentina-corpus.csv" download>Descargar corpus</a><a href="index.html">Ver mapa general ↗</a></div></section>
+<main><section class="hero"><div class="eyebrow">UNA LECTURA TERRITORIAL DEL CORPUS</div><h1>Argentina<span>desde 2020</span></h1><p>Investigaciones con evidencia territorial argentina. Un análisis propio de BERTopic, construido sobre el barrido bibliográfico del proyecto.</p><div class="hero-actions"><button id="method">Criterios y método ↗</button><a href="argentina-corpus.csv" download>Descargar corpus</a><a href="index.html">Ver mapa general ↗</a></div></section>
 <p id="loading" role="status">Preparando el atlas…</p><section id="stats" class="stats" aria-label="Cobertura del análisis"></section>
 <div class="tabs" role="tablist" aria-label="Vistas del atlas"><button role="tab" aria-selected="true" data-panel="map">Constelación</button><button role="tab" aria-selected="false" data-panel="topics">Tópicos</button><button role="tab" aria-selected="false" data-panel="corpus">Revisar corpus</button></div>
 <section id="map" class="panel" role="tabpanel"><div class="section-head"><div><h2>Constelación argentina</h2><p id="net-summary"></p></div><div><label>Conexiones <select id="relation"><option value="semantic">Semejanza semántica</option><option value="keywords">Palabras clave</option></select></label> <label>Vista <select id="view"><option value="documents">Publicaciones</option><option value="topics">Tópicos BERTopic</option></select></label></div></div>

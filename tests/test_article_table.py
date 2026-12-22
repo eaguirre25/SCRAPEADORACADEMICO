@@ -70,3 +70,28 @@ def test_every_article_carries_its_apa_citation(tmp_path, monkeypatch):
     html = (output_dir / "articulos.html").read_text(encoding="utf-8")
     assert "Barba Miranda, L. C. (2021). Gestion escolar." in html
     assert "[vol]([num]), [pp.]" in html
+
+
+def test_external_metadata_cannot_inject_markup_or_scripts(tmp_path, monkeypatch):
+    data_dir, output_dir = tmp_path / "data", tmp_path / "docs"
+    data_dir.mkdir()
+    output_dir.mkdir()
+    (data_dir / "master_records.csv").write_text(
+        "record_id,title,abstract,url,pdf_url,doi\n"
+        "1,<scp>Uno</scp></script><script>alert(1)</script>,<jats:p>r</jats:p>,javascript:alert(1),https://ok/a.pdf,10.1/a\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(generate_article_table, "DATA_DIR", data_dir)
+    monkeypatch.setattr(generate_article_table, "OUT_DIR", output_dir)
+    generate_article_table.main()
+    html = (output_dir / "articulos.html").read_text(encoding="utf-8")
+    assert "<script>alert" not in html and html.count("</script>") == 2
+    assert "javascript:" not in html and "https://ok/a.pdf" in html
+    assert generate_article_table.clean_title("<jats:italic>A</jats:italic> <scp>B</scp>") == "A B"
+
+
+def test_library_quotes_identifiers_inside_onclick():
+    import generate_research_library
+    assert "onclick='" not in generate_research_library.HTML
+    assert "window.open(u,'_blank','noopener')" in generate_research_library.HTML

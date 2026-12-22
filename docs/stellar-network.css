@@ -8,7 +8,7 @@
 .stellar-tools input.stellar-search{background:rgba(10,27,48,.88);backdrop-filter:blur(8px);border:1px solid #355a7e;color:#e1f0ff;border-radius:8px;padding:6px 10px;min-height:32px;font:inherit;font-size:13px;width:185px;outline:none;transition:border-color .18s,width .2s}
 .stellar-tools input.stellar-search:focus{border-color:#79c8ff;width:230px;box-shadow:0 0 12px rgba(88,166,255,.28)}
 .stellar-tools input.stellar-search::placeholder{color:#819cb8}
-.stellar-tools button:focus-visible,.stellar-detail button:focus-visible,.stellar-detail a:focus-visible{outline:2px solid #a8d4ff;outline-offset:3px}
+.stellar-tools input.stellar-search:focus-visible,.stellar-tools button:focus-visible,.stellar-detail button:focus-visible,.stellar-detail a:focus-visible{outline:2px solid #a8d4ff;outline-offset:3px}
 .stellar-hint{position:absolute;bottom:10px;left:14px;font-size:12px;letter-spacing:.03em;color:#a8c3df;pointer-events:none;background:rgba(6,16,31,.72);padding:4px 10px;border-radius:99px;border:1px solid rgba(56,94,130,.45);backdrop-filter:blur(4px)}
 .stellar-detail{position:absolute;right:12px;top:12px;bottom:34px;width:min(325px,48%);overflow:auto;padding:20px 16px;background:rgba(7,20,38,.94);backdrop-filter:blur(12px);border:1px solid #3e6990;border-radius:14px;box-shadow:0 14px 48px rgba(0,0,0,.75),0 0 24px rgba(88,166,255,.12);color:#dceaff;line-height:1.55;scrollbar-width:thin}
 .stellar-detail[hidden]{display:none}
@@ -20,6 +20,8 @@
 .stellar-detail .detail-missing{color:#c3d0df;font-size:12px}
 .stellar-detail a{display:inline-block;padding:7px 11px;background:#173d62;border:1px solid #4d80aa;border-radius:8px;color:#e5f3ff;font-size:12px;text-decoration:none;transition:background .15s}
 .stellar-detail a:hover{background:#215280}
+.stellar-live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#red-tematica .net-method summary{padding:6px 0}
 .stellar-stage #net-svg:focus{outline:none}
 .stellar-stage #net-svg:focus-visible{outline:2px solid #a8d4ff;outline-offset:-3px;border-radius:2px}
 .stellar-node:focus{outline:none}
@@ -27,10 +29,49 @@
 @keyframes orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .stellar-orbit{animation:orbit-spin 28s linear infinite}
 .stellar-label{paint-order:stroke;stroke:#040c18;stroke-width:3.2px;stroke-linejoin:round;fill:#e8f3ff;pointer-events:none;font-family:"Segoe UI",system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.85)}
-.net-legend span{cursor:pointer;padding:2px 7px;border-radius:99px;border:1px solid transparent;transition:all .15s}
-.net-legend span:hover{background:#182637;border-color:#355575;color:#e6edf3}
-.net-legend span.active{background:#173452;border-color:#58a6ff;color:#fff;box-shadow:0 0 8px rgba(88,166,255,.35)}
-@media(max-width:600px){.stellar-detail{width:min(280px,78%)}.stellar-hint{font-size:9px}.net-controls{flex-wrap:wrap;justify-content:flex-end}.panel-head h2{font-size:.65em}.net-legend{max-height:48px}.stellar-tools input.stellar-search{width:130px}}
+.net-legend svg{flex-shrink:0}
+/* Red temática del tablero: el id evita pisar reglas de otras páginas y gana a los temas generales. */
+#red-tematica{height:auto;min-height:0;overflow:visible;align-items:stretch}
+#red-tematica .net-panel{height:auto}
+#red-tematica .stellar-stage{flex:none;height:clamp(440px,64vh,820px)}
+#red-tematica .stellar-stage:fullscreen{height:100vh}
+#red-tematica .topics-panel{display:flex;height:0;min-height:100%;max-height:none} /* acompaña la altura de la red y desplaza su lista */
+#red-tematica .panel-head h2{overflow-wrap:anywhere}
+#red-tematica .topics-panel .panel-head h2{font-size:17px;line-height:1.2}
+#red-tematica .net-legend{max-height:none}#red-tematica .net-legend:empty{display:none}
+.net-layer{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+#red-tematica .net-legend span,#red-tematica .net-legend span:hover{cursor:default;border-color:transparent;background:none;padding:3px 6px;white-space:normal}
+.net-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 18px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text)}
+.net-filters[hidden]{display:none}
+.net-filters label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-height:28px}
+.net-filters input{width:17px;height:17px;accent-color:#7aa2ff}
+.net-filters b{font-weight:500;color:var(--muted)}
+.net-filters select,.net-filters button{font:inherit;background:#10243a;color:#dceaff;border:1px solid #385b7d;border-radius:8px;padding:4px 8px;cursor:pointer}
+.net-hidden{flex-basis:100%;margin:0;line-height:1.5;color:#f2cf9b}
+.stellar-status{flex-basis:100%;font-size:12px;color:#f2cf9b;text-shadow:0 1px 4px #000}
+.stellar-community{font-weight:700;fill:#fff}
+.topics-scroll .topic-item{display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.topics-scroll .topic-item span.bar-track,.topics-scroll .topic-item span.bar-fill,.topics-scroll .topic-item span.t-frex{display:block}
+.topics-back{background:#10243a;border:1px solid #385b7d;color:#dceaff;border-radius:8px;padding:8px 12px;margin:0 0 12px;font:inherit;font-size:13px;cursor:pointer}
+.topics-back[hidden]{display:none}
+.t-note{font-size:12px;color:#f2cf9b;margin:8px 0}
+.mpaper{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.45}
+.mpaper-title{display:block;background:none;border:0;padding:0;text-align:left;font:inherit;color:var(--text);overflow-wrap:anywhere}
+button.mpaper-title{cursor:pointer;color:var(--accent)}button.mpaper-title:hover{text-decoration:underline}
+.mpaper .mpmeta{color:var(--muted);font-size:12px;margin-top:2px}
+.mpaper a{color:var(--accent);font-size:12px;display:inline-block;padding:4px 0}
+.stellar-detail button.detail-neighbour{display:inline;min-height:0;padding:2px 7px;font-size:12px;text-align:left;box-shadow:none}
+@media(max-width:600px){.stellar-detail{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:52%}.stellar-hint{font-size:9px}.net-controls{flex-wrap:wrap;justify-content:flex-end}.panel-head h2{font-size:.65em}.stellar-tools input.stellar-search{width:130px}}
 @media(prefers-reduced-motion:reduce){.neon-title,.stellar-orbit{animation:none}.tooltip{transition:none}}
 .stellar-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.stellar-stage #net-svg{position:relative;z-index:1}.stellar-tools,.stellar-hint{z-index:2}.stellar-detail{z-index:3}.stellar-detail details{font-size:12px;margin:10px 0}.stellar-detail summary{cursor:pointer;color:#a8d4ff}
-@media(pointer:coarse){.stellar-tools button,.stellar-tools input.stellar-search,.stellar-detail button{min-height:44px}.stellar-tools button{min-width:44px}.stellar-detail a{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:760px){
+#red-tematica .panel-head{padding:12px 14px}#red-tematica .panel-head h2{font-size:18px}
+#red-tematica .net-controls{display:grid;grid-auto-flow:dense;grid-template-columns:1fr 1fr;width:100%}#red-tematica .net-controls>*{min-width:0;width:100%}
+#red-tematica .net-controls select{font-size:12.5px;padding:0 24px 0 10px;text-overflow:ellipsis;background-position:right 8px center}
+#red-tematica #net-model,#red-tematica .net-layer{grid-column:1/-1}#red-tematica .net-layer select{flex:1;min-width:0}#red-tematica #net-badge{display:none} /* el recuento de los filtros dice lo mismo */
+#red-tematica #keyword-audit-open{font-size:13px;padding:0 6px}
+.net-filters{gap:2px 9px;padding:6px 14px;font-size:12px}.net-filters label{gap:5px}
+#red-tematica .stellar-tools{right:14px}#red-tematica .stellar-tools input.stellar-search{flex:1;width:0;min-width:90px}
+}
+@media(max-width:900px){#red-tematica{display:block}#red-tematica .topics-panel{margin-top:16px;min-height:0;height:min(70vh,560px)}#red-tematica .stellar-stage{height:clamp(380px,62vh,640px)}}
+@media(pointer:coarse){#red-tematica .net-method summary{padding:15px 0}#red-tematica .stellar-tools button,#red-tematica .stellar-tools input{min-height:44px}.net-filters label,.net-filters select,.net-filters button,.topics-back,.mpaper button.mpaper-title,.stellar-detail button.detail-neighbour{min-height:44px}.mpaper a{padding:12px 0}.stellar-detail summary{padding:10px 0}.stellar-tools button,.stellar-tools input.stellar-search,.stellar-detail button{min-height:44px}.stellar-tools button{min-width:44px}.stellar-detail a{min-height:44px;display:inline-flex;align-items:center}}

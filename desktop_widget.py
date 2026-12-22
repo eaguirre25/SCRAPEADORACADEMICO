@@ -26,10 +26,8 @@ REPO = "SCRAPEADORACADEMICO"
 DASHBOARD_FILE = REPO_ROOT / "docs" / "index.html"
 ARTICLE_TABLE_FILE = REPO_ROOT / "docs" / "articulos.html"
 WORKFLOWS = [
-    ("Scraper", "daily-scraper.yml"),
-    ("Corpus", "extract_corpus (6).yml"),
-    ("STM", "stm_analysis.yml"),
-    ("Dashboard", "dashboard (2).yml"),
+    ("Actualizar todo", "actualizar.yml"),
+    ("Publicar la red", "5-publicar.yml"),
 ]
 REFRESH_MS = 10 * 60 * 1000
 WINDOW_WIDTH = 430

@@ -18,13 +18,14 @@ import sys
 import re
 import unicodedata
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from publication_identity import canonical_url, same_publication_url, conflicting_dois, publication_title
 from topic_modeling.identifiers import normalize_doi
 from typing import Any, Dict, Iterable, List, Tuple
 
 import openpyxl
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -37,6 +38,7 @@ LATEST_RELEVANT_CSV = DATA_DIR / "latest_relevant_records.csv"
 AUTO_REVIEW_PROMOTED_CSV = DATA_DIR / "auto_review_promoted.csv"
 AUTO_REVIEW_REJECTED_CSV = DATA_DIR / "auto_review_rejected.csv"
 REPORT_JSON = DATA_DIR / "relevance_filter_report.json"
+RUN_REPORT_JSON = DATA_DIR / "scraper_run_report.json"
 # Decisiones humanas que prevalecen sobre las reglas: record_id,decision,nota
 # con decision «incluir» o «excluir».
 OVERRIDES_CSV = Path("config") / "relevance_overrides.csv"
@@ -48,6 +50,7 @@ CSV_FIELDS = [
     "origin", "document_type", "authors", "title", "abstract",
     "keywords", "publication_year", "publication_date",
     "doi", "url", "openalex_id", "is_oa", "pdf_url",
+    "keyword_provenance", "volume", "issue", "pages", "license",
 ]
 
 # Frases que expresan relación directa con el objeto de interés.
@@ -374,6 +377,77 @@ def source_is_strict(source: str) -> bool:
     return any(part in STRICT_SOURCES for part in parts)
 
 
+# Reglas de diciembre de 2026. Lista de casos: data/validacion/cambios_filtro_2026-12.csv.
+# Decisión del investigador (22/12/2026): excluir lo que trata de educación superior y
+# conservar, hasta revisarlo, lo que en repositorios menciona la dirección de paso.
+EXCLUIR_EDUCACION_SUPERIOR = True
+EXCLUIR_MENCION_DE_PASO = False
+
+# Términos de educación superior para decidir si es el FOCO del trabajo. Más
+# amplios que HIGHER_ED_NOISE_TERMS, que solo penaliza.
+HIGHER_ED_FOCUS_TERMS = HIGHER_ED_NOISE_TERMS + [
+    "universidades", "universitarios", "university", "universities", "college", "colleges",
+    "postsecondary", "tertiary education", "higher educational", "adjunct faculty",
+    "instituto superior", "institutos superiores", "instituto tecnologico superior", "ensino superior",
+]
+# En portugués el resumen suele nombrar la universidad de los autores: estos
+# términos solo cuentan en el título.
+HIGHER_ED_TITLE_TERMS = HIGHER_ED_FOCUS_TERMS + ["universidade", "universidades", "pos graduacao", "graduacao"]
+
+# Nivel o cargo escolar explícito: si aparece, no se descarta por educación superior
+# (p. ej., un posgrado para formar directores de escuela).
+SCHOOL_LEVEL_TERMS = [
+    "primaria", "primarias", "primary", "elementary", "secundaria", "secundarias", "secundario", "secondary",
+    "kindergarten", "preescolar", "preschool", "jardin de infantes", "educacion inicial", "nivel inicial",
+    "early childhood", "educacion basica", "educacion general basica", "basic education", "educacao basica",
+    "ensino fundamental", "ensino medio", "educacao infantil", "k 12", "k12", "pk 12", "pk12", "prek 12", "p 12", "high school", "high schools",
+    "middle school", "middle schools", "bachillerato", "liceo", "liceos", "colegio", "colegios",
+    "escuelas", "escolas", "schools", "school principal", "school principals", "school leader", "school leaders",
+    "principals", "principalship", "headteacher", "headteachers", "head teacher", "head teachers",
+    "director escolar", "directores escolares", "directivos escolares", "diretor escolar", "diretores escolares",
+    "gestor escolar", "gestores escolares", "director de escuela", "directores de escuela", "directoras de escuela",
+    "unidad educativa", "unidades educativas", "centro educativo", "centros educativos", "centros escolares",
+    "instituciones escolares", "distrito educativo", "superintendent", "superintendents", "district",
+]
+
+
+def count_mentions(text: str, terms: Iterable[str]) -> int:
+    """Menciones distintas (por posición) de cualquiera de los términos."""
+    tokens = text.split()
+    return len({pos for term in terms for pos in _positions(tokens, term)})
+
+
+def higher_ed_is_focus(title: str, text: str) -> bool:
+    """El trabajo trata de educación superior y no nombra ningún nivel ni cargo escolar.
+
+    La gestión en educación superior quedó fuera del alcance (decisión del
+    investigador, 5/10/2026). Ver docs/informe-pertinencia-2026-12.md.
+    """
+    title, text = (re.sub(r"\b(?:no universitari[ao]s?|non university)\b", " ", part) for part in (title, text))
+    if term_hit(text, SCHOOL_LEVEL_TERMS) or term_hit(title, ["escolar", "escolares", "escuela", "escola", "school"]):
+        return False
+    return bool(term_hit(title, HIGHER_ED_TITLE_TERMS)) or count_mentions(text, HIGHER_ED_FOCUS_TERMS) >= 3
+
+
+# En los repositorios, uno o dos «directivos» en el resumen suelen ser los
+# entrevistados de una investigación sobre otro tema, no su objeto.
+DIRECTIVE_SIGNALS = [
+    "director", "directora", "directores", "directoras", "directivo", "directiva", "directivos", "directivas",
+    "principals", "headteacher", "headteachers", "liderazgo", "leadership",
+    "gestion escolar", "direccion escolar", "gobierno escolar", "gobernanza escolar",
+    "school management", "school governance",
+]
+MIN_DIRECTIVE_SIGNALS = 3
+
+
+def directive_is_incidental(title: str, body: str) -> bool:
+    """Ninguna señal directiva en el título y menos de tres en el resumen."""
+    if (phrase_hit(title, STRONG_PHRASES + MEDIUM_PHRASES) or term_hit(title, ROLE_TERMS)
+            or english_principal_hit(title) or management_in_title(title)):
+        return False
+    return count_mentions(body, DIRECTIVE_SIGNALS) < MIN_DIRECTIVE_SIGNALS
+
+
 # Páginas de guías de biblioteca (LibGuides) que OpenAlex indexa como obras.
 LIBRARY_GUIDE_RE = re.compile(r"^\s*(libguides|research guides?|subject guides?|library guides?)\s*:", re.I)
 
@@ -452,6 +526,10 @@ def classify_relevance(row: Dict[str, Any]) -> Tuple[str, int, str, List[str]]:
         evidence.append("ruido de sector: " + ", ".join(sector_noise[:3]))
         return "rechazada", score, "fuera de foco: nivel/sector sin dirección o gestión escolar como objeto", evidence
 
+    if EXCLUIR_EDUCACION_SUPERIOR and higher_ed_is_focus(title, text):
+        evidence.append("foco en educación superior, sin nivel ni cargo escolar")
+        return "rechazada", score, "fuera de foco: educación superior sin dirección o gestión escolar", evidence
+
     # Repositorios institucionales (CONICET, SEDICI, RIAA): su buscador devuelve
     # mucha investigación educativa general. La validación manual de octubre de
     # 2026 mostró que «gestión cerca de escuela» o un cargo junto a «educación»
@@ -459,6 +537,8 @@ def classify_relevance(row: Dict[str, Any]) -> Tuple[str, int, str, List[str]]:
     # una frase directa, el campo en el título o un cargo directivo junto a un
     # término escolar.
     if strict:
+        if EXCLUIR_MENCION_DE_PASO and directive_is_incidental(title, body):
+            return "rechazada", score, "repositorio: la dirección escolar solo se menciona de paso", evidence
         if strong_title or strong_body:
             return "alta", score, "coincidencia directa con dirección/gestión/liderazgo escolar", evidence
         if role_near_school(text, title):
@@ -658,7 +738,8 @@ def write_excel(relevant: List[Dict[str, Any]], review: List[Dict[str, Any]], re
                 sheet_fields.append(extra)
         ws.append(sheet_fields)
         for row in rows:
-            ws.append([row.get(field, "") for field in sheet_fields])
+            values = [row.get(field, "") for field in sheet_fields]
+            ws.append([ILLEGAL_CHARACTERS_RE.sub("", v) if isinstance(v, str) else v for v in values])
         header_fill = PatternFill("solid", fgColor="1F4E78")
         header_font = Font(color="FFFFFF", bold=True)
         for cell in ws[1]:
@@ -720,6 +801,42 @@ def _completeness(row: Dict[str, Any]) -> Tuple[int, int, int]:
     return (actual_pdf, bool(str(row.get("doi") or "").strip()), filled)
 
 
+def merge_keywords(keep: Dict[str, Any], other: Dict[str, Any]) -> None:
+    """Suma las palabras clave y deja dicho de dónde viene cada parte."""
+    def split(row: Dict[str, Any]) -> List[str]:
+        return [k.strip() for k in str(row.get("keywords") or "").split(";") if k.strip()]
+    own, theirs = split(keep), split(other)
+    if set(theirs) <= set(own):
+        return
+    before, added = (str(r.get("keyword_provenance") or "").strip() for r in (keep, other))
+    if not own:
+        keep["keyword_provenance"] = added
+    elif before or added:
+        parts = [p for label, row in ((before, keep), (added, other))
+                 for p in (label or f"sin registrar ({source_name(row)})").split(" | ")]
+        keep["keyword_provenance"] = " | ".join(dict.fromkeys(parts))
+    keep["keywords"] = "; ".join(dict.fromkeys(own + theirs))
+
+
+def same_text_republished(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    """El mismo texto con dos DOI: preprint y revista, DOI provisorio y definitivo,
+    cambio de editorial. Exige título idéntico, resumen largo idéntico, al menos dos
+    nombres de autor en común y años vecinos; un libro y su capítulo no se unen."""
+    title = publication_title(a.get("title"))
+    abstract = norm(a.get("abstract"))
+    return (len(title) >= 20 and title == publication_title(b.get("title"))
+            and len(abstract) >= 350 and abstract == norm(b.get("abstract"))
+            and len(_name_tokens(a.get("authors")) & _name_tokens(b.get("authors"))) >= 2
+            and _close_years(a, b)
+            and (str(a.get("document_type")) == "book") == (str(b.get("document_type")) == "book"))
+
+
+def _is_secondary_copy(row: Dict[str, Any]) -> bool:
+    """Preprints, datos y depósitos ceden ante la versión de revista."""
+    return (str(row.get("document_type") or "") in {"preprint", "dataset", "paratext"}
+            or bool(re.match(r"10\.(5281/zenodo|6084/m9|31219/osf|13140/rg|1590/scielopreprints)", normalize_doi(row.get("doi")))))
+
+
 def deduplicate(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Unifica el mismo trabajo cargado más de una vez.
 
@@ -731,6 +848,9 @@ def deduplicate(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[
     se exige un título largo y años vecinos. Se conserva primero la versión con PDF, después la que tiene
     DOI y más datos, se completan sus campos vacíos con los del duplicado y se
     suman las fuentes.
+
+    Dos DOI distintos nunca se unen por parecido; solo si el texto es idéntico
+    (ver same_text_republished). En ese caso se prefiere la versión de revista.
     """
     def _doi_group_key(row: Dict[str, Any]) -> str:
         d = normalize_doi(row.get("doi"))
@@ -804,20 +924,45 @@ def deduplicate(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[
                         and _close_years(a, b) and a.get("document_type") == b.get("document_type")):
                     union(i, j)
 
+    # Al final, para que un grupo con dos DOI no bloquee las uniones anteriores.
+    republished: set[int] = set()
+    for idxs in by_abstract.values():
+        for pos, i in enumerate(idxs):
+            for j in idxs[pos + 1:]:
+                if find(i) != find(j) and same_text_republished(rows[i], rows[j]):
+                    parent[find(i)] = find(j)
+                    republished.update((i, j))
+
     groups: Dict[int, List[int]] = {}
     for i in range(len(rows)):
         groups.setdefault(find(i), []).append(i)
     kept: List[Dict[str, Any]] = []
     removed: List[Dict[str, Any]] = []
     for idxs in groups.values():
-        members = sorted((rows[i] for i in idxs), key=_completeness, reverse=True)
+        two_dois = any(i in republished for i in idxs)
+        members = sorted((rows[i] for i in idxs), reverse=True,
+                         key=lambda r: (not (two_dois and _is_secondary_copy(r)), _completeness(r)))
         keep = members[0]
         for other in members[1:]:
-            for field in ("doi", "abstract", "keywords", "authors", "origin", "document_type", "pdf_url", "url", "openalex_id"):
+            merge_keywords(keep, other)
+            for field in ("doi", "abstract", "authors", "origin", "document_type", "pdf_url", "url", "openalex_id"):
                 if not str(keep.get(field) or "").strip() and str(other.get(field) or "").strip():
                     keep[field] = other[field]
-            keep["keywords"] = "; ".join(dict.fromkeys(
-                k.strip() for k in f"{keep.get('keywords', '')};{other.get('keywords', '')}".split(";") if k.strip()))
+            # Reencontrar una obra no la vuelve novedad.
+            seen = [str(r.get("first_seen_date") or "") for r in (keep, other) if r.get("first_seen_date")]
+            if seen:
+                keep["first_seen_date"] = min(seen)
+            if _completeness(other)[0] and not _completeness(keep)[0]:
+                keep["pdf_url"] = other["pdf_url"]
+            # Volumen, número y páginas van en bloque: son de una misma edición.
+            biblio = ("volume", "issue", "pages")
+            if not any(str(keep.get(f) or "").strip() for f in biblio) and any(other.get(f) for f in biblio):
+                keep.update({f: other.get(f, "") for f in biblio})
+            # La licencia es de una copia concreta: solo se hereda de la misma publicación.
+            same_work = any(str(keep.get(f) or "").strip().lower() == str(other.get(f) or "").strip().lower() != ""
+                            for f in ("doi", "openalex_id"))
+            if same_work and not str(keep.get("license") or "").strip() and other.get("license"):
+                keep["license"] = other["license"]
             for field in ("source", "origin", "search_term"):
                 keep[field] = " | ".join(dict.fromkeys(
                     p.strip() for p in f"{keep.get(field, '')}|{other.get(field, '')}".split("|") if p.strip()))
@@ -839,6 +984,17 @@ def load_overrides() -> Dict[str, Tuple[str, str]]:
     return out
 
 
+def novelty_start() -> str:
+    """Día desde el que un registro es novedad: hoy, o ayer si la búsqueda empezó antes
+    de la medianoche UTC (las 21 en Argentina). Si no, sus PDF no se intentarían nunca."""
+    today = date.today()
+    try:
+        started = date.fromisoformat(json.loads(RUN_REPORT_JSON.read_text(encoding="utf-8"))["generado"][:10])
+    except (OSError, ValueError, KeyError, TypeError):
+        return today.isoformat()
+    return max(min(started, today), today - timedelta(days=1)).isoformat()
+
+
 def main() -> None:
     fieldnames, rows = read_master()
     apply_verified_corrections(rows)
@@ -858,6 +1014,7 @@ def main() -> None:
     auto_rejected: List[Dict[str, Any]] = []
 
     today = date.today().isoformat()
+    novelty_from = novelty_start()
 
     for row in rows:
         status, score, reason, evidence = classify_relevance(row)
@@ -897,7 +1054,7 @@ def main() -> None:
 
 
     relevant, duplicates = deduplicate(relevant)
-    latest_relevant = [r for r in relevant if str(r.get("first_seen_date") or "") == today]
+    latest_relevant = [r for r in relevant if str(r.get("first_seen_date") or "") >= novelty_from]
 
     # El master queda curado: solo alta pertinencia.
     write_csv(MASTER_CSV, fieldnames, relevant)
@@ -990,10 +1147,9 @@ def deduplicate_master() -> None:
         target = by_id.get(alias.get("duplicate_of"))
         if target is None:
             continue
-        keywords = "; ".join(dict.fromkeys(k.strip() for k in
-            f"{target.get('keywords', '')};{alias.get('keywords', '')}".split(";") if k.strip()))
-        if keywords != target.get("keywords", ""):
-            target["keywords"] = keywords
+        before = target.get("keywords", "")
+        merge_keywords(target, alias)
+        if target.get("keywords", "") != before:
             corrections_applied += 1
     kept, duplicates = deduplicate(rows)
     if not duplicates and not corrections_applied:

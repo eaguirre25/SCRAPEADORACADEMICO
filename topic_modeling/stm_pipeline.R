@@ -97,6 +97,7 @@ run_stm_pipeline <- function(args = character()) {
   started <- Sys.time()
   config_path <- arg_value(args, "--config", "config/topic_modeling.yml")
   cfg <- read_yaml(config_path)
+  if (identical(cfg$project$end_year, "actual")) cfg$project$end_year <- as.integer(format(Sys.Date(), "%Y"))
   seed <- as.integer(Sys.getenv("TOPIC_MODELING_SEED", cfg$project$seed))
   corpus_unit <- arg_value(args, "--corpus-unit", arg_value(args, "--corpus", "metadata"))
   language <- arg_value(args, "--language", "es")

@@ -68,7 +68,7 @@ priority_table=[{k:row.get(k,"") for k in ("priority_rank","topic_id","review_pr
 report=f"""# Corrección de la evaluación del modelado temático
 
 Generado: {datetime.now(timezone.utc).isoformat()}  
-Modo: **evaluation_only**. La solución BERTopic de 14 macrotemas no fue reestimada.
+Modo: **evaluation_only**. La solución BERTopic de {len(heterogeneity)} macrotemas no fue reestimada.
 
 ## Resumen técnico
 
@@ -84,7 +84,7 @@ El valor repetido 0,071429 no era diversidad: dividía los términos de cada tó
 
 {md_table(preferred_table,["run_id","model_name","corpus_unit","language","status","validation_status"])}
 
-BERTopic metadata multilingüe es la única solución preferida: 14 macrotemas, estado `preferred_provisional` y validación humana pendiente.
+BERTopic metadata multilingüe es la única solución preferida: {len(heterogeneity)} macrotemas, estado `preferred_provisional` y validación humana pendiente.
 
 ## Modelos comparativos
 

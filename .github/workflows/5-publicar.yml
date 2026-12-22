@@ -1,0 +1,101 @@
+name: 5 · Publicar la red y el sitio
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    # Solo cambios de código o de curaduría: los datos los publica «Actualizar todo».
+    paths:
+      - '*.py'
+      - 'scripts/*.py'
+      - 'config/**'
+      - 'docs/*.js'
+      - 'docs/*.css'
+      - 'data/matriz_analisis_textos.xlsx'
+      - 'data/weekly_reports/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-sitio
+  cancel-in-progress: false
+
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install requests openpyxl numpy scipy
+
+      - name: Crear carpeta docs
+        run: mkdir -p docs
+
+      - name: Verificar y unificar publicaciones repetidas
+        run: |
+          python relevance_filter.py --solo-duplicados
+          python scripts/clean_drive_manifest.py
+
+      # Los datos de Argentina los genera y guarda solo el workflow
+      # «4 · Análisis de Argentina»: si el tablero los regenerara, pisaría
+      # el ajuste con una versión «pendiente» y los commits chocarían.
+      - name: Generar dashboard
+        run: |
+          python scripts/corpus_partes.py reunir --vincular
+          python generate_dashboard.py
+          # Usa el orden de documentos del tablero: siempre va después de generarlo.
+          python scripts/build_document_layers.py
+          python scripts/build_document_layers.py --check
+          # Posiciones de la red (quedan en docs/data). Si fallara, la página simula la red en el navegador.
+          python scripts/build_network_layout.py || echo "::warning::No se calcularon las posiciones de la red"
+          python scripts/build_matriz_json.py
+          python generate_article_table.py
+          python build_weekly_reports.py
+          python generate_research_library.py
+          python generate_corpus_text_files.py
+          python build_fulltext_knowledge_base.py
+          python update_assistant_counts.py
+          python inject_drive_manifest.py
+          python inject_library_ocr.py
+          python inject_library_pdf_viewer.py
+          python inject_universal_reader.py
+          python inject_apa7_metadata.py
+          python inject_library_link.py
+          python inject_pwa.py
+
+      - name: Check dashboard and STM files
+        run: python dashboard_healthcheck.py
+
+      - name: Commit dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- data/corpus.csv.gz  # el corpus reunido es solo para esta corrida
+          git add output/document_layers_audit.json docs/index.html docs/data docs/matriz-data.json docs/argentina.html docs/asistente_ia.html docs/keyword-network-audit.json docs/keyword-network-data.js docs/keyword-thesaurus.csv docs/topic-review-data.json docs/dashboard-articles.js docs/articulos.html docs/fulltext_search_index.js docs/biblioteca.html docs/library_articles.json docs/teoricos_articles.json docs/fulltext_knowledge_base.json docs/report_history.json docs/weekly_reports.json docs/textos data/dashboard_healthcheck.json data/master_records.csv data/duplicate_records.csv data/latest_relevant_records.csv data/relevance_filter_report.json data/publicaciones.xlsx data/drive_manifest.csv
+          # GitHub rechaza el envío completo si un solo archivo pasa los 100 MB.
+          git diff --cached --name-only -z | while IFS= read -r -d '' f; do
+            if [ -f "$f" ] && [ "$(stat -c %s "$f")" -gt 95000000 ]; then
+              echo "::warning title=Archivo demasiado grande::$f queda en su versión anterior."
+              git checkout HEAD -- "$f" 2>/dev/null || git rm -q --cached "$f"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+          else
+            git commit -m "Actualiza dashboard y biblioteca – $(date +'%Y-%m-%d')"
+            git pull --rebase origin main
+            git push
+          fi

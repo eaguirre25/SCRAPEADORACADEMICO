@@ -27,8 +27,8 @@ Salidas:
 - data/master_records.csv (con --apply): DOI, revista, tipo, palabras clave,
   año y fecha de publicación de las coincidencias aceptadas.
 
-Volumen, número y páginas no tienen columna en el maestro (main.py reescribe
-su esquema); apa_citation.py los lee de data/metadata_enrichment.csv.
+Volumen, número, páginas y procedencia de las palabras clave también van al
+maestro cuando faltan; apa_citation.py usa este archivo como respaldo.
 
 Las decisiones manuales van en config/metadata_enrichment_overrides.csv
 (record_id,decision,nota) con decision «aceptar» o «rechazar».
@@ -63,13 +63,13 @@ ENRICHMENT_FIELDS = [
     "record_id", "status", "applied", "decision_reason", "match_source",
     "title_similarity", "author_overlap", "original_year", "found_year",
     "found_date", "doi", "journal", "volume", "issue", "pages",
-    "document_type", "keywords", "openalex_id", "is_oa", "pdf_url",
+    "document_type", "keywords", "keyword_provenance", "openalex_id", "is_oa", "pdf_url", "license",
     "match_title", "match_authors", "handle", "queried_at",
 ]
 CANDIDATE_FIELDS = [
     "match_source", "found_year", "found_date", "doi", "journal", "volume",
-    "issue", "pages", "document_type", "keywords", "openalex_id", "is_oa",
-    "pdf_url", "match_title", "match_authors",
+    "issue", "pages", "document_type", "keywords", "keyword_provenance", "openalex_id", "is_oa",
+    "pdf_url", "license", "match_title", "match_authors",
 ]
 
 REPOSITORY_MARKERS = (
@@ -259,9 +259,12 @@ def openalex_candidates(http: Http, record: Dict[str, str]) -> List[Dict[str, An
             "pages": pages_from(biblio.get("first_page"), biblio.get("last_page")),
             "document_type": map_type(work.get("type_crossref") or work.get("type")),
             "keywords": "; ".join(k.get("display_name", "") for k in (work.get("keywords") or [])[:10] if k.get("display_name")),
+            "keyword_provenance": "OpenAlex · keywords de indexación automática (no de autor)" if work.get("keywords") else "",
             "openalex_id": work.get("id") or "",
             "is_oa": str(bool(oa.get("is_oa"))) if oa else "",
             "pdf_url": oa.get("oa_url") or "",
+            "license": ((work.get("best_oa_location") or {}).get("license")
+                        or (work.get("primary_location") or {}).get("license") or "").lower(),
         })
     return out
 
@@ -285,7 +288,8 @@ def _crossref_item(item: Dict[str, Any]) -> Dict[str, Any]:
         "pages": str(item.get("page") or item.get("article-number") or ""),
         "document_type": map_type(item.get("type")),
         "keywords": "; ".join((item.get("subject") or [])[:10]),
-        "openalex_id": "", "is_oa": "", "pdf_url": "",
+        "keyword_provenance": "Crossref · materias de la revista (no de autor)" if item.get("subject") else "",
+        "openalex_id": "", "is_oa": "", "pdf_url": "", "license": "",
     }
 
 
@@ -336,7 +340,8 @@ def conicet_oai(http: Http, handle: str) -> Optional[Dict[str, Any]]:
         "volume": "", "issue": "", "pages": "",
         "document_type": next((map_type(t) for t in values("type") if map_type(t)), ""),
         "keywords": "; ".join(values("subject")[:10]),
-        "openalex_id": "", "is_oa": "", "pdf_url": "",
+        "keyword_provenance": "CONICET Digital · dc:subject del repositorio (autor y catalogación sin distinguir)" if values("subject") else "",
+        "openalex_id": "", "is_oa": "", "pdf_url": "", "license": "",
     }
 
 
@@ -361,6 +366,8 @@ def choose(record: Dict[str, str], candidates: List[Dict[str, Any]]) -> Dict[str
         for key in ("doi", "journal", "volume", "issue", "pages", "document_type", "keywords", "found_date"):
             if not best.get(key) and other.get(key):
                 best[key] = other[key]
+                if key == "keywords":
+                    best["keyword_provenance"] = other.get("keyword_provenance", "")
     return best
 
 
@@ -407,12 +414,20 @@ def apply_to_row(row: Dict[str, str], result: Dict[str, str]) -> List[str]:
         put("origin", result["journal"], overwrite=True)
     put("document_type", result.get("document_type", ""))
     put("keywords", result.get("keywords", ""))
+    if "keywords" in changed:
+        put("keyword_provenance", result.get("keyword_provenance")
+            or f"Recuperadas por título de {result.get('match_source') or 'fuente no registrada'}", overwrite=True)
+    biblio = ("volume", "issue", "pages")
+    if not any(str(row.get(f, "") or "").strip() for f in biblio):
+        for f in biblio:
+            put(f, result.get(f, ""))
     # El año de CONICET es el de carga en el repositorio: se reemplaza.
     put("publication_year", year_of(result.get("found_year")), overwrite=True)
     if result.get("found_date"):
         put("publication_date", result["found_date"], overwrite=True)
     put("openalex_id", result.get("openalex_id", ""))
     put("pdf_url", result.get("pdf_url", ""))
+    put("license", result.get("license", ""))
     if result.get("is_oa") == "True":
         put("is_oa", "True", overwrite=True)
     return changed
@@ -428,10 +443,12 @@ def read_csv(path: Path) -> tuple[list[str], list[dict]]:
 
 def write_csv(path: Path, fields: List[str], rows: List[Dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as fh:
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+    temporary.replace(path)
 
 
 def load_overrides(path: Optional[Path] = None) -> Dict[str, str]:
@@ -559,6 +576,9 @@ def run(args: argparse.Namespace, http_factory: Callable[[], Http] = None) -> Di
     write_csv(ENRICHMENT, ENRICHMENT_FIELDS, sorted(cache.values(), key=lambda r: r["record_id"]))
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.apply:
+        # Un maestro anterior al esquema actual gana las columnas que se completaron.
+        fields += [f for f in ("keyword_provenance", "volume", "issue", "pages", "license")
+                   if f not in fields and any(r.get(f) for r in master)]
         write_csv(MASTER, fields, master)
     print(json.dumps({k: report[k] for k in ("targets", "queried_this_run", "status_counts", "applied_records",
                                              "with_doi", "with_journal", "with_volume_or_pages", "year_changed")},

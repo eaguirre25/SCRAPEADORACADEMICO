@@ -20,6 +20,12 @@ from apa_citation import build_citation, plain_text, format_author
 ROOT = Path('output/argentina')
 DOCS = Path('docs')
 
+def load_settings():
+    """«actual» en end_year significa el año en curso."""
+    settings = json.loads(Path('config/argentina_analysis.json').read_text())
+    if settings.get('end_year') == 'actual': settings['end_year'] = date.today().year
+    return settings
+
 def model_signature(settings):
     return hashlib.sha256((json.dumps(settings,sort_keys=True)+Path('config/topic_modeling.yml').read_text()).encode()).hexdigest()
 
@@ -217,7 +223,7 @@ def fit(settings):
     keep=('phase','n_neighbors','n_components','min_dist','min_cluster_size','min_samples','clusters','outlier_share',
         'median_cluster_size','maximum_cluster_share','silhouette','dbcv','topic_diversity','multi_criteria_score',
         'rejection_reasons','solution_status','solution_id','stability_ari_mean','stability_nmi_mean')
-    signature=model_signature(json.loads(Path('config/argentina_analysis.json').read_text()))
+    signature=model_signature(load_settings())
     write_json(out/'screening_model_manifest.json',{'selection_hash':selection_hash,'model_signature':signature,
         'model_id':hashlib.sha256((selection_hash+signature).encode()).hexdigest(),'criterion':settings['criterion'],
         'status':'exploratory_candidates','procedure':'global_bertopic_search',
@@ -279,7 +285,7 @@ def render(documents, corpus, manifest, reviews):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--mode',choices=['render','all'],default='render');args=p.parse_args()
-    settings=json.loads(Path('config/argentina_analysis.json').read_text())
+    settings=load_settings()
     documents,corpus,manifest,reviews=prepare(settings)
     if args.mode=='all':fit(settings)
     render(documents,corpus,manifest,reviews)

@@ -13,25 +13,41 @@ cat("Fecha:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), "\n\n")
 
 # ── Obtener access token ──────────────────────────────────────────────────────
 
-cat("Obteniendo access token...\n")
+TOKEN_URL <- Sys.getenv("GOOGLE_TOKEN_URL", "https://oauth2.googleapis.com/token")
+FILES_URL <- Sys.getenv("GOOGLE_FILES_URL", "https://www.googleapis.com/drive/v3/files")
+# Lo que no entre en este tiempo queda para la corrida siguiente.
+MAX_MINUTOS <- as.numeric(Sys.getenv("EXTRACCION_MAX_MINUTOS", "130"))
+# El permiso de Drive dura una hora: con muchos PDF hay que renovarlo en el camino.
+TOKEN_MINUTOS <- as.numeric(Sys.getenv("TOKEN_MINUTOS", "40"))
+inicio <- Sys.time()
+minutos_desde <- function(momento) as.numeric(difftime(Sys.time(), momento, units = "mins"))
 
-resp <- POST(
-  "https://oauth2.googleapis.com/token",
-  body = list(
-    client_id     = Sys.getenv("GOOGLE_CLIENT_ID"),
-    client_secret = Sys.getenv("GOOGLE_CLIENT_SECRET"),
-    refresh_token = Sys.getenv("GOOGLE_REFRESH_TOKEN"),
-    grant_type    = "refresh_token"
-  ),
-  encode = "form"
-)
-stop_for_status(resp)
-access_token <- content(resp)$access_token
+access_token <- NULL
+token_obtenido <- inicio
+
+renovar_token <- function() {
+  resp <- RETRY(
+    "POST", TOKEN_URL,
+    body = list(
+      client_id     = Sys.getenv("GOOGLE_CLIENT_ID"),
+      client_secret = Sys.getenv("GOOGLE_CLIENT_SECRET"),
+      refresh_token = Sys.getenv("GOOGLE_REFRESH_TOKEN"),
+      grant_type    = "refresh_token"
+    ),
+    encode = "form", times = 4, terminate_on = c(400, 401, 403)
+  )
+  stop_for_status(resp)
+  access_token   <<- content(resp)$access_token
+  token_obtenido <<- Sys.time()
+}
+
+renovar_token()
 cat("Access token obtenido OK.\n\n")
 
 # ── Funciones Drive REST API ──────────────────────────────────────────────────
 
 drive_headers <- function() {
+  if (minutos_desde(token_obtenido) >= TOKEN_MINUTOS) renovar_token()
   add_headers(Authorization = paste("Bearer", access_token))
 }
 
@@ -48,8 +64,7 @@ drive_list_files <- function(folder_id) {
     )
     if (!is.null(page_token)) params$pageToken <- page_token
 
-    r <- GET("https://www.googleapis.com/drive/v3/files",
-             drive_headers(), query = params)
+    r <- RETRY("GET", FILES_URL, drive_headers(), query = params, times = 4)
     stop_for_status(r)
     data <- content(r)
     all_files <- c(all_files, data$files)
@@ -67,11 +82,12 @@ drive_list_files <- function(folder_id) {
 
 # Descargar un archivo por ID
 drive_download_file <- function(file_id, destino) {
-  r <- GET(
-    sprintf("https://www.googleapis.com/drive/v3/files/%s", file_id),
+  r <- RETRY(
+    "GET", sprintf("%s/%s", FILES_URL, file_id),
     drive_headers(),
     query   = list(alt = "media"),
-    write_disk(destino, overwrite = TRUE)
+    write_disk(destino, overwrite = TRUE), timeout(180),
+    times = 3, terminate_on = c(401, 403, 404)
   )
   stop_for_status(r)
   invisible(destino)
@@ -124,8 +140,16 @@ doi_desde_nombre <- function(nombre) {
 
 extraer_texto <- function(file_id, nombre) {
   destino <- file.path(TEMP_DIR, nombre)
-  tryCatch({
+  descarga <- tryCatch({
     drive_download_file(file_id, destino)
+    ""
+  }, error = function(e) conditionMessage(e))
+  if (nzchar(descarga)) {
+    # No llegó a leerse: queda pendiente para la próxima corrida.
+    if (file.exists(destino)) file.remove(destino)
+    return(list(texto = "", paginas = 0, status = paste0("pendiente: ", descarga)))
+  }
+  tryCatch({
     paginas <- pdf_text(destino)
     texto   <- trimws(paste(paginas, collapse = "\n"))
     file.remove(destino)
@@ -144,14 +168,25 @@ extraer_texto <- function(file_id, nombre) {
 resultados <- list()
 log_rows   <- list()
 n          <- nrow(archivos_pendientes)
+fallos_seguidos <- 0
 
 for (i in seq_len(n)) {
   nombre  <- archivos_pendientes$name[i]
   file_id <- archivos_pendientes$id[i]
 
+  if (minutos_desde(inicio) >= MAX_MINUTOS) {
+    cat(sprintf("::notice title=Textos pendientes::Quedan %d PDF para la próxima corrida.\n", n - i + 1))
+    break
+  }
+  if (fallos_seguidos >= 20) {
+    cat("::warning title=Drive no responde::Veinte descargas seguidas fallaron; se guarda lo hecho.\n")
+    break
+  }
   cat(sprintf("[%d/%d] %s\n", i, n, nombre))
 
   resultado   <- extraer_texto(file_id, nombre)
+  sin_bajar   <- startsWith(resultado$status, "pendiente")
+  fallos_seguidos <- if (sin_bajar) fallos_seguidos + 1 else 0
   doi_archivo <- doi_desde_nombre(nombre)
 
   meta_fila <- metadata %>%
@@ -161,7 +196,7 @@ for (i in seq_len(n)) {
     ) %>%
     slice(1)
 
-  resultados[[i]] <- tibble(
+  if (!sin_bajar) resultados[[length(resultados) + 1]] <- tibble(
     filename         = nombre,
     doi              = if (nrow(meta_fila) > 0) meta_fila$doi[1]              else doi_archivo,
     titulo           = if (nrow(meta_fila) > 0) meta_fila$title[1]            else "",
@@ -174,17 +209,17 @@ for (i in seq_len(n)) {
     fecha_extraccion = Sys.Date()
   ) %>% mutate(across(everything(), as.character))
 
-  log_rows[[i]] <- tibble(
+  log_rows[[length(log_rows) + 1]] <- tibble(
     filename = nombre,
     status   = resultado$status,
     paginas  = resultado$paginas,
     chars    = nchar(resultado$texto)
   ) %>% mutate(across(everything(), as.character))
 
-  if (i %% 50 == 0) {
-    parcial <- bind_rows(resultados[1:i])
+  if (i %% 500 == 0) {
+    parcial <- bind_rows(resultados)
     if (!is.null(corpus_prev)) parcial <- bind_rows(corpus_prev, parcial)
-    write_csv(parcial, CORPUS_CSV)
+    write_csv(parcial, CORPUS_CSV, na = "")
     cat(sprintf("  → Progreso guardado (%d/%d)\n", i, n))
   }
 }
@@ -194,7 +229,7 @@ for (i in seq_len(n)) {
 corpus_nuevo <- bind_rows(resultados)
 corpus_final <- if (!is.null(corpus_prev)) bind_rows(corpus_prev, corpus_nuevo) else corpus_nuevo
 
-write_csv(corpus_final, CORPUS_CSV)
+write_csv(corpus_final, CORPUS_CSV, na = "")
 write_csv(bind_rows(log_rows), LOG_FILE)
 
 cat("\n=== Resumen ===\n")

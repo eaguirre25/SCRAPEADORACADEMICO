@@ -8,7 +8,7 @@ if not p.exists():
 
 html = p.read_text(encoding='utf-8')
 
-libs = '''\n<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js"></script>\n'''
+libs = '''\n<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>\n'''
 if 'tesseract.js@7' not in html:
     html = html.replace('</head>', libs + '</head>')
 

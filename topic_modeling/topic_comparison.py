@@ -87,6 +87,8 @@ def compare_models(config: dict[str, Any]) -> dict[str, int]:
     bert_docs = read_csv(bert_path / "document_topics.csv"); bert_topics = read_csv(bert_path / "topics.csv")
     all_alignment: list[dict[str, Any]] = []; document_alignment: list[dict[str, Any]] = []
     outlier_exclusions: list[dict[str, Any]] = []
+    bert_ids = {row.get("publication_document_id") or row["document_id"] for row in bert_docs}
+    stm_ids: set[str] = set()
     for language in config.get("multilingual", {}).get("stm_languages", ["es", "en", "pt"]):
         corrected = root / "stm" / f"metadata_{language}_corrected"
         stm_path = corrected if (corrected / "document_topics.csv").exists() else root / "stm" / f"metadata_{language}"
@@ -96,6 +98,7 @@ def compare_models(config: dict[str, Any]) -> dict[str, int]:
         bert_language_docs = [row for row in bert_docs if row.get("language") == language]
         alignment = align_topics(stm_docs, bert_language_docs, stm_topics, bert_topics, language=language)
         all_alignment.extend(alignment)
+        stm_ids.update(row.get("publication_document_id") or row["document_id"] for row in stm_docs)
         relation = {(row["stm_topic"], row["bertopic_topic"]): row for row in alignment}
         stm_by = {row.get("publication_document_id") or row["document_id"]: row for row in stm_docs}
         bert_by = {row.get("publication_document_id") or row["document_id"]: row for row in bert_language_docs}
@@ -133,6 +136,8 @@ def compare_models(config: dict[str, Any]) -> dict[str, int]:
         {"metric": "bertopic_documents", "value": len(bert_docs)},
         {"metric": "bertopic_outliers", "value": sum(_bertopic_outlier(row) for row in bert_docs)},
         {"metric": "shared_documents_excluded_from_topic_alignment", "value": len(outlier_exclusions)},
+        # Con BERTopic congelado, las altas entran en las STM y no en la comparación.
+        {"metric": "stm_documents_not_in_bertopic", "value": len(stm_ids - bert_ids)},
         {"metric": "one_to_one_alignments", "value": sum(row["relationship"] == "one_to_one" for row in all_alignment)},
         {"metric": "comparison_status", "value": "exploratory_pending_human_review"},
     ]

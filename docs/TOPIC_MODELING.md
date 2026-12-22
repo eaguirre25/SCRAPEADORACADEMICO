@@ -40,6 +40,32 @@ La búsqueda escalonada prueba configuraciones contenidas de UMAP y HDBSCAN y re
 
 Se exportan c-TF-IDF, unigramas/bigramas/trigramas, representantes, documentos centrales, fronterizos y de baja confianza, distancia al centroide, silueta y consistencia local. También se generan similitud, candidatos de fusión, jerarquía y heterogeneidad. Las fusiones quedan pendientes de juicio humano.
 
+### Modelo congelado
+
+`3-temas.yml` no reajusta BERTopic en cada corrida: sólo lo hace al ejecutarse a mano con `reajustar_bertopic`. El corpus sigue creciendo, por lo que hay dos corpus:
+
+- `preferred_solution/fit_corpus.csv.gz`: el del ajuste, identificado por `corpus_hash` en `effective_configuration.json`. Con él se evalúa BERTopic.
+- `corpus/modeling_corpus_metadata.csv.gz`: el vigente, que usan las STM.
+
+`evaluation/frozen_corpus_drift.csv` lista las publicaciones nuevas sin modelar, las retiradas y las que sólo cambiaron de identificador (un registro que obtuvo DOI conserva su `record_id`). Si falta el corpus del ajuste, la evaluación usa la intersección y lo advierte; falla si la intersección cubre menos que `evaluation.frozen_model.minimum_fit_coverage`. Cuando altas o retiros superan `maximum_drift_share`, avisa que conviene decidir un reajuste.
+
+**Altas.** `scripts/assign_new_documents.py` compara cada publicación nueva con los centroides de los temas y escribe `metadata_multilingual/nuevas_asignaciones.csv`. Son asignaciones provisorias: no entran en `document_topics.csv`, ni en las métricas ni en los tamaños de los temas. Se exige una ventaja mínima sobre el segundo tema, porque la similitud por sí sola casi no distingue los documentos con tema de los outliers. Los umbrales se calculan al ocultar cada publicación ya modelada; el criterio, los valores y la validación cruzada quedan en `nuevas_asignaciones_calibracion.json`. Lo que no los alcanza queda en `-1`.
+
+**Reajustes.** `scripts/align_topic_versions.py` empareja los temas nuevos con los anteriores según sus documentos compartidos. Conservan el identificador los que alcanzan `bertopic.version_alignment.keep_id_jaccard`; los demás reciben números no usados, por lo que la numeración puede tener saltos. El detalle de temas mantenidos, divididos, fusionados, nuevos y disueltos queda en `correspondencia_temas.csv` y `.md`. Para comparar dos versiones del historial sin modificar nada:
+
+```bash
+python scripts/align_topic_versions.py --previous COMMIT_A --current COMMIT_B --output-dir CARPETA
+```
+
+Para volver a una versión anterior hay que recuperar juntos el modelo y su corpus:
+
+```bash
+git checkout COMMIT -- output/topic_models/bertopic/metadata_multilingual
+git show COMMIT:output/topic_models/corpus/modeling_corpus_metadata.csv.gz > output/topic_models/bertopic/metadata_multilingual/preferred_solution/fit_corpus.csv.gz
+```
+
+Al elegir entre versiones, la estabilidad entre semillas no alcanza: una solución con un tema que reúne la mayoría del corpus obtiene un ARI alto por ese solo tema. Hay que mirar también el tamaño del tema mayor en `topics.csv`, porque el de `stability.csv` procede de la búsqueda de parámetros y puede no coincidir con el del ajuste publicado.
+
 ## Evaluación y comparación
 
 La evaluación separa calidad léxica, diversidad, redundancia, asignación, estabilidad, idioma, contaminación, heterogeneidad y utilidad documental. Cuando `gensim` está disponible calcula c_v, c_npmi y UMass sobre el corpus correspondiente; una métrica no aplicable o fallida queda explícitamente ausente. Coherencia no equivale a validez.
@@ -60,25 +86,25 @@ La contaminación combina estados y puntajes de relevancia, candidatos previos, 
 
 La heterogeneidad integra media, mediana, mínimo y proporción negativa de silueta; distancia al centroide; fronterizos; baja confianza; coherencia; exclusividad; idioma; metadata y contaminación. Las reglas configurables viven en `evaluation.heterogeneity`. Todos los resultados son candidatos provisionales.
 
-`model_runs.csv` separa `is_latest_for_model`, `is_preferred_model`, `is_dashboard_active` e `is_archived`. Sólo BERTopic metadata multilingüe de 14 macrotemas es preferido. Las STM corregidas son comparativas; la STM de texto completo y las corridas previas quedan históricas.
+`model_runs.csv` separa `is_latest_for_model`, `is_preferred_model`, `is_dashboard_active` e `is_archived`. Sólo la solución BERTopic metadata multilingüe de `preferred_solution` es preferida. Las STM corregidas son comparativas; la STM de texto completo y las corridas previas quedan históricas.
 
 La validación genera `topic_validation.csv`, word intrusion y topic intrusion. Requiere revisar documentos centrales y fronterizos, calificar pureza, distinción, relevancia y dependencia idiomática, y responder si el tópico ayuda a comprender la investigación sobre dirección, gestión o liderazgo escolar. Con dos revisores deben calcularse acuerdo porcentual y kappa o alpha según la escala.
 
 ### Capa de interpretación sustantiva provisional
 
-La solución BERTopic seleccionada tiene 14 macrotópicos (T0–T13), 17 subtópicos y 842 outliers conservados sobre 2.182 publicaciones. `scripts/generate_topic_validation_review.py` cruza la asignación algorítmica con título, resumen, autores, año, fuente e idioma y crea una capa separada de interpretación. No reestima embeddings, UMAP o HDBSCAN; tampoco reasigna clusters u outliers.
+La cantidad de macrotópicos, subtópicos, outliers y publicaciones de la solución vigente está en `preferred_solution/model_metadata.json` (`macro_topics`, `subtopics`, `outlier_count`, `documents`). `scripts/generate_topic_validation_review.py` cruza la asignación algorítmica con título, resumen, autores, año, fuente e idioma y crea una capa separada de interpretación. No reestima embeddings, UMAP o HDBSCAN; tampoco reasigna clusters u outliers. El script y sus textos se escribieron para la solución de julio de 2026 y se detienen si la vigente es otra: hay que adaptarlos antes de usarlos.
 
 Cada tópico tiene tres niveles de identificación que nunca deben confundirse:
 
-1. `topic_id`: identificador algorítmico estable de la corrida.
+1. `topic_id`: identificador de la solución; en un reajuste lo conservan los temas que se mantienen (ver «Modelo congelado»).
 2. `automatic_label`: descriptor producido por c-TF-IDF/KeyBERT.
 3. `proposed_human_label`: interpretación sustantiva provisional, pendiente de revisión documental independiente.
 
-Los expedientes `output/topic_models/validation/topic_dossiers/T00.md` a `T13.md` documentan definición, evidencia léxica, estructura interna, documentos centrales y fronterizos, idiomas, fuentes y relaciones. `topic_document_review.csv` conserva muestras central, fronteriza, de baja confianza y aleatoria; para los tópicos con menos de 40 casos amplía la cobertura hasta incluir todos los documentos. Las columnas `human_*` permanecen vacías deliberadamente.
+Los expedientes de `output/topic_models/validation/topic_dossiers/`, que corresponden a la solución de julio de 2026, documentan definición, evidencia léxica, estructura interna, documentos centrales y fronterizos, idiomas, fuentes y relaciones. `topic_document_review.csv` conserva muestras central, fronteriza, de baja confianza y aleatoria; para los tópicos con menos de 40 casos amplía la cobertura hasta incluir todos los documentos. Las columnas `human_*` permanecen vacías deliberadamente.
 
 `topic_merge_proposals.csv` y `topic_split_proposals.csv` son hipótesis de revisión, no operaciones ejecutadas. `word_intrusion.csv`, `topic_intrusion.csv` y `outlier_review_sample.csv` son plantillas reproducibles sin respuestas humanas precargadas. Sólo después de dos codificaciones independientes, cálculo de acuerdo y resolución de discrepancias corresponde cambiar una etiqueta a `validated` en `config/topic_labels.csv`.
 
-Las evaluaciones registran cada corrida en `output/topic_models/evaluation/model_runs.csv` mediante `run_id`, `is_current`, `generated_at`, `commit` y `status`. Si existe `metadata_<idioma>_corrected`, la evaluación excluye la carpeta STM anterior del informe operativo para evitar duplicados.
+Las evaluaciones registran cada corrida en `output/topic_models/evaluation/model_runs.csv` mediante `run_id`, `is_latest_for_model`, `generated_at`, `git_commit` y `status`. Si existe `metadata_<idioma>_corrected`, la evaluación excluye la carpeta STM anterior del informe operativo para evitar duplicados.
 
 ## Ejecución
 

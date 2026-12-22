@@ -386,7 +386,7 @@ def build_scraped_row(rec: dict[str, str], full_txt: str) -> dict[str, str]:
         aportes_est.append(rel_ev[:240])
 
     return {
-        "seccion": "Corpus completo (PDF)" if has_full else "Corpus (resumen/metadatos)",
+        "seccion": "Extracción automática (PDF)" if has_full else "Extracción automática (resumen)",
         "apa": apa,
         "tema": tema,
         "conceptos": conceptos[:480],
@@ -527,8 +527,12 @@ def main() -> int:
 
     # Put full-text PDF rows first after curated rows, then metadata/abstract rows
     scraped_rows.sort(
-        key=lambda r: (0 if r["seccion"] == "Corpus completo (PDF)" else 1)
+        key=lambda r: (0 if r["seccion"] == "Extracción automática (PDF)" else 1)
     )
+    for row in curated_rows:
+        row["origen"] = "curada"
+    for row in scraped_rows:
+        row["origen"] = "automatica"
     all_rows = curated_rows + scraped_rows
 
     payload = {

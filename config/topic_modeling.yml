@@ -1,7 +1,7 @@
 project:
   seed: 42
   start_year: 2020
-  end_year: 2026
+  end_year: actual   # siempre el año en curso; también acepta un año fijo
 
 paths:
   corpus_pdf: data/corpus.csv.gz
@@ -144,6 +144,20 @@ bertopic:
     stability_runs: 5
     seeds: [42, 117, 233, 401, 809]
     subcluster_minimum_documents: 60
+  # Altas sobre el modelo congelado (scripts/assign_new_documents.py). El umbral
+  # se calcula con los datos: el menor margen que alcanza esta precisión al
+  # ocultar documentos ya modelados, contando como error ubicar un outlier.
+  new_documents:
+    minimum_precision: 0.80
+    similarity_floor_quantile: 0.05
+  # Reajustes (scripts/align_topic_versions.py). Con Jaccard > 0,5 un tema no
+  # puede coincidir con dos de la otra versión.
+  version_alignment:
+    keep_id_jaccard: 0.50
+    split_merge_share: 0.50
+    # Un reajuste por altas no se publica si cambia los temas más que esto.
+    minimum_agreement: 0.60
+    largest_topic_share: 0.25
   ambiguity:
     margin_below: 0.08
     membership_below: 0.35
@@ -176,6 +190,9 @@ validation:
 
 evaluation:
   mode: evaluation_only
+  frozen_model:
+    minimum_fit_coverage: 0.95  # por debajo, la evaluación falla
+    maximum_drift_share: 0.10   # por encima, avisa que conviene decidir un reajuste
   recompute_model: false
   metadata:
     minimum_known_documents: 10

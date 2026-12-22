@@ -69,8 +69,19 @@ class DriveUploader:
                 if not page_token:
                     return names
         except Exception as exc:
-            log.warning("No se pudo listar archivos en Drive: %s", exc)
-            return set()
+            # Sin el listado se volvería a subir todo como duplicado.
+            raise RuntimeError(f"no se pudo listar la carpeta de Drive ({exc})") from exc
+
+    def free_gb(self) -> Optional[float]:
+        """Espacio libre de la cuenta, o None si no tiene límite o no se puede leer."""
+        try:
+            quota = self.service.about().get(fields="storageQuota").execute()["storageQuota"]
+            return round((int(quota["limit"]) - int(quota["usage"])) / 1e9, 1)
+        except Exception:
+            return None
+
+    def existing_names(self) -> set[str]:
+        return set(self._uploaded)
 
     def exists(self, file_name: str) -> bool:
         """Indica si un archivo ya figura en la carpeta de Drive."""

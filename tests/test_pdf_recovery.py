@@ -1,0 +1,54 @@
+"""Recuperación de PDF nunca intentados y corpus de textos en partes."""
+import csv
+import gzip
+import sys
+from pathlib import Path
+
+import main
+from vinculos_pdf import PdfsEnDrive
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import corpus_partes  # noqa: E402
+
+
+def record(n, **extra):
+    return {"record_id": f"r{n}", "title": f"Gestión escolar número {n}", "authors": "Ana Pérez", "publication_year": "2024",
+            "doi": f"10.1/{n}00000", "pdf_url": "", "is_oa": "False", "relevance_score": "1", **extra}
+
+
+def test_recovery_takes_open_articles_first_and_alternates_sites():
+    rows = [record(1), record(2, pdf_url="https://a.org/2"), record(3, pdf_url="https://a.org/3", relevance_score="9"),
+            record(4, pdf_url="https://b.org/4"), record(5, pdf_url="https://b.org/5"), record(6, doi="")]
+    known = PdfsEnDrive([{"filename": main.build_pdf_filename(rows[4]), "doi": ""}])
+    assert [r["record_id"] for r in main.records_missing_pdf(rows, known, set())] == ["r3", "r4", "r2", "r1"]
+    assert [r["record_id"] for r in main.records_missing_pdf(rows, known, {"r3", "r1"})] == ["r2", "r4"]
+
+
+def test_pdf_is_recognized_by_name_or_doi():
+    known = PdfsEnDrive([{"filename": "10.1_700000.pdf", "doi": ""}, {"filename": "x.pdf", "doi": "https://doi.org/10.1/800000"}])
+    assert known.buscar(record(7)) and known.buscar(record(8)) and not known.buscar(record(9))
+
+
+def test_corpus_is_split_joined_and_linked_without_losing_rows(tmp_path):
+    import random
+    rng = random.Random(1)
+    fields = ["filename", "doi", "titulo", "anio", "autores", "revista", "texto", "paginas", "status", "fecha_extraccion"]
+    rows = [dict.fromkeys(fields, "") | {"filename": main.build_pdf_filename(record(n)), "status": "ok",
+                                       "texto": "".join(rng.choices("abcdefgh ñ\n,\"", k=3000))} for n in range(200)]
+    corpus_partes.write(tmp_path / "corpus.csv.gz", fields, rows)
+    count = corpus_partes.partir(tmp_path, limit=60_000)
+    before = {p.name: p.read_bytes() for p in corpus_partes.parts(tmp_path)}
+    assert count == len(before) > 2 and max(map(len, before.values())) < 100_000
+    with (tmp_path / "master_records.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(record(0)) + ["origin"])
+        writer.writeheader()
+        writer.writerows(record(n, origin="Revista") for n in range(150))
+    assert corpus_partes.reunir(tmp_path) == (200, 0)
+    corpus_partes.partir(tmp_path, limit=60_000)
+    assert {p.name: p.read_bytes() for p in corpus_partes.parts(tmp_path)} == before
+    assert corpus_partes.reunir(tmp_path, link=True) == (200, 150)
+    with gzip.open(tmp_path / "corpus.csv.gz", "rt", encoding="utf-8", newline="") as handle:
+        joined = list(csv.DictReader(handle))
+    assert [r["texto"] for r in joined] == [r["texto"] for r in rows]
+    assert joined[3]["doi"] == "10.1/3" + "00000" and joined[3]["titulo"] == "Gestión escolar número 3" and joined[180]["doi"] == ""

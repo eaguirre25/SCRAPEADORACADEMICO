@@ -3,11 +3,11 @@
 generate_dashboard.py
 Dashboard interactivo con:
 1. Red de similitud semántica estilo Connected Papers (D3 force-directed)
-2. Tópicos STM clickeables con lista de artículos del tópico
+2. Panel de temas del modelo activo, con la lista de artículos de cada tema
 3. Lista completa paginada (50/página) con buscador por título/autor
 """
 
-import csv, gzip, json, re, itertools, shutil, html as html_lib
+import csv, gzip, json, re, itertools, shutil, unicodedata, html as html_lib
 from pathlib import Path
 from datetime import date
 from collections import Counter, defaultdict
@@ -15,6 +15,9 @@ from apa_citation import build_citation, detect_language, format_author
 from topic_modeling.identifiers import normalize_doi, stable_document_id
 from keyword_network import build_network, read_rules, topic_agreement, DEFAULT_PROFILE, clean_keywords
 from dashboard_integrity import model_fingerprint, proposal_matches
+from vinculos_pdf import PdfsEnDrive
+from nivel_educativo import NIVELES, clasificar_registros
+from pais_estudiado import iberoamericanos
 
 DATA_DIR = Path("data")
 OUT_DIR  = Path("docs")
@@ -89,8 +92,7 @@ def infer_origin(row):
 N_MACROS = sum(row.get("topic_id") not in ("-1", "", None) for row in read_csv("output/topic_models/bertopic/metadata_multilingual/preferred_solution/topics.csv"))
 records    = read_csv("data/master_records.csv")
 corpus     = read_csv("data/corpus.csv.gz")
-topicos    = read_csv("output/tabla_topicos.csv")
-doc_topics = read_csv("output/document_topics.csv")
+niveles    = clasificar_registros(records, corpus)
 MODEL_VIEWS = [
     ("principal", "bertopic-macros", f"BERTopic multilingüe · {N_MACROS} macrotemas", "BERTopic", "output/topic_models/bertopic/metadata_multilingual/preferred_solution/topics.csv"),
     ("principal", "bertopic-subtopics", "BERTopic multilingüe · subtópicos", "BERTopic", "output/topic_models/bertopic/metadata_multilingual/preferred_solution/subtopics.csv"),
@@ -103,63 +105,7 @@ topic_alignment = read_csv("output/topic_models/comparison/stm_bertopic_alignmen
 if not topic_alignment:
     topic_alignment = read_csv("output/topic_models/comparison/topic_alignment.csv")
 
-print(f"Records: {len(records)} | Corpus: {len(corpus)} | Topicos: {len(topicos)} | Doc-topics: {len(doc_topics)}")
-
-# ── Colores por tópico ────────────────────────────────────────────────────────
-
-topic_colors = {}
-for i, t in enumerate(sorted(topicos, key=lambda row: safe_int(s(row.get("topico")), 10_000))):
-    tid = s(t.get("topico", str(i + 1)))
-    # Use a deterministic dashboard palette. The STM export may carry a
-    # placeholder color shared by every topic, which would make the network
-    # visually indistinguishable even when topic assignments are different.
-    color = PALETA[i % len(PALETA)]
-    topic_colors[tid] = color
-    t["color"] = color
-
-# ── DOI → tópico dominante ───────────────────────────────────────────────────
-
-doi_to_topic = {}
-for d in doc_topics:
-    doi = s(d.get("doi", ""))
-    tid = s(d.get("topico_dominante", ""))
-    if doi and tid:
-        doi_to_topic[doi] = tid
-
-# ── DOI → registro completo ───────────────────────────────────────────────────
-
-doi_to_record = {}
-for r in records:
-    doi = s(r.get("doi", ""))
-    if doi:
-        doi_to_record[doi] = r
-
-# ── Tópico → lista de artículos ──────────────────────────────────────────────
-
-topic_papers = defaultdict(list)
-
-for cp in corpus:
-    doi = s(cp.get("doi", ""))
-    tid = doi_to_topic.get(doi, "")
-    if not tid:
-        continue
-    rec    = doi_to_record.get(doi, cp)
-    titulo = clean_title(rec.get("title", "") or cp.get("titulo", ""))
-    if not titulo:
-        continue
-    autores   = s(rec.get("authors", "") or cp.get("autores", ""))
-    auth_list = [a.strip() for a in autores.split(";") if a.strip()]
-    auth_short = "; ".join(auth_list[:3]) + (" et al." if len(auth_list) > 3 else "")
-    url = s(rec.get("url", "") or cp.get("url", ""))
-    if not url and doi:
-        url = f"https://doi.org/{doi}"
-    topic_papers[tid].append({
-        "titulo":  titulo,
-        "autores": auth_short,
-        "revista": s(rec.get("origin", "") or cp.get("revista", "")),
-        "anio":    s(rec.get("publication_year", "") or cp.get("anio", "")),
-        "url":     url,
-    })
+print(f"Records: {len(records)} | Corpus: {len(corpus)}")
 
 # ── Red de similitud semántica ────────────────────────────────────────────────
 
@@ -274,6 +220,8 @@ def load_document_topics(config):
 PREFERRED_CONFIG = Path("output/topic_models/bertopic/metadata_multilingual/preferred_solution/effective_configuration.json")
 CURRENT_MODEL_HASH = json.loads(PREFERRED_CONFIG.read_text(encoding="utf-8")).get("corpus_hash", "") if PREFERRED_CONFIG.exists() else ""
 PROPOSED_LABELS = defaultdict(dict)
+LABEL_ROWS = {}
+VALIDATED_STATUSES = {"validated", "human_validated", "approved"}
 STALE_LABELS = 0
 current_topics = {_topic_id(r.get("topic_id")): r for r in read_csv(f"{BERTOPIC_ROOT}/topics.csv")}
 for row in read_csv("config/topic_labels.csv"):
@@ -286,18 +234,52 @@ for row in read_csv("config/topic_labels.csv"):
         continue
     if label:
         PROPOSED_LABELS[s(row.get("model"))][_topic_id(row.get("topic_id"))] = label
+        LABEL_ROWS[s(row.get("model")), _topic_id(row.get("topic_id"))] = row
 if STALE_LABELS:
     print(f"Etiquetas de otra versión del modelo no aplicadas: {STALE_LABELS} (revisar config/topic_labels.csv)")
 
 
+# Vocabulario común a todo el corpus: no distingue un tema de otro.
+COMMON_TERMS = {
+    "school", "schools", "education", "educational", "leadership", "management", "principal", "principals",
+    "gestion", "educacion", "educativa", "educativo", "escolar", "escuela", "escuelas", "liderazgo", "direccion",
+    "gestao", "educacao", "escola", "escolas", "educacional", "leaders", "study", "research", "estudio", "the", "and",
+    "s", "de", "la", "el", "en", "y", "a", "o", "e", "los", "las", "do", "da", "dos", "das", "of", "in", "for", "to",
+}
+
+
+def provisional_title(terms):
+    """«inclusiva · inclusive education · inclusión» → «Inclusiva, inclusión»: hasta tres términos distintos."""
+    plain = lambda text: "".join(c for c in unicodedata.normalize("NFKD", text.casefold()) if not unicodedata.combining(c))
+    chosen, seen = [], []
+    candidates = [term.strip() for term in re.split(r"[·|,;]", terms) if term.strip()]
+    for strict in (True, False):
+        for term in candidates:
+            words = [w for w in re.findall(r"[^\W_]+", plain(term)) if len(w) > 1]
+            own = [w for w in words if w not in COMMON_TERMS]
+            if not words or (strict and not own):
+                continue
+            stems = {w[:6] for w in (own or words)}
+            if any(stems & other for other in seen):
+                continue
+            chosen.append(term)
+            seen.append(stems)
+            if len(chosen) == 3:
+                break
+        if chosen:
+            break
+    title = ", ".join(chosen)
+    return title[:1].upper() + title[1:]
+
+
 def topic_display_label(row, overrides=None):
+    """Título del tema: el validado o propuesto y, si no hay, uno provisorio con sus términos."""
     return (
         (overrides or {}).get(_topic_id(row.get("topic_id")), "")
         or s(row.get("human_label"))
-        or s(row.get("automatic_label"))
-        or s(row.get("descriptor_automatic"))
-        or s(row.get("topic_label"))
-        or "Sin descriptor"
+        or provisional_title(s(row.get("top_words")) or s(row.get("automatic_label"))
+                             or s(row.get("descriptor_automatic")) or s(row.get("topic_label")))
+        or "Tema sin términos"
     )
 
 
@@ -357,6 +339,7 @@ for row_index, row in enumerate(records):
         "authors": "; ".join(authors[:2]) + (" et al." if len(authors) > 2 else ""),
         "year": s(row.get("publication_year", "")),
         "url": s(row.get("url", "")) or (f"https://doi.org/{doi}" if doi else ""),
+        **niveles[s(row.get("record_id"))],
         "kws": keyword_cleaned[paper_key]["keywords"],
         "keywords": keyword_cleaned[paper_key]["keywords"],
         "keyword_original": [k.strip() for k in kws_raw.split(";") if k.strip()],
@@ -378,7 +361,7 @@ BASE_UNIVERSES = {"master": ("corpus completo de registros", set(paper_pool))}
 
 def _weave(papers):
     edges = keyword_variants[DEFAULT_PROFILE]
-    nodes = [{k: v for k, v in paper.items() if k not in {"kws", "keywords", "keyword_original", "keyword_excluded", "keyword_provenance", "title", "authors", "year", "url", "short_citation", "reference", "reference_missing"}} for paper in papers]
+    nodes = [{k: v for k, v in paper.items() if k not in {"kws", "keywords", "keyword_original", "keyword_excluded", "keyword_provenance", "title", "authors", "year", "url", "short_citation", "reference", "reference_missing", "nivel", "niveles", "nivel_segun", "paises", "pais_segun"}} for paper in papers]
     for node in nodes:
         node["degree"] = 0
     for edge in edges:
@@ -487,6 +470,9 @@ for _, model_key, model_label, model_kind, _ in MODEL_VIEWS:
         "label": model_label,
         "fingerprint": model_fingerprint(read_csv(config["topics"]), read_csv(config["documents"])),
         "kind": model_kind,
+        # Falta validar al menos un título.
+        "proposed_names": any(s(LABEL_ROWS.get((config.get("label_model"), topic["id"]), {}).get("label_status")).lower()
+                              not in VALIDATED_STATUSES for topic in topics),
         "base": base_label,
         "assigned": best_cover,
         "modeled": len(read_csv(config["documents"])),
@@ -622,6 +608,8 @@ for r in records:
         "oa":        "Sí" if str(r.get("is_oa", "")).strip().lower() in {"true", "1", "yes", "sí", "si"} else "No",
         "pdf":       s(r.get("pdf_url", "")),
         "kws":       kws,
+        "nivel":     niveles[paper_key]["nivel"],
+        "paises":    niveles[paper_key]["paises"] or ["General"],
         "topico":    default_topic_by_id.get(paper_key, "Sin tema"),
         "corpus":    corpus_status_by_doi.get(doi_norm, "Sin texto"),
         "motivo":    s(r.get("relevance_reason", "")),
@@ -637,7 +625,8 @@ all_articles.sort(key=lambda x: safe_int(x["anio"], 0), reverse=True)
 # ── Estadísticas ──────────────────────────────────────────────────────────────
 
 drive_manifest = read_csv("data/drive_manifest.csv")
-drive_pdf_count = len({r.get("drive_file_id") for r in drive_manifest if r.get("drive_file_id")})
+drive_index = PdfsEnDrive(drive_manifest)
+drive_pdf_count = sum(drive_index.buscar(r) is not None for r in records)
 total  = len(records)
 anios  = [safe_int(r.get("publication_year", 0)) for r in records if r.get("publication_year")]
 anio_min = min(anios) if anios else 2020
@@ -649,6 +638,11 @@ anio_max = max(anios) if anios else 2026
 # se publican como JSON aparte y el navegador los pide solo cuando los necesita.
 DATA_SUBDIR = OUT_DIR / "data"
 DATA_SUBDIR.mkdir(exist_ok=True)
+# Las capas adicionales de la red se generan aparte. Sin ellas se publica un manifiesto vacío,
+# para que el navegador no pida un archivo inexistente; uno ya generado nunca se pisa.
+layers_manifest = DATA_SUBDIR / "layers-manifest.json"
+if not layers_manifest.exists():
+    layers_manifest.write_text('{"layers": []}\n', encoding="utf-8")
 network_export = {}
 for key, net in networks.items():
     nodes_json = json.dumps(net["documents"]["nodes"], ensure_ascii=False, separators=(",", ":"))
@@ -663,18 +657,10 @@ papers_detail = {key: {k: paper[k] for k in PAPER_DETAIL_KEYS if k in paper} for
 papers_json = "{}"
 arts_json    = json.dumps(all_articles, ensure_ascii=False, separators=(",", ":"))
 (OUT_DIR / "dashboard-articles.js").write_text("window.StellarArticles = " + arts_json + ";\n", encoding="utf-8")
-topicos_json = json.dumps([{
-    "id":          s(t.get("topico", "")),
-    "prevalencia": float(t.get("prevalencia", 0) or 0),
-    "frex":        s(t.get("frex_top10", "")).split(", ")[:8],
-    "color":       t.get("color", PALETA[i % len(PALETA)]),
-    "papers":      topic_papers.get(s(t.get("topico", "")), [])
-} for i, t in enumerate(topicos)], ensure_ascii=False)
 
 n_nodes = len(nodes)
 n_edges = len(edges)
 n_arts  = len(all_articles)
-n_tops  = len(topicos)
 n_macros_preferred = sum(row.get("topic_id") != "-1" for row in read_csv("output/topic_models/bertopic/metadata_multilingual/preferred_solution/topics.csv"))
 evaluation_topics = read_csv("output/topic_models/evaluation/topic_metrics.csv")
 language_diagnostics = read_csv("output/topic_models/evaluation/language_dependence.csv")
@@ -715,11 +701,12 @@ def topic_cards(rows, model, model_key):
         topic_id = _topic_id(row.get("topic_id") or row.get("subtopic_id") or row.get("macro_topic_id"))
         proposal = topic_label_proposal_by_id.get(topic_id, {}) if model_key == "bertopic-macros" else {}
         algorithmic_label = s(row.get("automatic_label") or row.get("descriptor_automatic")) or f"Tópico {topic_id}"
-        proposed_label = s(proposal.get("proposed_human_label"))
+        named = LABEL_ROWS.get((s(row.get("model")), topic_id), {}) if model_key == "bertopic-macros" else {}
+        proposed_label = s(named.get("human_label")) or s(proposal.get("proposed_human_label"))
         validated_label = s(row.get("human_label")) if s(row.get("label_status")).lower() in {"validated", "human_validated", "approved"} else ""
-        label = validated_label or proposed_label or algorithmic_label
+        label = validated_label or proposed_label or topic_display_label(row)
         measure = "prevalencia STM" if model == "STM" else "proporción del cluster"
-        label_status = s(row.get("label_status")) or "pending"
+        label_status = s(named.get("label_status")) or s(row.get("label_status")) or "pending"
         selection_status = s(row.get("selection_status") or row.get("model_status")) or "exploratory"
         count = safe_int(row.get("document_count") or row.get("subtopic_size") or row.get("macro_topic_size"), 0)
         diagnostic_key = (s(row.get("model")), s(row.get("topic_id")))
@@ -755,6 +742,15 @@ def topic_cards(rows, model, model_key):
             alerts.append(f"heterogeneidad: {s(heterogeneity.get('status'))}")
         alert_html = f'<div class="tm-alert">⚠ {html_lib.escape(" · ".join(alerts))}</div>' if alerts else ""
         interpretation_html = ""
+        proposed_mark = ""
+        if label_status.lower() not in VALIDATED_STATUSES:
+            proposed_mark = '<em title="Lo validás o corregís en config/topic_labels.csv">título provisorio</em> · '
+        if named:
+            interpretation_html = "".join(
+                f'<p><strong>{title}:</strong> {html_lib.escape(s(named.get(field)))}</p>'
+                for title, field in (("Descripción propuesta", "description"), ("Confianza en el nombre", "confidence"),
+                                     ("Advertencia", "warning"), ("Títulos que lo respaldan", "supporting_titles"))
+                if s(named.get(field)))
         if proposal:
             coherence_text = s(heterogeneity.get("coherence_cv")) or "No disponible por cobertura insuficiente"
             country_text = (
@@ -795,7 +791,7 @@ def topic_cards(rows, model, model_key):
         cards.append(
             f'<article class="tm-card" role="button" tabindex="0" data-model="{html_lib.escape(model_key)}" data-topic="{html_lib.escape(topic_id)}" data-original-label="{html_lib.escape(label)}" aria-label="Revisar tema {html_lib.escape(label)}">'
             f'<div class="tm-title">{html_lib.escape(label)}</div>'
-            f'<div class="tm-meta"><strong>ID:</strong> T{html_lib.escape(topic_id)} · <strong>descriptor automático:</strong> {html_lib.escape(algorithmic_label)}</div>'
+            f'<div class="tm-meta">{proposed_mark}<strong>ID:</strong> T{html_lib.escape(topic_id)} · <strong>descriptor automático:</strong> {html_lib.escape(algorithmic_label)}</div>'
             f'<div class="tm-meta">{html_lib.escape(measure)}: {html_lib.escape(s(row.get("prevalence")))}% · '
             f'{count} documentos</div>'
             '<div class="tm-open">Revisar los documentos del tema →</div>'
@@ -851,7 +847,7 @@ html = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Dashboard · Dirección y Gestión Escolar</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="vendor/d3-7.8.5.min.js"></script>
 <script src="stellar-network.js"></script>
 <script src="keyword-method.js" defer></script>
 <script src="topic-review.js" defer></script>
@@ -869,6 +865,7 @@ header{background:#070b14;border-bottom:1px solid #1a2a4a;padding:14px 24px;disp
 .neon-sub{font-size:.68em;color:#8B949E;margin-top:2px;letter-spacing:.01em}
 .neon-sub a{color:#58A6FF;text-decoration:none}
 .neon-sub a:hover{text-decoration:underline}
+.que-es{margin:14px 40px 0;color:var(--text);font-size:.92em;line-height:1.55}.que-es summary{cursor:pointer;color:#58A6FF}.que-es ul{margin:6px 0 0;padding-left:20px}.que-es p{margin:8px 0 0}@media(max-width:700px){.que-es{margin:12px 16px 0}}
 .header-left{display:flex;flex-direction:column;min-width:0}
 .stamp{font-size:.7em;color:var(--dim)}.kpis{display:flex;background:var(--surface);border-bottom:1px solid var(--border)}
 .kpi{flex:1;text-align:center;padding:10px 8px;border-right:1px solid var(--border)}
@@ -950,23 +947,8 @@ tbody tr:hover td{background:var(--hover)}
 .pager button:disabled{opacity:.3;cursor:not-allowed}
 .pager .pinfo{font-size:.74em;color:var(--muted);flex:1;text-align:center}
 .no-res{padding:20px;text-align:center;color:var(--muted);font-size:.82em;display:none}
-.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;display:none;align-items:center;justify-content:center}
-.modal-ov.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:780px;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
-.modal-h{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-h h3{font-size:.95em;color:#E6EDF3}
-.mcls{background:none;border:none;color:var(--muted);font-size:1.4em;cursor:pointer;line-height:1}
-.mcls:hover{color:#E6EDF3}
-.mfrex{padding:8px 18px;border-bottom:1px solid var(--border);font-size:.75em;color:var(--muted)}
-.mbody{overflow-y:auto;padding:10px 18px}
-.mpaper{padding:8px 0;border-bottom:1px solid var(--border)}
-.mpaper:last-child{border-bottom:none}
-.mpaper a{color:var(--accent);text-decoration:none;font-size:.83em;font-weight:500;line-height:1.4;display:block}
-.mpaper a:hover{text-decoration:underline}
-.mpmeta{font-size:.72em;color:var(--muted);margin-top:2px}
-.mcount{font-size:.72em;color:var(--dim);padding:7px 18px;border-top:1px solid var(--border);text-align:right}
 .tm-section{padding:20px;border-bottom:1px solid var(--border);background:#0b1018}.tm-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}.tm-head h2{font-size:1em;color:#E6EDF3}.tm-head p,.tm-method{font-size:.76em;color:var(--muted);margin-top:4px}.tm-head select{max-width:420px;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:6px}.tm-pane{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:9px;max-height:520px;overflow:auto}.tm-pane[hidden]{display:none}.tm-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px}.tm-title{font-size:.83em;font-weight:700;color:#E6EDF3}.tm-meta,.tm-words,.tm-reps,.tm-alert{font-size:.69em;color:var(--muted);line-height:1.45;margin-top:5px}.tm-reps{color:var(--dim)}.tm-alert{color:#f6c177;background:#2b2214;border-left:2px solid #f6c177;padding:4px 6px}.tm-details{font-size:.69em;color:var(--muted);line-height:1.5;margin-top:8px;border-top:1px solid var(--border);padding-top:7px}.tm-details summary{cursor:pointer;color:var(--accent);font-weight:700}.tm-details div{margin-top:4px}.tm-method{border-left:3px solid var(--accent);padding:8px 10px;margin-top:12px;background:var(--surface)}.tm-empty{font-size:.8em;color:var(--muted)}
-@media(max-width:900px){.main-grid{grid-template-columns:1fr}.topics-panel{display:none}}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}}
 /* ── Accesibilidad y legibilidad ───────────────────────────────────────────── */
 .skip-link{position:absolute;left:12px;top:-64px;z-index:1000;background:#fff;color:#0d1117;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
 .skip-link:focus{top:10px}
@@ -980,7 +962,7 @@ main:focus{outline:none}
 .t-meta,.t-frex{font-size:.78em}.t-hint{font-size:.75em;color:var(--muted)}
 table{font-size:.82em}.ameta{font-size:.92em}.kt{font-size:.9em;padding:2px 6px}thead th{font-size:.92em}.alink{padding:4px 0}
 .search{font-size:.9em}.pager button{font-size:.85em;padding:6px 14px}.pager .pinfo{font-size:.82em}
-.tooltip{font-size:.82em}.mfrex,.mcount,.mpmeta{font-size:.78em}
+.tooltip{font-size:.82em}
 .tm-head p,.tm-method,.tm-meta,.tm-words,.tm-reps,.tm-alert,.tm-details{font-size:.78em}.tm-title{font-size:.9em}
 .tm-open{font-size:12px;font-weight:700;color:var(--accent);margin-top:6px}
 .tm-lead{font-size:.86em;color:var(--text);margin-top:4px}
@@ -989,7 +971,7 @@ table{font-size:.82em}.ameta{font-size:.92em}.kt{font-size:.9em;padding:2px 6px}
 button,select{min-height:28px}
 .net-method,.net-method p,.net-method summary,#keyword-audit-open{font-size:12px}
 .topic-item:focus-visible,.tm-card:focus-visible{outline-offset:-2px}
-@media(pointer:coarse){button,select,.pager button,.stellar-tools button,.net-legend span{min-height:44px}.stellar-tools button{min-width:44px}.net-legend span{padding:10px 10px}.topic-item,.tm-card{min-height:44px}.mcls{min-width:44px;min-height:44px}}
+@media(pointer:coarse){button,select,.pager button,.stellar-tools button{min-height:44px}.stellar-tools button{min-width:44px}.topic-item,.tm-card{min-height:44px}}
 </style>
 <link rel="stylesheet" href="stellar-network.css">
 <link rel="stylesheet" href="topic-review.css">
@@ -1002,20 +984,33 @@ button,select{min-height:28px}
     <h1 class="neon-title">Dirección y gestión escolar</h1>
     <div class="neon-sub">Versión beta &middot; desarrollada por <a href="mailto:aguirre.elias.gonzalo@gmail.com">Elías Aguirre</a> &middot; <a href="articulos.html">Trabajar con la tabla de artículos</a> &middot; <a href="#matriz-analisis">Matriz de análisis de textos</a></div>
   </div>
-  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="argentina-link" href="argentina.html" style="color:#d5edff;border:1px solid #4072a0;border-radius:22px;padding:10px 16px;text-decoration:none;background:#10233c">Argentina · BERTopic 2020–2026 ↗</a><span class="stamp">Actualizado: """ + date.today().strftime('%d/%m/%Y') + f""" &middot; {anio_min}&ndash;{anio_max}</span></div>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="argentina-link" href="argentina.html" style="color:#d5edff;border:1px solid #4072a0;border-radius:22px;padding:10px 16px;text-decoration:none;background:#10233c">Argentina desde 2020 ↗</a><span class="stamp">Actualizado: """ + date.today().strftime('%d/%m/%Y') + f""" &middot; {anio_min}&ndash;{anio_max}</span></div>
 </header>
+<details class="que-es">
+  <summary>Qué es esta página y cómo leer la red</summary>
+  <p>Reúne literatura académica sobre dirección, gestión y liderazgo escolar, y se actualiza sola cada tres días.</p>
+  <ul>
+    <li><b>Cada punto es un artículo.</b> Tocalo para ver su cita y sus conexiones.</li>
+    <li><b>Cada línea une dos artículos</b> que comparten palabras clave o tienen un contenido parecido. Elegí cuál ver en «Conexiones».</li>
+    <li><b>El color es el tema</b> que asignó un modelo estadístico. Los temas son exploratorios y no tienen validación humana.</li>
+    <li><b>El tamaño</b> de un punto indica cuántas conexiones tiene; el espacio que ocupa un tema, cuántos artículos conectados reúne.</li>
+    <li><b>El nivel educativo</b> se puede filtrar arriba de la red. Es el nivel que estudia el trabajo según su título o, si no lo dice, su resumen. «Multinivel» combina dos o más; «General» no distingue niveles. Como «educación básica» cambia de un país a otro, se interpreta según el sistema del país estudiado.</li>
+    <li><b>El país estudiado</b> es donde se sitúa la investigación, no el de sus autores. Si son varios, el trabajo aparece en todos; si no nombra ninguno, en «General». Nivel y país son clasificaciones automáticas, sin validación humana.</li>
+    <li><b>La distancia entre temas</b> refleja su parecido: están más cerca los que comparten palabras clave. Es una aproximación, porque muchas relaciones no entran exactas en un plano. Dentro de un tema, cada artículo se ubica cerca de los que tiene conectados.</li>
+  </ul>
+</details>
 
 <main id="contenido" tabindex="-1">
 <div class="kpis" role="group" aria-label="Resumen del corpus">
   <div class="kpi"><div class="kpi-n">{fmt_es(total)}</div><div class="kpi-l">Publicaciones en catálogo</div></div>
   <div class="kpi"><div class="kpi-n" id="kpi-topics">{fmt_es(n_macros_preferred)}</div><div class="kpi-l">Temas del modelo</div></div>
   <div class="kpi" title="Cada documento es un nodo de la red."><div class="kpi-n" id="kpi-nodes">{fmt_es(n_nodes)}</div><div class="kpi-l">Documentos en la red</div></div>
-  <div class="kpi" title="Dos documentos se enlazan si comparten palabras clave."><div class="kpi-n" id="kpi-edges">{fmt_es(n_edges)}</div><div class="kpi-l">Enlaces por palabras clave</div></div>
-  <div class="kpi"><div class="kpi-n">{fmt_es(drive_pdf_count)}</div><div class="kpi-l">PDF en Drive</div></div>
+  <div class="kpi" ><div class="kpi-n" id="kpi-edges">{fmt_es(n_edges)}</div><div class="kpi-l" id="kpi-edges-label">Enlaces por palabras clave</div></div>
+  <div class="kpi"><div class="kpi-n">{fmt_es(drive_pdf_count)}</div><div class="kpi-l">Artículos con PDF</div></div>
   <div class="kpi"><div class="kpi-n">{anio_min}&ndash;{anio_max}</div><div class="kpi-l">Periodo</div></div>
 </div>
 
-<div class="main-grid">
+<div class="main-grid" id="red-tematica">
   <div class="net-panel">
     <div class="panel-head">
       <h2 id="net-title">Red temática</h2>
@@ -1023,36 +1018,45 @@ button,select{min-height:28px}
         <select id="net-model" aria-label="Modelo temático que colorea la red" onchange="syncModelSelect(this.value)"></select>
         <select id="net-view" aria-label="Vista de la red" onchange="setNetworkView(this.value)">
           <option value="documents">Red de documentos</option>
-          <option value="topics">Red de tópicos</option>
+          <option value="topics">Red de temas</option>
         </select>
+        <label class="net-layer">Conexiones <select id="net-layer" onchange="setNetworkLayer(this.value)"><option value="keywords">Palabras clave</option></select></label>
         <select id="net-profile" aria-label="Criterio de semejanza" onchange="setKeywordProfile(this.value)"></select>
         <button type="button" id="keyword-audit-open">Método y comparación</button>
-        <span class="badge" id="net-badge">&nbsp;</span>
+        <span class="badge" id="net-badge" role="status">&nbsp;</span>
       </div>
     </div>
+    <div class="net-filters" id="net-filters" role="group" aria-label="Qué documentos se muestran">
+      <span>Mostrar:</span>
+      <label><input type="checkbox" id="flt-isolated" aria-label="Mostrar documentos sin enlaces" onchange="applyNetworkFilters()"> sin enlaces <b id="cnt-isolated"></b></label>
+      <label><input type="checkbox" id="flt-notopic" checked aria-label="Mostrar documentos sin tema" onchange="applyNetworkFilters()"> sin tema <b id="cnt-notopic"></b></label>
+      <span class="net-years">Años <select id="flt-from" aria-label="Desde el año" onchange="applyNetworkFilters()"><option value="">Todos</option></select> a <select id="flt-to" aria-label="Hasta el año" onchange="applyNetworkFilters()"><option value="">Todos</option></select></span>
+      <label class="net-level">Nivel educativo <select id="flt-level" title="Nivel que estudia el trabajo. General: no distingue niveles. Multinivel: combina dos o más." onchange="applyNetworkFilters()"><option value="">Todos</option></select></label>
+      <label class="net-country">País estudiado <select id="flt-country" title="País o países donde se sitúa la investigación, no el de los autores. General: el trabajo no nombra ninguno." onchange="applyNetworkFilters()"><option value="">Todos</option></select></label>
+      <p class="net-hidden"><span id="net-hidden" role="status"></span> <button type="button" id="flt-reset" onclick="resetNetworkFilters()" hidden>Mostrar todos</button></p>
+    </div>
     <div class="stellar-stage" id="stellar-stage">
-      <svg id="net-svg" aria-label="Red temática interactiva" aria-describedby="net-summary"></svg>
-      <p id="net-summary" class="sr-only" aria-live="polite"></p>
-      <div class="stellar-tools" aria-label="Controles de la red">
+      <svg id="net-svg" aria-label="Red temática interactiva" aria-describedby="net-summary"><text x="50%" y="50%" text-anchor="middle" fill="#c4d8ee" font-size="15">Cargando la red…</text></svg>
+      <p id="net-summary" class="sr-only"></p>
+      <div class="stellar-tools" role="group" aria-label="Controles de la red">
         <button type="button" id="net-zoom-in" aria-label="Acercar">+</button>
         <button type="button" id="net-zoom-out" aria-label="Alejar">−</button>
         <button type="button" id="net-fit">Encuadrar</button>
-        <button type="button" id="net-fullscreen" onclick="toggleNetFullscreen()" title="Pantalla completa">⛶</button>
-        <input type="search" id="net-search" class="stellar-search" placeholder="Localizar nodo en la red…" aria-label="Localizar nodo en la red" oninput="onNetSearch(this.value)">
+        <button type="button" id="net-fullscreen" onclick="toggleNetFullscreen()" title="Pantalla completa" aria-label="Ver la red en pantalla completa">⛶</button>
+        <input type="search" id="net-search" class="stellar-search" placeholder="Buscar…" aria-label="Buscar un artículo o tema en la red" oninput="onNetSearch(this.value)">
+        <span id="net-search-status" class="stellar-status" role="status"></span>
       </div>
-      <div class="stellar-hint">Arrastrá un nodo · Doble clic enfoca su vecindario · Flechas para recorrer, + − 0 para zoom · Leyenda: aislar constelación</div>
-      <aside id="net-detail" class="stellar-detail" aria-label="Ficha del nodo" hidden>
+      <aside id="net-detail" class="stellar-detail" aria-label="Ficha del elemento elegido" hidden>
         <button type="button" id="net-detail-close" aria-label="Cerrar ficha">×</button>
         <div id="net-detail-body" aria-live="polite"></div>
       </aside>
     </div>
     <div class="net-legend" id="net-legend"></div>
-    <details class="net-method"><summary>Cómo se construye esta red</summary><p id="net-method-text"></p><p>La ubicación resulta de una simulación de fuerzas. Las distancias en pantalla no son una escala de semejanza semántica. Las formas regulares aparecen cuando muchos nodos tienen enlaces y tamaños similares.</p></details>
+    <details class="net-method"><summary>Cómo se construye esta red</summary><p id="net-method-text"></p><p>La red reúne en una misma zona los documentos que comparten tema según el modelo activo. <b>Superficie de la zona:</b> cantidad de documentos con enlaces. <b>Separación entre zonas:</b> diferencia entre las palabras clave de los temas, ponderadas por su rareza (coseno); se dibuja con un escalamiento multidimensional, que conserva el orden de las distancias de forma aproximada<span id="net-fidelity"></span>. <b>Tamaño de cada punto:</b> cantidad de conexiones. <b>Posición dentro de la zona:</b> los enlaces acercan a los documentos conectados. Que dos puntos queden pegados no prueba por sí solo que se parezcan: la relación entre dos documentos es la línea que los une.</p><p>Teclado: con el foco en la red, las flechas pasan de un documento a otro, Enter abre la ficha, + − 0 manejan el zoom y Escape cierra.</p></details>
   </div>
   <div class="topics-panel">
     <div class="panel-head">
-      <h2>Tópicos STM históricos</h2>
-      <span class="badge">Elegí un tópico</span>
+      <h2 id="topics-title">Temas del modelo</h2>
     </div>
     <div class="topics-scroll" id="topics-container"></div>
   </div>
@@ -1067,8 +1071,10 @@ button,select{min-height:28px}
     <div class="arts-tools">
       <select class="arts-select" id="filter-source" aria-label="Filtrar por fuente" onchange="onSearch()"><option value="">Todas las fuentes</option></select>
       <select class="arts-select" id="filter-year" aria-label="Filtrar por año" onchange="onSearch()"><option value="">Todos los años</option></select>
+      <select class="arts-select" id="filter-level" aria-label="Filtrar por nivel educativo" onchange="onSearch()"><option value="">Todos los niveles</option>""" + "".join(f"<option>{n}</option>" for n in NIVELES) + """</select>
+      <select class="arts-select" id="filter-country" aria-label="Filtrar por país estudiado" onchange="onSearch()"><option value="">Todos los países</option></select>
       <select class="arts-select" id="filter-oa" aria-label="Filtrar por acceso abierto" onchange="onSearch()"><option value="">Acceso abierto: todos</option><option value="Sí">Solo acceso abierto</option><option value="No">Sin acceso abierto</option></select>
-      <button type="button" class="arts-btn" id="btn-cols" aria-expanded="false" aria-controls="col-picker" onclick="toggleColPicker()">⚙ Columnas (<span id="col-count">20/20</span>)</button>
+      <button type="button" class="arts-btn" id="btn-cols" aria-expanded="false" aria-controls="col-picker" onclick="toggleColPicker()">⚙ Columnas (<span id="col-count">22/22</span>)</button>
       <button type="button" class="arts-btn" id="btn-export-csv" onclick="exportVisibleCsv()" title="Descargar las filas filtradas y columnas visibles en CSV">⬇ CSV</button>
       <button type="button" class="arts-btn" id="btn-arts-fullscreen" onclick="toggleArtsFullscreen()" title="Ver tabla en pantalla completa">⛶ Pantalla completa</button>
       <div class="col-picker" id="col-picker" role="dialog" aria-label="Selector de columnas visibles" hidden>
@@ -1120,8 +1126,14 @@ button,select{min-height:28px}
         <div class="col-picker-grid" id="matriz-col-picker-grid"></div>
       </div>
     </div>
+    <select id="matriz-origen" class="arts-btn" aria-label="Origen de las fichas" onchange="onMatrizSearch()">
+      <option value="">Todas las fichas</option>
+      <option value="curada">Solo curadas</option>
+      <option value="automatica">Solo automáticas</option>
+    </select>
     <span class="badge" id="matriz-count-badge" role="status">Cargando matriz…</span>
   </div>
+  <p style="margin:8px 16px;font-size:.88em;line-height:1.5">Las fichas <b>curadas</b> provienen de la matriz de lectura. Las de <b>extracción automática</b> copian frases que contienen ciertas palabras clave: orientan la búsqueda, pero no son un análisis del texto y hay que verificarlas en la fuente.</p>
   <div class="table-wrap">
     <table id="matriz-table">
       <caption class="sr-only">Matriz cualitativa de análisis de textos en modo solo lectura</caption>
@@ -1143,22 +1155,9 @@ button,select{min-height:28px}
 
 <div class="tooltip" id="tooltip" role="tooltip"></div>
 
-<div class="modal-ov" id="modal-ov" onclick="closeMod(event)">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mod-title">
-    <div class="modal-h">
-      <h3 id="mod-title"></h3>
-      <button type="button" class="mcls" id="mod-close" aria-label="Cerrar" onclick="closeMod()">&#215;</button>
-    </div>
-    <div class="mfrex" id="mod-frex"></div>
-    <div class="mbody" id="mod-body"></div>
-    <div class="mcount" id="mod-count"></div>
-  </div>
-</div>
-
 <script>
 const NETWORKS = """ + networks_json + """;
 window.StellarPapers = {};
-const TOPICOS = """ + topicos_json + """;
 let ARTS = [];
 const PG = 50;
 let KEYWORD_DATA = null;
@@ -1188,19 +1187,26 @@ function ensureKeywordEdges(profile){
 }
 let detailPromise=null;
 window.ensurePaperDetails=()=>detailPromise||(detailPromise=loadJSON("data/papers-detail.json").then(d=>{window.StellarPaperDetails=d;return d;}).catch(e=>{detailPromise=null;throw e;}));
+// Sobre el fondo oscuro algunos colores de la paleta casi no se ven: se aclaran conservando el tono
+// y con saturación suficiente para no confundirse con el gris de «sin tema».
+function legibleColor(color){const c=d3.hcl(color);c.l=Math.max(c.l,58);c.c=Math.max(c.c||0,34);return c.formatHex();}
+for(const net of Object.values(NETWORKS)) for(const t of net.topics.nodes) t.color=legibleColor(t.color);
 function ensureNetwork(name){
   const net=NETWORKS[name];
   if(!net||net.documents.nodes.length) return Promise.resolve();
   return networkPromises[name]||(networkPromises[name]=loadJSON("data/network-"+name+".json").then(nodes=>{
     net.documents.nodes=nodes;
+    const colors=new Map(net.topics.nodes.map(t=>[String(t.id),t.color]));
+    for(const n of nodes) n.color=colors.get(String(n.topic))||n.color;
     if(window.applyTopicReviews) window.applyTopicReviews();
   }).catch(e=>{delete networkPromises[name];throw e;}));
 }
 function ensureArticles(){
   return articlesPromise||(articlesPromise=loadScript("dashboard-articles.js").then(()=>{
     ARTS=window.StellarArticles||[];
-    for(const a of ARTS) a.search=[a.titulo,a.autores,a.revista,a.fuente,a.anio,a.topico,a.motivo,a.doi,a.tipo,a.termino,a.resumen,a.search].join(" ").toLowerCase();
+    for(const a of ARTS) a.search=[a.titulo,a.autores,a.revista,a.fuente,a.anio,a.nivel,a.paises.join(" "),a.topico,a.motivo,a.doi,a.tipo,a.termino,a.resumen,a.search].join(" ").toLowerCase();
     populateTableFilters();
+    fillCountryOptions(document.getElementById("filter-country"),ARTS.map(a=>a.paises));
     applyTableFilters();
   }).catch(e=>{articlesPromise=null;throw e;}));
 }
@@ -1209,11 +1215,53 @@ function whenNear(el,fn,margin){
   let done=false;
   const run=()=>{if(done)return;done=true;fn();};
   if(!("IntersectionObserver" in window)){run();return;}
-  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run();}},{rootMargin:margin||"800px"});
+  let alive=false;
+  const io=new IntersectionObserver(es=>{alive=true;if(es.some(e=>e.isIntersecting)){io.disconnect();run();}},{rootMargin:margin||"800px"});
   io.observe(el);
   // Respaldo: pestañas en segundo plano o navegadores que no notifican la intersección.
-  const fallback=()=>setTimeout(()=>{io.disconnect();run();},2500);
+  const fallback=()=>setTimeout(()=>{if(!alive){io.disconnect();run();}},2500);
   if(document.readyState==="complete") fallback(); else window.addEventListener("load",fallback,{once:true});
+}
+// ── Capas de conexión ─────────────────────────────────────────────────────────
+// Las palabras clave están siempre; las demás se ofrecen si figuran en el manifiesto y su archivo existe.
+const LAYERS = {keywords:{id:"keywords",label:"Palabras clave"}};
+const layerCache = {}, layerSelect = document.getElementById("net-layer");
+let currentLayer = "keywords", layersPromise = null;
+function ensureLayers(){
+  return layersPromise||(layersPromise=loadJSON("data/layers-manifest.json").catch(()=>({})).then(manifest=>Promise.all(
+    (Array.isArray(manifest?.layers)?manifest.layers:[]).filter(l=>l&&l.id&&l.file&&!LAYERS[l.id]).map(async l=>{
+      const url="data/"+String(l.file).split("/").pop();
+      const found=await fetch(url,{method:"HEAD"}).then(r=>r.ok,()=>true); // sin conexión puede haber copia guardada
+      return found?{...l,label:l.label||l.id,url}:null;
+    }))).then(found=>{
+      for(const l of found.filter(Boolean)){LAYERS[l.id]=l;layerSelect.add(new Option(l.label,l.id));}
+    }).catch(err=>console.warn("Capas de conexión no disponibles",err)));
+}
+async function ensureLayerEdges(){
+  const layer=LAYERS[currentLayer];
+  if(currentLayer==="keywords") return ensureKeywordEdges(currentProfile);
+  if(layerCache[layer.id]) return;
+  try{
+    const [rows,papers]=await Promise.all([loadJSON(layer.url),ensurePapers()]);
+    layerCache[layer.id]=StellarNetwork.parseLayer(rows,Object.keys(papers).length);
+  }catch(err){
+    console.warn("Capa no disponible",err);
+    layerSelect.querySelector(`option[value="${CSS.escape(layer.id)}"]`)?.remove();
+    delete LAYERS[layer.id];
+    layerNotice=`No se pudo cargar la capa «${layer.label}»; se muestran las palabras clave.`;
+    if(currentLayer===layer.id) currentLayer=layerSelect.value="keywords";
+    await ensureKeywordEdges(currentProfile);
+  }
+}
+let layerNotice="";
+function layerEdges(){return currentLayer==="keywords"?keywordEdges(currentProfile):layerCache[currentLayer]||[];}
+function setNetworkLayer(id){if(!LAYERS[id])return;currentLayer=id;layerNotice="";renderNetwork(false);}
+// Posiciones precalculadas de la red. Si faltan o son de otro corpus, StellarNetwork la simula.
+const layoutFiles = {};
+const layoutKey = () => currentModel+"--"+(currentLayer==="keywords"?"keywords-"+currentProfile:currentLayer);
+async function ensureLayout(){
+  const key=layoutKey();
+  if(!(key in layoutFiles)) layoutFiles[key]=await loadJSON("data/posiciones/"+key+".json").catch(()=>null);
 }
 const profileSelect = document.getElementById('net-profile');
 function keywordEdges(profile){ return keywordCache[profile] || []; }
@@ -1245,6 +1293,59 @@ function showTopicModel(name){
   renderNetwork(!NETWORKS[name]);
 }
 
+// ── Filtros de la red ─────────────────────────────────────────────────────────
+// Ningún documento se oculta sin avisar: el recuento queda siempre a la vista.
+const flt = id => document.getElementById("flt-"+id);
+const fmtN = n => Number(n).toLocaleString("es-AR");
+function readNetworkFilters(){
+  let from=flt("from").value, to=flt("to").value;
+  if(from&&to&&Number(from)>Number(to)){[from,to]=[to,from];flt("from").value=from;flt("to").value=to;}
+  return {isolated:flt("isolated").checked,noTopic:flt("notopic").checked,from,to,level:flt("level").value,country:flt("country").value};
+}
+function applyNetworkFilters(){renderNetwork(false);}
+function resetNetworkFilters(){
+  flt("isolated").checked=flt("notopic").checked=true;flt("from").value=flt("to").value=flt("level").value=flt("country").value="";
+  renderNetwork(false);flt("isolated").focus();
+}
+function fillYearFilters(){
+  if(flt("from").options.length>1) return;
+  const years=[...new Set(Object.values(window.StellarPapers).map(p=>p.year).filter(y=>/^\\d{4}$/.test(y)))].sort();
+  for(const y of years) for(const id of ["from","to"]) flt(id).add(new Option(y,y));
+}
+const LEVELS=""" + json.dumps(NIVELES, ensure_ascii=False) + """;
+function fillLevelFilter(){
+  if(flt("level").options.length>1) return;
+  const count={};
+  for(const p of Object.values(window.StellarPapers)) count[p.nivel]=(count[p.nivel]||0)+1;
+  for(const l of LEVELS) if(count[l]) flt("level").add(new Option(`${l} (${fmtN(count[l])})`,l));
+}
+// Un trabajo sobre varios países cuenta en cada uno de ellos.
+const IBEROAMERICA=new Set(""" + json.dumps(iberoamericanos(), ensure_ascii=False) + """);
+function fillCountryOptions(select,items,isShort){
+  if(select.options.length>1) return;
+  const count={};
+  for(const paises of items) for(const p of paises) count[p]=(count[p]||0)+1;
+  const names=Object.keys(count).filter(p=>p!=="General").sort((a,b)=>a.localeCompare(b,"es"));
+  if(count.General) select.add(new Option(`General (${fmtN(count.General)})`,"General"));
+  for(const [label,list] of [["Iberoamérica",names.filter(p=>IBEROAMERICA.has(p))],["Otros países y territorios",names.filter(p=>!IBEROAMERICA.has(p))]]){
+    if(!list.length) continue;
+    const group=document.createElement("optgroup");group.label=label;
+    for(const p of list) group.appendChild(new Option(`${p} (${fmtN(count[p])})`,p));
+    select.appendChild(group);
+  }
+}
+function describeHidden(view,total){
+  const {hidden,totals}=view;
+  document.getElementById("cnt-isolated").textContent=`(${fmtN(totals.isolated)})`;
+  document.getElementById("cnt-notopic").textContent=`(${fmtN(totals.noTopic)})`;
+  const reasons=[[hidden.isolated,"sin enlaces en esta capa"],[hidden.noTopic,"sin tema"],[hidden.period,"fuera del período o sin año"],[hidden.level,"de otro nivel educativo"],[hidden.country,"sobre otro país o sin país"]].filter(r=>r[0]);
+  const overlap=reasons.reduce((sum,r)=>sum+r[0],0)>hidden.total;
+  document.getElementById("net-hidden").textContent=(layerNotice?layerNotice+" ":"")+(hidden.total
+    ? `Se ven ${fmtN(view.nodes.length)} de ${fmtN(total)} documentos. Ocultos: ${reasons.length===1 ? `${fmtN(hidden.total)} ${reasons[0][1]}` : `${fmtN(hidden.total)} (${reasons.map(r=>`${fmtN(r[0])} ${r[1]}`).join(", ")}${overlap?"; algunos cumplen más de una condición":""})`}.`
+    : `Se ven los ${fmtN(total)} documentos; ninguno está oculto.`);
+  flt("reset").hidden=!hidden.total;
+}
+
 function setNetworkView(view){ currentView = view; renderNetwork(false); }
 
 let netRenderToken=0;
@@ -1255,14 +1356,16 @@ async function renderNetwork(isComparison){
     document.getElementById("net-badge").textContent="Cargando red…";
   }
   try{
-    await ensureKeywords();
-    await Promise.all([ensureKeywordEdges(currentProfile),ensurePapers(),ensureNetwork(currentModel)]);
+    await Promise.all([ensurePapers(),ensureNetwork(currentModel),ensureKeywords().then(()=>Promise.all([ensureLayerEdges(),ensureLayout()]))]);
   }catch(err){
     document.getElementById("net-badge").textContent="No se pudo cargar la red. Reintentá recargando la página.";
+    const waiting=document.querySelector("#net-svg > text"); // en el celular no se ve el recuento de arriba
+    if(waiting) waiting.textContent="No se pudo cargar. Recargá la página.";
     console.error(err);return;
   }
   if(token!==netRenderToken) return;
-  for(const net of Object.values(NETWORKS)) if(net.documents.nodes.length) net.documents.edges = keywordEdges(currentProfile);
+  fillYearFilters();fillLevelFilter();
+  fillCountryOptions(flt("country"),Object.values(window.StellarPapers).map(p=>p.paises?.length?p.paises:["General"]));
   renderNetworkNow(isComparison);
 }
 function renderNetworkNow(isComparison){
@@ -1272,6 +1375,7 @@ function renderNetworkNow(isComparison){
   const badge  = document.getElementById("net-badge");
   const tip    = document.getElementById("tooltip");
 
+  const selectedId = netSim?.selectedId;
   if(netSim){ netSim.stop(); netSim = null; }
   d3.select("#net-svg").selectAll("*").remove();
   tip.style.opacity = "0";
@@ -1280,51 +1384,61 @@ function renderNetworkNow(isComparison){
   if(!model){ legend.innerHTML = ""; badge.textContent = "Sin red disponible"; return; }
 
   const isTopics = currentView === "topics";
-  const baseView = model[currentView] || {nodes:[], edges:[]};
-  const edges = isTopics ? baseView.edges : keywordEdges(currentProfile);
-  const degrees = new Array(baseView.nodes.length).fill(0);
-  if(!isTopics) for(const e of edges){degrees[e.source]++;degrees[e.target]++;}
-  const view = isTopics ? baseView : {nodes:baseView.nodes.map((n,i)=>({...n,degree:degrees[i]})),edges};
-  profileSelect.disabled = isTopics;
+  const layer = LAYERS[currentLayer], byKeywords = currentLayer === "keywords", style = StellarNetwork.layerStyle(currentLayer);
+  if(topicsModel !== currentModel){ topicsModel = currentModel; activeTopic = null; }
+  const view = isTopics ? model.topics : StellarNetwork.filterView(
+    model.documents.nodes.map(n=>({...n,year:window.StellarPapers[n.id]?.year,nivel:window.StellarPapers[n.id]?.nivel,paises:window.StellarPapers[n.id]?.paises})), layerEdges(), readNetworkFilters());
+  const totalDocs = model.documents.nodes.length;
+  shownDocs = isTopics ? null : new Set(view.nodes.map(n=>n.id));
+  document.getElementById("net-filters").hidden = isTopics;
+  if(!isTopics) describeHidden(view, totalDocs);
+  layerSelect.disabled = isTopics;
+  profileSelect.hidden = isTopics || !byKeywords;
   document.getElementById("kpi-topics").textContent = model.topics.nodes.length.toLocaleString("es-AR");
-  document.getElementById("kpi-nodes").textContent = view.nodes.length.toLocaleString("es-AR");
-  document.getElementById("kpi-edges").textContent = view.edges.length.toLocaleString("es-AR");
+  document.getElementById("kpi-nodes").textContent = fmtN(view.nodes.length);
+  document.getElementById("kpi-edges").textContent = fmtN(view.edges.length);
+  document.getElementById("kpi-edges-label").textContent = isTopics ? "Enlaces entre temas" : "Enlaces visibles · " + layer.label.toLowerCase();
   document.getElementById("net-method-text").textContent = isTopics
     ? (model.kind === "STM" ? "Nodos: temas. Tamaño: cantidad de documentos con ese tema predominante. Enlaces: coasignación como primer y segundo tema; se conservan los pares más fuertes según el criterio del modelo." : currentModel === "bertopic-subtopics" ? "Nodos: subtópicos. Tamaño: cantidad de documentos. Enlaces: pertenencia al mismo macrotema." : "Nodos: macrotemas. Tamaño: cantidad de documentos. Enlaces: similitud c-TF-IDF entre sus vocabularios; se aplica un umbral y se completan los pares más fuertes cuando la red queda escasa.")
-    : `Corpus completo: ${view.nodes.length} registros, incluidos los aislados. ${model.assigned} con tema asignado; ${model.outliers} sin grupo asignado; ${model.not_modeled} sin asignación vinculada a este modelo. Su exportación contiene ${model.modeled} filas; ${model.unlinked} no pudieron vincularse a un registro maestro. Enlaces: al menos dos etiquetas normalizadas compartidas y semejanza ${KEYWORD_DATA.profiles[currentProfile].threshold.toFixed(2)} o mayor (${currentProfile === "jaccard_control" ? "Jaccard simple" : "Jaccard ponderado por IDF"}). Se consideran todas las etiquetas retenidas, sin límite de frecuencia. Diccionario de equivalencias y exclusiones propuesto, pendiente de revisión. Origen histórico de las etiquetas sin trazabilidad exacta. Consultá Método y comparación. Tamaño: número de conexiones en esta red. Gris: sin tema asignado. Sin recorte de 400 nodos.`;
-  title.textContent = (isTopics ? "Red de tópicos · " : "Red de documentos · ") + model.label;
+    : `Corpus completo: ${totalDocs} registros; los que quedan ocultos se cuentan arriba de la red. ${model.assigned} con tema asignado; ${model.outliers} sin grupo asignado; ${model.not_modeled} sin asignación vinculada a este modelo. Su exportación contiene ${model.modeled} filas; ${model.unlinked} no pudieron vincularse a un registro maestro. Tamaño: número de conexiones en la capa elegida. Gris: sin tema asignado. ` + (!byKeywords
+    ? `Enlaces: ${layer.label}. ${layer.method || ""}${Number.isFinite(layer.threshold) ? ` Umbral: ${layer.threshold.toLocaleString("es-AR")}.` : ""}`
+    : `Enlaces: al menos dos etiquetas normalizadas compartidas y semejanza ${KEYWORD_DATA.profiles[currentProfile].threshold.toFixed(2)} o mayor (${currentProfile === "jaccard_control" ? "Jaccard simple" : "Jaccard ponderado por IDF"}). Se consideran todas las etiquetas retenidas, sin límite de frecuencia. Diccionario de equivalencias y exclusiones propuesto, pendiente de revisión. Origen histórico de las etiquetas sin trazabilidad exacta. Consultá Método y comparación.`);
+  title.textContent = (isTopics ? "Red de temas · " : "Red de documentos · ") + model.label;
   const summary = document.getElementById("net-summary");
   if(summary) summary.textContent = (isTopics
-      ? `Red de ${view.nodes.length} tópicos del modelo ${model.label}.`
-      : `Red de ${view.nodes.length.toLocaleString("es-AR")} documentos y ${view.edges.length.toLocaleString("es-AR")} enlaces por palabras clave, coloreada con el modelo ${model.label}.`)
-    + " Con el foco en la red, usá las flechas para pasar de un nodo al más cercano, Enter para abrir su ficha y más, menos o cero para el zoom."
-    + " La misma información está disponible como texto en las tarjetas de tema y en la tabla de artículos.";
+      ? `Red de ${view.nodes.length} temas del modelo ${model.label}.`
+      : `Red de ${fmtN(view.nodes.length)} documentos y ${fmtN(view.edges.length)} enlaces de la capa ${layer.label}, coloreada con el modelo ${model.label}.`)
+    + " Con el foco en la red, usá las flechas para pasar de un punto al más cercano, Enter para abrir su ficha y más, menos o cero para el zoom."
+    + " La misma información está disponible como texto en el panel de temas y en la tabla de artículos.";
   badge.textContent = isComparison
     ? "La comparación no tiene red propia · se mantiene " + model.label
     : (isTopics
-        ? `${view.nodes.length} tópicos · ${view.edges.length} enlaces`
-        : `${view.nodes.length} registros · ${view.edges.length} enlaces · ${model.assigned} con tema`);
+        ? `${view.nodes.length} temas · ${view.edges.length} enlaces`
+        : `${fmtN(view.nodes.length)} documentos · ${fmtN(view.edges.length)} enlaces`);
 
-  // En la vista documental el color no se explica solo: la leyenda traduce
-  // cada color al tópico del modelo activo y permite aislar su constelación.
-  legend.innerHTML = isTopics ? "" : model.topics.nodes
-    .map(t=>`<span data-legend-topic="${t.id}" onclick="toggleLegendTopic('${t.id}', this)" title="Clic para enfocar esta constelación temática"><i style="background:${t.color};box-shadow:0 0 6px ${t.color}"></i>T${t.id} ${String(t.label).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</span>`).join("") + '<span><i style="background:#72879e"></i>Sin tema asignado / sin asignación vinculada</span>';
+  // Los temas se leen en el panel y sobre la red; acá se explica qué significa cada recurso visual.
+  legend.innerHTML = isTopics ? "" : `<span><svg width="34" height="8" aria-hidden="true"><line x1="1" y1="4" x2="33" y2="4" stroke="${style.color}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${style.dash.join(" ")}"/></svg>Línea: conexión por ${escHtml(layer.label.toLowerCase())}</span>`
+    + '<span><i style="background:linear-gradient(90deg,#E63946,#F4A261,#2A9D8F)"></i>Color: tema</span><span><i style="background:#72879e"></i>Gris: sin tema</span><span>Tamaño: cantidad de conexiones</span>';
 
-  netSim = StellarNetwork.render({svgEl, model, view, isTopics, tip});
-}
-
-function toggleLegendTopic(topicId, el){
-  if(!netSim || !netSim.focusTopic) return;
-  const activeTopic = netSim.focusTopic(topicId);
-  document.querySelectorAll("#net-legend span[data-legend-topic]").forEach(sp=>{
-    sp.classList.toggle("active", sp.dataset.legendTopic === activeTopic);
-  });
+  const fidelity = layoutFiles[layoutKey()]?.fidelidad;
+  document.getElementById("net-fidelity").textContent = fidelity == null ? "" : ` (correlación entre lo dibujado y lo medido: ${fidelity.toFixed(2).replace(".",",")}; 1 sería exacto)`;
+  netSim = StellarNetwork.render({svgEl, model, view, isTopics, tip, layer: isTopics ? null : layer,
+    layout: isTopics ? layoutFiles[layoutKey()]?.temas : StellarNetwork.readLayout(layoutFiles[layoutKey()], model.documents.nodes, layerEdges()), onFocus: onTopicFocus,
+    emptyText: view.hidden?.total ? "Los filtros ocultan todos los documentos." : undefined});
+  if(activeTopic !== null || selectedId) netSim.restore?.(activeTopic, selectedId);
+  renderTopicsPanel();
 }
 
 function onNetSearch(val){
-  if(netSim && netSim.searchNodes) netSim.searchNodes(val);
+  if(!netSim || !netSim.searchNodes) return;
+  const q = val.trim().toLowerCase(), found = netSim.searchNodes(val), status = document.getElementById("net-search-status");
+  const match = p => [p.title, p.short_citation, p.authors, ...(p.keywords||[])].some(v=>String(v||"").toLowerCase().includes(q));
+  const hidden = q && !found && shownDocs ? Object.values(window.StellarPapers).filter(p=>!shownDocs.has(p.id) && match(p)).length : 0;
+  status.textContent = !q || found ? "" : hidden ? `Sin coincidencias a la vista; hay ${fmtN(hidden)} entre los documentos ocultos por los filtros.` : "Sin coincidencias.";
 }
 
+// El iPhone no permite pantalla completa: ahí el botón no haría nada.
+if(!document.fullscreenEnabled) document.getElementById("net-fullscreen").hidden=true;
 function toggleNetFullscreen(){
   const st = document.getElementById("stellar-stage");
   if(!st) return;
@@ -1332,97 +1446,107 @@ function toggleNetFullscreen(){
   else document.exitFullscreen?.();
 }
 
-whenNear(document.getElementById("stellar-stage")||document.getElementById("net-svg"),()=>renderNetwork(false),"600px");
+whenNear(document.getElementById("stellar-stage")||document.getElementById("net-svg"),()=>{ensureLayers();renderNetwork(false);},"600px");
 
-// ── Topicos ───────────────────────────────────────────────────────────────────
-(function(){
-  const con = document.getElementById("topics-container");
-  const mx  = Math.max(...TOPICOS.map(t=>t.prevalencia));
-  TOPICOS.forEach(t=>{
-    const d = document.createElement("div");
-    d.className = "topic-item";
-    d.style.borderLeftColor = t.color;
-    d.tabIndex = 0;
-    d.setAttribute("role", "button");
-    d.setAttribute("aria-label", `Tópico ${t.id}: ${t.papers.length} artículos. Abrir lista`);
-    const row = document.createElement("div");
-    row.className = "topic-row";
-    const name = document.createElement("span");
-    name.className = "t-name";
-    const dot = document.createElement("i");
-    dot.className = "t-dot"; dot.style.background = t.color; dot.style.color = t.color; dot.setAttribute("aria-hidden", "true");
-    name.append(dot, document.createTextNode("T" + t.id));
-    const meta = document.createElement("span");
-    meta.className = "t-meta";
-    meta.textContent = `${t.prevalencia.toFixed(1)}% · ${t.papers.length} artículos`;
-    row.append(name, meta);
-    const track = document.createElement("div");
-    track.className = "bar-track";
-    const fill = document.createElement("div");
-    fill.className = "bar-fill"; fill.style.width = (t.prevalencia/mx*100).toFixed(1) + "%"; fill.style.background = t.color;
-    track.appendChild(fill);
-    const frex = document.createElement("div");
-    frex.className = "t-frex"; frex.textContent = t.frex.join(" · ");
-    const hint = document.createElement("div");
-    hint.className = "t-hint"; hint.textContent = `Ver los ${t.papers.length} artículos del tópico →`;
-    d.append(row, track, frex, hint);
-    d.addEventListener("click", () => openMod(t, d));
-    d.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openMod(t, d); } });
-    con.appendChild(d);
-  });
-})();
-
-let modReturnFocus = null;
+// ── Panel de temas ────────────────────────────────────────────────────────────
+// Muestra los temas del modelo elegido en el selector: «T1» siempre es el T1 del modelo que colorea la red.
+let topicsModel = currentModel, activeTopic = null, shownDocs = null;
+const TOPIC_PAGE = 40;
 function safeUrl(u){
   try { const x = new URL(u, location.href); return ["https:", "http:"].includes(x.protocol) ? x.href : ""; } catch(_) { return ""; }
 }
-function openMod(t, opener){
-  modReturnFocus = opener || document.activeElement;
-  document.getElementById("mod-title").textContent = `Tópico ${t.id} · ${t.prevalencia.toFixed(1)}% del corpus`;
-  document.getElementById("mod-frex").textContent  = "FREX: " + t.frex.join(" · ");
-  document.getElementById("mod-count").textContent = t.papers.length + " artículos en este tópico";
-  const b = document.getElementById("mod-body");
-  b.replaceChildren();
-  if(!t.papers.length){
-    const empty = document.createElement("p");
-    empty.style.cssText = "color:var(--muted);padding:16px";
-    empty.textContent = "Todavía no hay artículos asignados a este tópico.";
-    b.appendChild(empty);
-  } else {
-    t.papers.forEach(p=>{
-      const dv = document.createElement("div");
-      dv.className = "mpaper";
-      const a = document.createElement("a");
-      const href = safeUrl(p.url);
-      if(href){ a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-      a.textContent = p.titulo || "Sin título";
-      const meta = document.createElement("div");
-      meta.className = "mpmeta";
-      meta.textContent = `${p.autores||"—"} · ${p.revista||"—"} · ${p.anio||"—"}`;
-      dv.append(a, meta);
-      b.appendChild(dv);
-    });
-  }
-  document.getElementById("modal-ov").classList.add("open");
-  document.getElementById("mod-close").focus();
+function make(tag, className, text){
+  const el = document.createElement(tag);
+  if(className) el.className = className;
+  if(text !== undefined) el.textContent = text;
+  return el;
 }
-
-function closeMod(ev){
-  const ov = document.getElementById("modal-ov");
-  if(!ov.classList.contains("open")) return;
-  if(!ev||ev.target===ov){
-    ov.classList.remove("open");
-    if(modReturnFocus && modReturnFocus.focus) modReturnFocus.focus();
-    modReturnFocus = null;
+function topicMembers(id){ return NETWORKS[currentModel].documents.nodes.filter(n=>String(n.topic)===String(id)); }
+function selectTopic(id){ if(netSim?.focusTopic) netSim.focusTopic(id, false); else onTopicFocus(id); }
+// La red avisa acá cada vez que cambia el tema enfocado (panel, clic en el fondo, Escape o Encuadrar).
+function onTopicFocus(id){
+  const previous = activeTopic, inPanel = document.getElementById("topics-container").contains(document.activeElement);
+  activeTopic = id;
+  renderTopicsPanel();
+  if(!inPanel) return;
+  const target = id === null ? `[data-topic="${CSS.escape(String(previous))}"]` : ".topics-back";
+  document.querySelector("#topics-container "+target)?.focus();
+}
+function renderTopicsPanel(){
+  const con = document.getElementById("topics-container"), model = NETWORKS[currentModel];
+  const topic = model.topics.nodes.find(t=>String(t.id)===String(activeTopic));
+  document.getElementById("topics-title").textContent = "Temas · " + model.label + (model.proposed_names ? " · títulos provisorios" : "");
+  con.replaceChildren();
+  con.scrollTop = 0;
+  if(topic) renderTopicArticles(con, topic); else renderTopicList(con, model);
+}
+function topicName(t){
+  const name = make("span", "t-name"), dot = make("i", "t-dot");
+  dot.style.background = dot.style.color = t.color; dot.setAttribute("aria-hidden", "true");
+  name.append(dot, "T" + t.id);
+  return name;
+}
+function renderTopicList(con, model){
+  const counts = new Map();
+  for(const n of model.documents.nodes) if(n.topic) counts.set(String(n.topic), (counts.get(String(n.topic))||0)+1);
+  const topics = model.topics.nodes.map(t=>({t, count:counts.get(String(t.id))||0})).sort((a,b)=>b.count-a.count);
+  const max = Math.max(1, ...topics.map(x=>x.count));
+  for(const {t, count} of topics){
+    const d = make("button", "topic-item");
+    d.type = "button"; d.dataset.topic = t.id; d.style.borderLeftColor = t.color;
+    const row = make("span", "topic-row"), track = make("span", "bar-track"), fill = make("span", "bar-fill");
+    row.append(topicName(t), make("span", "t-meta", `${fmtN(count)} documentos` + (t.size > count ? ` (${fmtN(t.size)} en el modelo)` : "")));
+    fill.style.width = (count/max*100).toFixed(1) + "%"; fill.style.background = t.color;
+    track.appendChild(fill);
+    d.append(row, track, make("span", "t-frex", t.label));
+    d.addEventListener("click", () => selectTopic(t.id));
+    con.appendChild(d);
   }
 }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeMod(); });
+function renderTopicArticles(con, t){
+  const papers = window.StellarPapers, members = topicMembers(t.id).map(n=>papers[n.id]||{id:n.id,title:n.id})
+    .sort((a,b)=>(b.year||"").localeCompare(a.year||"") || a.title.localeCompare(b.title));
+  const back = make("button", "topics-back", "← Todos los temas");
+  back.type = "button"; back.addEventListener("click", () => selectTopic(null));
+  const row = make("div", "topic-row");
+  row.append(topicName(t), make("span", "t-meta", `${fmtN(members.length)} documentos`));
+  con.append(back, row, make("p", "t-frex", t.label));
+  const hidden = shownDocs ? members.filter(p=>!shownDocs.has(p.id)).length : 0;
+  if(hidden) con.appendChild(make("p", "t-note", `${fmtN(hidden)} no se ven en la red por los filtros; en la lista están todos.`));
+  const more = make("button", "topics-back"); more.type = "button";
+  let shown = 0;
+  const addPage = () => {
+    const first = shown;
+    for(const p of members.slice(shown, shown+TOPIC_PAGE)){
+      const item = make("div", "mpaper"), visible = shownDocs?.has(p.id), title = make(visible ? "button" : "span", "mpaper-title", p.title || "Sin título");
+      if(visible){ title.type = "button"; title.title = "Ubicar en la red"; title.addEventListener("click", () => locatePaper(p.id)); }
+      item.append(title, make("div", "mpmeta", (p.short_citation || "—") + (shownDocs && !visible ? " · oculto en la red" : "")));
+      const href = safeUrl(p.url || "");
+      if(p.url && href){ const a = make("a", "", "Abrir publicación ↗"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", "Abrir publicación: " + p.title); item.appendChild(a); }
+      con.insertBefore(item, more);
+    }
+    shown = Math.min(members.length, shown+TOPIC_PAGE);
+    more.hidden = shown >= members.length;
+    more.textContent = `Mostrar más (${fmtN(members.length-shown)} restantes)`;
+    if(first) con.querySelectorAll(".mpaper")[first]?.querySelector("button,a")?.focus();
+  };
+  more.addEventListener("click", addPage);
+  con.appendChild(more);
+  addPage();
+}
+function locatePaper(id){
+  if(!netSim?.selectById?.(id)) return;
+  const stage = document.getElementById("stellar-stage"), box = stage.getBoundingClientRect();
+  if(box.top < 0 || box.bottom > innerHeight) stage.scrollIntoView({block:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}
 
 // ── Tabla interactiva en vivo (solo lectura, con selector de columnas y pantalla completa) ──
 const TABLE_COLS = [
   {key:"titulo", label:"Título", visible:true, compact:true},
   {key:"kws", label:"Conceptos centrales / Palabras clave", visible:true, compact:true},
   {key:"topico", label:"Tópico del modelo", visible:true, compact:true},
+  {key:"nivel", label:"Nivel educativo", visible:true, compact:true},
+  {key:"paises", label:"País estudiado", visible:true, compact:true},
   {key:"anio", label:"Año", visible:true, compact:true},
   {key:"autores", label:"Autores", visible:true, compact:true},
   {key:"revista", label:"Revista / origen", visible:true, compact:true},
@@ -1541,10 +1665,14 @@ function applyTableFilters(){
   const src=document.getElementById("filter-source")?.value||"";
   const yr=document.getElementById("filter-year")?.value||"";
   const oa=document.getElementById("filter-oa")?.value||"";
+  const level=document.getElementById("filter-level")?.value||"";
+  const country=document.getElementById("filter-country")?.value||"";
   filtered=ARTS.filter(a=>{
     if(src && a.fuente!==src) return false;
     if(yr && a.anio!==yr) return false;
     if(oa && a.oa!==oa) return false;
+    if(level && a.nivel!==level) return false;
+    if(country && !a.paises.includes(country)) return false;
     if(q && !(a.search||"").includes(q)) return false;
     return true;
   });
@@ -1589,7 +1717,7 @@ function formatCell(a, key){
     const ok=v==="Sí";
     return `<span class="kt" style="color:${ok?"#7ee787":"#8b949e"};border:1px solid ${ok?"#238636":"#30363d"}">${escHtml(v||"No")}</span>`;
   }
-  return `<span class="ameta">${escHtml(v||"—")}</span>`;
+  return `<span class="ameta">${escHtml((Array.isArray(v)?v.join(", "):v)||"—")}</span>`;
 }
 
 function render(){
@@ -1674,8 +1802,8 @@ function nextPage(){ if(curPage<Math.ceil(filtered.length/PG)-1){ curPage++; ren
 
 render();
 articlesLoading();
-const idleLoad=()=>setTimeout(()=>ensureArticles(),1200);
-if(document.readyState==="complete") idleLoad(); else window.addEventListener("load",idleLoad,{once:true});
+// Las dos tablas pesan unos 12 MB comprimidos: se piden al acercarse a ellas, no en cada visita.
+whenNear(document.getElementById("articulos"),()=>ensureArticles());
 document.getElementById("search-input").addEventListener("focus",()=>ensureArticles(),{once:true});
 focusArticleSearch();
 
@@ -1788,7 +1916,9 @@ function sortMatrizBy(key){
 function applyMatrizFilter(){
   const q = (document.getElementById("matriz-search-input")?.value || "").toLowerCase().trim();
   const terms = q ? q.split(/\\s+/) : [];
+  const origen = document.getElementById("matriz-origen")?.value || "";
   matrizFiltered = matrizRows.filter(r=>{
+    if(origen && r.origen!==origen) return false;
     if(!terms.length) return true;
     const hay = MATRIZ_COLS.map(c=>r[c.key]||"").join(" ").toLowerCase();
     return terms.every(t=>hay.includes(t));
@@ -1841,9 +1971,9 @@ function exportMatrizCsv(){
   if(!matrizFiltered.length) return;
   const visCols = MATRIZ_COLS.filter(c=>c.visible);
   const csvEsc = v => `"${String(v||"").replace(/"/g,'""')}"`;
-  const lines = [visCols.map(c=>csvEsc(c.label)).join(",")];
+  const lines = [["Origen",...visCols.map(c=>c.label)].map(csvEsc).join(",")];
   for(const r of matrizFiltered){
-    lines.push(visCols.map(c=>csvEsc(r[c.key])).join(","));
+    lines.push([r.origen,...visCols.map(c=>r[c.key])].map(csvEsc).join(","));
   }
   const blob = new Blob(["\\ufeff"+lines.join("\\n")],{type:"text/csv;charset=utf-8;"});
   const url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1899,8 +2029,7 @@ async function ensureMatriz(){
 
 buildMatrizColPicker();
 renderMatrizHeader();
-const idleLoadMatriz = () => setTimeout(()=>ensureMatriz(), 1500);
-if(document.readyState==="complete") idleLoadMatriz(); else window.addEventListener("load", idleLoadMatriz, {once:true});
+whenNear(document.getElementById("matriz-analisis"), () => ensureMatriz());
 document.getElementById("matriz-search-input")?.addEventListener("focus",()=>ensureMatriz(),{once:true});
 if(window.location.hash==="#matriz-analisis"){
   ensureMatriz();
@@ -1913,5 +2042,4 @@ if(window.location.hash==="#matriz-analisis"){
 (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
 print(f"Dashboard generado: docs/index.html")
 print(f"  Red: {n_nodes} nodos - {n_edges} aristas")
-print(f"  Topicos: {n_tops}")
 print(f"  Articulos: {n_arts:,}")

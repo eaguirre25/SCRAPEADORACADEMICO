@@ -1,16 +1,7 @@
-name: Extracción de corpus (PDFs → texto)
+name: 2 · Extraer textos de los PDF
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'generate_drive_manifest.R'
-      - 'extract_corpus.R'
-      - 'scripts/save_extracted_corpus.py'
-      - '.github/workflows/extract_corpus (6).yml'
-  workflow_run:
-    workflows: ["Academic Scraper"]
-    types: [completed]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -22,7 +13,6 @@ concurrency:
 
 jobs:
   extract:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
 
@@ -30,6 +20,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Instalar R y pdftools desde apt
@@ -56,7 +47,9 @@ jobs:
           "
 
       - name: Asegurar carpeta data
-        run: mkdir -p data
+        run: |
+          mkdir -p data
+          python3 scripts/corpus_partes.py reunir
 
       - name: Ejecutar extracción y actualizar manifiesto de Drive
         env:

@@ -6,7 +6,11 @@ instead of selecting one side of a CSV conflict or force-pushing old outputs.
 """
 import os
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import corpus_partes  # noqa: E402
 
 
 def run(*args, check=True):
@@ -23,7 +27,9 @@ def save():
         if legacy.exists():
             run("git", "rm", "--ignore-unmatch", "--cached", str(legacy))
             legacy.unlink()
+        corpus_partes.partir(Path("data"))
         run("git", "add", "data/corpus.csv.gz", "data/extraction_log.csv", "data/drive_manifest.csv")
+        run("git", "add", "--all", ":(glob)data/corpus-parte-*.csv.gz", check=False)
         if run("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Sin cambios en el corpus/manifiesto.", flush=True)
             return
@@ -40,6 +46,8 @@ def save():
         run("git", "fetch", "origin", "main")
         run("git", "reset", "--hard", "origin/main")
         print("Actualización concurrente: regenerando con la versión actual.", flush=True)
+        if len(corpus_partes.parts(Path("data"))) > 1:
+            corpus_partes.reunir(Path("data"))
         run("Rscript", "extract_corpus.R")
         run("Rscript", "generate_drive_manifest.R")
 

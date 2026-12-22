@@ -32,3 +32,28 @@ def test_weighted_precision_and_recall(tmp_path):
     assert result["total"]["precision"] == 0.75
     assert result["total"]["exhaustividad"] == round(300 / (300 + 25), 3)
     assert result["estratos"]["OpenAlex / no incluido"]["dudoso"] == 1
+
+
+def test_current_filter_is_weighted_by_stratum(tmp_path):
+    """El filtro vigente se mide con los pesos de los estratos del sorteo."""
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Muestra"
+    ws.append(["record_id", "titulo", "fuente", "pertinente"])
+    est = wb.create_sheet("Estratos")
+    est.append(["record_id", "fuente", "decision_filtro"])
+    cases = [("a", "Liderazgo escolar en primaria", "si", "incluido"),
+             ("b", "Liderazgo directivo en una universidad", "no", "incluido"),
+             ("c", "Dirección escolar y cambio", "si", "no incluido"),
+             ("d", "Calidad del agua", "no", "no incluido")]
+    for rid, title, label, decision in cases:
+        ws.append([rid, title, "OpenAlex", label]); est.append([rid, "OpenAlex", decision])
+    pop = wb.create_sheet("Poblacion")
+    pop.append(["fuente", "decision_filtro", "registros", "muestra"])
+    pop.append(["OpenAlex", "incluido", 80, 2])
+    pop.append(["OpenAlex", "no incluido", 20, 2])
+    path = tmp_path / "m.xlsx"
+    wb.save(path)
+    result = ev.evaluate(path)
+    assert result["total"]["precision"] == 0.5
+    assert result["filtro_vigente_ponderado"] == {"precision": 1.0, "exhaustividad": 1.0}

@@ -41,9 +41,37 @@ def test_management_must_be_near_school_not_anywhere():
 def test_repositories_need_a_directive_role_next_to_the_school():
     general = "Analizamos la gestión de la escuela secundaria y las trayectorias de los estudiantes."
     assert status("Trayectorias en la secundaria", general, "CONICET Digital") == "rechazada"
-    role = "Entrevistamos a los directivos de escuelas secundarias sobre sus decisiones curriculares."
+    role = ("Entrevistamos a los directivos de escuelas secundarias. Los directores deciden el currículum "
+            "y el equipo directivo sostiene esas decisiones.")
     assert status("Decisiones curriculares", role, "CONICET Digital") == "alta"
+    assert status("Los directivos ante el currículum", "Estudio en escuelas secundarias.", "CONICET Digital") == "alta"
     assert status("La dirección escolar en Argentina: aproximación al estado del arte", "", "CONICET Digital") == "alta"
+
+
+def test_repositories_reject_directives_mentioned_in_passing(monkeypatch):
+    """Diciembre de 2026: directivos como entrevistados de un estudio sobre otro tema."""
+    monkeypatch.setattr("relevance_filter.EXCLUIR_MENCION_DE_PASO", True)
+    abstract = "Entrevistamos a docentes y directivos de escuelas secundarias sobre el uso de tecnologías."
+    assert status("Brecha digital en Bahía Blanca", abstract, "CONICET Digital") == "rechazada"
+    assert status("Brecha digital en Bahía Blanca", abstract, "OpenAlex") == "alta"
+
+
+def test_higher_education_focus_is_out_even_with_directive_phrases():
+    assert status("Liderazgo directivo y satisfacción laboral en una universidad privada") == "rechazada"
+    body = ("Educational leadership in higher education. We interviewed university staff at two universities "
+            "about instructional leadership.")
+    assert status("Leading through change", body) == "rechazada"
+
+
+def test_higher_education_focus_keeps_work_about_schools():
+    assert status("Formación universitaria de directores de escuela", "Posgrado en gestión educativa.") == "alta"
+    assert status("University preparation programs for school principals") == "alta"
+    assert status("Researching representation in PK-12 educational leadership",
+                  "University faculty, universities and higher education scholars.") == "alta"
+    assert status("Satisfacción del profesorado de educación no universitaria y equipos directivos") == "alta"
+    # En portugués, la universidad de los autores en el resumen no define el foco.
+    assert status("A gestão educacional brasileira", "Gestão democrática. Universidade Federal; pós-graduação; "
+                  "universidade; universidade.") == "alta"
 
 
 def test_school_ownership_type_is_not_school_management():

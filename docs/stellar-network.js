@@ -4,12 +4,111 @@
  * animated photon pulses, and 60fps interaction across 9,400+ nodes.
  */
 window.StellarNetwork = (() => {
-  function render({svgEl, model, view, isTopics, tip, onSelect}) {
+  // Cada capa se distingue por color y también por trazo: no depende solo del color.
+  const LAYER_STYLES = {
+    keywords: {color: '#5e88b4', dash: [], stroke: 'línea continua', weight: 'semejanza', reasons: 'Palabras en común'},
+    content: {color: '#d9a441', dash: [9, 5], stroke: 'línea discontinua', weight: 'semejanza de contenido', reasons: 'En común'},
+    citation: {color: '#58c79a', dash: [1.5, 5], stroke: 'línea punteada', weight: 'peso', reasons: 'Citas'}
+  };
+  const layerStyle = id => LAYER_STYLES[id] || {color: '#b79be0', dash: [12, 4, 2, 4], stroke: 'raya y punto', weight: 'peso', reasons: 'Motivo'};
+
+  // Convierte las filas [i, j, peso, detalle] de una capa en enlaces. Las filas inválidas se descartan.
+  // `value` conserva el peso publicado; `weight` queda entre 0 y 1 para dibujar.
+  function parseLayer(rows, count) {
+    const edges = [];
+    let top = 1;
+    for (const row of Array.isArray(rows) ? rows : []) {
+      if (!Array.isArray(row)) continue;
+      const [i, j, w, detail] = row;
+      if (!Number.isInteger(i) || !Number.isInteger(j) || i < 0 || i >= j || j >= count || !(w > 0) || !Number.isFinite(w)) continue;
+      top = Math.max(top, w);
+      edges.push({source: i, target: j, weight: w, value: w, shared_keywords: (Array.isArray(detail) ? detail : []).map(String)});
+    }
+    if (top > 1) for (const e of edges) e.weight = e.value / top;
+    return edges;
+  }
+
+  // Firma de lo que se está por dibujar. Es la misma cuenta que signature() en scripts/build_network_layout.py.
+  function layoutSignature(nodes, edges) {
+    let h = 0x811c9dc5, total = 0;
+    const add = text => { for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193); };
+    nodes.forEach((n, i) => add((i ? '\n' : '') + n.id + '\t' + (n.topic || '')));
+    for (const e of edges) total += (e.source + 1) * (e.target + 7);
+    return `1-${(h >>> 0).toString(16)}-${nodes.length}-${edges.length}-${total}`;
+  }
+  // Abre un archivo de posiciones precalculadas. Devuelve null si falta o es de otra versión del corpus:
+  // en ese caso la red se simula en el navegador.
+  function readLayout(file, nodes, edges) {
+    try {
+      if (!file || file.firma !== layoutSignature(nodes, edges)) return null;
+      const linked = new Uint8Array(nodes.length);
+      for (const e of edges) linked[e.source] = linked[e.target] = 1;
+      const raw = atob(file.xy), at = new Array(nodes.length).fill(null);
+      const read = i => { const v = raw.charCodeAt(2 * i) | raw.charCodeAt(2 * i + 1) << 8; return (v > 32767 ? v - 65536 : v) * file.escala; };
+      let k = 0;
+      linked.forEach((yes, i) => { if (yes) { at[i] = [read(2 * k), read(2 * k + 1)]; k++; } });
+      return raw.length === 4 * k && file.escala > 0 ? at : null;
+    } catch (_) { return null; }
+  }
+
+  // Aplica los filtros sin perder la cuenta de lo que queda afuera. `degree` es el total de conexiones en
+  // la capa; los documentos con enlaces visibles van primero (`linked` indica cuántos son).
+  function filterView(nodes, edges, {isolated = true, noTopic = true, from = '', to = '', level = '', country = ''} = {}) {
+    const degree = new Array(nodes.length).fill(0);
+    for (const e of edges) { degree[e.source]++; degree[e.target]++; }
+    const hidden = {total: 0, isolated: 0, noTopic: 0, period: 0, level: 0, country: 0};
+    const totals = {isolated: 0, noTopic: 0};
+    const keep = nodes.map((n, i) => {
+      const alone = !degree[i], untagged = !n.topic, year = Number(n.year) || null;
+      const outside = !!(from || to) && (!year || (from && year < Number(from)) || (to && year > Number(to)));
+      if (alone) totals.isolated++;
+      if (untagged) totals.noTopic++;
+      const reasons = [alone && !isolated && 'isolated', untagged && !noTopic && 'noTopic', outside && 'period', level && n.nivel !== level && 'level',
+        country && !(n.paises?.length ? n.paises.includes(country) : country === 'General') && 'country'].filter(Boolean);
+      for (const reason of reasons) hidden[reason]++;
+      if (reasons.length) hidden.total++;
+      return !reasons.length;
+    });
+    const kept = edges.filter(e => keep[e.source] && keep[e.target]);
+    const linkedSet = new Set();
+    for (const e of kept) { linkedSet.add(e.source); linkedSet.add(e.target); }
+    const visible = nodes.map((_, i) => i).filter(i => keep[i]);
+    const order = [...visible.filter(i => linkedSet.has(i)), ...visible.filter(i => !linkedSet.has(i))];
+    const position = new Map(order.map((i, k) => [i, k]));
+    return {
+      nodes: order.map(i => ({...nodes[i], degree: degree[i]})),
+      edges: kept.map(e => ({...e, source: position.get(e.source), target: position.get(e.target)})),
+      linked: linkedSet.size, order, hidden, totals
+    };
+  }
+
+  // Parte una etiqueta en pocas líneas sin cortar palabras; si no entra completa, lo indica con «…».
+  function wrapLabel(text, maxChars, maxLines) {
+    // El separador «·» acompaña siempre a la palabra anterior: ninguna línea empieza con él.
+    const words = String(text || '').trim().replace(/\s+·/g, '\u00a0·').split(/[^\S\u00a0]+/).filter(Boolean), lines = [''];
+    for (let i = 0; i < words.length; i++) {
+      const last = lines.length - 1, joined = (lines[last] + ' ' + words[i]).trim();
+      if (!lines[last] || joined.length <= maxChars) lines[last] = joined;
+      else if (lines.length < maxLines) lines.push(words[i]);
+      else { lines[last] = lines[last].replace(/[\s·,;]+$/, '') + '…'; return lines; }
+    }
+    return lines;
+  }
+
+  function render({svgEl, model, view, isTopics, tip, onSelect, onFocus, layer, layout, emptyText}) {
+    const style = layerStyle(layer?.id);
+    // Con capa declarada (tablero) los documentos se reúnen por tema; sin ella se conserva la disposición libre.
+    const communities = !isTopics && !!layer;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const svg = d3.select(svgEl);
     const detail = document.getElementById('net-detail');
     const body = document.getElementById('net-detail-body');
     const close = document.getElementById('net-detail-close');
     detail.hidden = true;
+    body.removeAttribute('aria-live');
+    const live = document.createElement('p');
+    live.className = 'stellar-live'; live.setAttribute('role', 'status');
+    svgEl.parentElement.appendChild(live);
     let W = svgEl.clientWidth || 800, H = svgEl.clientHeight || 400;
     let transform = d3.zoomIdentity, selected = null, hovered = null, frames = 0;
     let firstFit = false, disposed = false, filterTopic = null, animId = null, pulsePhase = 0;
@@ -87,18 +186,19 @@ window.StellarNetwork = (() => {
 
     if (!view.nodes.length) {
       svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle')
-        .attr('fill', '#a9c1db').attr('font-size', 13).text('Este modelo no tiene documentos suficientes para tejer una red.');
+        .attr('fill', '#a9c1db').attr('font-size', 13).text(emptyText || 'Este modelo no tiene documentos suficientes para tejer una red.');
       ['net-zoom-in', 'net-zoom-out', 'net-fit'].forEach(id => {
         const btn = document.getElementById(id);
         if (btn) btn.onclick = null;
       });
-      return {stop() {}};
+      return {stop() { live.remove(); }};
     }
 
     const g = svg.append('g').attr('class', 'stellar-world');
     const nodes = view.nodes.map((n, idx) => ({...(window.StellarPapers?.[n.id] || {}), ...n, index: idx}));
     const links = view.edges.map(e => ({...e}));
-    const isDenseDocs = !isTopics && nodes.length > 900;
+    const isDenseDocs = !isTopics && (communities || nodes.length > 900);
+    const linked = view.linked ?? nodes.length;
     const maxWeight = Math.max(1, ...nodes.map(n => (isTopics ? n.size : n.degree) || 1));
     const radius = d => isTopics
       ? 11 + Math.sqrt((d.size || 1) / maxWeight) * 26
@@ -118,7 +218,13 @@ window.StellarNetwork = (() => {
     // Deterministic spiral seed positions so clusters bloom cleanly and rapidly
     const topicKeys = [...topicGroups.keys()];
     const topicTargets = new Map();
-    topicKeys.forEach((tk, i) => {
+    if (communities) {
+      // Un territorio por tema, de superficie proporcional a sus documentos con enlaces visibles.
+      const plots = topicKeys.map(tk => ({tk, r: 26 + 13 * Math.sqrt(topicGroups.get(tk).indices.filter(i => i < linked).length)}))
+        .sort((a, b) => b.r - a.r);
+      d3.packSiblings(plots);
+      plots.forEach(plot => topicTargets.set(plot.tk, {x: W / 2 + plot.x, y: H / 2 + plot.y, r: plot.r}));
+    } else topicKeys.forEach((tk, i) => {
       const angle = i * 2.399963229728653; // Golden angle
       const dist = isTopics ? 55 * Math.sqrt(i + 1) : 85 * Math.sqrt(i + 1);
       topicTargets.set(tk, {
@@ -134,8 +240,32 @@ window.StellarNetwork = (() => {
       n.x = (target ? target.x : W / 2) + Math.cos(a) * r;
       n.y = (target ? target.y : H / 2) + Math.sin(a) * r;
     });
+    // Posiciones precalculadas al publicar: evitan simular la red en cada visita.
+    let placed = communities && layout ? view.order.slice(0, linked).map(i => layout[i]) : null;
+    if (isTopics && layout && nodes.length && nodes.every(n => layout[n.id])) {
+      // Los temas conservan la ubicación que tienen en la red de documentos, a escala para que no se pisen.
+      const at = nodes.map(n => layout[n.id]);
+      let scale = .12;
+      for (let i = 0; i < at.length; i++) for (let j = 0; j < i; j++) {
+        const gap = Math.hypot(at[i][0] - at[j][0], at[i][1] - at[j][1]) || 1;
+        scale = Math.max(scale, Math.min(1, (radius(nodes[i]) + radius(nodes[j]) + 34) / gap));
+      }
+      placed = at.map(p => [p[0] * scale, p[1] * scale]);
+    }
+    if (placed) placed.forEach((at, i) => { nodes[i].x = W / 2 + at[0]; nodes[i].y = H / 2 + at[1]; });
+    if (communities && linked < nodes.length) {
+      // Sin enlaces visibles no hay nada que simular: quedan quietos en un anillo alrededor de la red.
+      const reach = placed ? placed.map(at => Math.hypot(...at)) : [...topicTargets.values()].map(p => Math.hypot(p.x - W / 2, p.y - H / 2) + p.r);
+      const inner = (placed ? 40 : 110) + reach.reduce((a, b) => Math.max(a, b), 160);
+      for (let i = linked; i < nodes.length; i++) {
+        const a = i * 2.399963229728653, r = Math.sqrt(inner * inner + (i - linked) * 90);
+        nodes[i].x = W / 2 + Math.cos(a) * r;
+        nodes[i].y = H / 2 + Math.sin(a) * r;
+      }
+    }
 
-    const simulation = d3.forceSimulation(nodes)
+    if (placed) for (const e of links) { e.source = nodes[e.source]; e.target = nodes[e.target]; }
+    const simulation = placed ? null : d3.forceSimulation(linked < nodes.length ? nodes.slice(0, linked) : nodes)
       .force('link', d3.forceLink(links).id((_, i) => i)
         .distance(isTopics ? d => 145 - 75 * d.weight : d => 92 - 64 * d.weight)
         .strength(isTopics ? .38 : d => .18 + .65 * d.weight))
@@ -145,10 +275,19 @@ window.StellarNetwork = (() => {
       .force('center', d3.forceCenter(W / 2, H / 2))
       .force('collision', d3.forceCollide(d => radius(d) + (isTopics ? 9 : 2.2)))
       .alphaDecay(isTopics ? .024 : .052);
+    if (communities && simulation) {
+      const home = d => topicTargets.get(String(d.topic || ''));
+      const near = d => d.source.topic && d.source.topic === d.target.topic;
+      simulation.alphaDecay(.07).force('center', null)
+        .force('x', d3.forceX(d => home(d)?.x ?? W / 2).strength(d => home(d) ? .2 : .035))
+        .force('y', d3.forceY(d => home(d)?.y ?? H / 2).strength(d => home(d) ? .2 : .035));
+      simulation.force('link').distance(d => 60 - 30 * d.weight).strength(d => near(d) ? .05 + .1 * d.weight : .006);
+      simulation.force('charge').strength(-34).distanceMax(220);
+    }
 
     // Pre-warm dense document networks so initial view is already a rich galaxy
-    if (isDenseDocs) {
-      simulation.tick(28);
+    if (isDenseDocs && simulation) {
+      simulation.tick(communities ? 12 : 28);
     }
 
     const adjacency = new Map(nodes.map(d => [d.index, new Set([d.index])]));
@@ -169,10 +308,15 @@ window.StellarNetwork = (() => {
     canvas.dataset.links = links.length;
     svgEl.parentElement.insertBefore(canvas, svgEl);
     ctx = canvas.getContext('2d');
+    // Los pulsos animados van en su propia capa: así no se vuelve a dibujar toda la red en cada cuadro.
+    const pulseCanvas = canvas.cloneNode();
+    pulseCanvas.removeAttribute('data-links');
+    svgEl.parentElement.insertBefore(pulseCanvas, svgEl);
+    const pulseCtx = pulseCanvas.getContext('2d');
 
     function resizeCanvas() {
-      canvas.width = Math.ceil(W * ratio);
-      canvas.height = Math.ceil(H * ratio);
+      canvas.width = pulseCanvas.width = Math.ceil(W * ratio);
+      canvas.height = pulseCanvas.height = Math.ceil(H * ratio);
     }
     resizeCanvas();
 
@@ -183,6 +327,79 @@ window.StellarNetwork = (() => {
     const light = isTopics ? g.append('g').attr('pointer-events', 'none').selectAll('line').data(links).join('line')
       .attr('stroke-width', d => width(d) + 5).attr('stroke-opacity', 0)
       .attr('stroke-linecap', 'round') : g.selectAll('.no-svg-lights');
+
+    // Todos los enlaces se dibujan una vez en un lienzo propio, que se reutiliza (desplazado o escalado) al
+    // mover la vista o resaltar un nodo, y se rehace apenas queda quieta. Solo durante la simulación de
+    // respaldo, cuando cambian de lugar en cada cuadro, se dibujan nada más que los de más peso.
+    const QUICK_LINKS = 5000, CHUNK = 64;
+    const strongLinks = links.length > QUICK_LINKS * 1.5 ? [...links].sort((a, b) => b.weight - a.weight).slice(0, QUICK_LINKS) : links;
+    let settling = !placed, panning = 0, drawQueued = 0, linkView = null;
+    const linkCanvas = document.createElement('canvas');
+    function drawWhilePanning() {
+      clearTimeout(panning);
+      panning = setTimeout(() => { panning = 0; if (!disposed) drawCanvasScene(); }, 160);
+      drawQueued ||= requestAnimationFrame(() => { drawQueued = 0; if (!disposed) { drawCanvasScene(); layoutLabels(); } });
+    }
+
+    function traceLinks(c, list) {
+      c.globalAlpha = filterTopic ? 0.06 : communities ? 0.13 : 0.22;
+      c.strokeStyle = style.color;
+      // El trazo se distingue recién con cierto acercamiento; de lejos se evita su costo.
+      if (transform.k >= .8) c.setLineDash(style.dash.map(v => v / transform.k));
+      const ex0 = -transform.x / transform.k, ey0 = -transform.y / transform.k;
+      const ex1 = ex0 + W / transform.k, ey1 = ey0 + H / transform.k;
+      const offscreen = (a, b) => (a.x < ex0 && b.x < ex0) || (a.x > ex1 && b.x > ex1) || (a.y < ey0 && b.y < ey0) || (a.y > ey1 && b.y > ey1);
+      const buckets = [[], [], [], []];
+      for (const e of list) {
+        if (filterTopic && String(e.source.topic) !== filterTopic && String(e.target.topic) !== filterTopic) continue;
+        if (!offscreen(e.source, e.target)) buckets[Math.min(3, Math.floor(e.weight * 4))].push(e);
+      }
+      buckets.forEach((edges, bucket) => {
+        c.lineWidth = (.45 + (bucket + .5) * .58) / Math.pow(transform.k, 0.25);
+        for (let i = 0; i < edges.length; i += CHUNK) {
+          c.beginPath();
+          for (const e of edges.slice(i, i + CHUNK)) { c.moveTo(e.source.x, e.source.y); c.lineTo(e.target.x, e.target.y); }
+          c.stroke();
+        }
+      });
+      // Enlaces internos del tema elegido
+      if (filterTopic) {
+        const rgb = colorRgbMap.get(topicGroups.get(filterTopic)?.color) || {r: 130, g: 205, b: 255};
+        c.beginPath();
+        c.strokeStyle = `rgb(${rgb.r},${rgb.g},${rgb.b})`;
+        c.lineWidth = 1.4 / Math.pow(transform.k, 0.25);
+        c.globalAlpha = 0.55;
+        for (const e of list) {
+          if (String(e.source.topic) === filterTopic && String(e.target.topic) === filterTopic) { c.moveTo(e.source.x, e.source.y); c.lineTo(e.target.x, e.target.y); }
+        }
+        c.stroke();
+      }
+      c.setLineDash([]);
+    }
+    // Dibuja los enlaces y devuelve cuántos representa el dibujo.
+    function drawLinks(dim) {
+      const v = linkView, same = v && v.topic === filterTopic && v.w === canvas.width && v.h === canvas.height;
+      const scale = v ? transform.k / v.k : 1;
+      const exact = same && scale === 1 && v.x === transform.x && v.y === transform.y;
+      if (settling || (panning && !exact && !(same && scale > .3 && scale < 4))) {
+        ctx.save(); traceLinks(ctx, strongLinks); ctx.restore();
+        return strongLinks.length;
+      }
+      if (!exact && !panning) {
+        linkCanvas.width = canvas.width; linkCanvas.height = canvas.height; // también lo borra
+        const c = linkCanvas.getContext('2d');
+        c.setTransform(ratio * transform.k, 0, 0, ratio * transform.k, ratio * transform.x, ratio * transform.y);
+        traceLinks(c, links);
+        linkView = {x: transform.x, y: transform.y, k: transform.k, topic: filterTopic, w: canvas.width, h: canvas.height};
+      }
+      const z = transform.k / linkView.k;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = dim ? .25 : 1;
+      ctx.drawImage(linkCanvas, ratio * (transform.x - linkView.x * z), ratio * (transform.y - linkView.y * z), canvas.width * z, canvas.height * z);
+      ctx.restore();
+      return links.length;
+    }
 
     function drawCanvasScene() {
       if (!ctx) return;
@@ -199,16 +416,17 @@ window.StellarNetwork = (() => {
       for (const [tk, grp] of topicGroups.entries()) {
         if (grp.indices.length < (isTopics ? 1 : 6)) continue;
         if (filterTopic && filterTopic !== tk) continue;
+        if (communities && !(grp.indices[0] < linked)) continue;
         let cx = 0, cy = 0, count = 0;
         for (const idx of grp.indices) {
           const n = nodes[idx];
-          if (Number.isFinite(n.x) && Number.isFinite(n.y)) {
+          if (idx < linked && Number.isFinite(n.x) && Number.isFinite(n.y)) {
             cx += n.x; cy += n.y; count++;
           }
         }
         if (!count) continue;
         cx /= count; cy /= count;
-        const nebR = isTopics ? 68 : Math.min(220, 40 + Math.sqrt(count) * 14);
+        const nebR = isTopics ? 68 : communities ? topicTargets.get(tk).r * 1.25 : Math.min(220, 40 + Math.sqrt(count) * 14);
         const rgb = colorRgbMap.get(grp.color) || {r: 88, g: 166, b: 255};
         const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, nebR);
         const boost = (filterTopic === tk || (active && String(isTopics ? active.id : active.topic) === tk)) ? 0.24 : (active ? 0.04 : 0.12);
@@ -224,39 +442,10 @@ window.StellarNetwork = (() => {
       // 2. Links & Synaptic Energy Filaments (for document networks)
       let incidents = 0;
       if (!isTopics) {
-        const baseAlpha = active ? 0.032 : (filterTopic ? 0.06 : 0.22);
-        ctx.strokeStyle = '#5e88b4';
-        ctx.globalAlpha = baseAlpha;
-        for (let bucket = 0; bucket < 4; bucket++) {
-          ctx.beginPath();
-          ctx.lineWidth = (.45 + (bucket + .5) * .58) / Math.pow(transform.k, 0.25);
-          for (const e of links) {
-            if (Math.min(3, Math.floor(e.weight * 4)) !== bucket) continue;
-            if (filterTopic && String(e.source.topic) !== filterTopic && String(e.target.topic) !== filterTopic) continue;
-            ctx.moveTo(e.source.x, e.source.y);
-            ctx.lineTo(e.target.x, e.target.y);
-          }
-          ctx.stroke();
-        }
+        canvas.dataset.drawn = drawLinks(!!active);
+        const dash = transform.k >= .8 ? style.dash.map(v => v / transform.k) : [];
 
-        // Highlighted topic links when a legend/topic filter is active
-        if (filterTopic && !active) {
-          const grp = topicGroups.get(filterTopic);
-          const rgb = grp ? (colorRgbMap.get(grp.color) || {r: 130, g: 205, b: 255}) : {r: 130, g: 205, b: 255};
-          ctx.beginPath();
-          ctx.strokeStyle = `rgb(${rgb.r},${rgb.g},${rgb.b})`;
-          ctx.lineWidth = 1.4 / Math.pow(transform.k, 0.25);
-          ctx.globalAlpha = 0.55;
-          for (const e of links) {
-            if (String(e.source.topic) === filterTopic && String(e.target.topic) === filterTopic) {
-              ctx.moveTo(e.source.x, e.source.y);
-              ctx.lineTo(e.target.x, e.target.y);
-            }
-          }
-          ctx.stroke();
-        }
-
-        // Active node glowing filaments + traveling photon pulses
+        // Active node glowing filaments
         if (active) {
           const activeEdges = incidentMap.get(active.index) || [];
           incidents = activeEdges.length;
@@ -275,6 +464,7 @@ window.StellarNetwork = (() => {
 
           // Core bright filament pass
           ctx.beginPath();
+          ctx.setLineDash(dash);
           ctx.strokeStyle = '#e2f4ff';
           ctx.lineWidth = 1.9 / Math.pow(transform.k, 0.3);
           ctx.globalAlpha = 0.94;
@@ -283,38 +473,10 @@ window.StellarNetwork = (() => {
             ctx.lineTo(e.target.x, e.target.y);
           }
           ctx.stroke();
-
-          // Traveling photon particles along active edges
-          ctx.fillStyle = '#ffffff';
-          for (let i = 0; i < activeEdges.length; i++) {
-            const e = activeEdges[i];
-            const from = e.source === active ? e.source : e.target;
-            const to = e.source === active ? e.target : e.source;
-            const t = ((pulsePhase * 0.018 + (i % 7) * 0.14) % 1);
-            const px = from.x + (to.x - from.x) * t;
-            const py = from.y + (to.y - from.y) * t;
-            ctx.beginPath();
-            ctx.arc(px, py, 2.3 / Math.pow(transform.k, 0.35), 0, Math.PI * 2);
-            ctx.fill();
-          }
+          ctx.setLineDash([]);
         }
       } else if (active) {
-        // In topic view, draw traveling photon particles on canvas over active topic links
-        const activeEdges = incidentMap.get(active.index) || [];
-        incidents = activeEdges.length;
-        ctx.fillStyle = '#ffffff';
-        ctx.globalAlpha = 0.95;
-        for (let i = 0; i < activeEdges.length; i++) {
-          const e = activeEdges[i];
-          const from = e.source === active ? e.source : e.target;
-          const to = e.source === active ? e.target : e.source;
-          const t = ((pulsePhase * 0.015 + i * 0.19) % 1);
-          const px = from.x + (to.x - from.x) * t;
-          const py = from.y + (to.y - from.y) * t;
-          ctx.beginPath();
-          ctx.arc(px, py, 3.2 / Math.pow(transform.k, 0.25), 0, Math.PI * 2);
-          ctx.fill();
-        }
+        incidents = (incidentMap.get(active.index) || []).length;
       }
 
       // 3. High-FPS 3D Glossy Spheres on Canvas for dense document mode
@@ -333,14 +495,13 @@ window.StellarNetwork = (() => {
           const r = radius(d);
           const isAct = d === active;
           const isNear = nearby ? nearby.has(d.index) : (!filterTopic || String(d.topic) === filterTopic);
-          const alpha = isAct ? 1 : (nearby ? (isNear ? 0.96 : 0.13) : (filterTopic ? (isNear ? 0.95 : 0.12) : 0.9));
+          const alpha = isAct ? 1 : (nearby ? (isNear ? 0.96 : 0.13) : (filterTopic ? (isNear ? 0.95 : 0.12) : !communities ? 0.9 : i >= linked ? 0.5 : d.topic ? 0.95 : 0.6));
           ctx.globalAlpha = alpha;
 
           const baseColor = d.color || '#7089a3';
-          const rgb = colorRgbMap.get(baseColor) || {r: 112, g: 137, b: 163};
 
           // Halo for hubs, active, or neighbors
-          if (isAct || (nearby && isNear) || d.degree > 12) {
+          if (isAct || (nearby && isNear) || (d.degree > 12 && (!communities || d.topic))) {
             const haloR = r * (isAct ? 3.8 : 2.3);
             ctx.globalAlpha = alpha * (isAct ? 1 : 0.55);
             ctx.drawImage(haloSprite(baseColor), x - haloR, y - haloR, haloR * 2, haloR * 2);
@@ -364,13 +525,6 @@ window.StellarNetwork = (() => {
             ctx.beginPath();
             ctx.arc(x, y, r + 3.2 / Math.pow(transform.k, 0.35), 0, Math.PI * 2);
             ctx.stroke();
-
-            const pulseR = r + 6 + (pulsePhase % 30) * 0.45;
-            ctx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${Math.max(0, 0.7 - (pulsePhase % 30) / 42)})`;
-            ctx.lineWidth = 1.5 / Math.pow(transform.k, 0.35);
-            ctx.beginPath();
-            ctx.arc(x, y, pulseR, 0, Math.PI * 2);
-            ctx.stroke();
           }
         }
       }
@@ -378,6 +532,37 @@ window.StellarNetwork = (() => {
       canvas.dataset.highlighted = incidents;
       ctx.restore();
       ctx.globalAlpha = 1;
+      drawPulse();
+    }
+
+    // Partículas que recorren los enlaces del nodo activo y onda a su alrededor.
+    // Con movimiento reducido no se dibujan: el resaltado de la red ya comunica lo mismo.
+    function drawPulse() {
+      pulseCtx.setTransform(1, 0, 0, 1, 0, 0);
+      pulseCtx.clearRect(0, 0, pulseCanvas.width, pulseCanvas.height);
+      const active = selected || hovered;
+      if (!active || still) return;
+      const k = transform.k;
+      pulseCtx.setTransform(ratio * k, 0, 0, ratio * k, ratio * transform.x, ratio * transform.y);
+      const activeEdges = incidentMap.get(active.index) || [];
+      const speed = isTopics ? 0.015 : 0.018, size = isTopics ? 3.2 / Math.pow(k, 0.25) : 2.3 / Math.pow(k, 0.35);
+      pulseCtx.fillStyle = '#ffffff';
+      pulseCtx.globalAlpha = 0.95;
+      for (let i = 0; i < activeEdges.length; i++) {
+        const e = activeEdges[i], to = e.source === active ? e.target : e.source;
+        const t = (pulsePhase * speed + (isTopics ? i * 0.19 : (i % 7) * 0.14)) % 1;
+        pulseCtx.beginPath();
+        pulseCtx.arc(active.x + (to.x - active.x) * t, active.y + (to.y - active.y) * t, size, 0, Math.PI * 2);
+        pulseCtx.fill();
+      }
+      if (isDenseDocs) {
+        const rgb = colorRgbMap.get(active.color || '#7089a3') || {r: 112, g: 137, b: 163};
+        pulseCtx.strokeStyle = `rgba(${rgb.r},${rgb.g},${rgb.b},${Math.max(0, 0.7 - (pulsePhase % 30) / 42)})`;
+        pulseCtx.lineWidth = 1.5 / Math.pow(k, 0.35);
+        pulseCtx.beginPath();
+        pulseCtx.arc(active.x, active.y, radius(active) + 6 + (pulsePhase % 30) * 0.45, 0, Math.PI * 2);
+        pulseCtx.stroke();
+      }
     }
 
     // Create accessible DOM node elements.
@@ -411,7 +596,6 @@ window.StellarNetwork = (() => {
 
     // Los registros sin autor se rotulan con el comienzo del título en lugar de "Sin autor, 2024".
     const labelOf = d => {
-      if (isTopics) return `T${d.id} · ${(d.label || '').slice(0, 48)}${(d.label || '').length > 48 ? '…' : ''}`;
       const cite = d.short_citation || `${d.authors || 'Sin autor'}, ${d.year || 's. f.'}`;
       if (/^sin autor/i.test(cite) && d.title) return `${d.title.slice(0, 26).trim()}${d.title.length > 26 ? '…' : ''}${d.year ? ', ' + d.year : ''}`;
       return cite;
@@ -422,7 +606,67 @@ window.StellarNetwork = (() => {
       .data(isDenseDocs ? d3.range(LABEL_SLOTS).map(slot => ({slot, index: -1})) : nodes).join('text')
       .attr('class', 'stellar-label').attr('text-anchor', 'middle')
       .attr('display', isDenseDocs ? 'none' : null)
-      .text(d => isDenseDocs ? '' : labelOf(d));
+      .text(d => isDenseDocs || isTopics ? '' : labelOf(d));
+    // Las etiquetas de tema ocupan hasta dos líneas y nunca se parten en medio de una palabra.
+    const topicLines = (id, label) => wrapLabel(`T${id} · ${label || ''}`, 26, 2);
+    const setLines = (el, lines) => d3.select(el).selectAll('tspan').data(lines).join('tspan')
+      .attr('dy', (_, i) => i ? '1.15em' : null).text(line => line);
+    if (isTopics) captions.each(function (d) { setLines(this, topicLines(d.id, d.label)); });
+    // Nombre de cada comunidad, en el centro de su territorio (vista de documentos).
+    const communityLabels = g.append('g').attr('aria-hidden', 'true').selectAll('text')
+      .data(communities ? topicKeys.map(tk => ({tk, members: topicGroups.get(tk).indices.filter(i => i < linked), lines: topicLines(tk, topicGroups.get(tk).label)}))
+        .sort((a, b) => b.members.length - a.members.length) : []).join('text')
+      .attr('class', 'stellar-label stellar-community').attr('text-anchor', 'middle').attr('display', 'none')
+      .each(function (d) { setLines(this, d.lines); });
+    function placeText(el, x, y) {
+      el.setAttribute('x', x); el.setAttribute('y', y);
+      for (const line of el.children) line.setAttribute('x', x);
+    }
+    // Registro de espacio ocupado en pantalla: evita que las etiquetas se superpongan entre sí o con los controles.
+    function labelSpace() {
+      const occupied = new Map(), origin = svgEl.getBoundingClientRect();
+      const claim = (x0, x1, y0, y1, force, owner = {}) => {
+        const cells = [];
+        for (let ix = Math.floor(x0 / 20); ix <= Math.floor(x1 / 20); ix++)
+          for (let iy = Math.floor(y0 / 16); iy <= Math.floor(y1 / 16); iy++) cells.push(`${ix},${iy}`);
+        if (!force && cells.some(cell => occupied.has(cell) && occupied.get(cell) !== owner)) return false;
+        cells.forEach(cell => occupied.set(cell, owner));
+        return true;
+      };
+      for (const el of svgEl.parentElement.querySelectorAll('.stellar-tools > *, .stellar-detail:not([hidden])')) {
+        const box = el.getBoundingClientRect();
+        claim(box.left - origin.left, box.right - origin.left, box.top - origin.top, box.bottom - origin.top, true);
+      }
+      return claim;
+    }
+    // Corre la etiqueta hacia adentro cuando el borde de la pantalla la cortaría.
+    const clampX = (x, half) => Math.max(half + 6, Math.min(W - half - 6, x));
+    function layoutCommunities(claim) {
+      const k = transform.k, fontSize = Math.max(11, Math.min(14, 11 + 3 * k)), show = !selected && (k < 1.6 || filterTopic);
+      const candidates = [];
+      const place = (el, d, lines) => {
+        const half = Math.max(...lines.map(line => line.length)) * fontSize * .29, height = lines.length * fontSize * 1.15;
+        const x = clampX(d.cx, half), y = Math.max(fontSize + 4, Math.min(H - height, d.cy - height / 2 + fontSize));
+        if (!claim(x - half, x + half, y - fontSize, y - fontSize + height, false, d.tk)) return false;
+        if (el.children.length !== lines.length) setLines(el, lines);
+        el.removeAttribute('display');
+        el.setAttribute('font-size', fontSize / k);
+        el.setAttribute('stroke-width', 4 / k);
+        placeText(el, transform.invertX(x), transform.invertY(y));
+        return true;
+      };
+      communityLabels.each(function (d) {
+        this.setAttribute('display', 'none');
+        if (!show || !d.members.length || (filterTopic && filterTopic !== d.tk)) return;
+        d.cx = transform.applyX(d3.mean(d.members, i => nodes[i].x));
+        d.cy = transform.applyY(d3.mean(d.members, i => nodes[i].y));
+        if (d.cx < 0 || d.cx > W || d.cy < 0 || d.cy > H) return;
+        candidates.push([this, d]);
+      });
+      // Primero se reserva lugar para el número de cada tema, que remite al panel; después, donde entra, va el nombre.
+      for (const [el, d] of candidates) place(el, d, [`T${d.tk}`]);
+      for (const [el, d] of candidates) place(el, d, d.lines);
+    }
 
     // Estimate label width arithmetically in dense mode to avoid 9,476 synchronous layout reflows
     const captionWidths = new Map();
@@ -432,7 +676,7 @@ window.StellarNetwork = (() => {
         captionWidths.set(d.index, Math.max(48, txt.length * 6.4));
       });
     } else {
-      captions.each(function(d) { captionWidths.set(d.index, this.getComputedTextLength()); });
+      captions.each(function(d) { captionWidths.set(d.index, Math.max(0, ...[...(isTopics ? this.children : [this])].map(el => el.getComputedTextLength()))); });
     }
 
     // Pre-sort nodes by degree/size once so label collision detection doesn't sort 9,476 items per frame
@@ -449,11 +693,14 @@ window.StellarNetwork = (() => {
         const sx = transform.applyX(d.x), sy = transform.applyY(d.y);
         return sx > -30 && sx < W + 30 && sy > -10 && sy < H + 30;
       };
+      const claim = labelSpace();
+      layoutCommunities(claim);
       const ordered = [];
       if (active) {
         ordered.push(active);
         for (const idx of nearby) if (idx !== active.index && inView(nodes[idx])) ordered.push(nodes[idx]);
-      } else {
+      } else if (!communities || k >= .9) {
+        // De lejos se leen los nombres de los temas; los autores aparecen al acercarse.
         for (const d of baseOrderedNodes) {
           if (filterTopic && String(d.topic) !== filterTopic) continue;
           if (!inView(d)) continue;
@@ -461,15 +708,11 @@ window.StellarNetwork = (() => {
           if (ordered.length >= cap * 3) break;
         }
       }
-      const occupied = new Set(), shown = [];
+      const shown = [];
       for (const d of ordered) {
         const x = transform.applyX(d.x), y = transform.applyY(d.y + radius(d) + 15 / k);
-        const half = (captionWidths.get(d.index) || 96) * 12 / 16 / 2;
-        const cells = [];
-        for (let ix = Math.floor((x - half - 4) / 20); ix <= Math.floor((x + half + 4) / 20); ix++)
-          for (let iy = Math.floor((y - 12) / 16); iy <= Math.floor((y + 3) / 16); iy++) cells.push(`${ix},${iy}`);
-        if (d !== active && cells.some(cell => occupied.has(cell))) continue;
-        cells.forEach(cell => occupied.add(cell));
+        const half = (captionWidths.get(d.index) || 96) / 2; // ancho estimado a 12 px
+        if (!claim(x - half - 4, x + half + 4, y - 12, y + 3, d === active)) continue;
         shown.push(d);
         if (shown.length >= Math.min(cap, LABEL_SLOTS)) break;
       }
@@ -491,7 +734,7 @@ window.StellarNetwork = (() => {
       const active = selected || hovered;
       const nearby = active ? adjacency.get(active.index) : null;
       const k = transform.k, fontSize = (isTopics ? 11.5 : 11) / k;
-      const occupied = new Set(), visible = new Set();
+      const claim = labelSpace(), visible = new Map();
 
       const candidates = [];
       if (active) {
@@ -511,15 +754,12 @@ window.StellarNetwork = (() => {
       }
 
       for (const d of candidates) {
-        const x = transform.applyX(d.x), y = transform.applyY(d.y + radius(d) + 15 / k);
-        if (x < -40 || x > W + 40 || y < -20 || y > H + 20) continue;
-        const half = (captionWidths.get(d.index) || 96) * 11 / 16 / 2;
-        const cells = [];
-        for (let ix = Math.floor((x - half - 4) / 20); ix <= Math.floor((x + half + 4) / 20); ix++)
-          for (let iy = Math.floor((y - 12) / 16); iy <= Math.floor((y + 3) / 16); iy++) cells.push(`${ix},${iy}`);
-        if (d !== active && cells.some(cell => occupied.has(cell))) continue;
-        cells.forEach(cell => occupied.add(cell));
-        visible.add(d.index);
+        const nodeX = transform.applyX(d.x), y = transform.applyY(d.y + radius(d) + 15 / k);
+        if (nodeX < -40 || nodeX > W + 40 || y < -20 || y > H + 20) continue;
+        const half = (captionWidths.get(d.index) || 96) * 11.5 / 16 / 2;
+        const x = nodeX > 0 && nodeX < W ? clampX(nodeX, half) : nodeX;
+        if (!claim(x - half - 4, x + half + 4, y - 12, y + (isTopics ? 17 : 3), d === active)) continue;
+        visible.set(d.index, transform.invertX(x));
       }
 
       captions
@@ -528,18 +768,17 @@ window.StellarNetwork = (() => {
         .attr('font-size', d => d === active ? fontSize * 1.12 : fontSize)
         .attr('font-weight', d => d === active ? '700' : '500')
         .attr('stroke-width', 3.2 / k)
-        .attr('x', d => d.x)
-        .attr('y', d => d.y + radius(d) + 15 / k);
+        .each(function (d) { placeText(this, visible.get(d.index), d.y + radius(d) + 15 / k); });
     }
 
     function updatePulseLoop() {
       const active = selected || hovered;
-      if (active && !disposed) {
+      if (active && !disposed && !still) {
         if (!animId) {
           const step = () => {
             if (disposed || !(selected || hovered)) { animId = null; return; }
             pulsePhase = (pulsePhase + 1) % 360;
-            drawCanvasScene();
+            drawPulse();
             animId = requestAnimationFrame(step);
           };
           animId = requestAnimationFrame(step);
@@ -582,46 +821,75 @@ window.StellarNetwork = (() => {
       if (className) p.className = className; body.appendChild(p); return p;
     }
 
+    // Explica cada conexión del documento: con quién, con qué peso y por qué.
+    function appendEvidence(d, semantic) {
+      const incidentLinks = (incidentMap.get(d.index) || []).slice().sort((a, b) => b.weight - a.weight);
+      if (!incidentLinks.length) return;
+      const evidence = document.createElement('details');
+      evidence.open = communities;
+      const summary = document.createElement('summary');
+      summary.textContent = (semantic ? 'Ver semejanzas semánticas (' : 'Por qué está conectado (') + incidentLinks.length + ')';
+      evidence.appendChild(summary);
+      const addItems = items => {
+        for (const edge of items) {
+          const other = edge.source === d ? edge.target : edge.source;
+          const p = document.createElement('p');
+          const jump = document.createElement('button');
+          jump.type = 'button'; jump.className = 'detail-neighbour';
+          jump.textContent = labelOf(other); jump.title = other.title || '';
+          jump.onclick = () => { select(other); close.focus(); };
+          const value = (edge.value ?? edge.weight).toLocaleString('es-AR', {maximumFractionDigits: 3});
+          const reasons = (edge.shared_keywords || []).join(' · ');
+          p.append(jump, ` ${semantic ? 'coseno' : style.weight} ${value}` + (reasons && !semantic ? ` · ${style.reasons}: ${reasons}` : ''));
+          evidence.appendChild(p);
+        }
+      };
+      addItems(incidentLinks.slice(0, 8));
+      if (incidentLinks.length > 8) {
+        const more = document.createElement('button');
+        more.type = 'button'; more.textContent = `Mostrar las ${incidentLinks.length - 8} restantes`;
+        more.onclick = () => { more.remove(); addItems(incidentLinks.slice(8)); evidence.children[9]?.querySelector('button')?.focus(); };
+        evidence.appendChild(more);
+      }
+      body.appendChild(evidence);
+    }
+
     function select(d) {
       // La ficha usa campos pesados (referencia, procedencia) que se piden solo al abrir un nodo.
-      if (!isTopics && d && window.ensurePaperDetails && !window.StellarPaperDetails) {
-        window.ensurePaperDetails().then(() => select(d)).catch(() => selectNow(d));
-        return;
-      }
-      if (!isTopics && d && window.StellarPaperDetails?.[d.id]) Object.assign(d, window.StellarPaperDetails[d.id]);
-      selectNow(d);
+      withDetails(d, () => selectNow(d));
+    }
+    function withDetails(d, done) {
+      const ready = () => {
+        if (disposed) return;
+        if (!isTopics && d && window.StellarPaperDetails?.[d.id]) Object.assign(d, window.StellarPaperDetails[d.id]);
+        done();
+      };
+      if (!isTopics && d && window.ensurePaperDetails && !window.StellarPaperDetails) window.ensurePaperDetails().then(ready, ready);
+      else ready();
     }
     function selectNow(d) {
       selected = d; hovered = null; tip.style.opacity = '0';
       detail.hidden = !d; body.replaceChildren();
       if (d) {
-        paragraph(isTopics ? 'Tópico · ' + model.label : d.short_citation, 'detail-kicker');
+        paragraph(isTopics ? 'Tema · ' + model.label : d.short_citation, 'detail-kicker');
         const h = document.createElement('h3'); h.textContent = isTopics ? d.label : d.title; body.appendChild(h);
         paragraph(isTopics ? `${d.size} documentos · ${(d.words || []).join(' · ')}` : d.topic ? `T${d.topic} · ${d.topic_label || 'Tema sin etiqueta'}` : d.topic_label || 'Sin tema asignado');
-        paragraph(`${adjacency.get(d.index).size - 1} conexiones directas en esta red`);
+        const shownLinks = adjacency.get(d.index).size - 1, total = communities ? d.degree : shownLinks;
+        paragraph(communities
+          ? `${total} ${total === 1 ? 'conexión' : 'conexiones'} por ${layer.label.toLowerCase()}` + (total > shownLinks ? ` · ${total - shownLinks} con documentos ocultos por los filtros` : '')
+          : `${shownLinks} conexiones directas en esta red`);
         if (!isTopics) {
           const semantic = links.some(e => e.relation === 'semantic');
           if (semantic) paragraph('Conexiones por coseno de embeddings multilingües. No representan citas ni términos necesariamente idénticos.', 'detail-missing');
-          paragraph('Etiquetas retenidas: ' + ((d.keywords || []).join(' · ') || 'Ninguna'), 'detail-missing');
-          paragraph('Procedencia: ' + (d.keyword_provenance?.label || 'Sin trazabilidad'), 'detail-missing');
-          const incidentLinks = (incidentMap.get(d.index) || []).slice().sort((a, b) => b.weight - a.weight);
-          if (incidentLinks.length) {
-            const evidence = document.createElement('details');
-            const summary = document.createElement('summary');
-            summary.textContent = (semantic ? 'Ver semejanzas semánticas (' : 'Ver conexiones y etiquetas compartidas (') + incidentLinks.length + ')';
-            evidence.appendChild(summary);
-            for (const edge of incidentLinks) {
-              const other = edge.source === d ? edge.target : edge.source;
-              const p = document.createElement('p');
-              p.textContent = (other.short_citation || other.title) + (semantic ? ' · coseno ' : ' · semejanza ') + edge.weight.toLocaleString('es-AR', {maximumFractionDigits: 3}) + (semantic ? '' : ' · ' + (edge.shared_keywords || []).join(' · '));
-              evidence.appendChild(p);
-            }
-            body.appendChild(evidence);
-          }
+          if (d.nivel) paragraph(`Nivel educativo: ${d.nivel}${d.niveles?.length ? ` (${d.niveles.join(', ').toLowerCase()})` : ''} · según: ${d.nivel_segun}`, 'detail-missing');
+          if (d.paises) paragraph(`País estudiado: ${d.paises.join(', ') || 'General'} · según: ${d.pais_segun}`, 'detail-missing');
+          paragraph('Palabras clave: ' + ((d.keywords || []).join(' · ') || 'Ninguna'), 'detail-missing');
+          paragraph('Origen de las palabras clave: ' + (d.keyword_provenance?.label || 'Sin trazabilidad'), 'detail-missing');
+          appendEvidence(d, semantic);
           if (d.keyword_excluded?.length) {
             const excluded = document.createElement('details');
             const title = document.createElement('summary');
-            title.textContent = 'Ver etiquetas excluidas por el diccionario propuesto';
+            title.textContent = 'Palabras clave que no se usaron y por qué';
             excluded.appendChild(title);
             for (const rule of d.keyword_excluded) {
               const p = document.createElement('p');
@@ -641,12 +909,15 @@ window.StellarNetwork = (() => {
           } catch (_) { /* Missing URL: leave the reference readable. */ }
         }
       }
+      // Aviso breve para lectores de pantalla: la ficha completa sería demasiado larga en cada paso con las flechas.
+      const near = d ? adjacency.get(d.index).size - 1 : 0;
+      live.textContent = d ? `${isTopics ? `T${d.id}: ${d.label}` : `${labelOf(d)}: ${d.title}`}. ${near} ${near === 1 ? 'conexión' : 'conexiones'}. Enter lleva a la ficha.` : '';
       if (onSelect) onSelect(d, body);
       highlight();
       if (isDenseDocs && d && !suppressReveal) reveal(d);
     }
 
-    close.onclick = () => { const previous = selected; select(null); node.filter(d => d === previous).node()?.focus(); };
+    close.onclick = () => { const previous = selected; select(null); (isDenseDocs ? svgEl : node.filter(d => d === previous).node())?.focus(); };
 
     function showTooltip(ev, d) {
       tip.replaceChildren();
@@ -672,12 +943,12 @@ window.StellarNetwork = (() => {
     }).on('keydown', (ev, d) => {
       if (['Enter', ' '].includes(ev.key)) { ev.preventDefault(); select(d); close.focus(); }
     }).call(d3.drag().on('start', (e, d) => {
-      tip.style.opacity = '0'; if (!e.active) simulation.alphaTarget(.3).restart(); d.fx = d.x; d.fy = d.y;
+      tip.style.opacity = '0'; if (!e.active) simulation?.alphaTarget(.3).restart(); d.fx = d.x; d.fy = d.y;
     }).on('drag', (e, d) => {
       d.fx = e.x; d.fy = e.y;
     }).on('end', (e, d) => {
-      if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null;
-    }));
+      if (!e.active) simulation?.alphaTarget(0); d.fx = null; d.fy = null;
+    }).filter(e => !!simulation && !e.ctrlKey && !e.button));
 
     function moveTip(ev) {
       tip.style.left = Math.max(6, Math.min(ev.clientX + 14, window.innerWidth - 290)) + 'px';
@@ -690,9 +961,8 @@ window.StellarNetwork = (() => {
 
     // ── Modo denso: interacción a nivel del SVG ──────────────────────────────────
     // Un índice espacial (quadtree) reemplaza a los ~9.500 elementos DOM invisibles: sirve para
-    // pasar el mouse, hacer clic, arrastrar un nodo y recorrerlos con el teclado.
+    // pasar el mouse, hacer clic y recorrerlos con el teclado. Arrastrar siempre mueve la vista.
     let qt = null, qtDirty = true, suppressReveal = false, hoverRaf = 0, lastMove = null, userMoved = false;
-    const markDirty = () => { qtDirty = true; };
     function rebuildQt() {
       qt = d3.quadtree().x(d => d.x).y(d => d.y).addAll(nodes.filter(d => Number.isFinite(d.x) && Number.isFinite(d.y)));
       qtDirty = false;
@@ -708,12 +978,17 @@ window.StellarNetwork = (() => {
       const [px, py] = d3.pointer(ev, svgEl);
       return nodeAtWorld((px - transform.x) / transform.k, (py - transform.y) / transform.k);
     }
+    // Espacio que deja libre la ficha: va al costado y, en pantallas angostas, abajo.
+    function freeArea() {
+      if (detail.hidden) return [W, H];
+      return detail.offsetWidth > W * .7 ? [W, Math.max(120, detail.offsetTop)] : [Math.max(220, detail.offsetLeft - 16), H];
+    }
     // Deja a la vista un nodo: lo trae al centro del área libre si quedó fuera de pantalla o bajo la ficha.
     function reveal(d) {
-      const usableW = detail.hidden ? W : Math.max(220, W - Math.min(325, W * .48) - 28);
+      const [usableW, usableH] = freeArea();
       const sx = transform.applyX(d.x), sy = transform.applyY(d.y);
-      if (sx > 56 && sx < usableW - 40 && sy > 56 && sy < H - 56) return;
-      svg.transition().duration(360).call(zoom.translateTo, d.x, d.y, [usableW / 2, H / 2]);
+      if (sx > 56 && sx < usableW - 40 && sy > 56 && sy < usableH - 56) return;
+      glide(360).call(zoom.translateTo, d.x, d.y, [usableW / 2, usableH / 2]);
     }
     function pickStart() {
       for (const d of baseOrderedNodes) {
@@ -750,18 +1025,6 @@ window.StellarNetwork = (() => {
       if (best) select(best);
     }
     if (isDenseDocs) {
-      svg.call(d3.drag().container(g.node())
-        .subject(ev => nodeAtWorld(ev.x, ev.y))
-        .on('start', e => {
-          tip.style.opacity = '0'; hovered = null;
-          if (!e.active) simulation.alphaTarget(.3).restart();
-          e.subject.fx = e.subject.x; e.subject.fy = e.subject.y;
-        })
-        .on('drag', e => { e.subject.fx = e.x; e.subject.fy = e.y; markDirty(); })
-        .on('end', e => {
-          if (!e.active) simulation.alphaTarget(0);
-          e.subject.fx = null; e.subject.fy = null; markDirty();
-        }));
       svg.on('pointermove.stellar', ev => {
         if ((ev.pointerType && ev.pointerType !== 'mouse') || ev.buttons) return;
         lastMove = ev;
@@ -783,7 +1046,7 @@ window.StellarNetwork = (() => {
       });
       svgEl.setAttribute('tabindex', '0');
       svgEl.setAttribute('role', 'application');
-      svgEl.setAttribute('aria-roledescription', 'red interactiva de documentos');
+      svgEl.setAttribute('aria-roledescription', 'red interactiva de artículos');
       svg.on('keydown.stellar', ev => {
         if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
         const dirs = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
@@ -800,21 +1063,24 @@ window.StellarNetwork = (() => {
       });
     }
 
+    const glide = ms => svg.transition().duration(still ? 0 : ms);
     const zoom = d3.zoom().extent(() => [[0, 0], [W, H]]).scaleExtent([.025, 12])
       .on('zoom', e => {
-        if (e.sourceEvent) userMoved = true;
+        if (e.sourceEvent) {
+          userMoved = true;
+          if (hovered) { hovered = null; tip.style.opacity = '0'; } // al mover la vista ya no se apunta a ese nodo
+        }
         transform = e.transform;
         g.attr('transform', transform);
         placeStars();
-        drawCanvasScene();
-        layoutLabels();
+        drawWhilePanning();
       });
     svg.call(zoom).call(zoom.transform, d3.zoomIdentity).on('click.stellar', ev => {
       if (isDenseDocs) {
         const hit = nodeAtEvent(ev);
         if (hit) { select(hit); return; }
       }
-      filterTopic = null;
+      setFocus(null);
       select(null);
     });
     if (isDenseDocs) {
@@ -824,7 +1090,7 @@ window.StellarNetwork = (() => {
         firstFit = true;
         const hit = nodeAtEvent(ev);
         if (hit) { select(hit); fit([...adjacency.get(hit.index)].map(i => nodes[i]), 4); }
-        else svg.transition().duration(300).call(zoom.scaleBy, 2, d3.pointer(ev, svgEl));
+        else glide(300).call(zoom.scaleBy, 2, d3.pointer(ev, svgEl));
       });
     }
 
@@ -836,33 +1102,61 @@ window.StellarNetwork = (() => {
         return [d3.min(targetNodes, d => d.x - radius(d)) - pad, d3.max(targetNodes, d => d.x + radius(d)) + pad,
           d3.min(targetNodes, d => d.y - radius(d)) - pad, d3.max(targetNodes, d => d.y + radius(d)) + pad];
       }
+      if (communities) {
+        const xs = targetNodes.map(d => d.x).sort(d3.ascending), ys = targetNodes.map(d => d.y).sort(d3.ascending);
+        return [d3.quantile(xs, .004) - pad, d3.quantile(xs, .996) + pad, d3.quantile(ys, .004) - pad, d3.quantile(ys, .996) + pad];
+      }
       const connected = targetNodes.filter(d => (d.degree || 0) > 0);
       const base = connected.length >= 50 ? connected : targetNodes;
       const xs = base.map(d => d.x).sort(d3.ascending), ys = base.map(d => d.y).sort(d3.ascending);
       return [d3.quantile(xs, .03) - pad, d3.quantile(xs, .97) + pad, d3.quantile(ys, .03) - pad, d3.quantile(ys, .97) + pad];
     }
 
-    function fit(subsetNodes, maxK = 2.6) {
-      const targetNodes = (subsetNodes && subsetNodes.length) ? subsetNodes : nodes;
+    function fit(subsetNodes, maxK = 2.6, ms = 480) {
+      const members = filterTopic ? nodes.filter(inTopic) : [], core = members.filter(d => d.index < linked);
+      const targetNodes = [subsetNodes, core, members].find(list => list?.length) || nodes;
       const [x0, x1, y0, y1] = frameBounds(targetNodes, 42);
-      const k = Math.max(.025, Math.min(maxK, (W - 42) / Math.max(1, x1 - x0), (H - 64) / Math.max(1, y1 - y0)));
-      svg.transition().duration(480).call(
+      const top = svgEl.parentElement.querySelector('.stellar-tools')?.offsetHeight || 0; // no tapar con los controles
+      const k = Math.max(.025, Math.min(targetNodes.length > 1 ? maxK : 1.3, (W - 42) / Math.max(1, x1 - x0), (H - top - 24) / Math.max(1, y1 - y0)));
+      (ms ? glide(ms) : svg).call(
         zoom.transform,
-        d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k)
+        d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, (H + top) / 2 - k * (y0 + y1) / 2).scale(k)
       );
     }
 
-    function focusTopic(topicId) {
+    const inTopic = d => String(isTopics ? d.id : d.topic) === filterTopic;
+    // Único punto donde cambia el tema enfocado: avisa a la página para que el panel acompañe.
+    function setFocus(tk) {
+      if (filterTopic === tk) return;
+      filterTopic = tk;
+      if (onFocus) onFocus(tk);
+    }
+    function focusTopic(topicId, toggle = true) {
       const tk = topicId === null || topicId === undefined ? null : String(topicId);
-      filterTopic = (filterTopic === tk) ? null : tk;
-      if (filterTopic) {
-        const sub = nodes.filter(d => String(isTopics ? d.id : d.topic) === filterTopic);
-        if (sub.length) { firstFit = true; fit(sub); }
-      } else {
-        firstFit = true; fit(nodes);
-      }
+      setFocus(toggle && filterTopic === tk ? null : tk);
+      firstFit = true;
+      fit();
       highlight();
       return filterTopic;
+    }
+
+    function centerOn(match) {
+      firstFit = true;
+      suppressReveal = true;
+      withDetails(match, () => {
+        selectNow(match);
+        suppressReveal = false;
+        const k = Math.max(transform.k, isTopics ? 1.35 : 2.2), [freeW, freeH] = freeArea();
+        glide(520).call(
+          zoom.transform,
+          d3.zoomIdentity.translate(freeW / 2 - k * match.x, freeH / 2 - k * match.y).scale(k)
+        );
+      });
+    }
+    function selectById(id) {
+      const match = nodes.find(d => d.id === id);
+      if (match) centerOn(match);
+      return !!match;
     }
 
     function searchNodes(query) {
@@ -874,40 +1168,28 @@ window.StellarNetwork = (() => {
         (d.authors || '').toLowerCase().includes(q) ||
         ((d.keywords || []).join(' ').toLowerCase().includes(q))
       );
-      if (match) {
-        firstFit = true;
-        suppressReveal = true;
-        setTimeout(() => { suppressReveal = false; }, 900);
-        select(match);
-        const k = Math.max(transform.k, isTopics ? 1.35 : 2.2);
-        svg.transition().duration(520).call(
-          zoom.transform,
-          d3.zoomIdentity.translate(W / 2 - k * match.x, H / 2 - k * match.y).scale(k)
-        );
-      }
+      if (match) centerOn(match);
       return match;
     }
 
     const btnIn = document.getElementById('net-zoom-in');
     const btnOut = document.getElementById('net-zoom-out');
     const btnFit = document.getElementById('net-fit');
-    if (btnIn) btnIn.onclick = () => { firstFit = true; svg.transition().duration(240).call(zoom.scaleBy, 1.45); };
-    if (btnOut) btnOut.onclick = () => { firstFit = true; svg.transition().duration(240).call(zoom.scaleBy, 1 / 1.45); };
-    if (btnFit) btnFit.onclick = () => { firstFit = true; filterTopic = null; fit(); highlight(); };
+    if (btnIn) btnIn.onclick = () => { firstFit = true; glide(240).call(zoom.scaleBy, 1.45); };
+    if (btnOut) btnOut.onclick = () => { firstFit = true; glide(240).call(zoom.scaleBy, 1 / 1.45); };
+    if (btnFit) btnFit.onclick = () => { firstFit = true; setFocus(null); fit(); highlight(); };
 
     svg.on('pointerdown.stellar', () => { firstFit = true; userMoved = true; });
-    const escape = e => { if (e.key === 'Escape') { filterTopic = null; select(null); tip.style.opacity = '0'; } };
+    const escape = e => { if (e.key === 'Escape') { if (detail.contains(document.activeElement)) close.click(); setFocus(null); select(null); tip.style.opacity = '0'; } };
     document.addEventListener('keydown', escape);
 
-    simulation.on('tick', () => {
+    simulation?.on('tick', () => {
       frames++;
+      settling = true;
       qtDirty = true;
       if (isDenseDocs && frames % 2 !== 0 && simulation.alpha() > .03) return;
       drawCanvasScene();
-      if (isTopics) {
-        link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-        light.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
-      }
+      placeTopicLinks();
       if (!isDenseDocs || frames % 6 === 0 || simulation.alpha() <= .09) {
         syncDomNodePositions();
       }
@@ -915,44 +1197,82 @@ window.StellarNetwork = (() => {
       if (!firstFit && simulation.alpha() < .14) {
         firstFit = true;
         syncDomNodePositions();
-        const [x0, x1, y0, y1] = frameBounds(nodes, 35);
-        const k = Math.max(.025, Math.min(2, (W - 35) / Math.max(1, x1 - x0), (H - 60) / Math.max(1, y1 - y0)));
-        svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k));
+        fit();
       }
     });
 
-    simulation.on('end', () => {
+    function placeTopicLinks() {
+      if (!isTopics) return;
+      for (const line of [link, light]) line.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    }
+    function settled() {
       // Al asentarse la red, si nadie movió la vista, se reencuadra sobre el diseño final.
-      if (isDenseDocs && !userMoved) fit();
+      settling = false;
+      linkView = null; // los puntos cambiaron de lugar
+      clearTimeout(panning); panning = 0;
+      if (drawQueued) { cancelAnimationFrame(drawQueued); drawQueued = 0; }
+      if (!userMoved && (simulation || isTopics)) fit();
+      qtDirty = true;
+      placeTopicLinks();
       syncDomNodePositions();
       drawCanvasScene();
       layoutLabels();
-    });
+      svgEl.dataset.settled = 'true';
+    }
+    delete svgEl.dataset.settled;
+    if (communities) fit(null, 2.6, 0); // el diseño inicial ya respeta los territorios: se encuadra de entrada
+    if (!simulation) settled();
+    else simulation.on('end', settled);
+    if (still && simulation) {
+      // Con movimiento reducido se calcula por tandas y se muestra ya asentada, sin animación.
+      simulation.stop();
+      (function settle() {
+        if (disposed) return;
+        const started = performance.now();
+        while (simulation.alpha() > simulation.alphaMin() && performance.now() - started < 24) simulation.tick();
+        if (simulation.alpha() > simulation.alphaMin()) setTimeout(settle); else settled();
+      })();
+    }
 
     const observer = new ResizeObserver(() => {
-      if (disposed) return;
-      W = svgEl.clientWidth || W; H = svgEl.clientHeight || H;
+      const w = svgEl.clientWidth || W, h = svgEl.clientHeight || H;
+      if (disposed || (w === W && h === H)) return;
+      W = w; H = h;
       svg.attr('width', W).attr('height', H);
       placeStars(); resizeCanvas(); drawCanvasScene(); layoutLabels();
+      if (!userMoved && !settling && !selected) fit(null, 2.6, 0); // al girar el teléfono o pasar a pantalla completa
     });
     observer.observe(svgEl);
 
     return {
       focusTopic,
       searchNodes,
+      selectById,
+      get selectedId() { return selected?.id ?? null; },
+      // Recupera el tema y el documento elegidos después de cambiar de capa o de filtros.
+      restore(topicId, nodeId) {
+        const tk = topicId === null || topicId === undefined ? null : String(topicId);
+        filterTopic = topicGroups.has(tk) ? tk : null;
+        const match = nodeId ? nodes.find(d => d.id === nodeId) : null;
+        if (!match) { highlight(); return; }
+        suppressReveal = true;
+        withDetails(match, () => { selectNow(match); suppressReveal = false; });
+      },
       stop() {
         disposed = true;
+        clearTimeout(panning);
         if (animId) cancelAnimationFrame(animId);
-        simulation.stop();
-        canvas?.remove();
+        simulation?.stop();
+        if (drawQueued) cancelAnimationFrame(drawQueued);
+        canvas?.remove(); pulseCanvas.remove(); live.remove();
         observer.disconnect();
         document.removeEventListener('keydown', escape);
         if (hoverRaf) cancelAnimationFrame(hoverRaf);
         svgEl.style.cursor = '';
         svgEl.removeAttribute('tabindex'); svgEl.removeAttribute('role'); svgEl.removeAttribute('aria-roledescription');
-        svg.on('.stellar', null).on('.drag', null).on('.zoom', null);
+        svg.on('.stellar', null).on('.zoom', null);
       }
     };
   }
-  return {render};
+  return {render, layerStyle, parseLayer, readLayout, filterView, wrapLabel};
 })();

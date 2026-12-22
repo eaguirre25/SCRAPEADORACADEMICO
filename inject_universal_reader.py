@@ -60,7 +60,7 @@ js=r'''
     const drive=driveUrl(a),pdf=directPdf(a),site=sourceUrl(a),local=savedText(a),hasCorpus=!!a.text_file,hasAbstract=!!a.abstract,hasPdf=!!(drive||pdf);
     const bar='<div style="height:44px;display:flex;align-items:center;gap:7px;padding:6px 9px;background:#111820;border-bottom:1px solid #30363d;flex-wrap:wrap">'
       +(hasPdf?'<button id="uvPdf" type="button" style="padding:5px 9px;background:#1f6feb;border-color:#1f6feb;color:#fff"><b>📄 Visor PDF</b></button>':'')
-      +'<button id="uvRead" type="button" style="padding:5px 9px">'+(local||hasCorpus?'📝 Texto completo':'📝 Resumen / Texto')+'</button>'
+      +'<button id="uvRead" type="button" style="padding:5px 9px">'+(local||(hasCorpus&&!a.text_partial)?'📝 Texto completo':hasCorpus?'📝 Extracto':'📝 Resumen / Texto')+'</button>'
       +(site?'<button id="uvSite" type="button" style="padding:5px 9px">🌐 Sitio de la revista</button>':'')
       +'<span style="margin-left:auto;color:#8b949e;font-size:11px">'+(drive?'PDF en Drive':pdf?'Visor embebido (sin descarga)':local||hasCorpus?'texto interno':hasAbstract?'resumen':'fuente externa')+'</span></div>';
     viewer.innerHTML='<div style="height:100%;display:flex;flex-direction:column">'+bar+'<div id="uvBody" style="flex:1;min-height:0"></div></div>';
@@ -68,7 +68,7 @@ js=r'''
     if(mode==='pdf') body.innerHTML=pdfBody(a);
     else if(mode==='site') body.innerHTML=site?iframe(site):abstractBody(a);
     else if(local) body.innerHTML=textBody(a,local,'Texto completo extraído/OCR');
-    else if(hasCorpus){body.innerHTML='<div class="fallback"><p>Cargando texto completo…</p></div>';const txt=await corpusText(a);body.innerHTML=txt?textBody(a,txt,'Texto completo extraído por el scraper'):abstractBody(a)}
+    else if(hasCorpus){body.innerHTML='<div class="fallback"><p>Cargando texto completo…</p></div>';const txt=await corpusText(a);body.innerHTML=txt?textBody(a,txt,a.text_partial?'Extracto · texto completo en la fuente':'Texto completo extraído por el scraper'):abstractBody(a)}
     else body.innerHTML=abstractBody(a);
 
     const r=document.getElementById('uvRead');if(r)r.onclick=()=>renderUniversal(a,'read');
@@ -83,7 +83,8 @@ js=r'''
     const tc=document.getElementById('textCheck');
     if(tc){
       if(hasPdf)tc.innerHTML='<div class="textcheck ok">✓ Visor PDF incrustado. Podés leer el trabajo sin salir de la ficha.</div>';
-      else if(savedText(a)||a.text_file)tc.innerHTML='<div class="textcheck ok">✓ Texto completo interno disponible: podés seleccionar y copiar citas.</div>';
+      else if(savedText(a)||(a.text_file&&!a.text_partial))tc.innerHTML='<div class="textcheck ok">✓ Texto completo interno disponible: podés seleccionar y copiar citas.</div>';
+      else if(a.text_file)tc.innerHTML='<div class="textcheck no">Se muestra un extracto; el texto completo está en la fuente.</div>';
       else if(a.abstract)tc.innerHTML='<div class="textcheck no">No hay PDF disponible; se muestra el resumen y el acceso al sitio del artículo.</div>';
       else tc.innerHTML='<div class="textcheck no">No hay PDF ni resumen interno; usá Sitio del artículo.</div>';
     }

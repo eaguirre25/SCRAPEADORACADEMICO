@@ -12,6 +12,7 @@ from pathlib import Path
 from keyword_network import clean_keywords, read_rules
 
 import apa_citation
+from nivel_educativo import clasificar_registros
 
 DATA_DIR = Path("data")
 OUT_DIR = Path("docs")
@@ -41,8 +42,14 @@ def s(value: object) -> str:
 
 def clean_title(value: object) -> str:
     txt = s(value)
-    txt = re.sub(r"</?(?:b|i|em|strong|sub|sup|span|p)\b[^>]*>", "", txt, flags=re.I)
+    txt = re.sub(r"</?(?:b|i|em|strong|sub|sup|span|p|scp|jats:[\w-]+)\b[^>]*>", "", txt, flags=re.I)
     return re.sub(r"\s+", " ", txt).strip()
+
+
+def safe_url(value: object) -> str:
+    """Solo enlaces http(s): los metadatos externos no deben ejecutar «javascript:»."""
+    url = s(value).strip("\"' ")
+    return url if re.match(r"https?://", url, flags=re.I) else ""
 
 
 def normalize_search_text(value: object) -> str:
@@ -112,6 +119,7 @@ def main() -> None:
     variants = {}
     for alias in aliases:
         variants.setdefault(s(alias.get("duplicate_of")), []).append(s(alias.get("title")))
+    niveles = clasificar_registros(records, corpus)
     articles: list[dict[str, str]] = []
     for row in records:
         doi = s(row.get("doi"))
@@ -135,8 +143,8 @@ def main() -> None:
                 "publication_year": s(row.get("publication_year")),
                 "publication_date": s(row.get("publication_date")),
                 "doi": doi,
-                "url": s(row.get("url")),
-                "pdf_url": s(row.get("pdf_url")),
+                "url": safe_url(row.get("url")),
+                "pdf_url": safe_url(row.get("pdf_url")),
                 "relevance_status": s(row.get("relevance_status")),
                 "relevance_score": s(row.get("relevance_score")),
                 "relevance_reason": s(row.get("relevance_reason")),
@@ -145,6 +153,10 @@ def main() -> None:
                 "second_review_reason": s(row.get("second_review_reason")),
                 "corpus_status": s(corpus_row.get("status")) or ("con texto" if full_text else "sin texto"),
                 "corpus_pages": s(corpus_row.get("paginas")),
+                "nivel": niveles[s(row.get("record_id"))]["nivel"],
+                "nivel_segun": niveles[s(row.get("record_id"))]["nivel_segun"],
+                "paises": niveles[s(row.get("record_id"))]["paises"] or ["General"],
+                "pais_segun": niveles[s(row.get("record_id"))]["pais_segun"],
                 "topic": s(topic_row.get("topico_dominante")),
                 "topic_weight": s(topic_row.get("proporcion")),
                 "text_excerpt": full_text[:1200],
@@ -175,7 +187,8 @@ def main() -> None:
         + ";\n"
     )
 
-    data_json = json.dumps(articles, ensure_ascii=False)
+    # «<» escapado: un </script> en un título o resumen no puede cerrar el bloque.
+    data_json = json.dumps(articles, ensure_ascii=False).replace("<", "\\u003c")
     total = len(articles)
 
     html = """<!doctype html>
@@ -189,7 +202,7 @@ def main() -> None:
 *{{box-sizing:border-box}} body{{margin:0;background:var(--bg);color:var(--text);font-family:Segoe UI,Arial,sans-serif;font-size:14px}}
 header{{position:sticky;top:0;z-index:5;background:#0d1117;border-bottom:1px solid var(--line);padding:14px 18px}}
 .top{{display:flex;align-items:center;gap:12px;justify-content:space-between}} h1{{margin:0;font-size:1.25rem;letter-spacing:.02em}} a{{color:var(--blue);text-decoration:none}} a:hover{{text-decoration:underline}}
-.tools{{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(4,minmax(120px,.6fr));gap:8px;margin-top:12px}}
+.tools{{display:grid;grid-template-columns:minmax(220px,1.7fr) repeat(6,minmax(110px,.6fr));gap:8px;margin-top:12px}}
 input,select,button{{background:#0d1117;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px 10px;font:inherit}} input:focus,select:focus{{outline:none;border-color:var(--blue)}} button{{cursor:pointer}} button.primary{{background:#1f6feb;border-color:#1f6feb}}
 .meta{{color:var(--muted);font-size:.86rem}} main{{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:12px;padding:12px 18px}}
 .table-wrap{{border:1px solid var(--line);background:var(--panel);height:calc(100vh - 142px);overflow:auto;border-radius:8px}}
@@ -218,6 +231,8 @@ aside{{border:1px solid var(--line);background:var(--panel);border-radius:8px;he
     <input id="q" placeholder="Buscar en título, autor, resumen, palabras clave o texto completo..." aria-label="Buscar también dentro del texto extraído de los PDF" autofocus>
     <select id="source"><option value="">Todas las fuentes</option></select>
     <select id="year"><option value="">Todos los años</option></select>
+    <select id="nivel" aria-label="Nivel educativo"><option value="">Todos los niveles</option></select>
+    <select id="pais" aria-label="País estudiado"><option value="">Todos los países</option></select>
     <select id="corpus"><option value="">Corpus: todos</option><option value="con texto">Con texto</option><option value="sin texto">Sin texto</option></select>
     <select id="sort"><option value="recent">Más recientes</option><option value="year_desc">Año desc.</option><option value="score_desc">Pertinencia</option><option value="title">Título</option></select>
   </div>
@@ -226,7 +241,7 @@ aside{{border:1px solid var(--line);background:var(--panel);border-radius:8px;he
   <section>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Titulo</th><th>Autores</th><th>Año</th><th>Fuente</th><th>Pertinencia</th><th>Corpus</th><th>Tópico</th><th>Normas APA</th></tr></thead>
+        <thead><tr><th>Titulo</th><th>Autores</th><th>Año</th><th>Nivel</th><th>País estudiado</th><th>Fuente</th><th>Pertinencia</th><th>Corpus</th><th>Tópico</th><th>Normas APA</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -252,12 +267,12 @@ function accentPattern(token){{const accents={{a:"[aáàäâã]",e:"[eéèëê]"
 function highlightHtml(value){{const text=(value||"").toString(), tokens=queryTokens($("q").value).sort((a,b)=>b.length-a.length); if(!tokens.length)return escapeHtml(text); const expression=new RegExp(`(${{tokens.map(accentPattern).join("|")}})`,"giu"); return text.split(expression).map((part,index)=>index%2?`<mark>${{escapeHtml(part)}}</mark>`:escapeHtml(part)).join("")}}
 function unique(key){{return [...new Set(ARTICLES.map(a=>a[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}}
 function fillSelect(id,key){{for(const v of unique(key)){{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)}}}}
-fillSelect("source","source"); fillSelect("year","publication_year");
+fillSelect("source","source"); fillSelect("year","publication_year"); fillSelect("nivel","nivel"); for(const v of [...new Set(ARTICLES.flatMap(a=>a.paises))].sort((a,b)=>(b==="General")-(a==="General")||a.localeCompare(b,"es"))){{$("pais").add(new Option(v,v))}}
 function corpusLabel(a){{return a.text_excerpt ? "con texto" : "sin texto"}}
 function sortRows(rows){{const mode=$("sort").value; rows.sort((a,b)=>{{if(mode==="year_desc")return (b.publication_year||"").localeCompare(a.publication_year||""); if(mode==="score_desc")return (+b.relevance_score||0)-(+a.relevance_score||0); if(mode==="title")return a.title.localeCompare(b.title); return ((b.first_seen_date+b.publication_date+b.title).localeCompare(a.first_seen_date+a.publication_date+a.title));}})}}
-function applyFilters(){{const rawQuery=$("q").value, q=norm(rawQuery), src=$("source").value, yr=$("year").value, corp=$("corpus").value, textMatches=fullTextMatches(rawQuery); fullTextOnlyMatches=new Set(); filtered=ARTICLES.filter((a,index)=>{{if(src&&a.source!==src)return false; if(yr&&a.publication_year!==yr)return false; if(corp&&corpusLabel(a)!==corp)return false; if(!q)return true; const metadataMatch=metadataText(a).includes(q); const textMatch=textMatches.has(index); if(textMatch&&!metadataMatch)fullTextOnlyMatches.add(a.record_id); return metadataMatch||textMatch;}}); sortRows(filtered); page=0; render();}}
-function render(){{const tbody=$("rows"); tbody.innerHTML=""; const start=page*PAGE_SIZE; const rows=filtered.slice(start,start+PAGE_SIZE); for(const a of rows){{const tr=document.createElement("tr"); if(selected===a.record_id)tr.className="active"; const hit=fullTextOnlyMatches.has(a.record_id)?`<div class="text-hit">Coincidencia en texto completo: <mark>${escapeHtml($("q").value.trim())}</mark></div>`:""; tr.innerHTML=`<td><div class="title">${highlightHtml(a.title||"Sin titulo")}</div><div class="small">${highlightHtml((a.abstract||"").slice(0,180))}</div>${hit}</td><td>${highlightHtml(shortAuthors(a.authors))}</td><td>${highlightHtml(a.publication_year||"")}</td><td>${highlightHtml(a.source||"")}</td><td>${escapeHtml(a.relevance_score||"")}<div class="small">${highlightHtml(a.relevance_reason||"")}</div></td><td class="${a.text_excerpt?'ok':'warn'}">${corpusLabel(a)}</td><td>${highlightHtml(a.topic||"")}</td><td class="apa-cell"><button class="apa-btn" type="button">Copiar APA 7</button><div class="apa-preview">${escapeHtml(a.apa||"")}</div>${a.apa_missing?`<span class="apa-missing">Completar a mano: ${escapeHtml(a.apa_missing)}</span>`:""}</td>`; tr.onclick=()=>showDetail(a); const apaButton=tr.querySelector(".apa-btn"); if(apaButton)apaButton.onclick=event=>{{event.stopPropagation(); copyCitation(a,apaButton);}}; tbody.appendChild(tr);}} $("page").textContent=`${filtered.length.toLocaleString()} resultados · página ${page+1} de ${Math.max(1,Math.ceil(filtered.length/PAGE_SIZE))}`; $("prev").disabled=page===0; $("next").disabled=(page+1)*PAGE_SIZE>=filtered.length;}}
-function showDetail(a){{selected=a.record_id; $("detail").innerHTML=`<h2>${escapeHtml(a.title||"Sin titulo")}</h2><div class="actions">${a.url?`<a class="pill" target="_blank" rel="noopener" href="${escapeAttr(a.url)}">Abrir fuente</a>`:""}${a.pdf_url?`<a class="pill" target="_blank" rel="noopener" href="${escapeAttr(a.pdf_url)}">Abrir PDF</a>`:""}${a.doi?`<a class="pill" target="_blank" rel="noopener" href="https://doi.org/${escapeAttr(a.doi)}">DOI</a>`:""}</div>${a.apa?`<div class="field"><div class="label">Cita en normas APA 7</div><div class="apa-box">${citationHtml(a)}</div>${a.apa_missing?`<span class="apa-missing">Completar a mano: ${escapeHtml(a.apa_missing)}</span>`:""}<div class="actions"><button class="apa-btn" type="button" id="apa-detail">Copiar APA 7</button></div></div>`:""}${field("Autores",a.authors)}${field("Año / fecha",`${a.publication_year||""} ${a.publication_date||""}`)}${field("Fuente / origen",`${a.source||""} · ${a.origin||""}`)}${field("Resumen",a.abstract)}${field("Palabras clave",a.keywords)}${field("Pertinencia",`${a.relevance_status||""} · score ${a.relevance_score||""}\\n${a.relevance_reason||""}\\n${a.relevance_evidence||""}`)}${field("Corpus",`${corpusLabel(a)} · paginas ${a.corpus_pages||""}\\n${a.text_excerpt||""}`)}${field("Tópico STM",`${a.topic||""} ${a.topic_weight||""}`)}${field("Identificadores",`record_id: ${a.record_id||""}\\nDOI: ${a.doi||""}`)}`; const detailButton=$("apa-detail"); if(detailButton)detailButton.onclick=()=>copyCitation(a,detailButton); render();}}
+function applyFilters(){{const rawQuery=$("q").value, q=norm(rawQuery), src=$("source").value, yr=$("year").value, corp=$("corpus").value, niv=$("nivel").value, pais=$("pais").value, textMatches=fullTextMatches(rawQuery); fullTextOnlyMatches=new Set(); filtered=ARTICLES.filter((a,index)=>{{if(src&&a.source!==src)return false; if(yr&&a.publication_year!==yr)return false; if(niv&&a.nivel!==niv)return false; if(pais&&!a.paises.includes(pais))return false; if(corp&&corpusLabel(a)!==corp)return false; if(!q)return true; const metadataMatch=metadataText(a).includes(q); const textMatch=textMatches.has(index); if(textMatch&&!metadataMatch)fullTextOnlyMatches.add(a.record_id); return metadataMatch||textMatch;}}); sortRows(filtered); page=0; render();}}
+function render(){{const tbody=$("rows"); tbody.innerHTML=""; const start=page*PAGE_SIZE; const rows=filtered.slice(start,start+PAGE_SIZE); for(const a of rows){{const tr=document.createElement("tr"); if(selected===a.record_id)tr.className="active"; const hit=fullTextOnlyMatches.has(a.record_id)?`<div class="text-hit">Coincidencia en texto completo: <mark>${escapeHtml($("q").value.trim())}</mark></div>`:""; tr.innerHTML=`<td><div class="title">${highlightHtml(a.title||"Sin titulo")}</div><div class="small">${highlightHtml((a.abstract||"").slice(0,180))}</div>${hit}</td><td>${highlightHtml(shortAuthors(a.authors))}</td><td>${highlightHtml(a.publication_year||"")}</td><td>${escapeHtml(a.nivel||"")}</td><td>${escapeHtml(a.paises.join(", "))}</td><td>${highlightHtml(a.source||"")}</td><td>${escapeHtml(a.relevance_score||"")}<div class="small">${highlightHtml(a.relevance_reason||"")}</div></td><td class="${a.text_excerpt?'ok':'warn'}">${corpusLabel(a)}</td><td>${highlightHtml(a.topic||"")}</td><td class="apa-cell"><button class="apa-btn" type="button">Copiar APA 7</button><div class="apa-preview">${escapeHtml(a.apa||"")}</div>${a.apa_missing?`<span class="apa-missing">Completar a mano: ${escapeHtml(a.apa_missing)}</span>`:""}</td>`; tr.onclick=()=>showDetail(a); const apaButton=tr.querySelector(".apa-btn"); if(apaButton)apaButton.onclick=event=>{{event.stopPropagation(); copyCitation(a,apaButton);}}; tbody.appendChild(tr);}} $("page").textContent=`${filtered.length.toLocaleString()} resultados · página ${page+1} de ${Math.max(1,Math.ceil(filtered.length/PAGE_SIZE))}`; $("prev").disabled=page===0; $("next").disabled=(page+1)*PAGE_SIZE>=filtered.length;}}
+function showDetail(a){{selected=a.record_id; $("detail").innerHTML=`<h2>${escapeHtml(a.title||"Sin titulo")}</h2><div class="actions">${a.url?`<a class="pill" target="_blank" rel="noopener" href="${escapeAttr(a.url)}">Abrir fuente</a>`:""}${a.pdf_url?`<a class="pill" target="_blank" rel="noopener" href="${escapeAttr(a.pdf_url)}">Abrir PDF</a>`:""}${a.doi?`<a class="pill" target="_blank" rel="noopener" href="https://doi.org/${escapeAttr(a.doi)}">DOI</a>`:""}</div>${a.apa?`<div class="field"><div class="label">Cita en normas APA 7</div><div class="apa-box">${citationHtml(a)}</div>${a.apa_missing?`<span class="apa-missing">Completar a mano: ${escapeHtml(a.apa_missing)}</span>`:""}<div class="actions"><button class="apa-btn" type="button" id="apa-detail">Copiar APA 7</button></div></div>`:""}${field("Autores",a.authors)}${field("Año / fecha",`${a.publication_year||""} ${a.publication_date||""}`)}${field("Nivel educativo",`${a.nivel||""} · según: ${a.nivel_segun||""}`)}${field("País estudiado",`${a.paises.join(", ")} · según: ${a.pais_segun||""}`)}${field("Fuente / origen",`${a.source||""} · ${a.origin||""}`)}${field("Resumen",a.abstract)}${field("Palabras clave",a.keywords)}${field("Pertinencia",`${a.relevance_status||""} · score ${a.relevance_score||""}\\n${a.relevance_reason||""}\\n${a.relevance_evidence||""}`)}${field("Corpus",`${corpusLabel(a)} · paginas ${a.corpus_pages||""}\\n${a.text_excerpt||""}`)}${field("Tópico STM",`${a.topic||""} ${a.topic_weight||""}`)}${field("Identificadores",`record_id: ${a.record_id||""}\\nDOI: ${a.doi||""}`)}`; const detailButton=$("apa-detail"); if(detailButton)detailButton.onclick=()=>copyCitation(a,detailButton); render();}}
 function field(label,value){{return value?`<div class="field"><div class="label">${label}</div><div class="value">${highlightHtml(value)}</div></div>`:""}}
 function shortAuthors(v){{const parts=(v||"").split(";").map(x=>x.trim()).filter(Boolean); return parts.length>3?parts.slice(0,3).join("; ")+" et al.":parts.join("; ")}}
 function escapeHtml(v){{return (v||"").toString().replace(/[&<>"']/g,m=>({{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}}[m]))}}
@@ -269,7 +284,7 @@ function flagCopied(button){{const previous=button.textContent; button.textConte
 function legacyCopy(text,done){{const area=document.createElement("textarea"); area.value=text; area.style.position="fixed"; area.style.opacity="0"; document.body.appendChild(area); area.select(); try{{document.execCommand("copy"); done();}}catch(error){{}} document.body.removeChild(area);}}
 function plainCopy(text,done){{if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(text).then(done).catch(()=>legacyCopy(text,done)); return;}} legacyCopy(text,done);}}
 function copyCitation(a,button){{const text=a.apa||""; if(!text)return; const done=()=>flagCopied(button); if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){{const payload=new ClipboardItem({{"text/html":new Blob([citationHtml(a)],{{type:"text/html"}}),"text/plain":new Blob([text],{{type:"text/plain"}})}}); navigator.clipboard.write([payload]).then(done).catch(()=>plainCopy(text,done)); return;}} plainCopy(text,done);}}
-$("q").oninput=applyFilters; $("source").onchange=applyFilters; $("year").onchange=applyFilters; $("corpus").onchange=applyFilters; $("sort").onchange=applyFilters;
+$("q").oninput=applyFilters; $("source").onchange=applyFilters; $("year").onchange=applyFilters; $("nivel").onchange=applyFilters; $("pais").onchange=applyFilters; $("corpus").onchange=applyFilters; $("sort").onchange=applyFilters;
 $("prev").onclick=()=>{{if(page>0){{page--;render()}}}}; $("next").onclick=()=>{{if((page+1)*PAGE_SIZE<filtered.length){{page++;render()}}}};
 applyFilters();
 </script>

@@ -1,30 +1,28 @@
-name: Análisis STM – Dirección Escolar
+name: 3 · Temas (STM y BERTopic)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'topic_modeling/language_detection.py'
-      - 'topic_modeling/corpus_builder.py'
-      - 'topic_modeling/stm_pipeline.R'
-      - 'topic_modeling/evaluation_metrics.py'
-      - 'config/topic_modeling.yml'
-      - '.github/workflows/stm_analysis.yml'
-  workflow_run:
-    workflows: ["Extracción de corpus (PDFs → texto)"]
-    types: [completed]
+  workflow_call:
+    inputs:
+      reajustar_bertopic:
+        description: 'Volver a elegir los parámetros de los temas (puede cambiar todos los grupos)'
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      reajustar_bertopic:
+        description: 'Volver a elegir los parámetros de los temas (puede cambiar todos los grupos)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
   group: stm-bertopic-main
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   stm:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
@@ -32,6 +30,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -80,22 +79,34 @@ jobs:
         run: sudo Rscript -e "testthat::test_file('tests/testthat/test-stm-helpers.R', stop_on_failure=TRUE)"
 
       - name: Construir corpus canónicos auditables
-        run: python scripts/build_modeling_corpus.py --config config/topic_modeling.yml
+        run: |
+          python scripts/corpus_partes.py reunir
+          python scripts/build_modeling_corpus.py --config config/topic_modeling.yml
 
       - name: Ejecutar STM corregida y estabilidad por idioma
         run: python scripts/run_topic_pipeline.py --config config/topic_modeling.yml --mode stm --corpus-unit metadata --run-stability
 
+      - name: Detectar altas sin modelar
+        id: altas
+        run: python scripts/assign_new_documents.py --config config/topic_modeling.yml --check
+
+      # topic_modeling/embeddings.py descarga el modelo en cache/topic_models, no en HF_HOME.
       - name: Caché del modelo de embeddings
+        if: ${{ steps.altas.outputs.embeddings == 'true' || inputs.reajustar_bertopic }}
         uses: actions/cache@v4
         with:
-          path: .cache/huggingface
-          key: hf-${{ runner.os }}-paraphrase-multilingual-mpnet-base-v2
+          path: |
+            .cache/huggingface
+            cache/topic_models/embeddings/models
+          key: hf-${{ runner.os }}-paraphrase-multilingual-mpnet-base-v2-r2
 
-      # Los parámetros se vuelven a elegir sobre el corpus vigente con el
-      # procedimiento declarado (cribado multicriterio + estabilidad en cinco
-      # semillas), así el modelo reportado no hereda una selección hecha sobre
-      # otro corpus.
-      - name: Buscar parámetros BERTopic sobre el corpus vigente
+      # Los temas son dinámicos: se rearman cuando entran artículos nuevos, siempre
+      # con los mismos parámetros, para que los cambios reflejen la literatura. En
+      # diciembre de 2026 los parámetros se volvían a elegir en cada corrida y los
+      # temas saltaban de 14 a 35 con el mismo corpus. Solo se eligen otra vez al
+      # correr este workflow a mano con «reajustar_bertopic».
+      - name: Volver a elegir los parámetros (solo a pedido)
+        if: ${{ inputs.reajustar_bertopic }}
         env:
           HF_HOME: ${{ github.workspace }}/.cache/huggingface
           TOKENIZERS_PARALLELISM: "false"
@@ -103,15 +114,22 @@ jobs:
           python scripts/search_bertopic_parameters.py --config config/topic_modeling.yml --corpus-unit metadata
           python scripts/run_bertopic_stability.py --config config/topic_modeling.yml --finalists-only
 
-      # BERTopic general: se reajusta con el corpus vigente y los parámetros
-      # recién seleccionados. Las etiquetas manuales de otra versión no se aplican.
-      - name: Reajustar BERTopic con el corpus vigente
+      # Si algo falla, quedan los temas anteriores y el resto del análisis sigue.
+      - name: Rearmar los temas con los artículos nuevos
+        if: ${{ steps.altas.outputs.embeddings == 'true' || inputs.reajustar_bertopic }}
         env:
           HF_HOME: ${{ github.workspace }}/.cache/huggingface
           TOKENIZERS_PARALLELISM: "false"
         run: |
-          python scripts/run_bertopic.py --config config/topic_modeling.yml --corpus-unit metadata \
-            --use-selected-parameters --output-name metadata_multilingual/preferred_solution
+          if python scripts/run_bertopic.py --config config/topic_modeling.yml --corpus-unit metadata \
+              --use-selected-parameters --output-name metadata_multilingual/preferred_solution \
+            && python scripts/align_topic_versions.py --config config/topic_modeling.yml --previous HEAD --apply \
+              ${{ inputs.reajustar_bertopic && ' ' || '--guard' }}; then
+            echo "Temas actualizados."
+          else
+            echo "::warning title=Temas sin cambios::No se pudieron rearmar; se conservan los anteriores."
+            git checkout HEAD -- output/topic_models/bertopic config/topic_labels.csv
+          fi
 
       - name: Comparar STM y BERTopic
         run: python scripts/compare_topic_models.py --config config/topic_modeling.yml
@@ -119,14 +137,17 @@ jobs:
       - name: Recalcular métricas de evaluación
         run: python scripts/evaluate_topic_models.py --config config/topic_modeling.yml
 
-      - name: Conservar entrada exacta de los modelos
+      # Entrada de las STM de esta corrida. El corpus con que se ajustó BERTopic
+      # se conserva aparte, en preferred_solution/fit_corpus.csv.gz.
+      - name: Conservar entrada exacta de las STM
         run: gzip -n -c output/topic_models/corpus/modeling_corpus_metadata.csv > output/topic_models/corpus/modeling_corpus_metadata.csv.gz
 
       - name: Guardar resultados en GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/
+          git checkout -- data/  # el corpus reunido es solo para esta corrida
+          git add output/ config/topic_labels.csv
           if git diff --cached --quiet; then
             echo "Sin cambios."
           else

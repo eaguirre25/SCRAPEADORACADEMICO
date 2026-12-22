@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Construye citas en normas APA 7 a partir de los registros del scraper.
 
-Los registros de `data/master_records.csv` no traen volumen, numero, paginas ni
-editorial. Cuando `scripts/enrich_metadata.py` los recupero (OpenAlex/Crossref),
-se leen de `data/metadata_enrichment.csv`; si no, la cita se emite con
+Volumen, numero y paginas se toman de `data/master_records.csv` y, si alli
+faltan, de lo que `scripts/enrich_metadata.py` recupero en
+`data/metadata_enrichment.csv`; si no estan en ninguno, la cita se emite con
 marcadores visibles (`[vol]`, `[num]`, `[pp.]`, `[Editorial]`) para que el dato
 faltante se note al pegarla.
 
@@ -307,8 +307,12 @@ def _journal_locator(record: dict, missing: list[str]) -> str:
     volume, issue = details["volume"], details["issue"]
     pages = re.sub(r"\s*-+\s*", "\u2013", details["pages"])
     if not volume:
-        missing.extend(["volumen", "numero"])
-        volume, issue = PLACEHOLDER_VOLUME, PLACEHOLDER_ISSUE
+        missing.append("volumen")
+        volume = PLACEHOLDER_VOLUME
+        # El numero se conserva: hay revistas que numeran sin volumen.
+        if not issue:
+            missing.append("numero")
+            issue = PLACEHOLDER_ISSUE
     if not pages:
         missing.append("paginas")
         pages = PLACEHOLDER_PAGES

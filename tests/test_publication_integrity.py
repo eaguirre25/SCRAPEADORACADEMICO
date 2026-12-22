@@ -127,24 +127,34 @@ def test_shared_name_particles_do_not_identify_an_author():
 def test_download_rejects_html_even_with_pdf_filename_and_mime(tmp_path, monkeypatch):
     import main
     class Response:
+        status_code = 200
+        encoding = 'utf-8'
         headers = {'content-type': 'application/pdf'}
-        def raise_for_status(self): pass
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
         def iter_content(self, size): yield b'<!doctype html><h1>Access denied</h1>'
     monkeypatch.setattr(main, 'PDFS_DIR', tmp_path)
-    monkeypatch.setattr(main.requests, 'get', lambda *a, **k: Response())
-    assert main.download_pdf({'title': 'Test', 'pdf_url': 'https://example.org/test.pdf'}) is None
+    monkeypatch.setattr(main.requests.Session, 'get', lambda *a, **k: Response())
+    monkeypatch.setattr(main.requests.Session, 'get_redirect_target', lambda *a: None)
+    monkeypatch.setenv('PDF_HOST_DELAY_SECONDS', '0')
+    assert main.download_pdf({'title': 'Test', 'pdf_url': 'https://example.org/test.pdf'}).path is None
     assert not list(tmp_path.iterdir())
 
 
 def test_download_rejects_empty_responses(tmp_path, monkeypatch):
     import main
     class Response:
+        status_code = 200
+        encoding = 'utf-8'
         headers = {'content-type': 'application/pdf'}
-        def raise_for_status(self): pass
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
         def iter_content(self, size): return iter([])
     monkeypatch.setattr(main, 'PDFS_DIR', tmp_path)
-    monkeypatch.setattr(main.requests, 'get', lambda *a, **k: Response())
-    assert main.download_pdf({'title': 'Test', 'pdf_url': 'https://example.org/test.pdf'}) is None
+    monkeypatch.setattr(main.requests.Session, 'get', lambda *a, **k: Response())
+    monkeypatch.setattr(main.requests.Session, 'get_redirect_target', lambda *a: None)
+    monkeypatch.setenv('PDF_HOST_DELAY_SECONDS', '0')
+    assert main.download_pdf({'title': 'Test', 'pdf_url': 'https://example.org/test.pdf'}).path is None
     assert not list(tmp_path.iterdir())
 
 

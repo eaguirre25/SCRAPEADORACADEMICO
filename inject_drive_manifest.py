@@ -3,14 +3,17 @@
 
 Regla de seguridad bibliográfica:
 1) DOI real exacto.
-2) Si no hay DOI utilizable, coincidencia ESTRICTA por título + año + autor.
-3) Si la coincidencia es ambigua, NO se vincula ningún PDF.
+2) Nombre exacto con el que el scraper guarda el PDF del registro.
+3) Si no, coincidencia ESTRICTA por título + año + autor.
+4) Si la coincidencia es ambigua, NO se vincula ningún PDF.
 
 Es preferible mostrar "PDF sin vincular" antes que abrir un trabajo incorrecto.
 """
 import csv, json, re, unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
+
+from vinculos_pdf import PdfsEnDrive
 
 ART=Path('docs/library_articles.json')
 MAN=Path('data/drive_manifest.csv')
@@ -54,6 +57,7 @@ if MAN.exists():
             rows.append(r)
 
 article_features={}
+conocidos=PdfsEnDrive(rows)
 
 def strict_score(a,r):
     """Devuelve score solo si pasan simultáneamente título, año y autor."""
@@ -109,6 +113,8 @@ for a in articles:
     d=doi_norm(a.get('doi'))
     if d and d in by_doi:
         m=by_doi[d]; method='doi_exact'; score=1.0
+    elif conocidos.buscar({**a,'publication_year':a.get('year')}):
+        m=conocidos.buscar({**a,'publication_year':a.get('year')}); method='nombre_de_archivo'; score=1.0
     elif rows:
         candidates=[]
         for r in rows:

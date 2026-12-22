@@ -4,7 +4,8 @@ from pathlib import Path
 
 spec=importlib.util.spec_from_file_location('argentina',Path(__file__).resolve().parents[1]/'scripts/run_argentina_analysis.py')
 argentina=importlib.util.module_from_spec(spec);spec.loader.exec_module(argentina)
-settings=json.loads((Path(__file__).resolve().parents[1]/'config/argentina_analysis.json').read_text())
+from topic_modeling.config import resolve_end_year
+settings=resolve_end_year(json.loads((Path(__file__).resolve().parents[1]/'config/argentina_analysis.json').read_text()))
 
 def record(title='Estudio de escuelas en Argentina'):
     return {'record_id':'test-1','title':title,'abstract':'Trabajo de campo sobre dirección escolar y organización de escuelas secundarias.','publication_year':'2024'}

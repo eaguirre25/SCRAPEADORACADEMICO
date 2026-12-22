@@ -37,7 +37,7 @@ js=r'''
       +(open?'<button type="button" id="openDriveBtn" style="padding:4px 8px">Abrir en Drive</button>':'')
       +'<button type="button" id="savedTextBtn" style="padding:4px 8px">Ver texto guardado</button>'
       +'</div><iframe id="articlePdfFrame" src="'+escV(preview)+'" style="flex:1;width:100%;border:0;background:#fff" allow="fullscreen"></iframe></div>';
-    const ob=document.getElementById('openDriveBtn');if(ob)ob.onclick=()=>window.open(open,'_blank');
+    const ob=document.getElementById('openDriveBtn');if(ob)ob.onclick=()=>window.open(open,'_blank','noopener');
     const sb=document.getElementById('savedTextBtn');if(sb)sb.onclick=()=>{if(!showSavedText(a)){const tc=document.getElementById('textCheck');if(tc)tc.innerHTML='<div class="textcheck no">Todavía no hay texto guardado para este artículo. Usá “Revisar / generar OCR”.</div>'}};
   }
   window.openReader=openReader=function(a){

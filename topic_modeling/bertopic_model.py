@@ -11,6 +11,7 @@ from typing import Any
 
 from .corpus_builder import read_csv, write_csv
 from .embeddings import load_or_create_embeddings, load_or_create_metadata_embeddings
+from .frozen_model import preferred_dir, preserve_fit_corpus
 from .metadata import base_metadata, write_metadata
 from .topic_labels import automatic_label, load_human_labels, resolve_label
 from .vectorization import build_vectorizer, effective_vectorizer_parameters
@@ -322,6 +323,8 @@ def run_bertopic(
         "embedding_cache_hash": embedding_manifest.get("fingerprint"),
     }
     (out / "effective_configuration.json").write_text(json.dumps(effective_configuration, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    if out == preferred_dir(config):
+        preserve_fit_corpus(out, corpus_path)
     model_path = out / "model"
     model_save_warning = ""
     try:

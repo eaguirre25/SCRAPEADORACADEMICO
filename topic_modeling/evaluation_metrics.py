@@ -10,10 +10,12 @@ from pathlib import Path
 from typing import Any
 
 from .corpus_builder import read_csv, write_csv
+from .frozen_model import (
+    PREFERRED_RELATIVE, corpus_drift, drift_summary, fitted_corpus_hash, load_current_corpus, load_fit_corpus,
+)
 from .vectorization import build_vectorizer
 
 
-PREFERRED_RELATIVE = Path("bertopic/metadata_multilingual/preferred_solution")
 COUNTRY_CANDIDATES = (
     "study_country", "country", "country_code", "affiliation_country",
     "location_country", "pais_estudio", "pais", "país",
@@ -370,7 +372,9 @@ def rebuild_model_runs(config: dict[str, Any]) -> list[dict[str, Any]]:
                 "model_path": relative, "corpus_unit": corpus, "language": language,
                 "generated_at": generated, "git_commit": metadata.get("git_commit", ""),
                 "configuration_hash": _json_hash(configuration) if configuration else "",
-                "corpus_hash": sha256_file(corpus_file), "status": status, "is_archived": archived,
+                # Un modelo congelado conserva el hash de su propio corpus; sin ese
+                # dato, las corridas vigentes declaran el del corpus actual.
+                "corpus_hash": fitted_corpus_hash(model_dir) or ("" if archived else sha256_file(corpus_file)), "status": status, "is_archived": archived,
                 "validation_status": validation_status,
             })
     by_key: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
@@ -426,11 +430,14 @@ def recompute_evaluation(config: dict[str, Any], recompute_model: bool = False) 
     preferred_run = next(row for row in runs if row["is_preferred_model"])
     topics = [row for row in read_csv(preferred / "topics.csv") if int(row["topic_id"]) >= 0]
     docs = read_csv(preferred / "document_topics.csv")
-    corpus_rows = read_csv(root / "corpus/modeling_corpus_metadata.csv")
+    # BERTopic se evalúa con el corpus de su ajuste; las STM usan el vigente.
+    current_rows = load_current_corpus(config)
+    corpus_rows, fit_info = load_fit_corpus(config, docs, current_rows)
     corpus_by_id = {row["document_id"]: row for row in corpus_rows}
-    if len(corpus_by_id) != len(corpus_rows) or {row["document_id"] for row in docs} != set(corpus_by_id):
-        raise ValueError("Preferred BERTopic documents do not join one-to-one with the metadata corpus.")
-    joined = [{**corpus_by_id[row["document_id"]], **row} for row in docs]
+    current_by_id = {row["document_id"]: row for row in current_rows}
+    drift = corpus_drift(docs, current_rows, corpus_rows)
+    frozen_status = {**fit_info, **drift_summary(config, drift, len(docs), len(current_rows))}
+    joined = [{**corpus_by_id[row["document_id"]], **row} for row in docs if row["document_id"] in corpus_by_id]
     topic_words = read_csv(preferred / "topic_words.csv")
     terms_by_topic: dict[int, list[str]] = defaultdict(list)
     for row in sorted(topic_words, key=lambda item: (int(item["topic_id"]), int(item.get("rank") or 999))):
@@ -543,12 +550,14 @@ def recompute_evaluation(config: dict[str, Any], recompute_model: bool = False) 
 
     model_metrics=[]; topic_metrics=list(preferred_topic_metrics); document_metrics=[]; stability=[]
     for run, model_dir in current:
+        run_corpus = corpus_by_id if run["is_preferred_model"] else current_by_id
         run_topics=read_csv(model_dir/"topics.csv"); run_docs=read_csv(model_dir/"document_topics.csv")
         counts=Counter(row["topic_id"] for row in run_docs); sizes=[value for key,value in counts.items() if key!="-1"]
         base={"model":run["model_name"],"model_path":run["model_path"],"corpus":run["corpus_unit"],"run_id":run["run_id"],"is_latest_for_model":True,"is_preferred_model":run["is_preferred_model"],"status":run["status"]}
         metrics=[("documents",len(run_docs),"all"),("topics_excluding_outliers",len(sizes),"all"),("minimum_topic_size",min(sizes) if sizes else 0,"dominant assignment or cluster")]
         if run["is_preferred_model"]:
             metrics.extend([("model_topic_diversity_top10",global_diversity,"lexical representation"),("outlier_percentage",round(100*counts.get("-1",0)/len(run_docs),4),"BERTopic")])
+            metrics.extend((name,frozen_status[name],"frozen BERTopic vs current corpus") for name in ("nuevo_sin_modelar","retirado_del_corpus","identificador_actualizado"))
         for metric,value,applicability in metrics: model_metrics.append({**base,"metric":metric,"value":value,"applicability":applicability})
         if not run["is_preferred_model"]:
             for topic in run_topics:
@@ -556,7 +565,7 @@ def recompute_evaluation(config: dict[str, Any], recompute_model: bool = False) 
                 topic_metrics.append({**base,"language":run["language"],"topic_id":topic["topic_id"],"coherence_cv":topic.get("coherence",""),"coherence_npmi":"","coherence_umass":"","coherence_status":"not_recomputed_comparative_model","topic_unique_term_share":"","topic_shared_term_share":"","mean_lexical_similarity_to_other_topics":"","maximum_lexical_similarity_to_other_topics":"","most_similar_topic":"","topic_term_entropy":"","document_count":topic.get("document_count",""),"prevalence_or_cluster_share":topic.get("prevalence",""),"contamination_candidate_count":"","contamination_share":"","human_validation_status":topic.get("label_status","pending_human_review")})
         for doc in run_docs:
             candidate = doc.get("document_id","") in contamination_by_topic.get(int(doc.get("topic_id") or -1),set()) if run["is_preferred_model"] else ""
-            document_metrics.append({**base,"document_id":doc["document_id"],"publication_document_id":doc.get("publication_document_id",doc["document_id"]),"topic_id":doc["topic_id"],"assignment_confidence":doc.get("topic_probability",""),"probability_margin":doc.get("probability_margin",""),"silhouette":doc.get("silhouette",""),"distance_to_centroid":doc.get("distance_to_centroid",""),"local_consistency":doc.get("local_consistency",""),"ambiguous":doc.get("is_ambiguous",""),"is_outlier":doc.get("is_outlier",""),"language":doc.get("language",run["language"]),"relevance_status":corpus_by_id.get(doc["document_id"],{}).get("relevance_status","") if run["corpus_unit"]=="metadata" else "","relevance_score":corpus_by_id.get(doc["document_id"],{}).get("relevance_score","") if run["corpus_unit"]=="metadata" else "","contamination_candidate":candidate})
+            document_metrics.append({**base,"document_id":doc["document_id"],"publication_document_id":doc.get("publication_document_id",doc["document_id"]),"topic_id":doc["topic_id"],"assignment_confidence":doc.get("topic_probability",""),"probability_margin":doc.get("probability_margin",""),"silhouette":doc.get("silhouette",""),"distance_to_centroid":doc.get("distance_to_centroid",""),"local_consistency":doc.get("local_consistency",""),"ambiguous":doc.get("is_ambiguous",""),"is_outlier":doc.get("is_outlier",""),"language":doc.get("language",run["language"]),"relevance_status":run_corpus.get(doc["document_id"],{}).get("relevance_status","") if run["corpus_unit"]=="metadata" else "","relevance_score":run_corpus.get(doc["document_id"],{}).get("relevance_score","") if run["corpus_unit"]=="metadata" else "","contamination_candidate":candidate})
         diag_path=model_dir/"k_diagnostics.csv"
         if diag_path.exists():
             for row in read_csv(diag_path): stability.append({**base,"candidate":row.get("K",""),"stability_ari":row.get("stability",""),"stability_nmi":"","convergence_rate":row.get("convergence_rate",""),"selection_status":row.get("selection_status",run["status"]),"validation_status":run["validation_status"]})
@@ -573,12 +582,13 @@ def recompute_evaluation(config: dict[str, Any], recompute_model: bool = False) 
     write_csv(evaluation/"topic_metrics.csv",topic_metrics)
     write_csv(evaluation/"document_metrics.csv",document_metrics)
     write_csv(evaluation/"stability.csv",stability)
+    write_csv(evaluation/"frozen_corpus_drift.csv",drift,["estado","document_id","record_id","document_id_modelado","topic_id_modelado","year","language","title"])
     frozen_after={name:sha256_file(preferred/name) for name in frozen_before}
     if frozen_before!=frozen_after: raise RuntimeError("Evaluation-only run changed frozen BERTopic artifacts.")
-    audit=build_evaluation_audit(config, corrections_applied=True, extra={"frozen_hashes_before":frozen_before,"frozen_hashes_after":frozen_after,"coherence_global":coherence_global,"metadata_fields":fields,"join_coverage":len(joined)/len(docs)})
+    audit=build_evaluation_audit(config, corrections_applied=True, extra={"frozen_hashes_before":frozen_before,"frozen_hashes_after":frozen_after,"coherence_global":coherence_global,"metadata_fields":fields,"join_coverage":len(joined)/len(docs),"frozen_model":frozen_status})
     (evaluation/"evaluation_audit.json").write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
     write_metric_definitions(evaluation/"metric_definitions.md")
-    return {"status":"evaluation_only_complete","preferred_topics":len(topics),"documents":len(docs),"frozen":frozen_before==frozen_after,"priority_top5":[row["topic_id"] for row in priority_rows[:5]]}
+    return {"status":"evaluation_only_complete","preferred_topics":len(topics),"documents":len(docs),"frozen":frozen_before==frozen_after,"frozen_model":frozen_status,"priority_top5":[row["topic_id"] for row in priority_rows[:5]]}
 
 
 def build_evaluation_audit(config: dict[str, Any], corrections_applied: bool = False, extra: dict[str, Any] | None = None) -> dict[str, Any]:

@@ -3,6 +3,8 @@
 import csv, gzip, json, re, glob
 from pathlib import Path
 
+import licencias_textos as lic
+
 DATA = Path('data')
 DOCS = Path('docs')
 CORPUS = DATA / 'corpus.csv.gz'
@@ -53,6 +55,9 @@ for tf in txt_files:
 print(f'Textos completos cargados: {len(corpus_texts)} archivos/registros.')
 
 knowledge_base = []
+# config/publicacion_textos.json decide si se publica el texto completo o un extracto.
+config = lic.leer_config()
+extractos = 0
 
 # Indexar artículos del corpus
 if MASTER.exists():
@@ -64,6 +69,12 @@ if MASTER.exists():
             
             full_txt = corpus_texts.get(doi) or corpus_texts.get(fn) or r.get('abstract') or ''
             
+            has_fulltext = bool(corpus_texts.get(doi) or corpus_texts.get(fn))
+            if has_fulltext and not lic.permite_completo(full_txt, doi, r.get('license') or '', config):
+                full_txt = lic.extracto(full_txt, config)
+                has_fulltext = False
+                extractos += 1
+
             # Fragmentar en párrafos con contexto
             paragraphs = [p.strip() for p in re.split(r'\n\s*\n|\r\n\r\n', full_txt) if len(p.strip()) >= 50]
             if not paragraphs and full_txt:
@@ -80,7 +91,7 @@ if MASTER.exists():
                 'abstract': (r.get('abstract') or '').strip()[:500],
                 'fulltext_sample': full_txt[:3000], # Muestra ampliada de texto completo
                 'paragraphs': paragraphs[:20],      # Párrafos para extracción de citas literales
-                'has_fulltext': bool(corpus_texts.get(doi) or corpus_texts.get(fn)),
+                'has_fulltext': has_fulltext,
                 'collection': 'corpus'
             })
 
@@ -103,7 +114,18 @@ if TEORICOS.exists():
             'collection': 'teoricos'
         })
 
-print(f'Total de registros en la Base de Conocimiento Completa: {len(knowledge_base)}')
+print(f'Total de registros en la Base de Conocimiento Completa: {len(knowledge_base)} ({extractos} con extracto por licencia)')
 
-OUT.write_text(json.dumps(knowledge_base, ensure_ascii=False), encoding='utf-8')
+# El navegador descarga esta base entera y GitHub rechaza archivos de más de 100 MB: con más
+# textos se guardan menos párrafos por obra. El texto completo sigue en docs/textos.
+MAX_BYTES = 60_000_000
+payload = json.dumps(knowledge_base, ensure_ascii=False)
+for limit in (12, 8, 5, 3, 1):
+    if len(payload.encode('utf-8')) <= MAX_BYTES:
+        break
+    for work in knowledge_base:
+        work['paragraphs'] = work['paragraphs'][:limit]
+    payload = json.dumps(knowledge_base, ensure_ascii=False)
+    print(f'Base demasiado grande: hasta {limit} párrafos por obra')
+OUT.write_text(payload, encoding='utf-8')
 print(f'Guardado docs/fulltext_knowledge_base.json ({OUT.stat().st_size / (1024 * 1024):.2f} MB)!')

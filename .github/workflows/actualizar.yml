@@ -1,0 +1,84 @@
+name: Actualizar todo
+
+# Única automatización del repositorio: busca artículos y termina publicando la red.
+# Cada paso es un archivo aparte (1-buscar … 5-publicar) y también puede correrse solo.
+on:
+  schedule:
+    - cron: '17 13 */3 * *'
+  workflow_dispatch:
+    inputs:
+      reajustar_bertopic:
+        description: 'Volver a elegir los parámetros de los temas (puede cambiar todos los grupos)'
+        type: boolean
+        default: false
+      upload_after_date:
+        description: 'Opcional: recuperar PDF de registros posteriores a esta fecha (YYYY-MM-DD)'
+        type: string
+        default: ''
+      openalex_desde:
+        description: 'Opcional: volver a buscar en OpenAlex desde esta fecha (YYYY-MM-DD). Puede agrandar mucho el corpus'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+# Nunca dos actualizaciones a la vez.
+concurrency:
+  group: actualizar-todo
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    name: 1 · Buscar artículos y PDF
+    uses: ./.github/workflows/1-buscar.yml
+    with:
+      upload_after_date: ${{ inputs.upload_after_date || '' }}
+      openalex_desde: ${{ inputs.openalex_desde || '' }}
+    secrets: inherit
+
+  textos:
+    name: 2 · Extraer textos
+    needs: buscar
+    uses: ./.github/workflows/2-textos.yml
+    secrets: inherit
+
+  temas:
+    name: 3 · Temas
+    needs: [buscar, textos]
+    # Los temas usan título, resumen y palabras clave: no dependen de los PDF.
+    if: ${{ !cancelled() && needs.buscar.result == 'success' }}
+    uses: ./.github/workflows/3-temas.yml
+    with:
+      reajustar_bertopic: ${{ inputs.reajustar_bertopic || false }}
+
+  argentina:
+    name: 4 · Argentina
+    needs: [buscar, temas]
+    if: ${{ !cancelled() && needs.buscar.result == 'success' }}
+    uses: ./.github/workflows/4-argentina.yml
+
+  # La red se publica aunque falle un paso intermedio: usa los últimos resultados válidos.
+  publicar:
+    name: 5 · Publicar la red
+    needs: [buscar, textos, temas, argentina]
+    if: ${{ !cancelled() && needs.buscar.result == 'success' }}
+    uses: ./.github/workflows/5-publicar.yml
+
+  resumen:
+    name: Resumen
+    needs: [buscar, textos, temas, argentina, publicar]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Escribir el resultado de cada paso
+        run: |
+          {
+            echo "| Paso | Resultado |"
+            echo "|---|---|"
+            echo "| 1 · Buscar artículos y PDF | ${{ needs.buscar.result }} |"
+            echo "| 2 · Extraer textos | ${{ needs.textos.result }} |"
+            echo "| 3 · Temas | ${{ needs.temas.result }} |"
+            echo "| 4 · Argentina | ${{ needs.argentina.result }} |"
+            echo "| 5 · Publicar la red | ${{ needs.publicar.result }} |"
+          } >> "$GITHUB_STEP_SUMMARY"

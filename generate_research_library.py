@@ -2,6 +2,7 @@
 """Genera docs/biblioteca.html con soporte dual: Corpus Scraper + Textos Teóricos (Drive)."""
 import csv, gzip, json, re
 from pathlib import Path
+from generate_article_table import clean_title, safe_url
 from keyword_network import clean_keywords, read_rules
 
 DATA = Path('data')
@@ -46,11 +47,6 @@ def read_master():
     with MASTER.open(encoding='utf-8-sig', newline='', errors='replace') as f:
         return list(csv.DictReader(f))
 
-def clean_title(v: object) -> str:
-    txt = str(v or '').strip()
-    txt = re.sub(r'</?(?:b|i|em|strong|sub|sup|span|p)\b[^>]*>', '', txt, flags=re.I)
-    return re.sub(r'\s+', ' ', txt).strip()
-
 def records():
     raw = read_master()
     cidx = corpus_index()
@@ -60,7 +56,7 @@ def records():
         doi = key(r.get('doi'))
         c = cidx.get(doi, {})
         title = clean_title(r.get('title')) or '[Sin título]'
-        url = s(r.get('url')) or (f'https://doi.org/{doi}' if doi else '')
+        url = safe_url(r.get('url')) or (f'https://doi.org/{doi}' if doi else '')
         out.append({
             'record_id': s(r.get('record_id')) or doi or title,
             'title': title,
@@ -73,7 +69,7 @@ def records():
             'keywords': '; '.join(clean_keywords(r.get('keywords'), keyword_rules)[0]),
             'doi': doi,
             'url': url,
-            'pdf_url': s(r.get('pdf_url')),
+            'pdf_url': safe_url(r.get('pdf_url')),
             'first_seen_date': s(r.get('first_seen_date')),
             'text_status': c.get('text_status', ''),
             'pages': c.get('pages', ''),
@@ -239,7 +235,7 @@ function openWeekly(r){
   html+=(r.items||[]).map((it,i)=>{
     const inLib=byDoi[normDoi(it.doi)];
     const link=it.url?`<a href="${attr(it.url)}" target="_blank" rel="noopener">Abrir publicación</a>`:'';
-    const lib=inLib?`<button class="primary" onclick='readById(${JSON.stringify(id(inLib))})'>Leer y fichar (en la biblioteca)</button>`:'<span class="pill">Todavía no está en la biblioteca</span>';
+    const lib=inLib?`<button class="primary" onclick="readById(${attr(JSON.stringify(id(inLib)))})">Leer y fichar (en la biblioteca)</button>`:'<span class="pill">Todavía no está en la biblioteca</span>';
     return `<div class="report-paper"><div class="title">${i+1}. ${esc(it.title)}</div><div class="meta">${esc(it.authors)} · ${esc(it.year)}</div><div class="weekly-apa">${esc(it.apa)}</div>${it.why?`<p class="weekly-why">${esc(it.why)}</p>`:''}<div class="actions">${link} ${lib}</div></div>`;
   }).join('');
   $('rb').innerHTML=html;
@@ -250,7 +246,7 @@ function openReport(r){
   let items=A_corpus.filter(a=>(a.first_seen_date||'').startsWith(r.date));
   $('rt').textContent='Informe · '+r.date.split('-').reverse().join('/');
   $('rm').textContent=`${r.new} incorporaciones · base ${r.base} · ${r.sources}`;
-  $('rb').innerHTML=`<p class="meta">Se muestran ${items.length} registros identificados en la base para esta corrida.</p>`+items.map((a,i)=>`<div class="report-paper"><div class="title">${i+1}. ${esc(a.title)}</div><div class="meta">${esc(a.authors)} · ${esc(a.year)} · ${esc(a.origin||a.source)}</div>${textBadge(a)}<br><button class="primary" onclick='readById(${JSON.stringify(id(a))})'>Leer y fichar</button></div>`).join('');
+  $('rb').innerHTML=`<p class="meta">Se muestran ${items.length} registros identificados en la base para esta corrida.</p>`+items.map((a,i)=>`<div class="report-paper"><div class="title">${i+1}. ${esc(a.title)}</div><div class="meta">${esc(a.authors)} · ${esc(a.year)} · ${esc(a.origin||a.source)}</div>${textBadge(a)}<br><button class="primary" onclick="readById(${attr(JSON.stringify(id(a)))})">Leer y fichar</button></div>`).join('');
   $('reportOverlay').classList.add('open');
 }
 
@@ -288,7 +284,7 @@ function collectInlineTags(){let tags=new Set();$('sheet').querySelectorAll('[da
 function refreshTags(){if(!selected||!$('inlineTags'))return;let tags=collectInlineTags();$('inlineTags').innerHTML=tags.map(t=>`<span class="tagchip">${esc(t)}</span>`).join('');let f=F[id(selected)]||{};f.inline_tags=tags;F[id(selected)]=f}
 let timer;function autosave(){if(!selected)return;let f={...(F[id(selected)]||{})};$('sheet').querySelectorAll('[data-k]').forEach(e=>f[e.dataset.k]=e.value);f.inline_tags=collectInlineTags();f.updated_at=new Date().toISOString();F[id(selected)]=f;let x=$('autosave');if(x){x.textContent='Guardando…';clearTimeout(timer);timer=setTimeout(async()=>{await saveMaster();x.textContent='✓ Guardado automáticamente · fichas acumuladas: '+Object.keys(F).length},300)}filter()}
 function closeReader(){autosave();$('reader').classList.remove('open');selected=null}
-function externalOpen(){if(selected&&(selected.drive_file_id||selected.pdf_url||selected.url)){let u=selected.drive_file_id?`https://drive.google.com/file/d/${selected.drive_file_id}/view`:selected.pdf_url||selected.url;window.open(u,'_blank')}}
+function externalOpen(){if(selected&&(selected.drive_file_id||selected.pdf_url||selected.url)){let u=selected.drive_file_id?`https://drive.google.com/file/d/${selected.drive_file_id}/view`:selected.pdf_url||selected.url;window.open(u,'_blank','noopener')}}
 function exportAll(){let blob=new Blob([JSON.stringify(F,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='fichas_lectura.json';a.click();URL.revokeObjectURL(u)}
 $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init();
 </script></body></html>'''

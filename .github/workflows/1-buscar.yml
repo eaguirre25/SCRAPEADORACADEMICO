@@ -1,15 +1,33 @@
-name: Academic Scraper
+name: 1 · Buscar artículos y PDF
+
 on:
-  schedule:
-    - cron: '0 13 */3 * *'
+  workflow_call:
+    inputs:
+      upload_after_date:
+        description: 'Recuperar PDF de registros posteriores a esta fecha (YYYY-MM-DD)'
+        type: string
+        default: ''
+      openalex_desde:
+        description: 'Buscar en OpenAlex lo publicado desde esta fecha (YYYY-MM-DD)'
+        type: string
+        default: ''
   workflow_dispatch:
     inputs:
       upload_after_date:
-        description: 'Opcional: recuperar PDFs de registros validados posteriores a esta fecha (YYYY-MM-DD). Si queda vacío, sube solo novedades validadas.'
-        required: false
+        description: 'Recuperar PDF de registros posteriores a esta fecha (YYYY-MM-DD)'
+        type: string
         default: ''
+      openalex_desde:
+        description: 'Buscar en OpenAlex lo publicado desde esta fecha (YYYY-MM-DD)'
+        type: string
+        default: ''
+
 permissions:
   contents: write
+# Comparte el maestro con enrich_metadata.yml: nunca a la vez.
+concurrency:
+  group: master-records
+  cancel-in-progress: false
 jobs:
   run-scraper:
     runs-on: ubuntu-latest
@@ -17,6 +35,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Set up Python
@@ -40,6 +59,8 @@ jobs:
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           SKIP_PDF_UPLOAD: "true"
           SKIP_EMAIL: "true"
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_DESDE: ${{ inputs.openalex_desde || '' }}
         run: |
           python main.py
 
@@ -56,6 +77,17 @@ jobs:
       - name: Merge duplicates revealed by enrichment
         run: |
           python relevance_filter.py --solo-duplicados
+
+      # Referencias citadas, volumen/número/páginas y copias abiertas de los
+      # registros previos. Avanza por lotes y retoma en la próxima corrida.
+      - name: Backfill OpenAlex metadata (time budget)
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          python scripts/backfill_openalex.py --apply --minutos 8
 
       - name: Commit updated data files
         run: |
@@ -78,11 +110,17 @@ jobs:
             data/dashboard_healthcheck.json \
             data/seen_ids.json \
             data/publicaciones.xlsx
+          # git add falla entero si un archivo todavía no existe.
+          for f in data/scraper_run_report.json data/openalex_references.csv.gz data/openalex_oa_locations.csv.gz; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Update academic scraper database"
-            git pull --rebase origin main && git push
+            # --autostash: si main avanzó durante la búsqueda, tras el reset quedan
+            # archivos ajenos como modificados y el rebase se negaría a empezar.
+            git pull --rebase --autostash origin main && git push
           fi
 
       - name: Send curated email update
@@ -96,19 +134,33 @@ jobs:
 
       # Los PDF se suben después de guardar los datos: con muchas novedades la
       # subida puede tardar horas y, si alcanzaba el límite del job, se perdía
-      # la corrida entera. Lo que no se suba en 60 min queda para la próxima.
+      # la corrida entera. Lo que falle o no entre en el tiempo queda en
+      # data/pdf_retry_queue.csv y se reintenta en las próximas corridas.
       - name: Upload validated PDFs to Google Drive
-        timeout-minutes: 60
+        timeout-minutes: 255
         continue-on-error: true
         env:
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          PDF_UPLOAD_AFTER_DATE: ${{ github.event.inputs.upload_after_date || '' }}
+          PDF_UPLOAD_AFTER_DATE: ${{ inputs.upload_after_date || '' }}
           UPLOAD_LATEST_RELEVANT_ONLY: "true"
           DRIVE_UPLOAD_STRICT: "false"
+          # Opcionales: cada uno suma una fuente de PDF abiertos o amplía su cupo.
+          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
+          CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          # Además de las novedades, baja los PDF de artículos anteriores que nunca se
+          # intentaron. Usa hasta 4 horas; cuando no quedan pendientes, tarda minutos.
+          PDF_RECOVER_MISSING: "true"
+          PDF_TIME_BUDGET_MINUTES: "240"
+          # Sitios atendidos a la vez; a cada uno se le sigue pidiendo de a un artículo.
+          PDF_WORKERS: "8"
         run: |
+          # pdftotext comprueba que un PDF hallado en una página sea el artículo buscado.
+          command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; } || echo "::warning::Sin pdftotext: se descartan los PDF sin identificar"
           python upload_validated_pdfs.py
 
       - name: Commit PDF upload report
@@ -117,9 +169,11 @@ jobs:
           git fetch origin main
           git reset --mixed origin/main
           git add data/pdf_upload_report.json
+          # La cola no existe hasta la primera corrida con Drive configurado.
+          if [ -f data/pdf_retry_queue.csv ]; then git add data/pdf_retry_queue.csv; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Update PDF upload report"
-            git pull --rebase origin main && git push
+            git pull --rebase --autostash origin main && git push
           fi

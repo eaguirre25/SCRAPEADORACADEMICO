@@ -124,8 +124,8 @@ def export_method_report(config: dict[str, Any]) -> Path:
     target.write_text(
         "# Informe reproducible de modelado temático\n\n"
         f"Generado: {datetime.now(timezone.utc).isoformat()}\n\nSemilla: {config['project']['seed']}\n\n"
-        f"Período: {config['project']['start_year']}–{config['project']['end_year']} (2026 incompleto)\n\n"
-        "## Resumen técnico\n\n**BERTopic metadata multilingüe es el único modelo principal vigente: 14 macrotemas, solución preferida provisional y validación humana pendiente.** Las STM corregidas se presentan sólo como modelos comparativos y los históricos quedan separados.\n\n"
+        f"Período: {config['project']['start_year']}–{config['project']['end_year']} ({config['project']['end_year']} incompleto)\n\n"
+        "## Resumen técnico\n\n**BERTopic metadata multilingüe es el único modelo principal vigente: " + str(len(priority)) + " macrotemas, solución preferida provisional y validación humana pendiente.** Las STM corregidas se presentan sólo como modelos comparativos y los históricos quedan separados.\n\n"
         "## Modelo principal vigente\n\n" + table(preferred, ["run_id", "model_name", "corpus_unit", "language", "status", "validation_status"]) + "\n\n"
         "## Modelos comparativos\n\n" + table(comparative, ["run_id", "model_name", "language", "status", "validation_status"]) + "\n\n"
         "## Ejecuciones históricas\n\n" + table(historical, ["run_id", "model_name", "model_path", "generated_at", "status"]) + "\n\n"

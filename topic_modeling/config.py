@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import os
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,13 @@ def _set_nested(config: dict[str, Any], dotted: str, value: Any) -> None:
     node[parts[-1]] = value
 
 
+def resolve_end_year(section: dict[str, Any]) -> dict[str, Any]:
+    """«actual» significa el año en curso: el período no hay que ampliarlo cada enero."""
+    if section.get("end_year") == "actual":
+        section["end_year"] = date.today().year
+    return section
+
+
 def load_config(path: str | Path, overrides: list[str] | None = None) -> dict[str, Any]:
     source = Path(path)
     with source.open(encoding="utf-8") as handle:
@@ -41,5 +49,6 @@ def load_config(path: str | Path, overrides: list[str] | None = None) -> dict[st
     missing = [key for key in required if key not in config]
     if missing:
         raise ValueError("Missing configuration sections: " + ", ".join(missing))
+    resolve_end_year(config["project"])
     return config
 
