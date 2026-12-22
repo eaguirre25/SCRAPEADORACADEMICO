@@ -1,0 +1,537 @@
+Uno
+
+
+
+
+Transformación
+de la postura
+Sobre ciberseguridad ejecutiva en las juntas directivas:
+de “a prueba de fallas” a “resistente ante las fallas”
+DOI: 10.29236/sistemas.n179a6
+
+
+Resumen
+Las juntas directivas enfrentan una brecha estructural entre la manera en
+que conciben el riesgo cibernético y la naturaleza real de los sistemas
+sociotécnicos modernos. La perspectiva dominante, denominada “fail-
+safe” (“a prueba de fallas”), busca prevenir todo falla mediante la imple-
+mentación de controles formales, generando una falsa sensación de segu-
+ridad que expone a las organizaciones a efectos en cascada cuando se
+materializa la inevitabilidad de la falla. Este artículo propone una transfor-
+mación conceptual y práctica hacia una postura “safe-to-fail” (“resistente
+ante la falla”), fundamentada en los principios de la ingeniería del caos en
+seguridad (Security Chaos Engineering, SCE) y la resiliencia de sistemas
+complejos, que permita a los equipos directivos aprender, desaprender y
+reaprender de las brechas y los incidentes de seguridad, para innovar y
+moverse rápidamente a pesar de la presencia de eventos cibernéticos
+adversos pasados, presentes y futuros.
+
+Palabras clave
+Ciberseguridad ejecutiva, junta directiva, resiliencia sistémica, a prueba
+de fallas, ingeniería del caos en seguridad,
+                                                                             49
+
+           Jeimy J. Cano M.
+
+ Introducción                          A pesar de estas cifras, la Encuesta
+                                       Global de Directores 2023 de PwC
+ La digitalización acelerada de las    reveló que solo el 39% de los miem-
+ organizaciones ha transformado el     bros de juntas directivas encuesta-
+ riesgo cibernético en uno de los      dos declararon tener alta confianza
+ riesgos empresariales más críticos    en la capacidad de su organización
+ de la década. Sin embargo, la         para recuperarse de un ciberata-
+ manera en que las juntas directivas   que significativo, y sólo el 23% afir-
+ comprenden, gobiernan y respon-       mó recibir información suficiente
+ den frente a esta realidad permane-   sobre los riesgos cibernétios para
+ ce inmersa en paradigmas diseña-      ejercer una supervisión efectiva
+ dos para un mundo lineal y predeci-   (PwC, 2023). Gartner proyecta que
+ ble, que resulta disonante para la    para 2026, el 70% de las juntas
+ complejidad creciente de los siste-   directivas incluirán un miembro con
+ mas de información modernos.          experiencia en ciberseguridad,
+                                       reconociendo la brecha de compe-
+ Según el Informe Global de Ries-      tencia actual (Gartner, 2023).
+ gos 2024 del Foro Económico Mun-
+ dial, los ataques cibernéticos y la   Esta asimetría entre la magnitud
+ inseguridad de la información figu-   del riesgo y la capacidad de gober-
+ ran entre los diez riesgos globales   nanza directiva; es el resultado de
+ más importantes para los próximos     un paradigma conceptual basado
+ dos años, siendo el segundo riesgo    exclusivamente en la aplicación
+ corporativo con mayor consenso        exclusiva de estándares y buenas
+ entre líderes empresariales a nivel   prácticas que busca lograr una
+ global (World Economic Forum,         organización “a prueba de fallas”.
+ 2024). IBM reporta que el costo
+ promedio global de una violación      Esta perspectiva “a prueba de
+ de datos en 2023 alcanzó los USD      fallas”, se centra en prevenir todo
+ 4.45 millones, el valor más alto      incidente mediante controles acu-
+ registrado en los 18 años de histo-   mulativos, lo que Shortridge y
+ ria del informe, con un incremento    Rinehart (2023) lleva a un “teatro
+ del 15% respecto a 2020 (IBM,         de la seguridad”: contexto que crea
+ 2023). En América Latina, la región   la percepción de protección sin
+ experimentó más de 137.000 millo-     lograr una resiliencia real. Cuando
+ nes de intentos de ciberataques en    la falla, inevitable en sistemas com-
+ 2022, según Fortinet (2023), lo que   plejos, finalmente ocurre, las orga-
+ representa un aumento significati-    nizaciones presentan limitaciones
+ vo frente a años anteriores.          en su capacidad adaptativa para
+
+50
+
+responder con agilidad a estos          directiva. La mayoría de los miem-
+eventos.                                bros de juntas cuentan con limitada
+                                        formación técnica en ciberseguri-
+La propuesta que se detalla en este     dad, lo que los hace dependientes
+artículo no recaba en aspectos téc-     de representaciones simplificadas
+nicos de implementación, sino en        que a menudo distorsionan la natu-
+una reconfiguración de los marcos       raleza real del riesgo. Como señala
+mentales con los que los miembros       el National Association of Corpora-
+de junta conciben el riesgo, la res-    te Directors (NACD, 2023), el 65%
+ponsabilidad y el éxito en materia      de los directores encuestados indi-
+de la gestión del riesgo cibernético.   caron sentirse poco preparados
+                                        para supervisar el riesgo cibernéti-
+Adoptando los principios de la inge-    co de manera efectiva. Esta brecha
+niería del caos en seguridad, se        conduce a la aceptación ciega de
+argumenta que las juntas directivas     métricas basadas en volúmenes,
+deben transitar de la búsqueda de       número de vulnerabilidades detec-
+la prevención hacia la construcción     tadas, porcentaje de cobertura de
+de capacidades organizacionales y       controles; en lugar de métricas de
+cibernéticas que permitan absor-        desempeño y capacidad orienta-
+ber, adaptarse y aprender de la ine-    das a la resiliencia efectiva, que
+vitabilidad de la falla.                muestre qué tanto aprende la
+                                        empresa de sus eventos adversos
+La junta directiva y riesgo             y cómo se preparar no sólo para
+cibernético: cuatro tensiones           sobrevivir, sino para permanecer.
+para analizar
+Las juntas directivas operan sobre      Tensión No.2: Demanda de certe-
+la base de marcos de gobernanza         zas y la naturaleza incierta del ries-
+diseñados históricamente para ries-     go cibernético. Los directivos, for-
+gos financieros, operacionales y        mados en culturas de toma de deci-
+regulatorios de naturaleza relativa-    siones que privilegian las certezas
+mente lineal. El riesgo cibernético,    y el control, demandan garantías
+por su naturaleza sistémica, inter-     de seguridad que el entorno de sis-
+dependiente y adaptativa, desafía       temas complejos no puede ofrecer.
+estos marcos en sus fundamentos.        Shortridge y Rinehart (2023) seña-
+Cuatro tensiones estructurales          lan que las metodologías cuantitati-
+caracterizan esta problemática,         vas (como FAIR - Factor Analysis
+que incomodan el saber previo de        of Information Risk), ampliamente
+los miembros de junta sobre la ges-     utilizadas en programas de seguri-
+tión de riesgos empresariales.          dad de la información, requieren el
+                                        conocimiento sobre la frecuencia y
+Tensión No.1: Complejidad técnica       magnitud de los eventos cibernéti-
+y la capacidad de comprensión           cos adversos que son prácticamen-
+
+
+                                                                             51
+
+ te imposibles de calcular con preci-     cia organizacional (Dykstra et al.,
+ sión en sistemas complejos y con         2022).
+ efectos en cascada, generando
+ una ilusión cuantitativa de control.     Estas cuatro tensiones generan
+                                          consecuencias institucionales rele-
+ Tensión No.3: Presión productiva y       vantes. Las juntas directivas tien-
+ la inversión en resiliencia. En el       den a aprobar presupuestos de
+ ámbito del riesgo cibernético, exis-     seguridad estructurados alrededor
+ te una tensión fundamental: la pre-      de inversiones en herramientas
+ sión por salir primero en mercados       preventivas y detectivas, sin asig-
+ competitivos prioriza la eficiencia      nar recursos equivalentes al desa-
+ inmediata, limitando la inversión en     rrollo de capacidades de respues-
+ resiliencia y resistencia a los ata-     ta, recuperación y aprendizaje.
+ ques (Rasmussen, 1997). Esta pre-
+ sión lleva al debilitamiento de las      Los modelos de reporte sobre el
+ defensas cibernéticas, aumentan-         riesgo de ciberseguridad al directo-
+ do el apetito de riesgo cibernético      rio hacen énfasis en métricas de
+ empresarial, fuera de la zona defi-      estado que no capturan la dimen-
+ nida inicialmente, generando varia-      sión dinámica de la resiliencia. Y
+ ciones menores que desencade-            los marcos de responsabilidad eje-
+ nan fallos inesperados, erosionan-       cutiva sancionan la falla mediante
+ do progresivamente la resiliencia        investigaciones de “causa raíz” que
+ incluso cuando los indicadores           inevitablemente terminan atribu-
+ financieros son positivos.               yendo responsabilidad a indivi-
+                                          duos, en lugar de identificar los fac-
+ Tensión No.4: Respuesta reactiva y       tores sistémicos que Reason
+ la capacidad adaptativa proactiva.       (1990) denomina “condiciones
+ Durante una crisis, el impulso de        latentes”, aquellas debilidades ocul-
+ actuar para retomar el control suele     tas, fallas de diseño o decisiones
+ derivar en decisiones impulsivas         organizacionales deficientes que
+ que ignoran los costos de oportuni-      permanecen inactivas en un siste-
+ dad, sacrificando a menudo evi-          ma durante mucho tiempo. No cau-
+ dencia forense crucial o la continui-    san accidentes inmediatos, pero
+ dad operativa. Frente a esta reac-       crean brechas en las defensas,
+ ción, la proactividad exige una pre-     facilitando que errores humanos
+ paración deliberada mediante pla-        (fallas activas) desencadenen even-
+ nes probados y el fomento del pen-       tos desafortunados.
+ samiento lógico, permitiendo alter-
+ nativas estratégicas como la “espe-      En síntesis, se presenta en la tabla
+ ra vigilante”. Equilibrar esta tensión   1 el resumen de las tensiones entre
+ es vital para evitar que la urgencia     la junta directiva y el riesgo ciberné-
+ emocional comprometa la resilien-        tico.
+
+
+52
+
+Tabla 1. Síntesis de la problemática: Junta directiva y riesgo cibernético
+
+
+
+
+Nota: Elaboración propia.
+
+El paradigma “resistente ante          enfoque de la prevención hacia la
+fallas” y la ingeniería del caos       resiliencia operativa. A diferencia
+de la seguridad                        del modelo tradicional “fail-safe”,
+Ahern (2011) introduce el concepto     que intenta cerrar toda vulnerabili-
+“safe-to-fail” (“resistente ante       dad bajo una falsa sensación de
+fallas”) en el contexto del diseño     seguridad, este enfoque acepta la
+urbano resiliente, argumentando        inevitabilidad de la falla en siste-
+que las estrategias efectivas de       mas sociotécnicos complejos. En
+gestión del riesgo no buscan elimi-    lugar de considerar las sorpresas
+nar la falla, sino diseñar sistemas    como inaceptables, el diseño “safe-
+donde ésta sea controlable, obser-     to-fail” prioriza la continuidad de las
+vable y recuperable. Kim et al.        funciones críticas y la reducción de
+(2017) extienden este marco al         las consecuencias del impacto por
+dominio de sistemas complejos          encima de la reducción de la proba-
+bajo incertidumbre, identificando      bilidad de daño (Shortridge &
+que la transición de “fail-safe” (“a   Rinehart, 2023).
+prueba de fallas”) a “safe-to-fail”
+requiere un cambio en el foco: de      Este paradigma fomenta una cultu-
+prevenir la falla de componentes       ra de aprendizaje y flexibilidad
+individuales a mantener las funcio-    mediante la experimentación conti-
+nes críticas del sistema bajo condi-   nua y el uso de la ingeniería del
+ciones adversas.                       caos, habilitando que el sistema se
+                                       adapte y recupere su estado opera-
+El paradigma “safe-to-fail” repre-     tivo con agilidad. Esto es, reempla-
+senta una transformación concep-       zar el control administrativo tradi-
+tual y filosófica en la gestión del    cional, propio de la vista exclusiva
+riesgo cibernético, desplazando el     de las listas de chequeo y verifica-
+
+                                                                             53
+
+ ción centralizadas, por agentes         ridad para otorgar un margen de
+ autónomos y descentralizados,           maniobra al sistema frente a even-
+ donde las decisiones se toman a         tos inciertos, la SCE utiliza el enfo-
+ nivel local por quienes realizan el     que de Evaluación y Experimenta-
+ trabajo, permitiendo al sistema que     ción (E&E) para demarcar o
+ se adapte rápidamente a contextos       mapear esos límites y asegurar que
+ específicos sin esperar una apro-       las interacciones complejas a tra-
+ bación centralizada. De esta forma,     vés del espacio-tiempo no resulten
+ las organizaciones fortalecen su        en fallos en cascada incontrola-
+ resistencia frente a los ataques,       bles. En conjunto, estos dos con-
+ asegurando que el sistema evolu-        ceptos permiten que la seguri-
+ cione de forma rápida ante la           dad/ciberseguridad sea algo que el
+ adversidad (Shortridge & Rinehart,      sistema “hace” activamente (y no
+ 2023).                                  sólo “tiene”) (Shortridge & Rinehart,
+                                         2023), permitiendo que la organiza-
+ La ingeniería de caos en seguridad      ción prospere incluso bajo escena-
+ (SCE – Security Chaos Enginee-          rios de ataques continuos.
+ ring) es una disciplina sociotécnica
+ diseñada para fortalecer la resilien-   Transformación de la
+ cia mediante la experimentación         perspectiva de la junta
+ continua y empírica. Este paradig-      directiva: de “a prueba de
+ ma aplica el método científico intro-   fallas” a “resistente ante las
+ duciendo proactivamente fallos          fallas”
+ controlados y condiciones adver-        La transformación de la perspecti-
+ sas, como errores de configuración      va directiva en ciberseguridad
+ o escenarios de ataque, para            requiere intervenir tres dimensio-
+ observar cómo el sistema respon-        nes simultáneas: conceptual (cómo
+ de y se adapta en la realidad. Utili-   los directivos entienden el riesgo
+ zando el enfoque de Evaluación y        cibernético), estructural (cómo se
+ Experimentación (E&E), la SCE           organiza la gobernanza y el repor-
+ permite descubrir debilidades sis-      te), y conductual (cómo actúan los
+ témicas y refinar modelos mentales      directivos ante un incidente o una
+ antes de que ocurran incidentes         decisión de inversión).
+ reales. Su uso sistemático optimiza
+ la capacidad adaptativa, aseguran-      El principio rector de esta transfor-
+ do la continuidad de las funciones      mación es que “la resiliencia es
+ críticas frente a entornos digitales    algo que un sistema hace, no algo
+ complejos (Shortridge & Rinehart,       que un sistema tiene” (Shortridge &
+ 2023).                                  Rinehart, 2023, p. 20). Para las jun-
+                                         tas directivas, esto significa transi-
+ En resumen, mientras que el dise-       tar de la pregunta “¿Estamos segu-
+ ño “safe-to-fail” busca expandir los    ros?” hacia la pregunta “¿Qué tan
+ umbrales de operación de la segu-       capaces somos de absorber, adap-
+54
+
+tarnos y aprender cuando algo            una capacidad adaptativa dinámica
+falla?”.                                 para anticipar, responder y apren-
+                                         der de fallos inevitables.
+En este contexto, se detallan a con-
+tinuación cinco (5) estrategias bási-    Recomendación: El reencuadre
+cas que habiliten la transformación      conceptual puede generar resis-
+de la mentalidad o perspectiva de la     tencia si los directivos perciben que
+junta directiva de “a prueba de          se está minimizando la gravedad
+fallas” a “resistente ante las fallas”   del riesgo. La comunicación debe
+frente la gestión y gobernanza del       ser gradual y consistente, enfati-
+riesgo cibernético, con algunas          zando que el paradigma “safe-to-
+recomendaciones para la aplica-          fail” no reduce la urgencia de la
+ción de las mismas.                      inversión, sino que la orienta de
+                                         manera más efectiva.
+Estrategia No.1 Reencuadre del
+lenguaje y los modelos mentales.         Estrategia No.2 Rediseño del
+El primer paso de la transformación      marco de reporte directivo. El
+es modificar el vocabulario directi-     marco de reporte del CISO a la
+vo sobre ciberseguridad. Los térmi-      Junta Directiva debe ser rediseña-
+nos “prevención” y “protección”          do para capturar capacidades de
+evocan una lógica de fortaleza está-     resiliencia en lugar de estados de
+tica que es conceptualmente              control. Forsgren et al. (2018) ofre-
+incompatible con la naturaleza sis-      ce las métricas DORA1 (Digital Ope-
+témica de los ecosistemas digitales      rational Resilience Act) como punto
+actuales. Deben introducirse pro-        de partida: frecuencia de desplie-
+gresivamente términos como “resi-        gue (velocidad de respuesta adap-
+liencia”, “capacidad adaptativa”,        tativa), tiempo de entrega de cam-
+“tiempo de recuperación” y “apren-       bios (agilidad organizacional), tasa
+dizaje de las fallas”, “pedagogía del    de fallas luego de cambios (calidad
+error”.                                  del proceso), y tiempo de restaura-
+                                         ción del servicio (capacidad de recu-
+Esta estrategia debe implementar-        peración).
+se mediante sesiones educativas
+periódicas, en las que el CISO
+(Chief Information Security Officer)
+                                         1 Digital Operational Resilience Act (DORA) - La Ley de
+ilustre las diferencias entre robus-       Resiliencia Operativa Digital (DORA) es una normativa
+tez y resiliencia con ejemplos con-        introducida por la Unión Europea para reforzar la
+                                           resiliencia digital de las entidades financieras. Entró en
+cretos en el contexto de su sector         vigor el 17 de enero de 2025 y asegura que los bancos,
+                                           las compañías de seguros, las empresas de inversión y
+de negocio. Esto es, entender que          otras entidades financieras puedan resistir, responder y
+                                           recuperarse de las interrupciones de las TIC
+la robustez constituye la capacidad        (tecnologías de la información y la comunicación), como
+estática de resistir perturbaciones        los ciberataques o los fallos del sistema. Fuente:
+                                           https://www.eiopa.europa.eu/digital-operational-
+para retornar al estado original,          resilience-act-dora_en
+mientras la resiliencia representa
+                                                                                                    55
+
+ Complementariamente, el marco            nes críticas, permite construir “ca-
+ de reporte debe incluir evidencia        pacidad de amortiguación” y
+ experimental proveniente de ejerci-      emplear la ingeniería de caos para
+ cios de ingeniería de caos en segu-      validar los umbrales de operación
+ ridad. Shortridge y Rinehart (2023)      empresarial, transformando el ries-
+ proponen el concepto de “confian-        go en una competencia operativa
+ za basada en evidencia”: cada            verificable.
+ experimento genera datos concre-
+ tos sobre cómo el sistema respon-        Recomendación: La definición de
+ de a condiciones adversas.               lo “aceptable” requiere alineación
+                                          entre junta, alta gerencia y equipos
+ Recomendación: La transición de          operativos alrededor de la promesa
+ métricas de volumen a desempeño          de valor empresarial. Las declara-
+ puede generar incomodidad inicial.       ciones desconectadas de la reali-
+ Es necesario preparar al directorio      dad operativa generan expectati-
+ para interpretar el incremento de la     vas directivas que erosionan la con-
+ visibilidad de las fallas o brechas de   fianza del cliente y de los accionis-
+ seguridad como un indicador de           tas.
+ madurez, no de deterioro de la pos-
+ tura de ciberseguridad.                  Estrategia No.4 Institucionalizar el
+                                          aprendizaje post-incidente. La
+ Estrategia No.3 Incorporación de la      junta directiva debe institucionali-
+ tolerancia a la falla en el apetito de   zar revisiones post-incidente “sin
+ riesgo. Las declaraciones de apeti-      buscar culpables” como práctica
+ to de riesgo deben incorporar explí-     estándar de gobernanza. Shortrid-
+ citamente dimensiones de toleran-        ge y Rinehart (2023) sugieren que
+ cia a la falla: ¿Qué magnitud de         las revisiones deben privilegiar los
+ interrupción es aceptable? ¿Duran-       factores sistémicos de los eventos
+ te cuánto tiempo? ¿Afectando qué         analizados como pueden ser pre-
+ funciones críticas? Shortridge y         siones productivas, propiedades
+ Rinehart (2023) proponen enmar-          del diseño, brechas de observabili-
+ car la resiliencia en términos de        dad, en lugar de errores individua-
+ funcionalidad crítica, obligando a       les.
+ los directivos a especificar qué
+ puede ser sacrificado temporal-          La implementación de una cultura
+ mente para proteger la promesa de        que “no busca culpables” en la ges-
+ valor de la empresa.                     tión del riesgo cibernético exige
+                                          una transformación estructural que
+ Redefinir el apetito, no como la         priorice la seguridad psicológica
+ ausencia de incidentes, sino como        sobre el castigo individual, permi-
+ la capacidad adaptativa para             tiendo que el personal reporte fallas
+ absorber y recuperarse de eventos        sin temor a represalias. Este para-
+ adversos preservando las funcio-         digma desestima el “error humano”
+56
+
+como causa raíz, tratándolo en cam-      Estrategia No.5 Supervisión directi-
+bio como un síntoma de deficien-         va de la capacidad experimental.
+cias sistémicas y de diseño en los       La junta directiva debe incluir en su
+sistemas.                                agenda la revisión de resultados de
+                                         los ejercicios de la ingeniería de
+Recomendación: La cultura que            caos en seguridad. Esta supervi-
+“no busca culpables” puede ser           sión no implica que los directivos
+percibida como ausencia de res-          diseñen o ejecuten experimentos;
+ponsabilidad por las acciones eje-       implica que demanden evidencia
+cutadas. Es fundamental distinguir       experimental y práctica de los
+entre responsabilidad sistémica, la      resultados de las pruebas realiza-
+organización aprende y mejora, y la      das como estándar de gobernanza
+culpa individual. La primera fortale-    y forma de retar la postura de ciber-
+ce la resiliencia; la segunda la dete-   seguridad actual. La pregunta
+riora (Shortridge & Rinehart, 2023).     directiva fundamental debe ser:
+
+
+Tabla 2. Síntesis de estrategias de transformación directiva
+
+
+
+
+Nota: Elaboración propia.
+
+                                                                             57
+
+ “¿Qué hemos aprendido sobre              de los atacantes. La transforma-
+ nuestros sistemas este trimestre         ción necesaria para las organiza-
+ que antes no sabíamos?”                  ciones no es sólo tecnológica, sino
+                                          que exige un cambio de paradigma
+ Recomendación: Los primeros ejer-        en la toma de decisiones estratégi-
+ cicios frecuentemente revelan com-       cas que debe ser liderado desde la
+ portamientos adversos con efectos        junta directiva. Esta transformación
+ sistémicos (en cascada) inespera-        implica transitar de una mentalidad
+ dos. Los directivos deben estar pre-     de prevención de riesgos conoci-
+ parados para recibirlos sin interpre-    dos hacia una de resiliencia opera-
+ tarlos como un fallo del equipo de       tiva y aprendizaje continuo en un
+ seguridad, sino como el propósito        entorno de amenazas incierto y
+ mismo del ejercicio y como un “foro      asimétrico (Smeets, 2022).
+ de la verdad” sobre la realidad de la
+ ciberseguridad de la empresa.            El paradigma “fail-safe” (“a prueba
+                                          de fallas”) ha sido el pilar de la
+ En la tabla 2, se presenta una sínte-    ciberseguridad tradicional, basán-
+ sis de las cinco estrategias plantea-    dose en la premisa de que los ries-
+ das.                                     gos pueden predecirse y controlar-
+                                          se con precisión, y bloquearse
+ Apropiación del paradigma                mediante las herramientas tecnoló-
+ “resistente ante las fallas”:            gicas disponibles. Este enfoque,
+ recomendaciones para los                 enraizado en una visión determinis-
+ miembros de la junta directiva           ta de la ciencia del siglo XX, busca
+ Las siguientes recomendaciones,          eliminar vulnerabilidades y amena-
+ detalladas en la tabla 3, están          zas antes de que ocurran, operan-
+ orientadas para que los miembros         do bajo un factor de seguridad for-
+ individuales de la junta directiva       malmente diseñada (Shortridge &
+ adopten conductas concretas que          Rinehart, 2023).
+ permitan una mejor apropiación de
+ la perspectiva “safe-to-fail” en su      En contraste, el paradigma “safe-
+ práctica cotidiana de gobernanza.        to-fail” (“resistente a las fallas”)
+                                          representa una evolución necesa-
+ Conclusiones                             ria hacia la resiliencia operativa,
+                                          aceptando la inevitabilidad de la
+ La gestión moderna del riesgo            falla en entornos sociotécnicos
+ cibernético ha llegado a un punto        complejos y evolución permanente.
+ de inflexión donde las estrategias       Este modelo de diseño estratégico
+ tradicionales de defensa conocidas       se enfoca en permitir que la infraes-
+ resultan insuficientes ante la natu-     tructura falle de manera contenida,
+ raleza dinámica de las amenazas          priorizando la minimización de las
+ digitales y el avance de la inteligen-   consecuencias del impacto por
+ cia artificial como herramienta base     encima de la simple reducción de la
+58
+
+Tabla 3. Recomendaciones para apropiar el paradigma “resistente ante
+las fallas” en las juntas directivas
+
+
+
+
+Nota: Elaboración propia.
+
+probabilidad de daño. Un diseño          tos locales de crisis (Shortridge &
+“safe-to-fail” privilegia la modulari-   Rinehart, 2023).
+dad, la diversidad funcional y el
+empoderamiento de agentes autó-          De otra parte, la Ingeniería del caos
+nomos descentralizados que pue-          en seguridad constituye la discipli-
+den responder ágilmente a contex-        na práctica para operacionalizar
+                                                                             59
+
+ esta filosofía “safe-to-fail” medianteLa ciberseguridad del futuro no
+ el uso sistemático del método cien-   será construida sobre la ilusión del
+ tífico. Su objetivo primordial es     control, sino sobre la sabiduría de
+ generar “memoria muscular” tanto      los sistemas que saben cómo fallar
+ en los sistemas técnicos como en      bien, esto es, aprender de lo que
+ los equipos humanos, dosificando      sabe y conoce en la actualidad
+ proactivamente fallos controlados y   sobre las vulnerabilidades para
+ escenarios de ataque para obser-      asegurar el resultado esperado,
+ var la respuesta real del sistema. A  desaprender aquello que no suma
+ diferencia de las pruebas de pene-    o aporta, o ha quedado obsoleto de
+ tración tradicionales, que validan    la práctica de seguridad y control
+ resultados conocidos, la SCE          vigente, para incorporar los nuevos
+ busca descubrir los “desconocidos     retos, contextos y escenarios no
+ desconocidos” y debilidades sisté-    lineales, acelerados, volátiles e
+ micas ocultas antes de que se con-    interconectados donde se pueden
+ viertan en incidentes que afecten al  perseguir objetivos valiosos para la
+ cliente, a la reputación corporativa  empresas, y así reaprender, esto
+ y la promesa de valor de la empre-    es, conectar los puntos inconexos y
+ sa (Shortridge & Rinehart, 2023).     puntos ciegos identificados hasta
+                                       ahora para avanzar en las asime-
+ Finalmente, esta transformación trías que propone el adversario
+ impone retos críticos para los miem- (Gundu, 2024).
+ bros de la junta directiva, quienes
+ deben liderar el cambio cultural Referencias
+ hacia una organización resiliente y Ahern, J. (2011). From fail-safe to safe-
+ luego antifrágil. Por tanto, el desa-    to-fail: Sustainability and resilience in
+                                          the new urban world. Landscape and
+ fío es mitigar el “sesgo de acción”      Urban Planning, 100(4), 341–343.
+ reactivo tras un incidente, evitando     https://doi.org/10.1016/j.landurbplan.2
+ la implementación de sanciones o         011.02.021
+ medidas tecnológicas costosas
+ que privilegian la falsa sensación Dykstra, J., Stevens, R., & Olson, L.
+                                          (2022). Opportunity cost of action bias
+ de seguridad (Dykstra et al., 2022).     in cybersecurity incident response.
+                                              Proceedings of the Human Factors
+ Solo mediante la aceptación de la            and Ergonomics Society Annual
+ falla como una condición normal de           Meeting, 66(1), 1116–1120.
+ los sistemas complejos, y un enfo-           https://doi.org/10.1177/107118132266
+                                              1368
+ que en basado en la flexibilidad de
+ la respuesta y la capacidad adapta-       Forsgren, N., Humble, J. & Kim, G.
+ tiva, podrá la junta directiva asegu-        (2018). Accelerate: The science of
+ rar la viabilidad y permanencia de la        lean software and DevOps: Building
+ organización en un entorno digital           and scaling high performing
+                                              technology organizations. IT
+ agresivo y competitivo.                      Revolution Press.
+
+
+60
+
+Fortinet. (2023). 2023 global threat                  https://www.nacdonline.org/globalass
+   landscape report.                                  ets/public-pdfs/nacd_cyber-risk-
+   https://www.fortinet.com/blog/threat-              oversight-handbook_pages_web-
+   research/2023-global-threat-                       compressed.pdf
+   landscape-report
+                                                  PwC. (2023). 2023 global digital trust
+Gartner. (2023). Gartner predicts 70% of            insights survey.
+  boards will have a dedicated                      PricewaterhouseCoopers.
+  cybersecurity committee by 2026.                  https://www.pwc.com/gx/en/issues/cy
+  Gartner Research.                                 bersecurity/global-digital-trust-
+  https://www.gartner.com/en/newsroom               insights.html
+  /press-releases/2023-03-28-gartner-
+  predicts-70-percent-of-boards-will-             Rasmussen, J. (1997). Risk management
+  have-a-dedicated-cybersecurity-                   in a dynamic society: A modelling
+  committee-by-2026                                 problem. Safety Science, 27(2–3),
+                                                    183–213.
+Gundu, T. (2024). Learn, Unlearn and                https://doi.org/10.1016/S0925-
+  Relearn: Adaptive Cybersecurity                   7535(97)00052-0
+  Culture Model. Proceedings of The
+  19th International Conference on                Reason, J. (1990). Human error.
+  Cyber Warfare and Security, 19(1),                Cambridge University Press.
+  https://doi.org/10.34190/iccws.19.1.21            https://doi.org/10.1017/CBO97811390
+  77                                                62367
+
+IBM. (2023). Cost of a data breach report         Shortridge, K. & Rinehart, A. (2023).
+  2023.                                             Security chaos engineering:
+  https://www.ibm.com/reports/data-                 Sustaining resilience in software and
+  breach                                            systems. O'Reilly Media.
+
+Kim, Y., Newman, G. & Güneralp, B.                Smeets, M. (2022). No shortcuts. Why
+   (2017). Fail-safe and safe-to-fail               states struggle to develop a military
+   adaptation: Decision-making for urban            cyber-force. New York, NY. USA:
+   flooding under climate change.                   Oxford University Press.
+   Climatic Change, 145(3), 397–412.
+   https://doi.org/10.1007/s10584-017-            World Economic Forum. (2024). Global
+   2100-5                                           risks report 2024. WEF.
+                                                    https://www.weforum.org/reports/glob
+National Association of Corporate                   al-risks-report-2024/
+   Directors - NACD. (2023). 2023
+   NACD director survey: Cybersecurity
+   oversight. NACD.
+
+
+   Jeimy J. Cano M., Ph.D, CFE, CICA. Ingeniero y Magíster en Ingeniería de Sistemas y
+   Computación, Universidad de los Andes. Especialista en Derecho Disciplinario,
+   Universidad Externado de Colombia; Ph.D en Business Administration, Newport University,
+   CA. USA. y Ph.D en Educación, Universidad Santo Tomás. Profesional certificado como
+   Certified Fraud Examiner (CFE), por la Association of Certified Fraud Examiners y Certified
+   Internal Control Auditor (CICA) por The Institute of Internal Controls. Profesor Distinguido
+   de la Facultad de Derecho, Universidad de los Andes. Es director de la Revista SISTEMAS
+   de la Asociación Colombiana de Ingenieros de Sistemas –ACIS–.
+
+
+                                                                                                  61

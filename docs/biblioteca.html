@@ -9,7 +9,7 @@ header{padding:12px 16px;border-bottom:1px solid var(--line);background:#0b1018;
 @media print{body>*{display:none!important}.reader.open{display:block!important;position:static}.reading{display:none}.sheet{display:block!important;overflow:visible}.autosave,.actions,.rh,.plus,.qdel{display:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>
 <!-- pwa:start -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0D1117">
@@ -164,7 +164,7 @@ function openWeekly(r){
   html+=(r.items||[]).map((it,i)=>{
     const inLib=byDoi[normDoi(it.doi)];
     const link=it.url?`<a href="${attr(it.url)}" target="_blank" rel="noopener">Abrir publicación</a>`:'';
-    const lib=inLib?`<button class="primary" onclick='readById(${JSON.stringify(id(inLib))})'>Leer y fichar (en la biblioteca)</button>`:'<span class="pill">Todavía no está en la biblioteca</span>';
+    const lib=inLib?`<button class="primary" onclick="readById(${attr(JSON.stringify(id(inLib)))})">Leer y fichar (en la biblioteca)</button>`:'<span class="pill">Todavía no está en la biblioteca</span>';
     return `<div class="report-paper"><div class="title">${i+1}. ${esc(it.title)}</div><div class="meta">${esc(it.authors)} · ${esc(it.year)}</div><div class="weekly-apa">${esc(it.apa)}</div>${it.why?`<p class="weekly-why">${esc(it.why)}</p>`:''}<div class="actions">${link} ${lib}</div></div>`;
   }).join('');
   $('rb').innerHTML=html;
@@ -175,7 +175,7 @@ function openReport(r){
   let items=A_corpus.filter(a=>(a.first_seen_date||'').startsWith(r.date));
   $('rt').textContent='Informe · '+r.date.split('-').reverse().join('/');
   $('rm').textContent=`${r.new} incorporaciones · base ${r.base} · ${r.sources}`;
-  $('rb').innerHTML=`<p class="meta">Se muestran ${items.length} registros identificados en la base para esta corrida.</p>`+items.map((a,i)=>`<div class="report-paper"><div class="title">${i+1}. ${esc(a.title)}</div><div class="meta">${esc(a.authors)} · ${esc(a.year)} · ${esc(a.origin||a.source)}</div>${textBadge(a)}<br><button class="primary" onclick='readById(${JSON.stringify(id(a))})'>Leer y fichar</button></div>`).join('');
+  $('rb').innerHTML=`<p class="meta">Se muestran ${items.length} registros identificados en la base para esta corrida.</p>`+items.map((a,i)=>`<div class="report-paper"><div class="title">${i+1}. ${esc(a.title)}</div><div class="meta">${esc(a.authors)} · ${esc(a.year)} · ${esc(a.origin||a.source)}</div>${textBadge(a)}<br><button class="primary" onclick="readById(${attr(JSON.stringify(id(a)))})">Leer y fichar</button></div>`).join('');
   $('reportOverlay').classList.add('open');
 }
 
@@ -213,7 +213,7 @@ function collectInlineTags(){let tags=new Set();$('sheet').querySelectorAll('[da
 function refreshTags(){if(!selected||!$('inlineTags'))return;let tags=collectInlineTags();$('inlineTags').innerHTML=tags.map(t=>`<span class="tagchip">${esc(t)}</span>`).join('');let f=F[id(selected)]||{};f.inline_tags=tags;F[id(selected)]=f}
 let timer;function autosave(){if(!selected)return;let f={...(F[id(selected)]||{})};$('sheet').querySelectorAll('[data-k]').forEach(e=>f[e.dataset.k]=e.value);f.inline_tags=collectInlineTags();f.updated_at=new Date().toISOString();F[id(selected)]=f;let x=$('autosave');if(x){x.textContent='Guardando…';clearTimeout(timer);timer=setTimeout(async()=>{await saveMaster();x.textContent='✓ Guardado automáticamente · fichas acumuladas: '+Object.keys(F).length},300)}filter()}
 function closeReader(){autosave();$('reader').classList.remove('open');selected=null}
-function externalOpen(){if(selected&&(selected.drive_file_id||selected.pdf_url||selected.url)){let u=selected.drive_file_id?`https://drive.google.com/file/d/${selected.drive_file_id}/view`:selected.pdf_url||selected.url;window.open(u,'_blank')}}
+function externalOpen(){if(selected&&(selected.drive_file_id||selected.pdf_url||selected.url)){let u=selected.drive_file_id?`https://drive.google.com/file/d/${selected.drive_file_id}/view`:selected.pdf_url||selected.url;window.open(u,'_blank','noopener')}}
 function exportAll(){let blob=new Blob([JSON.stringify(F,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='fichas_lectura.json';a.click();URL.revokeObjectURL(u)}
 $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init();
 </script>
@@ -395,7 +395,7 @@ $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init(
       +(open?'<button type="button" id="openDriveBtn" style="padding:4px 8px">Abrir en Drive</button>':'')
       +'<button type="button" id="savedTextBtn" style="padding:4px 8px">Ver texto guardado</button>'
       +'</div><iframe id="articlePdfFrame" src="'+escV(preview)+'" style="flex:1;width:100%;border:0;background:#fff" allow="fullscreen"></iframe></div>';
-    const ob=document.getElementById('openDriveBtn');if(ob)ob.onclick=()=>window.open(open,'_blank');
+    const ob=document.getElementById('openDriveBtn');if(ob)ob.onclick=()=>window.open(open,'_blank','noopener');
     const sb=document.getElementById('savedTextBtn');if(sb)sb.onclick=()=>{if(!showSavedText(a)){const tc=document.getElementById('textCheck');if(tc)tc.innerHTML='<div class="textcheck no">Todavía no hay texto guardado para este artículo. Usá “Revisar / generar OCR”.</div>'}};
   }
   window.openReader=openReader=function(a){
@@ -459,7 +459,7 @@ $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init(
     const drive=driveUrl(a),pdf=directPdf(a),site=sourceUrl(a),local=savedText(a),hasCorpus=!!a.text_file,hasAbstract=!!a.abstract,hasPdf=!!(drive||pdf);
     const bar='<div style="height:44px;display:flex;align-items:center;gap:7px;padding:6px 9px;background:#111820;border-bottom:1px solid #30363d;flex-wrap:wrap">'
       +(hasPdf?'<button id="uvPdf" type="button" style="padding:5px 9px;background:#1f6feb;border-color:#1f6feb;color:#fff"><b>📄 Visor PDF</b></button>':'')
-      +'<button id="uvRead" type="button" style="padding:5px 9px">'+(local||hasCorpus?'📝 Texto completo':'📝 Resumen / Texto')+'</button>'
+      +'<button id="uvRead" type="button" style="padding:5px 9px">'+(local||(hasCorpus&&!a.text_partial)?'📝 Texto completo':hasCorpus?'📝 Extracto':'📝 Resumen / Texto')+'</button>'
       +(site?'<button id="uvSite" type="button" style="padding:5px 9px">🌐 Sitio de la revista</button>':'')
       +'<span style="margin-left:auto;color:#8b949e;font-size:11px">'+(drive?'PDF en Drive':pdf?'Visor embebido (sin descarga)':local||hasCorpus?'texto interno':hasAbstract?'resumen':'fuente externa')+'</span></div>';
     viewer.innerHTML='<div style="height:100%;display:flex;flex-direction:column">'+bar+'<div id="uvBody" style="flex:1;min-height:0"></div></div>';
@@ -467,7 +467,7 @@ $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init(
     if(mode==='pdf') body.innerHTML=pdfBody(a);
     else if(mode==='site') body.innerHTML=site?iframe(site):abstractBody(a);
     else if(local) body.innerHTML=textBody(a,local,'Texto completo extraído/OCR');
-    else if(hasCorpus){body.innerHTML='<div class="fallback"><p>Cargando texto completo…</p></div>';const txt=await corpusText(a);body.innerHTML=txt?textBody(a,txt,'Texto completo extraído por el scraper'):abstractBody(a)}
+    else if(hasCorpus){body.innerHTML='<div class="fallback"><p>Cargando texto completo…</p></div>';const txt=await corpusText(a);body.innerHTML=txt?textBody(a,txt,a.text_partial?'Extracto · texto completo en la fuente':'Texto completo extraído por el scraper'):abstractBody(a)}
     else body.innerHTML=abstractBody(a);
 
     const r=document.getElementById('uvRead');if(r)r.onclick=()=>renderUniversal(a,'read');
@@ -482,7 +482,8 @@ $('q').oninput=filter;$('year').onchange=filter;$('state').onchange=filter;init(
     const tc=document.getElementById('textCheck');
     if(tc){
       if(hasPdf)tc.innerHTML='<div class="textcheck ok">✓ Visor PDF incrustado. Podés leer el trabajo sin salir de la ficha.</div>';
-      else if(savedText(a)||a.text_file)tc.innerHTML='<div class="textcheck ok">✓ Texto completo interno disponible: podés seleccionar y copiar citas.</div>';
+      else if(savedText(a)||(a.text_file&&!a.text_partial))tc.innerHTML='<div class="textcheck ok">✓ Texto completo interno disponible: podés seleccionar y copiar citas.</div>';
+      else if(a.text_file)tc.innerHTML='<div class="textcheck no">Se muestra un extracto; el texto completo está en la fuente.</div>';
       else if(a.abstract)tc.innerHTML='<div class="textcheck no">No hay PDF disponible; se muestra el resumen y el acceso al sitio del artículo.</div>';
       else tc.innerHTML='<div class="textcheck no">No hay PDF ni resumen interno; usá Sitio del artículo.</div>';
     }

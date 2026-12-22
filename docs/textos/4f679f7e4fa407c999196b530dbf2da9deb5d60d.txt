@@ -1,0 +1,630 @@
+I+D Revista de Investigaciones
+                                                 ISSN 2256-1676 / ISSN en línea 2539-519X
+                                            Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+
+    Innovación digital en educación: Desarrollo de un Software para la
+                             Gestión Escolar1
+
+Digital innovation in education: Development of Software for School
+                            Management
+                                                        Alexander Uceta Lantigua2
+
+                       Artículo recibido el 25 de abril de 2026; artículo aceptado el 23 de julio de 2026
+
+Este artículo puede compartirse bajo la Licencia Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional y se referencia
+usando el siguiente formato: Uceta Lantigua, A. (2026). Innovación digital en educación: Desarrollo de un Software para la Gestión Escolar. I+D
+Revista de Investigaciones, 21(2), 30-42.
+
+
+Resumen
+La gestión en centros educativos dominicanos presenta deficiencias sistemáticas derivadas del modelo manual
+predominante. Este estudio I+D+I tuvo como objetivo desarrollar e implementar un software de gestión a medida y
+evaluar su impacto en la eficiencia operativa institucional. Se adoptó un diseño cuasi-experimental de grupo único con
+medición pre-post y enfoque de métodos mixtos. Participaron 32 sujetos de cuatro centros educativos (2 públicos, 2
+privados), seleccionados mediante muestreo intencional por criterio. Se emplearon entrevistas semiestructuradas,
+auditoría documental de 15 registros de grado, observación directa de usabilidad y registro de métricas con doble
+verificación. El software se desarrolló bajo metodología ágil con participación continua de usuarios finales. Los
+resultados evidenciaron una reducción del 70 % en el tiempo de gestión de estudiantes, del 66,67 % en generación de
+informes y una mejora del 75,55 % en precisión de registros escolares. Los hallazgos cualitativos revelaron alta
+satisfacción, facilidad de adopción e integralidad funcional del sistema. Se concluye que el desarrollo de software
+educativo a medida, sustentado en el conocimiento del contexto institucional, constituye una vía efectiva para la
+transformación digital de la gestión escolar.
+Palabras clave: innovación digital, desarrollo de software, gestión escolar, I+D+I, métodos mixtos
+______________________________________________________________________________________________
+Abstract
+Management in Dominican educational centers presents systematic deficiencies derived from the predominant manual
+model. This R&D&I study aimed to develop and implement a custom management software and evaluate its impact
+on institutional operational efficiency. A quasi-experimental design with a single group and pre-post measurement and
+a mixed methods approach was adopted. Thirty-two subjects from four educational centers (2 public, 2 private)
+participated, selected through criterion-based intentional sampling. Semi-structured interviews, documentary audits of
+15 grade records, direct usability observation, and double verification metric recording were employed. The software
+was developed using an agile methodology with continuous involvement from end users. The results showed a 70 %
+reduction in student management time, a 66,67 % reduction in report generation time, and a 75,55 % improvement in
+the accuracy of school records. The qualitative findings revealed high satisfaction, ease of adoption, and functional
+comprehensiveness of the system. It is concluded that the development of custom educational software, based on
+knowledge of the institutional context, constitutes an effective pathway for the digital transformation of school
+management.
+1
+   Artículo de investigación científica y tecnológica, de resultado empírico, con enfoque de métodos mixtos. Investigación independiente, sin
+financiamiento externo, no adscrita a un proyecto ni a un grupo de investigación formalmente registrados. Perteneciente al área de Educación,
+subárea de Gestión escolar y sistemas de información educativa. Fecha de inicio: noviembre de 2024. Fecha de terminación: agosto de 2025.
+
+2
+  Doctor en Ciencias de la Educación, Universidad Católica del Cibao (UCATECI). El autor está adscrito a la Escuela de Posgrado de la Universidad
+Abierta para Adultos (UAPA), Santo Domingo Este, República Dominicana. Dirección: Calle 5-W esq. 2-W, Urbanización Lucerna, código postal
+11516, Santo Domingo Este, República Dominicana. PBX: (809) 483-0100. ORCID ID: https://orcid.org/0000-0002-8429-4258. Correo electrónico
+institucional: alexanderuceta@f.uapa.edu.do. Rol del autor según CRediT: conceptualización, curación de datos, análisis formal, investigación,
+metodología, administración del proyecto, software, supervisión, validación, visualización, redacción del borrador original, y redacción, revisión y
+edición.
+                                   I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                          Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                              I+D Revista de Investigaciones
+                                        ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+Keywords: digital innovation, software development, school management, R&D&I, mixed methods.
+______________________________________________________________________________________________
+Introducción                                                principios de metodología ágil; (3) evaluar la
+La gestión escolar, entendida como la planificación,        eficiencia operativa del sistema mediante métricas
+organización, dirección y control de los recursos y         cuantitativas de tiempo y precisión; y (4) explorar las
+procesos educativos, es un elemento central para la         percepciones del personal administrativo y docente
+calidad del proceso educativo en cualquier institución      respecto a la usabilidad e integralidad del sistema. Para
+(Bush, 2020). Sin embargo, en numerosos centros             contrastar la hipótesis se adoptó un diseño cuasi-
+educativos dominicanos esta gestión se lleva a cabo         experimental de grupo único con medición pre y post
+mediante procedimientos manuales que limitan                intervención, bajo un enfoque de métodos mixtos que
+estructuralmente su eficiencia. La matriculación de         permitió abordar tanto la dimensión objetiva como la
+estudiantes, el registro de calificaciones, la generación   experiencial del impacto. Las implicaciones del
+de informes estadísticos y el mantenimiento de              estudio son teóricas, al aportar evidencia desde un
+expedientes se realizan en registros físicos propensos a    contexto subrepresentado en la literatura, y prácticas,
+errores humanos, inconsistencias documentales y             al ofrecer un modelo replicable de desarrollo
+pérdida de información. Estas deficiencias no son           tecnológico educativo para instituciones con
+circunstanciales sino sistémicas, y su impacto se           características similares.
+extiende desde la operación diaria del personal
+administrativo hasta la capacidad de las instituciones
+para responder con oportunidad a requerimientos de          Fundamentos teóricos
+instancias superiores.                                      La literatura especializada respalda la pertinencia de
+A pesar de la evidencia acumulada, la investigación         abordar las limitaciones de la gestión escolar manual
+empírica sobre desarrollo e implementación de               mediante innovación digital. Fullan (2016) sostiene
+software educativo a medida en el contexto                  que la innovación en educación implica cambios
+dominicano y caribeño es escasa en las bases de datos       significativos en la enseñanza, el aprendizaje y la
+indexadas. La mayoría de los estudios disponibles           gestión institucional mediante la integración efectiva
+provienen de contextos europeos y latinoamericanos          de las tecnologías de la información y la comunicación
+con mayor tradición investigativa, lo que limita la         (TIC). Zhao (2016) precisa que dicha innovación
+transferibilidad de sus hallazgos a realidades              trasciende la mera introducción de herramientas
+institucionales como la dominicana. Este estudio busca      tecnológicas, pues requiere transformaciones en la
+contribuir a cerrar ese vacío aportando evidencia           estructura organizativa.
+empírica contextualizada sobre el impacto de una            En esa dirección, Pelgrum y Law (2003) identifican la
+solución tecnológica desarrollada específicamente           automatización de procesos administrativos como uno
+para las condiciones y normativas del sistema               de los aportes centrales de las TIC a la administración
+educativo dominicano.                                       educativa, señalamiento que estudios más recientes
+La investigación se inscribe en un proceso de               sobre sistemas de información educativa confirman y
+Investigación, Desarrollo e Innovación (I+D+I), marco       amplían al documentar que los sistemas automatizados
+que reconoce la interdependencia entre la generación        para matriculación, generación de informes y registro
+de conocimiento sobre el problema, el desarrollo de la      de calificaciones reducen el margen de error, mejoran
+solución tecnológica y la evaluación de su impacto          la gestión del tiempo y tienen incidencia directa en la
+como fases de un mismo proceso investigativo (Basili        política institucional (Asio et al., 2022; Vu et al.,
+& Selby, 1986). Bajo este marco, la hipótesis central       2024).
+sostiene que la implementación de un software de            A nivel global, la OCDE (2023) documenta que la
+gestión escolar desarrollado a medida, con                  mayoría de los países han avanzado en la
+participación de los usuarios finales y alineado con la     implementación de sistemas de información
+normativa institucional vigente, produce mejoras            estudiantil, aunque su uso sigue orientado
+medibles en la eficiencia operativa de los centros          predominantemente a fines estadísticos más que a la
+educativos.                                                 provisión de información en tiempo real para la toma
+El objetivo general fue desarrollar e implementar dicho     de decisiones institucionales, lo que refuerza la
+software y evaluar su impacto en los procesos               pertinencia de desarrollar soluciones adaptadas a los
+administrativos de centros educativos públicos y            contextos específicos de cada sistema educativo.
+privados de la República Dominicana. De manera              Esta perspectiva cobró mayor urgencia en el contexto
+específica, se persiguió: (1) identificar las deficiencias  post-pandémico, en el que la digitalización de los
+presentes en los procesos de gestión tradicional            sistemas de información educativa pasó de ser una
+mediante técnicas de levantamiento de necesidades;          aspiración institucional a una necesidad operativa
+(2) desarrollar un software a medida siguiendo              documentada en múltiples contextos (Ibrahim et al.,
+
+                           I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                  Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+2020). Barajas y Gómez (2018) y Fernández et al.                    gestión institucional (pública y privada). No se
+(2019) señalan que la transformación digital de la                  establecieron criterios de exclusión por género, edad o
+gestión escolar en el marco de la Educación 4.0                     nivel de competencia digital previo.
+requiere herramientas adaptadas al contexto                         La autorización para la participación fue gestionada
+institucional específico, lo que posiciona el desarrollo            formalmente con las directoras de cada centro, quienes
+de software a medida como una respuesta                             informaron a sus colaboradores sobre los objetivos del
+estratégicamente pertinente frente a la adopción de                 estudio. El consentimiento fue expresado de forma
+soluciones genéricas (Sommerville, 2011; Pressman,                  verbal por todos los participantes. La identidad de los
+2014).                                                              centros y los sujetos se mantiene en reserva,
+                                                                    garantizando la confidencialidad de la información
+                                                                    aportada.
+Metodología
+
+                                                                    Materiales e instrumentos
+Tipo de estudio                                                     Se emplearon cinco técnicas e instrumentos de
+La investigación se inscribe en un proceso de                       recolección de datos:
+Investigación, Desarrollo e Innovación (I+D+I),                     Guía de entrevista semiestructurada. Aplicada al
+adoptando un diseño cuasi-experimental de grupo                     personal administrativo (n=16) en dos momentos:
+único con medición pre y post intervención. Este                    durante el levantamiento de necesidades y tras la
+diseño es no experimental en su fase de evaluación, de              implementación del software. La guía fue elaborada a
+corte longitudinal y alcance explicativo, orientado a               partir de las dimensiones identificadas en la revisión
+determinar el impacto de una intervención tecnológica               de literatura y sometida a una prueba piloto previa a su
+sobre los procesos de gestión escolar. El enfoque es de             aplicación definitiva.
+métodos mixtos, integrando componentes cualitativos                 Protocolo de consulta a informantes clave de dominio.
+y cuantitativos de forma complementaria (Creswell &                 Aplicado a los docentes (n=16) durante la fase de
+Creswell, 2017), diseño que ha demostrado su                        diseño del módulo de calificaciones, para recopilar
+pertinencia para evaluar intervenciones tecnológicas                conocimiento sobre el flujo del registro de grado y los
+en contextos educativos al combinar la precisión de las             criterios normativos del MINERD.
+métricas     cuantitativas    con    la     profundidad             Protocolo de observación directa de usabilidad.
+interpretativa de los datos cualitativos (Fàbregues et              Empleado durante las sesiones de prueba del módulo
+al., 2022). Las variables centrales del estudio son la              de calificaciones, permitiendo al investigador registrar
+eficiencia operativa de los procesos administrativos                in situ comportamientos, fricciones y tiempos de
+operacionalizada mediante métricas de tiempo y                      ejecución de los docentes al interactuar con la interfaz
+precisión y la percepción de usabilidad e integralidad              (Creswell & Creswell, 2017).
+del sistema por parte de los usuarios finales.                      Registro de métricas operativas pre y post
+                                                                    implementación. Instrumento de doble verificación
+Participantes                                                       que combinó autorreporte de secretarias y digitadores
+Participaron 32 sujetos distribuidos en cuatro centros              con observación directa del investigador, midiendo el
+educativos (2 públicos y 2 privados), seleccionados                 tiempo dedicado a tareas administrativas antes y
+mediante muestreo intencional por criterio. Del total,              después de la implementación.
+20 eran mujeres y 12 hombres, con edades                            Protocolo de auditoría documental. Aplicado sobre 15
+comprendidas entre los 21 y los 62 años. Por cada                   registros de grado distribuidos entre los cuatro centros,
+centro participaron una directora, una coordinadora                 contemplando dos sub-indicadores: porcentaje de
+pedagógica, una secretaria docente, un digitador y                  registros sin errores de datos y porcentaje de
+cuatro docentes de las principales áreas académicas. El             concordancia entre registros de grado y expedientes
+personal administrativo (n=16) constituyó el grupo                  físicos.
+central de evaluación del sistema; los docentes (n=16)
+cumplieron un rol dual como informantes clave de                    Procedimiento
+dominio y participantes en las sesiones de observación              El proceso investigativo se desarrolló en tres fases
+de usabilidad.                                                      correspondientes al marco I+D+I. En la fase de
+Los criterios de inclusión fueron: disponibilidad y                 investigación se realizó el levantamiento de
+anuencia de la dirección y el personal del centro para              necesidades mediante entrevistas al personal
+participar en el estudio; matrícula promedio mínima de              administrativo y consultas a los docentes como
+360 estudiantes; oferta de al menos uno de los dos                  informantes de dominio, identificando las deficiencias
+niveles educativos contemplados (primario o                         sistemáticas del modelo de gestión manual.
+secundario); y representación de ambos tipos de                     Paralelamente se llevó a cabo la auditoría documental
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                                I+D Revista de Investigaciones
+                                          ISSN 2256-1676 / ISSN en línea 2539-519X
+                                     Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+de registros físicos, que estableció la línea base de los            mediante análisis temático (Braun & Clarke, 2006) y
+indicadores de precisión.                                            los cuantitativos mediante estadística descriptiva
+En la fase de desarrollo se construyó el software bajo               comparativa pre-post.
+principios de metodología ágil, con ciclos iterativos e
+incrementales y reuniones regulares con el personal
+educativo para validar cada funcionalidad. Este                      Resultados
+enfoque ha mostrado resultados consistentes en cuanto                Los resultados de la investigación se presentan
+a alineación entre el producto final y las necesidades               organizados en correspondencia con los componentes
+reales de los usuarios en proyectos de desarrollo de                 del diseño metodológico adoptado; hallazgos
+software en contextos organizacionales complejos                     cualitativos    derivados     de     las   entrevistas
+(Dingsøyr et al., 2012). La participación continua de                semiestructuradas y las sesiones de observación, y
+los usuarios finales garantizó la alineación del sistema             hallazgos cuantitativos obtenidos mediante el registro
+con las necesidades reales de la gestión escolar y con               de métricas operativas y la auditoría documental. La
+la normativa del MINERD, condición que la literatura                 recolección de información se realizó durante los
+especializada identifica como determinante tanto para                meses de noviembre y diciembre de 2024, período
+la calidad del producto como para su adopción exitosa                correspondiente al cierre del primer tramo del año
+(Bano et al., 2017).                                                 escolar 2024-2025, seleccionado estratégicamente por
+En la fase de innovación se implementó el software en                concentrar los procesos administrativos de mayor
+los cuatro centros participantes, acompañada de un                   intensidad: registro de calificaciones, generación de
+proceso de capacitación del personal. Concluida la                   informes de cierre y actualización de expedientes. La
+implementación, se aplicaron nuevamente las                          implementación del software se completó para el inicio
+entrevistas     semiestructuradas       para    explorar             del año escolar 2025-2026, iniciado en agosto de 2025.
+percepciones de usabilidad y satisfacción, y se
+registraron     las     métricas     operativas     post-            Hallazgos cualitativos
+implementación mediante autorreporte y observación
+directa. Los datos cualitativos fueron analizados
+
+
+
+
+                                                           Figura 1
+                                 Ventana de acceso al sistema para la gestión escolar
+
+                                                                     aprendizaje resultó significativamente menor a la
+Facilidad de uso y aprendizaje
+                                                                     anticipada, lo que facilitó una adopción rápida por
+El personal administrativo destacó de manera
+                                                                     parte de usuarios con distintos niveles de competencia
+consistente la interfaz intuitiva del software como uno
+                                                                     digital. Los participantes señalaron que, desde las
+de sus atributos más valorados. La curva de
+                             I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                              I+D Revista de Investigaciones
+                                        ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+primeras sesiones de uso, lograron ejecutar tareas que
+anteriormente requerían considerable tiempo y                      Satisfacción con la integralidad del sistema
+esfuerzo, como la búsqueda de expedientes, la
+generación de informes y la actualización de datos de
+estudiantes.
+
+
+
+
+                                                         Figura 2
+                      Vista de la ventana de acceso opciones de configuración de parámetros
+
+
+
+
+                                                         Figura 3
+                            Vista del panel principal del sistema para la gestión escolar
+
+
+                           I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                  Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+La totalidad del personal administrativo entrevistado               de incidencias de conducta, emisión de boletín de
+expresó una alta satisfacción con el nivel de                       calificaciones y, en el caso de los centros privados,
+integración funcional del software. Un aspecto                      gestión de pagos. Esta concentración de funciones en
+especialmente ponderado fue la capacidad de acceder,                un único entorno operativo fue percibida como una
+desde el perfil de un único estudiante, a un conjunto               transformación sustancial respecto al modelo
+amplio de operaciones; desde la edición de datos                    tradicional, en el que cada uno de estos procesos
+personales, reinscripción, carga de información de                  implicaba la consulta y actualización de documentos
+salud y datos familiares, generación de carné, registro             físicos separados.
+
+
+
+
+                                                          Figura 4
+                                     Ventana principal del módulo de estudiantes
+
+Asimismo, se valoró positivamente la posibilidad de                 módulo de alumnos, es posible localizar el expediente
+personalizar los informes generados mediante el                     de cualquier estudiante independientemente del curso,
+módulo de configuración, que permite incorporar los                 sección, nivel o tanda en cuestión de segundos, en
+datos del membrete institucional y el logotipo del                  contraste con la búsqueda manual en registros físicos
+centro, dotando a los documentos de una presentación                que esta operación demandaba previamente. Los
+formal alineada con la identidad de cada institución.               participantes coincidieron en que esta agilidad reduce
+                                                                    significativamente los tiempos de respuesta ante
+                                                                    requerimientos de información por parte de instancias
+Agilidad en el acceso a la información y toma de
+                                                                    superiores,    favoreciendo    una     gestión     más
+decisiones
+                                                                    fundamentada y oportuna.
+Las entrevistas post-implementación revelaron una
+mejora sustancial en la capacidad del personal
+directivo y administrativo para acceder a información               Usabilidad del módulo de calificaciones:
+institucional de forma oportuna. Los participantes                  observación con docentes
+destacaron que, mediante el sistema de filtros del
+
+
+
+
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+
+
+
+                                                          Figura 5
+                                    Ventana de acceso a opciones de calificaciones
+
+Durante las sesiones de prueba del módulo de                        cuando se asumía que otro ya había realizado el
+calificaciones, se observó que los docentes lograron                registro. Esta dispersión del proceso derivaba
+desenvolverse con fluidez dentro de la interfaz desde               frecuentemente en jornadas sin datos confiables de
+etapas tempranas del proceso. La navegación por los                 asistencia.
+distintos cursos, secciones y períodos evaluativos                  En respuesta a esta necesidad, se desarrolló e
+resultó intuitiva, y los cálculos de calificaciones                 implementó un módulo de registro de asistencia diaria
+configurados en concordancia con la normativa del                   que opera mediante la lectura del código de barras del
+MINERD según los requerimientos levantados en la                    carné estudiantil a través de un escáner ubicado
+fase de diseño fueron ejecutados de forma automática                estratégicamente en la ruta de acceso de los estudiantes
+por el sistema, eliminando la posibilidad de errores de             hacia sus aulas. El sistema registra la entrada de cada
+cálculo manual. Los docentes participantes valoraron                alumno en tiempo real, antes del inicio de las clases.
+positivamente la reducción de carga operativa que esto              En los casos en que el estudiante no porta su carné, el
+representa en comparación con el llenado tradicional                módulo permite realizar una búsqueda en el sistema e
+del registro de grado en físico.                                    ingresar el código manualmente. El módulo genera
+                                                                    reportes consultables por fecha mediante un selector de
+                                                                    calendario, mostrando los estudiantes ausentes
+Módulo de registro de asistencia diaria
+                                                                    organizados por nivel y curso, con datos de contacto
+Una necesidad identificada de manera consistente
+                                                                    incluidos, lo que facilita la acción inmediata del
+durante las entrevistas con el personal directivo fue la
+                                                                    departamento de orientación escolar y de la dirección
+sistematización del registro de asistencia estudiantil.
+                                                                    del centro ante casos de inasistencia recurrente.
+Los directores describieron situaciones recurrentes de
+                                                                    Los directores entrevistados valoraron esta
+inconsistencia en los métodos tradicionales; en
+                                                                    funcionalidad como una de las más transformadoras
+algunos centros una persona recorría cada aula para
+                                                                    del sistema, al trasladar un proceso que anteriormente
+contabilizar presentes por sexo, mientras que en otros
+                                                                    dependía de múltiples actores y era propenso a
+cada docente registraba la asistencia al inicio de su
+                                                                    omisiones hacia un mecanismo centralizado,
+clase, generando vacíos cuando un maestro faltaba o
+                                                                    automatizado y de respuesta inmediata.
+
+
+
+
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                            I+D Revista de Investigaciones
+                                      ISSN 2256-1676 / ISSN en línea 2539-519X
+                                 Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+
+
+
+                                                       Figura 6
+                 Ventana del módulo de sistematización de la asistencia diaria de estudiantes
+
+
+
+
+                                                       Figura 7
+Ventana del módulo de sistematización de la asistencia diaria de estudiantes – selector de fecha para el informe
+
+
+
+
+                         I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+
+
+
+                                                          Figura 8
+                          Ventana con el reporte de asistencia según la fecha seleccionada
+
+                                                                    observación directa del investigador, evidenció una
+Hallazgos cuantitativos
+                                                                    reducción significativa en el tiempo dedicado a las
+                                                                    principales tareas de gestión. El promedio de los cuatro
+Reducción del tiempo dedicado a tareas                              centros participantes refleja una disminución del 70 %
+administrativas                                                     en las tareas asociadas a la gestión de estudiantes y del
+   La comparación de métricas operativas pre y post                 66,67 % en la generación de informes, como se detalla
+implementación, obtenidas mediante autorreporte y                   en la Tabla 1.
+Tabla 1
+Reducción del tiempo dedicado a tareas administrativas
+ Tareas administrativas                                 Tiempo pre-                     Tiempo post-      Reducción (%)
+                                                     implementación                   implementación
+                                                      (horas/semana)                   (horas/semana)
+ Gestión de estudiantes (matriculación, registro de                 20                          6               70 %
+ incidencias, actualización de expedientes,
+ generación de carnés, expedición de
+ certificaciones, registro de calificaciones)
+ Generación de informes                                             15                          5              66,67 %
+Nota. Los valores corresponden al promedio de los cuatro centros participantes. Datos obtenidos mediante
+autorreporte y observación directa.
+
+
+
+
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                             I+D Revista de Investigaciones
+                                       ISSN 2256-1676 / ISSN en línea 2539-519X
+                                  Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+
+
+
+                                                  Figura 9
+            Ventana de acceso a opciones generación de certificado de culminación del nivel primario
+
+
+
+
+                                                       Figura 10
+                     Ventana de acceso a opciones generación de certificado en vista previa
+
+                                                                  inconsistencias en los registros físicos pre-
+Precisión en la gestión de registros escolares
+                                                                  implementación. Entre los hallazgos más recurrentes
+La auditoría documental realizada sobre 15 registros
+                                                                  se identificaron: errores ortográficos en nombres de
+de grado reveló la presencia generalizada de
+                          I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                 Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                                I+D Revista de Investigaciones
+                                          ISSN 2256-1676 / ISSN en línea 2539-519X
+                                     Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+estudiantes, registros duplicados del mismo alumno,                  del entorno digital. El sistema genera automáticamente
+tachaduras y enmendaduras producto de cambios de                     el ordenamiento alfabético, gestiona los movimientos
+sección, datos inconsistentes entre el registro de grado             entre secciones sin alteraciones en los registros, y
+y los expedientes físicos, y dificultades en el                      mantiene un historial de cambios que garantiza la
+mantenimiento del orden alfabético ante inscripciones                trazabilidad de cada modificación. La medición de los
+tardías o movimientos entre secciones. En varios casos               dos sub-indicadores de precisión porcentaje de
+se constató una discrepancia entre la cantidad de                    registros sin errores de datos y porcentaje de
+estudiantes anotados en el registro de grado y el                    concordancia entre registros y expedientes arrojó una
+número de expedientes físicos disponibles, lo que                    mejora promedio del 75,55 %, como se presenta en la
+evidenciaba registros desactualizados o mal asignados.               Tabla 2.
+Tras la implementación del software, estas
+inconsistencias desaparecieron en su totalidad dentro
+Tabla 2
+Mejora en la precisión de la gestión de registros escolares
+ Indicador                                                   Pre-                           Post-          Mejora (%)
+                                                        implementación                 implementación
+                                                             (%)                            (%)
+ Registros sin errores de datos                                      45                         79           75,55 %
+Nota. Indicador calculado como promedio de dos sub-indicadores: porcentaje de registros sin errores de datos y
+porcentaje de concordancia entre registros de grado y expedientes físicos. Medición realizada sobre 15 registros de
+grado distribuidos entre los cuatro centros participantes.
+
+                                                                     frecuentemente sobre personal con recursos
+Discusión                                                            tecnológicos limitados. Los hallazgos de la auditoría
+Los hallazgos obtenidos permiten establecer un                       documental evidenciaron que las inconsistencias en los
+diálogo productivo con la literatura existente sobre                 registros físicos respondían a patrones sistemáticos
+innovación digital en la gestión escolar, aportando                  originados por las limitaciones estructurales del
+evidencia empírica desde un contexto educativo                       modelo manual. Este resultado dialoga directamente
+latinoamericano escasamente representado en la                       con Pelgrum y Law (2003), quienes identifican la
+investigación indexada.                                              recopilación eficiente de datos y la automatización de
+La reducción del 70 % en el tiempo dedicado a tareas                 procesos como los aportes centrales de las TIC a la
+de gestión de estudiantes y del 66,67 % en la                        administración educativa, y con Barajas y Gómez
+generación de informes confirma que la                               (2018), quienes señalan que la transformación digital
+automatización de procesos administrativos mejora la                 de la gestión escolar requiere herramientas adaptadas
+eficiencia y la precisión de las operaciones diarias en              al contexto institucional específico. La convergencia
+instituciones educativas (Asio et al., 2022; Pelgrum y               entre ambos señalamientos y los datos obtenidos en
+Law, 2003). Este resultado es coherente, además, con                 este estudio refuerza la validez de los sistemas de
+evidencia regional reciente que confirma que la                      información educativa como herramientas de mejora
+disponibilidad de recursos TIC se asocia positivamente               de la calidad documental en instituciones con recursos
+con la eficiencia escolar en América Latina, aunque su               limitados (Asio et al., 2022).
+impacto varía según el nivel de uso efectivo y el                    Desde la perspectiva cualitativa, la alta satisfacción
+contexto institucional específico (Agasisti et al., 2023).           expresada por el personal administrativo y la rápida
+Esta convergencia refuerza la pertinencia del                        adopción del sistema confirman lo planteado por
+desarrollo de software a medida como respuesta a las                 Fullan (2016) respecto a que la innovación digital
+necesidades específicas del entorno escolar, tal como                exitosa en educación depende de la capacidad de la
+argumentan Sommerville (2011) y Pressman (2014).                     tecnología para integrarse con naturalidad en las
+La naturaleza personalizada del sistema desarrollado,                prácticas existentes. Zhao (2016) advierte que las
+alineada desde su diseño con la normativa del                        innovaciones digitales que no contemplan la estructura
+MINERD y con los flujos reales de trabajo del                        organizativa y los flujos reales de trabajo tienden al
+personal, explica en buena medida la magnitud de las                 fracaso en su implementación. El proceso de desarrollo
+mejoras registradas.                                                 ágil adoptado, con su énfasis en la participación
+La mejora del 75,55 % en la precisión de los registros               continua de los usuarios finales, actuó como
+escolares resulta particularmente significativa en el                salvaguarda frente a ese riesgo, asegurando que cada
+contexto dominicano, donde la gestión documental en                  funcionalidad respondiera a una necesidad real y
+centros educativos de tamaño mediano recae
+                             I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+verificada. Este hallazgo es consistente con lo                     integralidad del sistema constituyen evidencia
+documentado por Bano et al. (2017), quienes                         convergente de que la innovación digital, cuando parte
+demuestran empíricamente que la participación                       del conocimiento profundo del contexto institucional,
+sostenida de los usuarios finales durante el desarrollo             transforma positivamente la gestión escolar.
+contribuye decisivamente a la satisfacción con el                   Este estudio pone de relieve que la transformación
+sistema y a su adopción exitosa, incluso cuando el                  digital en centros educativos de tamaño mediano es
+proyecto enfrenta restricciones de tiempo o recursos.               viable cuando se adopta una aproximación
+El enfoque I+D+I demostró ser especialmente                         colaborativa que involucra a los actores institucionales
+pertinente para estudios de esta naturaleza, en los que             desde las fases tempranas del desarrollo. La
+la generación de conocimiento, el desarrollo                        participación del personal directivo, administrativo y
+tecnológico y la transformación de prácticas                        docente como informantes, evaluadores y usuarios
+institucionales constituyen fases interdependientes de              finales fue la condición que hizo posible el éxito de la
+un mismo proceso. Este enfoque permite superar la                   implementación.
+dicotomía entre investigación básica e investigación                Como líneas de investigación futura, se identifican al
+aplicada, posicionando el desarrollo de software para               menos tres direcciones de interés: la evaluación del
+la gestión educativa como un acto investigativo                     impacto del software sobre indicadores de rendimiento
+legítimo con impacto medible (Basili y Selby, 1986;                 académico de los estudiantes a mediano plazo; la
+McKenney y Reeves, 2019). La investigación con                      escalabilidad del modelo de desarrollo hacia redes de
+desarrollo integrado en entornos educativos reales                  centros educativos con mayor diversidad contextual; y
+produce tanto soluciones efectivas como conocimiento                el análisis comparativo entre soluciones de software a
+transferible, condición que este estudio satisface al               medida y plataformas comerciales disponibles en el
+documentar evidencia contextualizada desde el                       mercado regional, considerando variables de costo,
+sistema educativo dominicano. La pertinencia del                    adaptabilidad y sostenibilidad institucional.
+diseño de métodos mixtos para evaluar esta clase de
+intervenciones encuentra respaldo en revisiones
+metodológicas recientes que documentan su capacidad                 Agradecimientos
+para capturar con mayor integridad los efectos de las               El autor expresa su sincero agradecimiento a todas las
+intervenciones tecnológicas en contextos educativos                 personas que participaron en este estudio por su
+(Fàbregues et al., 2022).                                           disposición, compromiso y responsabilidad a lo largo
+                                                                    del proceso investigativo. De manera especial, se
+                                                                    reconoce la colaboración de las directoras de los cuatro
+Limitaciones                                                        centros educativos participantes, cuya apertura
+Este estudio presenta limitaciones que deben                        institucional hizo posible el desarrollo del trabajo de
+considerarse al interpretar sus resultados. La ausencia             campo, así como de las secretarias docentes y
+de grupo control, inherente al diseño cuasi-                        encargadas de registro académico, cuya disponibilidad
+experimental de grupo único, impide atribuir con                    y conocimiento del proceso fueron fundamentales para
+certeza     absoluta     las     mejoras     observadas             el levantamiento de necesidades, la validación del
+exclusivamente a la implementación del software,                    sistema y la obtención de los datos que sustentan los
+aunque la triangulación de fuentes y técnicas empleada              hallazgos de esta investigación.
+contribuye a fortalecer la validez de los hallazgos.
+Asimismo, la muestra de cuatro centros educativos
+seleccionados intencionalmente no permite la                        Conflictos de interés
+generalización estadística de los resultados, por lo que            El autor declara no tener conflictos de interés en
+estos     deben    interpretarse     como     evidencia             relación con la investigación, autoría o publicación de
+contextualizada con potencial transferible a                        este artículo.
+instituciones de características similares.
+                                                                    Referencias
+Conclusiones                                                        Agasisti, T., Antequera, G., y Delprato, M. (2023).
+La presente investigación demostró que el desarrollo e                 Technological resources, ICT use and schools
+implementación de un software de gestión escolar a                     efficiency in Latin America: Insights from OECD
+medida, concebido bajo un marco I+D+I y construido                     PISA 2018. International Journal of Educational
+mediante metodología ágil, produce mejoras                             Development,                99,            102757.
+sustanciales y medibles en la eficiencia operativa de                  https://doi.org/10.1016/j.ijedudev.2023.102757
+los centros educativos participantes. Las reducciones               Asio, J. M. R., Leva, E. F., Lucero, L. C., y Cabrera,
+en tiempos de gestión, la mejora en la precisión de los                W. C. (2022). Education management information
+registros y la satisfacción del personal con la                        system (EMIS) and its implications to educational
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+                                               I+D Revista de Investigaciones
+                                         ISSN 2256-1676 / ISSN en línea 2539-519X
+                                    Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42
+
+    policy: A mini-review. International Journal of                 Pelgrum, W. J., y Law, N. (2003). ICT in education
+    Multidisciplinary: Applied Business and Education                  around the world: Trends, problems, and prospects.
+    Research,              3(8),             1389-1398.                International Institute for Educational Planning.
+    https://doi.org/10.11594/ijmaber.03.08.01                       Pressman, R. S. (2014). Software engineering: A
+Bano, M., Zowghi, D., y da Rimini, F. (2017). User                     practitioner's approach. McGraw-Hill Education.
+    satisfaction and system success: An empirical                   Sommerville, I. (2011). Software engineering.
+    exploration of user involvement in software                        Addison-Wesley.
+    development. Empirical Software Engineering,                    Vu, T. M. H., Hoang, T. K. H., Dao, T. M. C., Nguyen,
+    22(5), 2339-2372. https://doi.org/10.1007/s10664-                  T. M. N., Trinh, T. Q., y Nguyen, Q. T. (2024). A
+    016-9465-1                                                         dataset on analysis of school-based management
+Barajas, M., y Gómez, J. (2018). La gestión escolar en                 research from 1984 to 2023. Data in Brief, 56,
+    la era digital: un análisis crítico desde la                       110823. https://doi.org/10.1016/j.dib.2024.110823
+    perspectiva del director. Revista Electrónica de                Zhao, Y. (2016). Learning in a digital age: Experiences
+    Investigación Educativa, 20(2), 11-25.                             and perspectives from the field. Harvard Education
+Basili, V. R., y Selby, R. W. (1986). Comparative                      Press.
+    experimental evaluation of software testing
+    techniques. IEEE Transactions on Software
+    Engineering, 12(6), 733-743.
+Braun, V., y Clarke, V. (2006). Using thematic
+    analysis in psychology. Qualitative Research in
+    Psychology, 3(2), 77-101.
+Bush, T. (2020). Theories of educational leadership
+    and management (5.ª ed.). SAGE Publications.
+Creswell, J. W., y Creswell, J. D. (2017). Research
+    design: Qualitative, quantitative, and mixed
+    methods approaches. SAGE Publications.
+Dingsøyr, T., Nerur, S., Balijepally, V., y Moe, N. B.
+    (2012). A decade of agile methodologies: Towards
+    explaining agile software development. Journal of
+    Systems and Software, 85(6), 1213-1221.
+    https://doi.org/10.1016/j.jss.2012.02.033
+Fàbregues, S., Sáinz, M., Romano, M. J., Escalante-
+    Barrios, E. L., Younas, A., y López-Pérez, B. S.
+    (2022). Use of mixed methods research in
+    intervention studies: A systematic methodological
+    review. Frontiers in Psychology, 13, 956300.
+    https://doi.org/10.3389/fpsyg.2022.956300
+Fernández, C., García, I., y Gascó, J. (2019). Education
+    4.0: Technologies at the service of learning.
+    Frontiers in Psychology, 10, 2505.
+Fullan, M. (2016). The new meaning of educational
+    change (5.ª ed.). Teachers College Press.
+Ibrahim, F., Susanto, H., Haghi, P. K., y Setiana, D.
+    (2020). Shifting paradigm of education landscape
+    in time of the COVID-19 pandemic: Revealing of
+    a digital education management information
+    system. Applied System Innovation, 3(4), 49.
+    https://doi.org/10.3390/asi3040049
+McKenney, S., y Reeves, T. C. (2019). Conducting
+    educational design research (2.ª ed.). Routledge.
+    https://doi.org/10.4324/9781315105642
+OECD. (2023). OECD digital education outlook 2023:
+    Towards an effective digital education ecosystem.
+    OECD                                     Publishing.
+    https://doi.org/10.1787/c74f03de-en
+
+                            I+D Revista de Investigaciones ISSN 2256-1676 / ISSN en línea 2539-519X
+                                   Volumen 21 Número 2 Julio-Diciembre de 2026 pp. 30-42

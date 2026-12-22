@@ -1,0 +1,14 @@
+{
+  "layers": [
+    {
+      "id": "content",
+      "label": "Semejanza de contenido",
+      "file": "edges-content.json",
+      "edges": 4043,
+      "connected": 4121,
+      "isolated": 5442,
+      "method": "TF-IDF de título y resumen (palabras y pares de palabras, sin vocabulario general del campo), coseno, vecinos recíprocos k=5, mínimo 2 palabras compartidas. Casi no une textos en idiomas distintos. Exploratorio, sin validación humana.",
+      "threshold": 0.2
+    }
+  ]
+}
