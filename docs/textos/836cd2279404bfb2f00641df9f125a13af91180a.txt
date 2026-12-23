@@ -1,0 +1,681 @@
+Gestión administrativa en educación básica:
+un análisis bibliométrico
+Administrative management in basic education: A bibliometric analysis
+Recibido: 10/09/2026 - Aceptado: 01/12/2026
+
+                                                                                Juana Rosa Sánchez Pantaleón
+                                                                            https://orcid.org/0000-0001-6677-3063
+                                                                                  jsanchezpa24@ucvvirtual.edu.pe
+                                                                     Universidad César Vallejo. Lambayeque, Perú
+
+                                                                                  Pedro Antonio Pérez-Arboleda
+                                                                            https://orcid.org/0000-0002-8571-4525
+                                                                                       papereza@ucvvirtual.edu.pe
+                                                                     Universidad César Vallejo. Lambayeque, Perú
+
+__________________________________________________________________________________________
+
+Cómo citar este artículo:
+Sánchez Pantaleón, J. R., & Pérez-Arboleda, P. A. (2026). Gestión administrativa en educación básica: un análisis
+bibliométrico. Revista InveCom, 6(Núm. Especial 4), 1-12. https://doi.org/10.5281/zenodo.25078307
+__________________________________________________________________________________________
+
+Resumen
+Este artículo analiza la producción científica sobre gestión administrativa en educación básica indexada en Scopus
+entre 2019 y 2025, a partir de un estudio bibliométrico descriptivo y retrospectivo. La búsqueda, realizada el 26 de
+noviembre de 2026, identificó 2.943 registros; tras aplicar PRISMA 2020, se procesaron 172 artículos con
+VOSviewer 1.6.20 y Python. Los resultados revelan un crecimiento lineal anual del 5,77%. Además, el 96% de los
+465 autores publicó una sola vez y el 13,4% de los artículos tuvo coautoría internacional. La estructura conceptual
+gira en torno al liderazgo directivo, mientras que los temas recientes apuntan hacia la evaluación, la inclusión y la
+equidad. Asimismo, se identificaron ocho frentes de investigación. Sin embargo, ningún documento aborda
+específicamente la gestión administrativa, y la planificación, el presupuesto y la rendición de cuentas aparecen en
+menos del 10% del corpus. En conclusión, la gestión administrativa de la educación básica requiere marcos
+teóricos propios; por ello, se propone una definición conjunta y se priorizan los procesos administrativos.
+
+Palabras clave: administración de la educación, educación básica, bibliometría.
+
+Abstract
+This article analyzes scientific literature on administrative management in basic education indexed in Scopus
+between 2019 and 2025, based on a descriptive, retrospective bibliometric study. The search, conducted on
+November 26, 2026, identified 2,943 records; following the application of the PRISMA 2020 guidelines, 172 articles
+were processed using VOSviewer 1.6.20 and Python. The results reveal an annual linear growth rate of 5.77%.
+Furthermore, 96% of the 465 authors published only once, and 13.4% of the articles involved international co-
+authorship. The conceptual structure centers on leadership, while recent themes point toward evaluation, inclusion,
+and equity. Additionally, eight research fronts were identified. However, no document specifically addresses
+administrative management, and topics such as planning, budgeting, and accountability appear in less than 10%
+of the corpus. In conclusion, administrative management in basic education requires its own theoretical frameworks;
+therefore, a collective definition is proposed, and administrative processes are prioritized.
+
+Keywords: educational administration, basic education, bibliometrics.
+
+Introducción
+         Lo que se aprende en la escuela básica depende, en gran medida, de cómo se planifican el tiempo y el
+presupuesto, se organiza al personal y se toman decisiones sobre los recursos. En esta línea, Wiyono et al. (2019)
+sostienen que la administración escolar determina el desempeño de la escuela, mientras que Leithwood et al.
+(2020) vinculan el logro de la gestión con el aprendizaje. Ahora bien, cuando los Estados transfieren fondos y
+funciones a las escuelas, la responsabilidad aumenta. Al respecto, Aan (2019) señala que el éxito de la gestión
+depende de la autonomía y la participación; sin embargo, Berhanu y Gobie (2023) advierten que la capacidad para
+descentralizar es limitada. De hecho, la entrega de fondos a comités y la formación de directivos difícilmente
+mejorarán los aprendizajes por sí solas (Ochmann et al., 2022).
+         Con el tiempo, los estudios sobre el estilo del director dieron paso a los trabajos sobre la pandemia (Ermenc
+et al., 2021) y, más recientemente, a los de la agenda digital. En este marco, Göçen y Döğer (2025) ubican la
+inteligencia artificial en la planificación, aunque Fonseca (2025) advierte que la plataformización puede ampliar la
+exclusión. No obstante, aún falta una visión de conjunto: la revisión de Ahmed (2023) se limitó a sociedades
+musulmanas y ninguno de los 172 artículos realiza un mapeo bibliométrico que integre la producción en inglés,
+español y portugués. A esto se suma un vacío conceptual, pues la formación de los directivos es generalista
+(Medeiros et al., 2021) y las prácticas de gestión se relacionan débilmente con el rendimiento (Wills & van der
+Berg, 2021).
+         La variable se aborda desde cuatro enfoques. En primer lugar, el proceso administrativo la concibe como
+un ciclo de funciones que Fedirchyk et al. (2024) actualizan y Peniche et al. (2023) relacionan con la efectividad
+escolar, aunque Saraiva (2022) advierte que la planificación y las finanzas responden a metas externas. En
+segundo lugar, la gestión de la calidad total mira a la escuela como un sistema de mejora continua que puede
+medirse, con instrumentos validados para primaria (Papadopoulos et al., 2025; Sfakianaki et al., 2023). En tercer
+lugar, el liderazgo escolar —pedagógico o distribuido— explica cómo la organización llega al aula; así, Maureira et
+al. (2025) asocian el liderazgo distribuido con aprendizajes significativos, mientras que Gómez-Hurtado et al.
+(2020) lo reducen a un reparto de tareas. Finalmente, la Nueva Gestión Pública ve al director como un gestor de
+logros (Ritacco-Real et al., 2022), frente a una gestión participativa que respaldan Werle y Fonseca (2025).
+         Sobre este fundamento, la gestión administrativa en las escuelas de educación básica se entiende como
+la mediación mediante la cual el equipo directivo, junto con docentes, familias y comunidad, planifica, organiza,
+coordina y evalúa el talento humano y los recursos económicos, materiales e informativos para favorecer el
+aprendizaje. Todo ello se sostiene en un liderazgo pedagógico que puede distribuirse y que se apoya en la
+información y la mejora continua, con una autonomía relativa, acotada por la rendición de cuentas y el contexto.
+         De ahí surge la pregunta del estudio: ¿cómo ha evolucionado la producción científica sobre gestión
+administrativa en instituciones de educación básica indexada en Scopus entre 2019 y 2025 y qué tendencias la
+caracterizan? De allí que, el objetivo general fue analizar esa evolución y sus tendencias. Los objetivos específicos,
+por su parte, consistieron en describir la producción anual; identificar los autores, países y revistas más
+productivos, así como su colaboración; determinar los documentos más influyentes; describir las estructuras
+conceptual e intelectual; delimitar los frentes de investigación y detectar vacíos para proponer una agenda.
+
+Metodología
+         El estudio se enmarcó en un enfoque cuantitativo, con un diseño descriptivo, retrospectivo y bibliométrico.
+Para ello, combinó el análisis de rendimiento con el mapeo científico de las estructuras social, conceptual e
+intelectual del área (Donthu et al., 2021). Este proceso se apoyó en el análisis documental de metadatos y utilizó
+como instrumentos la ecuación de búsqueda, la exportación CSV de Scopus y un tesauro. Además, la selección
+de los documentos se informó conforme a PRISMA 2020 (Page et al., 2021).
+         Se eligió Scopus por su cobertura de revistas arbitradas en educación, incluidas las publicadas en español
+y portugués. La búsqueda y la exportación se realizaron el 26 de noviembre de 2026 mediante dos bloques unidos
+por AND en título, resumen y palabras clave: uno reunió 20 expresiones sobre gestión escolar y otro, 25 sobre
+niveles de educación básica. Antes de aplicar los filtros de período, tipo de documento, fuente, idioma, área y
+etapa, se excluyeron por título los trabajos sobre educación superior. Todos estos parámetros se detallan en la
+Tabla 1.
+
+
+
+
+                                                                                                                    2
+
+Tabla 1
+Ecuación de búsqueda y corpus
+
+ Parámetro                     Especificación
+ Base de datos y fecha         Scopus (Elsevier); búsqueda y exportación del 26 de noviembre de 2026
+
+                               "administrative management", "school management", "school administration",
+                               "educational management", "educational administration", "education
+ Bloque A: TITLE-ABS-          management", "school governance", "school-based management", "institutional
+ KEY, términos unidos por      management", "school administrator*", "school business management", "gestión
+ OR                            administrativa", "gestión escolar", "gestión educativa", "gestión institucional",
+                               "administración escolar", "administración educativa", "gestão escolar", "gestão
+                               educacional", "administração escolar"
+
+                               "basic education", "primary education", "primary school*", "elementary education",
+                               "elementary school*", "secondary education", "secondary school*", "lower
+                               secondary", "middle school*", "junior high school*", "high school*", "K-12", "K12",
+ AND Bloque B: términos
+                               "compulsory education", "early childhood education", "preschool*", "kindergarten*",
+ unidos por OR
+                               "educación básica", "educación primaria", "educación secundaria", "educación
+                               inicial", "escuela* primaria*", "educação básica", "ensino fundamental", "ensino
+                               médio"
+
+                               AND NOT TITLE (universit* OR "higher education" OR "tertiary education") AND
+                               PUBYEAR > 2018 AND PUBYEAR < 2026 AND (LIMIT-TO (DOCTYPE, "ar"))
+                               AND (LIMIT-TO (SRCTYPE, "j")) AND (LIMIT-TO (LANGUAGE, "English") OR
+                               LIMIT-TO (LANGUAGE, "Spanish") OR LIMIT-TO (LANGUAGE, "Portuguese"))
+ Exclusión y filtros
+                               AND (LIMIT-TO (SUBJAREA, "SOCI") OR LIMIT-TO (SUBJAREA, "BUSI") OR
+                               LIMIT-TO (SUBJAREA, "ECON") OR LIMIT-TO (SUBJAREA, "DECI") OR LIMIT-
+                               TO (SUBJAREA, "PSYC") OR LIMIT-TO (SUBJAREA, "ARTS")) AND (LIMIT-TO
+                               (PUBSTAGE, "final"))
+
+                               2.943 registros sin los filtros LIMIT-TO; 172 artículos con la ecuación completa,
+ Resultado
+                               465 autores y 8.308 referencias citadas
+
+      Nota. Los términos con asterisco recuperan plurales y variantes | Fuente. Elaboración propia a partir de Scopus
+
+        A partir de estos criterios, se incluyeron artículos publicados entre 2019 y 2025, en inglés, español o
+portugués, sobre la gestión de instituciones de educación inicial, primaria o secundaria y con metadatos completos.
+En cambio, se excluyeron los duplicados, los trabajos de educación superior, aquellos que abordaban la gestión
+de forma tangencial y los que no eran artículos. Al aplicar los filtros, los 2.943 registros iniciales se redujeron a 172
+(Figura 1). Dado que la ecuación ya delimitaba el tema y el nivel educativo, la revisión de título, resumen y palabras
+clave no supuso ninguna exclusión adicional.
+
+
+
+
+                                                                                                                        3
+
+Figura 1
+Diagrama de flujo PRISMA 2020 de la selección de documentos
+
+                             IDENTIFICACIÓN DE ESTUDIOS A TRAVÉS DE BASES DE DATOS (SCOPUS)
+
+
+
+
+    Identificación
+                                                                                    Registros eliminados antes del cribado
+                             Registros identificados en Scopus
+                                                                                                   (n = 2.771):
+                                    (ecuación sin filtros)               →
+                                                                                              • duplicados (n = 0)
+                                         (n = 2.943)
+                                                                                • excluidos por los filtros de Scopus (n = 2.771)
+
+
+                                              ↓
+                                                                                          Registros excluidos (n = 0):
+                          Registros cribados por título, resumen y
+                                                                               • CE2. Gestión tratada de forma tangencial (n = 0)
+                                       palabras clave                    →
+                                                                                  • CE3. Contexto ajeno a la educación básica
+                                         (n = 172)
+                                                                                                    (n = 0)
+                                              ↓
+
+
+    Cribado
+                         Registros buscados para su recuperación
+                                                                         →              Registros no recuperados (n = 0)
+                                        (n = 172)
+                                              ↓
+                                                                                          Registros excluidos (n = 0):
+                                                                                    • CE1. Duplicado por EID o DOI (n = 0)
+                           Registros evaluados para elegibilidad
+                                                                         →      • CE4. Tipo de documento o etapa no admitidos
+                                         (n = 172)
+                                                                                                    (n = 0)
+                                                                              • CE5. Sin autor, resumen o palabras clave (n = 0)
+                                              ↓
+
+
+
+    Incluidos
+                            Documentos incluidos en el análisis
+                                 bibliométrico (n = 172)
+
+
+
+                     Nota. CE = criterio de exclusión. Adaptado de PRISMA 2020 | Fuente. Elaboración propia a partir de Scopus
+
+         Una vez conformado el corpus, los autores se identificaron mediante su código de Scopus, los países a
+partir de las afiliaciones y las referencias con una clave compuesta por autor, año y título. Asimismo, las palabras
+clave de autor se depuraron con un tesauro de 46 equivalencias, lo que permitió reducir 582 términos a 543.
+         El análisis se organizó en dos grandes frentes. Por un lado, el rendimiento se midió con la producción
+anual, la tasa de crecimiento anual compuesta, las leyes de Lotka y Bradford, la colaboración, las citas y el índice
+h. Por otro, el mapeo científico abarcó la coautoría entre países, la coocurrencia de palabras clave con tres o más
+apariciones y su superposición temporal, la cocitación de referencias citadas por tres o más documentos y el
+acoplamiento bibliográfico. Los clústeres se obtuvieron con el algoritmo de Louvain (Blondel et al., 2008), a partir
+de la mejor de 100 ejecuciones.
+         Las redes de países y de coocurrencia se elaboraron en VOSviewer 1.6.20 (Van Eck & Waltman, 2010),
+mientras que la depuración, el cálculo de los indicadores, la cocitación y el acoplamiento se realizaron en Python
+3.13, con pandas 3.0 y NetworkX 3.7.
+         Finalmente, dado que el estudio trabajó con metadatos públicos y no implicó la participación de personas,
+se ajustó a la Declaración de Singapur. Claude Opus 5.5 (Anthropic) se utilizó únicamente para la revisión
+lingüística; los autores validaron el contenido y no emplearon inteligencia artificial para generar ni analizar los
+datos.
+
+
+
+
+                                                                                                                                    4
+
+Resultados
+        A continuación, se presentan los resultados del análisis bibliométrico de los 172 artículos sobre gestión
+administrativa en educación básica indexados en Scopus entre 2019 y 2025. El apartado se organiza en cinco
+partes complementarias. Primero, se examina la evolución de la producción científica, su crecimiento y los patrones
+de colaboración e impacto. Luego, se identifican los documentos más influyentes y se describe la estructura
+conceptual del campo a partir de las palabras clave y las redes de cocitación. Posteriormente, se delimitan los
+frentes de investigación mediante el acoplamiento bibliográfico. Finalmente, se exponen los vacíos de
+conocimiento que sustentan la agenda investigativa propuesta.
+
+Evolución de la producción científica
+        La producción anual osciló entre 20 y 31 artículos, con un máximo en 2020, un descenso a 21 en 2022 y
+un repunte a 28 en 2025, y creció a una tasa anual compuesta de 5,77 % (Figura 2). La curva acumulada se ajusta
+mejor a una recta (R² = 0,998) que a una exponencial (R² = 0,853), lo que descarta la aceleración que plantea la
+ley de Price.
+
+Figura 2
+Producción científica anual y acumulada (2019–2025)
+
+                                     a) Producción anual                                                            b) Producción acumulada
+
+                      35                                                                                200                                            172
+                                   31
+
+
+
+
+                                                                                 Artículos acumulados
+                      30                                              28                                                                         144
+                                           25
+
+
+
+
+  Artículos por año
+                                                        23     24                                       150                                120
+                      25                          21
+                             20                                                                                                       97
+                      20
+                                                                                                        100                      76
+                      15                                                                                              51
+                      10                                                                                 50    20
+                      5
+                      0                                                                                   0
+                           2019 2020 2021 2022 2023 2024 2025                                                 2019 2020 2021 2022 2023 2024 2025
+                                     Año de publicación                                                                 Año de publicación
+
+
+                           Nota. a) Artículos por año. b) Suma acumulada | Fuente. Elaboración propia a partir de Scopus (n = 172)
+
+        En el área participan muchos autores, pero pocos especialistas: el 95,9 % firmó un solo artículo, frente al
+60,8 % que prevé la ley de Lotka, y la coautoría internacional es escasa (Tabla 2). Según la ley de Bradford, 14
+revistas concentran un tercio de los artículos, y en la red de países solo 12 de los 31 con dos o más documentos
+están conectados, con Estados Unidos como enlace principal (Figura 3).
+
+Tabla 2
+Indicadores de productividad, colaboración e impacto
+
+                                     Indicador                                                                          Valor
+                                  Periodo cubierto                                                                   2019–2025
+                              Documentos (artículos)                                                                       172
+                       Tasa de crecimiento anual compuesta                                                       5,77 % (2019–2025)
+                                      Revistas                                                           102; 65 revistas con un solo artículo
+                                                                     Education Sciences (7); Educational Management Administration and
+                             Revistas más productivas
+                                                                              Leadership (6); Profesorado (5); SAGE Open (5)
+                                  Autores distintos                                                                        465
+                           Autores con un solo documento                   446 (95,9 %); el autor más productivo firma 4 documentos
+
+
+
+
+                                                                                                                                                             5
+
+            Coautores por documento                                                     2,84
+     Documentos con coautoría internacional                       23 (13,4 %); afiliaciones de dos o más países
+            Países con participación                                       51; 7 registros sin afiliación
+                                                     Estados Unidos (23), Brasil (20), España (17), Indonesia (12), Turquía
+          Países con más documentos
+                                                          (10); América Latina participa en 39 documentos (22,7 %)
+                  Citas totales                                                        1370
+              Citas por documento                                                7,97; mediana: 3
+               Índice h del corpus                                                      17
+              Documentos sin citas                                                 31 (18,0 %)
+
+                                        Fuente. Elaboración propia a partir de Scopus
+
+Figura 3
+Red de colaboración entre países
+
+
+
+
+                            Nota. Países con dos o más documentos; mayor conjunto conectado
+                             Fuente. Elaboración propia a partir del mapa de VOSviewer 1.6.20
+
+Documentos de mayor influencia
+         Leithwood et al. (2020) reúnen la quinta parte de las citas, seguidos por Kelty y Wakabayashi (2020), sobre
+la participación familiar, y la mayoría de los demás relaciona el estilo del director con el desempeño o la motivación
+docente (Tabla 3); solo Wiyono et al. (2019) examina un instrumento de gestión, y seis de los nueve más citados
+son de 2019 o 2020.
+
+Tabla 3
+Documentos más citados del corpus
+
+       Documento                                            Título                                      Citas     Citas/año
+                              How school leadership influences student learning: A test of “The
+  Leithwood et al. (2020)                                                                                   280    40,00
+                                                    Four Paths Model”
+   Kelty & Wakabayashi        Family engagement in schools: Parent, educator, and community
+                                                                                                            107    15,29
+          (2020)                                      perspectives
+                             Impact of principal leadership styles on teacher job performance: An
+   Parveen et al. (2022)                                                                                    37      7,40
+                                                     empirical investigation
+                                  Principals’ leadership styles and teachers’ job performance:
+  Imhangbe et al. (2019)                                                                                    36      4,50
+                                                Evidence from Edo State, Nigeria
+
+
+
+
+                                                                                                                              6
+
+                                 Systematic review of research on educational leadership and
+      Ahmed (2023)                                                                                        34       8,50
+                                                management in Muslim societies
+                                 Implementation of school management based on a balanced
+   Wiyono et al. (2019)           scorecard and its relationship with headmaster attributes in            29       3,63
+                                                             Indonesia
+                               Effect size of spiritual leadership: In the process of school culture
+   Karadağ et al. (2020)                                                                                  26       3,71
+                                                      and academic success
+                                The effect of leadership styles and initiative behaviors of school
+  Yalçınkaya et al. (2021)                                                                                24       4,00
+                                                 principals on teacher motivation
+   Zuze & Juan (2020)            School leadership and local learning contexts in South Africa            23       3,29
+
+           Nota. Citas en Scopus al 26 de noviembre de 2026. Citas/año = citas ÷ (2026 − año de publicación + 1)
+                                       Fuente. Elaboración propia a partir de Scopus
+
+Estructura conceptual y tendencias temáticas
+        La red agrupa 37 palabras clave en cinco clústeres (Figura 4): el primero une la gestión escolar con los
+directores y los niveles educativos; el segundo, el liderazgo con los docentes y la satisfacción laboral; el tercero,
+la administración escolar y la educación básica con la educación inicial y la política educativa, y los menores
+asocian el estilo del director con el desempeño docente y la gestión educativa con la calidad. En la superposición
+temporal, los términos antiguos aluden a los recursos humanos y al estilo del director, y los recientes, a la
+evaluación, la inclusión y la equidad (Figura 5).
+
+Figura 4
+Red de coocurrencia de palabras clave de autor
+
+
+
+
+                  Nota. Términos con tres o más apariciones tras aplicar el tesauro; el color indica el clúster
+                            Fuente. Elaboración propia a partir del mapa de VOSviewer 1.6.20
+
+
+
+
+                                                                                                                          7
+
+Figura 5
+Superposición temporal de la red de palabras clave
+
+
+
+
+                           Nota. El color indica el año promedio de publicación de cada término
+                            Fuente. Elaboración propia a partir del mapa de VOSviewer 1.6.20
+
+         Los artículos apenas se citan entre sí, pues solo hay 10 enlaces directos. De las 7.810 referencias únicas,
+84 fueron citadas por tres o más documentos y formaron cinco clústeres de cocitación: tres sobre el liderazgo
+distribuido, la relación entre gestión y desempeño escolar y el efecto del director en el aprendizaje, y dos de sello
+metodológico, uno cualitativo y otro de ecuaciones estructurales. La obra más cocitada es una guía de análisis
+temático.
+
+Frentes de investigación
+         El acoplamiento bibliográfico vinculó 146 documentos, cuyo componente principal (137) se dividió en ocho
+frentes, de los cuales los tres primeros concentran el 58,4 % (Tabla 4); el de mayor impacto estudia cómo las
+prácticas del director inciden en el aprendizaje, y el más reciente, los factores organizacionales y la satisfacción
+laboral.
+
+Tabla 4
+Frentes de investigación según el acoplamiento bibliográfico
+
+                                                                        Año
+  Frente            Denominación                Docs.      Citas                      Documentos representativos
+                                                                       medio
+            Liderazgo directivo, prácticas de                                       Leithwood et al. (2020); Shah et al.
+    1                                            29         420        2022,2
+                 gestión y aprendizaje                                                            (2024)
+            Escuela, familia y comunidad en                                        Kelty & Wakabayashi (2020); Ermenc
+    2                                            28         262        2022,5
+                  contextos de crisis                                                         et al. (2021)
+                 Estilos de liderazgo y                                            Parveen et al. (2022); Imhangbe et al.
+    3                                            23         255        2021,6
+                 desempeño docente                                                                 (2019)
+
+
+
+
+                                                                                                                            8
+
+             Factores escolares, eficiencia y                                     Zuze & Juan (2020); Romero et al.
+    4                                           20         95        2021,7
+               resultados de aprendizaje                                                       (2022)
+            Liderazgo distribuido y dirección
+    5                                           18        108        2021,2          Álvarez-Álvarez et al. (2020)
+                escolar en Iberoamérica
+              Factores organizacionales y                                              Sharma & Kumar (2024);
+    6                                            9         53        2022,8
+                  satisfacción laboral                                                Papadopoulos et al. (2025)
+            Familias y bienestar docente en
+    7                                            6         40        2021,0        Anastasiou & Papagianni (2020)
+                         Grecia
+             Trayectorias y satisfacción del
+    8                                            4         27        2021,5                 Santos (2021)
+                     profesorado
+
+        Nota. Docs. = documentos. Algoritmo de Louvain sobre el componente principal (137 documentos, Q = 0,45)
+                                     Fuente. Elaboración propia a partir de Scopus
+
+Vacíos del conocimiento y agenda de investigación
+           Ningún documento emplea la expresión gestión administrativa o una equivalente; la administración de
+personal aparece en el 8,1 % del corpus, las finanzas en el 7,0 %, la planificación en el 5,2 % y la rendición de
+cuentas en el 3,5 %. Además, solo el 2,3 % recurre a diseños experimentales, ningún trabajo aborda la inteligencia
+artificial, y la educación inicial y el ámbito rural apenas figuran en el 8,7 % y el 5,8 %.
+
+Discusión
+         A diferencia del auge del liderazgo educativo descrito por Ahmed (2023), la gestión escolar avanzó a un
+ritmo moderado. Su punto máximo se registró en 2020, un hecho vinculado a la pandemia (Ermenc et al., 2021), y
+el descenso posterior sugiere que se trató de un interés coyuntural. Además, su ámbito es principalmente nacional,
+pues la descentralización responde a reformas propias de cada país, como ocurre en Etiopía (Berhanu & Gobie,
+2023). Si bien Brasil (Fonseca, 2025; Saraiva, 2022) y España (Ritacco-Real et al., 2022) comparten problemas
+similares, el intercambio con América Latina —especialmente con la región andina— sigue siendo escaso.
+         El liderazgo ocupa el centro del campo, aunque su efecto está en discusión. Parveen et al. (2022) atribuyen
+al liderazgo el 59,3% del cambio en el desempeño docente; Leithwood et al. (2020) lo entienden como una
+influencia mediada, y Wills y van der Berg (2021) encuentran vínculos débiles. En este sentido, los propios autores
+advierten que la investigación se ha concentrado en el liderazgo antes que en la administración, y que los estudios
+correlacionales tienden a sobrestimar las asociaciones.
+         En cuanto a la evaluación, esta se relaciona con la gestión de la calidad (Papadopoulos et al., 2025;
+Sfakianaki et al., 2023) y con la rendición de cuentas (Armunanto et al., 2024). Sin embargo, este vínculo puede
+restar autonomía al director (Ritacco-Real et al., 2022), mientras que la atención a la satisfacción laboral refleja la
+carga administrativa que asume el docente (Zeng et al., 2025).
+         Que la investigación más cocitada sea una guía de análisis cualitativo revela una coincidencia
+metodológica más que teórica, lo que justifica la necesidad de integrar las definiciones del campo. A ello se suma
+que la gestión incide más en resultados intermedios que en el rendimiento (De Hoyos et al., 2024; Romero et al.,
+2022; Wills & van der Berg, 2021). Esta limitación se explica, en parte, por las escasas competencias de los comités
+(Malunda et al., 2024), la participación moderada de la comunidad (Berhanu & Gobie, 2023) y la formación
+generalista de los directivos (Medeiros et al., 2021).
+         Por todo lo anterior, existe una brecha entre el liderazgo que se investiga y las funciones administrativas
+que realmente necesitan las escuelas, como evidencian Shah et al. (2024) en Pakistán y Hernández-Gil et al.
+(2023) en Colombia. De ahí que resulte pertinente analizar la gestión escolar en su conjunto y promover
+comparaciones entre países de una misma región.
+
+Conclusiones
+       Los estudios sobre gestión administrativa en educación básica indexados en Scopus entre 2019 y 2025
+muestran un crecimiento moderado. Aunque el campo ha ganado terreno, todavía presenta una escasa
+colaboración internacional y una limitada presencia latinoamericana, mientras que el liderazgo educativo sigue
+predominando sobre los procesos administrativos. Por ello, la gestión administrativa aún no se ha consolidado
+como un objeto de estudio propio.
+
+
+
+
+                                                                                                                      9
+
+         La producción aumentó durante la pandemia y la digitalización; sin embargo, los trabajos más influyentes
+se centran en el liderazgo, la evaluación y la inclusión. Solo unos pocos abordan de manera directa la gestión
+administrativa y, en conjunto, los estudios comparten más métodos que teorías.
+         Como aporte, se propone entender la gestión administrativa como una mediación institucional que articula
+las funciones, los propósitos y las normas. Sobre esta base, se recomienda evaluar la capacidad administrativa de
+las escuelas antes de descentralizar responsabilidades y formar a los directivos en planificación, presupuesto y
+evaluación. Finalmente, dado que este análisis se limitó a Scopus, futuros estudios deberían indagar cómo las
+prácticas administrativas se relacionan con el aprendizaje y la permanencia en las escuelas rurales
+latinoamericanas.
+
+Referencias
+Aan Komariah, H. (2019). The fluctuation of school-based management implementation. Opción, 35, 1012–1027.
+        https://produccioncientificaluz.org/index.php/opcion/article/view/24745
+Ahmed, E. I. (2023). Systematic review of research on educational leadership and management in Muslim societies.
+        Educational         Management          Administration          &        Leadership,         51(1),       52–74.
+        https://doi.org/10.1177/1741143220973658
+Álvarez-Álvarez, C., García Prieto, F. J., & Pozuelos Estrada, F. J. (2020). Posibilidades, limitaciones y demandas
+        de los centros educativos del medio rural en el norte y sur de España contemplados desde la dirección
+        escolar. Perfiles Educativos, 42(168), 94–106. https://doi.org/10.22201/iisue.24486167e.2020.168.59153
+Anastasiou, S., & Papagianni, A. (2020). Parents’, teachers’ and principals’ views on parental involvement in
+        secondary        education      schools     in     Greece.           Education     Sciences,       10(3),    69.
+        https://doi.org/10.3390/educsci10030069
+Armunanto, A., Kismartini, K., Purnaweni, H., & Yuniningsih, A. T. (2024). Implementation of basic education
+        management in Grobogan district: Analysis and model development. Journal of Infrastructure Policy and
+        Development, 8(13), 9172. https://doi.org/10.24294/jipd9172
+Berhanu, K. Z., & Gobie, D. (2023). Adequacy of capacity building and stakeholder involvement in decentralized
+        education management: Evidence from Ethiopia. Cogent Social Sciences, 9(2), 2247151.
+        https://doi.org/10.1080/23311886.2023.2247151
+Blondel, V. D., Guillaume, J.-L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large
+        networks. Journal of Statistical Mechanics: Theory and Experiment, 2008, P10008.
+        https://doi.org/10.1088/1742-5468/2008/10/P10008
+de Hoyos, R., Djaker, S., Ganimian, A. J., & Holland, P. A. (2024). The impact of combining performance-
+        management tools and training with diagnostic feedback in public schools: Experimental evidence from
+        Argentina. Economics of Education Review, 99, 102518. https://doi.org/10.1016/j.econedurev.2024.102518
+Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An
+        overview       and      guidelines.     Journal      of        Business       Research,       133,     285–296.
+        https://doi.org/10.1016/j.jbusres.2021.04.070
+Ermenc, K. S., Kalin, J., & Mažgon, J. (2021). How to run an empty school: The experience of Slovenian school
+        heads during the COVID-19 pandemic. SAGE Open, 11(3). https://doi.org/10.1177/21582440211032154
+Fedirchyk, T., Nikula, N., & Demidko, O. (2024). Training of future teachers to the implementation of functions of
+        the educational process management in the institution of general secondary education. Youth Voice
+        Journal, 14(3), 34–45.
+Fonseca De Oliveira Neri, J. (2025). La plataformización de la educación básica en la red estatal de São Paulo
+        (Brasil) y los desafíos para una gestión orientada a la justicia social. Revista Española de Educación
+        Comparada, (48), 380–398. https://doi.org/10.5944/reec.48.2025.45473
+Göçen, A., & Döğer, M. F. (2025). A global perspective on artificial intelligence in educational leadership. The Journal
+        of Educational Research, 118(6), 752–770. https://doi.org/10.1080/00220671.2025.2510397
+Gómez-Hurtado, I., González-Falcón, I., Coronel-Llamas, J. M., & García-Rodríguez, M. D. P. (2020). Distributing
+        leadership or distributing tasks? The practice of distributed leadership by management and its limitations
+        in      two       Spanish      secondary       schools.         Education        Sciences,      10(5),      122.
+        https://doi.org/10.3390/educsci10050122
+Hernández-Gil, C., Cardozo-Jiménez, C. J., & Perdomo-Rojas, L. T. (2023). Los desafíos de la dirección educativa
+        en el fomento de habilidades científicas. Revista Latinoamericana de Ciencias Sociales, Niñez y Juventud,
+        21(2), 1–33. https://doi.org/10.11600/rlcsnj.21.2.5191
+
+
+
+
+                                                                                                                    10
+
+Imhangbe, O., Okecha, R., & Obozuwa, J. (2019). Principals’ leadership styles and teachers’ job performance:
+        Evidence from Edo State, Nigeria. Educational Management Administration & Leadership, 47(6), 909–924.
+        https://doi.org/10.1177/1741143218764178
+Karadağ, M., Altınay Aksal, F., Altınay Gazi, Z., & Dağli, G. (2020). Effect size of spiritual leadership: In the process
+        of school culture and academic success. SAGE Open, 10(1). https://doi.org/10.1177/2158244020914638
+Kelty, N. E., & Wakabayashi, T. (2020). Family engagement in schools: Parent, educator, and community
+        perspectives. SAGE Open, 10(4). https://doi.org/10.1177/2158244020973024
+Leithwood, K., Sun, J., & Schumacker, R. (2020). How school leadership influences student learning: A test of “The
+        Four       Paths       Model.”      Educational        Administration      Quarterly,       56(4),      570–599.
+        https://doi.org/10.1177/0013161X19878772
+Malunda, P. N., Atwebembeire, J., & Namanya, A. M. (2024). The management of government grant-aided primary
+        schools in Goma Sub-County, Mukono District, Uganda: Implications on school performance and stability.
+        International Journal of Learning, Teaching and Educational Research, 23(9), 41–59.
+        https://doi.org/10.26803/ijlter.23.9.3
+Maureira Cabrera, Ó., Ahumada Figueroa, L., & Vidal Muñoz, E. (2025). Diferencias y similitudes sobre liderazgo
+        distribuido en centros de educación secundaria de formación profesional con trayectorias de mejora.
+        Perfiles Educativos, 47. https://doi.org/10.22201/iisue.24486167e.2025.47.61762
+Medeiros, E. A. D., Araújo, O. H. A., & Fortunato, I. (2021). Formação do profissional da educação básica para
+        atuação na gestão escolar: Uma análise de Projetos Pedagógicos de Cursos de Pedagogia do Ceará e do
+        Rio        Grande        do       Norte.        Acta       Scientiarum.       Education,       43,        e55372.
+        https://doi.org/10.4025/actascieduc.v43i1.55372
+Ochmann, S., Owolabi, K. E., Olatunji-David, F., Okunlola, N., & Vollmer, S. (2022). The impact of grants in
+        combination with school-based management trainings on primary education: A cluster-randomized trial in
+        Northern        Nigeria.      Journal      of       Development        Effectiveness,       14(3),      189–208.
+        https://doi.org/10.1080/19439342.2021.2007980
+Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J.
+        M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T.,
+        Loder, E. W., Mayo-Wilson, E., McDonald, S., … Moher, D. (2021). The PRISMA 2020 statement: An
+        updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71
+Papadopoulos, A., Kouli, O., Tsitskari, E., & Grammatikopoulos, V. (2025). Validity and reliability of the total quality
+        management questionnaire for recording and measuring primary and secondary education in Greece.
+        International       Journal        of      Management            in      Education,        19(5),       573–592.
+        https://doi.org/10.1504/IJMIE.2025.148273
+Parveen, K., Quang Bao Tran, P., Kumar, T., & Shah, A. H. (2022). Impact of principal leadership styles on teacher
+        job     performance:      An     empirical     investigation.    Frontiers    in    Education,      7,    814159.
+        https://doi.org/10.3389/feduc.2022.814159
+Peniche Cetzal, R. S., Ramón Mac, C. C., Pedroza Zúñiga, L. H., & Mora Osuna, N. (2023). Prácticas de gestión
+        escolar en bachilleratos de alta y baja eficacia escolar en Aguascalientes, México. Revista Mexicana de
+        Investigación                         Educativa,                         28(97),                        447–466.
+        https://www.scielo.org.mx/j/rmie/a/9jz3cRTfP5dGBCB4tmNGTDb/?lang=es
+Ritacco-Real, M., Garrote-Rojas, D., Jiménez-Ríos, F. J., & Rodríguez-Martínez, F. M. (2022). Analysis of the
+        educational administration of the public educational centers of Andalusia (Spain): The role of the manager
+        in     the     face      of    new      social     challenges.      Education       Sciences,      12(6),    422.
+        https://doi.org/10.3390/educsci12060422
+Romero, M., Bedoya, J., Yanez-Pagans, M., Silveyra, M., & de Hoyos, R. (2022). Direct vs indirect management
+        training: Experimental evidence from schools in Mexico. Journal of Development Economics, 154, 102779.
+        https://doi.org/10.1016/j.jdeveco.2021.102779
+Santos, L. M. D. (2021). From industry professionals to secondary school teachers: The relationship between
+        second career-changing teachers and social cognitive career theory. Academic Journal of Interdisciplinary
+        Studies, 10(5), 150. https://doi.org/10.36941/ajis-2021-0130
+Saraiva, A. M. A. (2022). Gestão na Escola Integrada: Entre as novas demandas e as propostas de formação. Acta
+        Scientiarum. Education, 44, e55784. https://doi.org/10.4025/actascieduc.v44i1.55784
+Sfakianaki, E., Kaiseroglou, N., & Kakouris, A. (2023). An instrument for studying TQM implementation in primary
+        education: Development and empirical investigation. Quality Assurance in Education, 31(3), 452–468.
+        https://doi.org/10.1108/QAE-10-2022-0189
+
+
+
+
+                                                                                                                     11
+
+Shah, D. B., Gurr, D., & Drysdale, L. (2024). School leadership and management in Sindh Pakistan: Examining
+        headteachers’ evolving roles, contemporary challenges, and adaptive strategies. Education Sciences,
+        14(5), 440. https://doi.org/10.3390/educsci14050440
+Sharma, P. B., & Kumar, A. (2024). Interventions of organizational identification and job satisfaction on person-
+        environment perceptions and work engagement: Insights for K12 school administrators in India.
+        International         Journal          of        Public        Administration,        47(10),        690–703.
+        https://doi.org/10.1080/01900692.2023.2175852
+Van Eck, N. J., & Waltman, L. (2010). Software survey: VOSviewer, a computer program for bibliometric mapping.
+        Scientometrics, 84, 523–538. https://doi.org/10.1007/s11192-009-0146-3
+Werle, F. O. C., & Fonseca, J. A. L. (2025). Gestão escolar: Fundamentação e discussões acerca da gestão
+        democrática. Ensaio: Avaliação e Políticas Públicas em Educação, 33(126), e0254968.
+        https://www.scielo.br/j/ensaio/a/SLyTBqGgsn7dPPWJQm6CG3R/abstract/?lang=pt
+Wills, G., & van der Berg, S. (2021). Measuring school leadership and management and linkages with literacy:
+        Evidence from rural and township primary schools in South Africa. Educational Management Administration
+        & Leadership, 49(5), 708–731. https://doi.org/10.1177/1741143220915923
+Wiyono, B. B., Kusumaningrum, D., Gunawan, I., & Ardiansyah, M. (2019). Implementation of school management
+        based on a balanced scorecard and its relationship with headmaster attributes in Indonesia. International
+        Journal         of       Innovation,          Creativity      and        Change,         5(4),       164–179.
+        https://www.ijicc.net/images/vol5iss4/5412_Wiyono_2019_E_R.pdf
+Yalçınkaya, S., Dağlı, G., Altınay, F., Altınay, Z., & Kalkan, Ü. (2021). The effect of leadership styles and initiative
+        behaviors      of   school      principals    on    teacher    motivation.    Sustainability,   13(5),    2711.
+        https://doi.org/10.3390/su13052711
+Zeng, L., Yang, L., Xiong, T., & Yang, T. (2025). Teachers as administrators: Teachers’ (dis)engagement in
+        administrative work in Chinese primary and secondary schools. International Journal of Educational
+        Development, 118, 103419. https://doi.org/10.1016/j.ijedudev.2025.103419
+Zuze, T. L., & Juan, A. (2020). School leadership and local learning contexts in South Africa. Educational
+        Management Administration & Leadership, 48(3), 459–477. https://doi.org/10.1177/1741143218814006
+
+
+CONTRIBUCIÓN DE LA AUTORÍA:
+
+Conceptualización: Juana Rosa Sánchez Pantaleón.
+Curación de datos: Juana Rosa Sánchez Pantaleón.
+Análisis formal: Juana Rosa Sánchez Pantaleón.
+Adquisición de fondos: Juana Rosa Sánchez Pantaleón y Pedro Antonio Pérez-Arboleda.
+Investigación: Juana Rosa Sánchez Pantaleón.
+Metodología: Juana Rosa Sánchez Pantaleón y Pedro Antonio Pérez-Arboleda.
+Administración del proyecto: Juana Rosa Sánchez Pantaleón.
+Recursos: Juana Rosa Sánchez Pantaleón y Pedro Antonio Pérez-Arboleda.
+Software: Juana Rosa Sánchez Pantaleón.
+Supervisión: Pedro Antonio Pérez-Arboleda.
+Validación: Juana Rosa Sánchez Pantaleón y Pedro Antonio Pérez-Arboleda.
+Visualización: Juana Rosa Sánchez Pantaleón.
+Redacción – documento original: Juana Rosa Sánchez Pantaleón.
+Redacción – revisión y edición: Pedro Antonio Pérez-Arboleda.
+
+CONFLICTO DE INTERESES Y FINANCIAMIENTO: Los autores declaran que no hay conflictos de interés; para
+la investigación se utilizaron recursos propios.
+
+DECLARACIÓN DE USO DE IA: Se usó Claude Opus 5.5 (Anthropic) solo para la revisión lingüística; los autores
+validaron el contenido y no emplearon IA para generar ni analizar datos.
+
+DISPONIBILIDAD DE DATOS: Los                   datos   que    respaldan    este    estudio   están    disponibles    en
+https://doi.org/10.5281/zenodo.24875236
+
+
+
+
+                                                                                                                    12

@@ -1,0 +1,1273 @@
+Economia Aplicada, v. 24, n. 1, 2020, pp. 5-28
+
+
+
+
+EFEITO DO PERFIL DO DIRETOR ESCOLAR SOBRE A
+   PROFICIÊNCIA DOS ALUNOS NO ESTADO DE
+                MINAS GERAIS
+
+                              Bianca Vieira Benedicto *
+                             Evandro Camargos Teixeira †
+
+
+
+                                           Resumo
+
+           Diversas pesquisas abordam os determinantes do rendimento escolar,
+       no entanto pouco se discute na literatura quanto ao efeito do perfil do dire-
+       tor sobre o aprendizado dos alunos. Nesse sentido, este trabalho utiliza o
+       modelo hierárquico de regressão com o objetivo de avaliar o impacto que
+       as características pessoais e gerenciais dos diretores apresentam sobre a
+       proficiência dos alunos do terceiro ano do ensino médio do estado de Mi-
+       nas Gerais em 2017. Verifica-se que o perfil dos diretores se relaciona
+       positivamente ao desempenho escolar, o que sugere maior investimento
+       em programas de educação continuada voltados a eles.
+
+       Palavras-chave: perfil dos diretores, modelo hierárquico, rendimento es-
+       colar.
+
+                                           Abstract
+
+           Several studies address the determinants of school performance, how-
+       ever, little is discussed in the literature regarding the eﬀect of the profile
+       of principal on student learning. Thus, this paper employs the hierarchi-
+       cal regression model on two levels (multilevel) with the aim of assessing
+       the impact of personal and managerial characteristics of principals on the
+       proficiency of students in the 3rd year of high school in the state of Mi-
+       nas Gerais in 2017. It seems that the profile of the principals is positively
+       related to school performance, which suggests further investment in con-
+       tinuing education programs for them.
+
+       Keywords: profiles of school headmasters, hierarchical model, school per-
+       formance.
+       JEL classification: I20, I21.
+DOI: http://dx.doi.org/10.11606/1980-5330/ea132906
+
+
+
+
+* Universidade de Aveiro.  Doutoranda em Ciências Econômicas e Empresariais. E-mail:
+bianca_benedicto@ua.pt
+† Universidade Federal de Viçosa. Departamento de Economia. Professor Associado I. E-
+mail: evandro.teixeira@ufv.br
+
+
+Recebido em 12 de maio de 2017 . Aceito em 18 de fevereiro de 2020.
+
+6 Benedicto e Teixeira                            Economia Aplicada, v.24, n.1
+
+
+1   Introdução
+
+Desde a década de 1990, a política educacional brasileira teve como princi-
+pal objetivo a universalização do ensino fundamental, além de ampliação das
+oportunidades (políticas inclusivas) e aumento do gasto público educacional.
+Apesar do maior volume de recursos empregado, ainda existem fortes questio-
+namentos sobre a qualidade da educação brasileira. Nos testes internacionais
+de desempenho que visam a avaliar habilidades em leitura, matemática e ci-
+ências, o Brasil sempre se mantém nas últimas posições. Para se ter ideia,
+em 2015, foram avaliados aproximadamente 540 mil estudantes de 15 a 16
+anos de 72 países. De acordo com o Relatório, o Brasil ocupava a 59ª posi-
+ção em leitura e a 66ª em matemática, sendo que esta apresentava o estado
+mais alarmante: 70,25% dos alunos avaliados estavam abaixo do nível espe-
+rado (BRASIL. Ministério da Educação, INEP - Instituto Nacional de Estudos
+e Pesquisas Educacionais, Fundação Santillana 2016).
+    Além disso, percebe-se que as macrorregiões brasileiras apresentam dis-
+paridades substanciais em termos educacionais. Tratando-se notadamente do
+estado de Minas Gerais, tais desigualdades são evidentes. DOS SANTOS &
+PALES (2012) afirmam que a região com o maior percentual de analfabetos
+no estado é a dos Vales do Jequitinhonha e do Mucuri, onde 26,57% de sua po-
+pulação não sabe ler nem escrever, ao passo que o percentual de analfabetos
+nas regiões Sul, do Triângulo Mineiro e Central é bem menor - 14%.
+    Diante desse quadro, DE ANDRADE et al. (2004) destacam a preocupa-
+ção crescente das autoridades governamentais em implementar políticas que
+promovam a melhoria dos indicadores educacionais em termos não apenas
+quantitativos, mas sobretudo qualitativos. Essas políticas podem ser justifica-
+das pelos benefícios que o investimento em capital humano proporciona aos
+indivíduos e à sociedade como um todo.
+    Entre os benefícios da educação, DE AQUINO (2011) destaca o papel na
+determinação da renda futura do indivíduo e da melhora na qualidade da mão
+de obra, que segue acompanhada de aumentos de produtividade, o que ocasi-
+ona outro efeito importante: o crescimento e desenvolvimento econômico do
+país.
+    Uma questão frequentemente levantada nos estudos do contexto educa-
+cional se refere à qualidade da educação, representada pelo desempenho es-
+colar. Algumas pesquisas determinam o desempenho dos alunos por meio
+das características pessoais, socioeconômicas e escolares, conforme salientam
+MACEDO (2004), BIONDI & DE FELÍCIO (2007), MACHADO et al. (2008) e
+MIGUEL et al. (2012). O desempenho de um estudante, por exemplo, pode ser
+apresentado tendo em vista a escolaridade dos pais, renda familiar, infraestru-
+tura das escolas, características da comunidade, entre outros fatores. Em meio
+a todas as características que influenciam o desempenho escolar, este trabalho
+se atenta para o papel exercido pelo diretor na formação dos estudantes.
+    Nesse sentido, o diretor é fundamental ao espaço escolar, uma vez que pro-
+picia os fatores necessários para que o aluno seja estimulado nos estudos. De
+acordo com LÜCK (2009), os diretores não só planejam as atividades escolares,
+mas também são responsáveis pelas condições de trabalho dos professores, de
+modo a garantir sua assiduidade e motivação.
+    Além disso, a ação do diretor depende das relações estabelecidas com a
+comunidade, os funcionários da escola e, ainda, com instâncias superiores, ou
+seja, o ensino extrapola a comunidade escolar (professor e aluno) e se apoia
+
+                                            Efeito do perfil do diretor escolar   7
+
+
+também na participação das famílias. Hierarquicamente, os diretores ocupam
+posição mediadora dentro das escolas. De acordo com LIMA (1993), essa rela-
+ção se estabelece de modo que os diretores podem comunicar aos pais muitas
+das medidas da instituição, assim como aos órgãos normativos as ações dos
+professores. Esse papel intermediador contribui substancialmente para o sis-
+tema educacional. Adicionalmente, LÜCK (2009) evidencia a importância da
+troca de informações entre os diretores com outras escolas que tenham os mes-
+mos interesses. A troca de experiências pode provocar mudanças essenciais no
+interior da instituição. A autora sugere a incorporação de redes colaborativas
+para que haja essa troca de experiência entre os gestores, com o intuito de
+facilitar a complexa tarefa de gerir uma escola.
+    Para além da experiência, outro fator que favorece a produção de conhe-
+cimento é a escolaridade dos envolvidos no processo educacional. Alguns es-
+tudos se dedicam em explicar o diferencial de notas dos alunos a partir da
+escolaridade dos docentes. Apesar da significância da formação do professor,
+MENEZES FILHO et al. (2009) constatam que o nível de escolaridade do dire-
+tor também é importante para a qualidade do ensino.
+    Logo, tendo em vista a relevância do diretor no âmbito escolar, o obje-
+tivo deste artigo é analisar como o perfil do diretor escolar e o modo como
+este gere o processo educativo impactam na proficiência dos alunos no estado
+de Minas Gerais. A literatura concernente ao tema é extremamente escassa,
+particularmente no Brasil, como será apresentado na próxima seção. Apesar
+da referida escassez de trabalhos, estudos desse caráter são imprescindíveis,
+sobretudo porque permitem a implementação de políticas de melhoria educa-
+cional, ainda mais no caso do estado de Minas Gerais, onde as desigualdades
+educacionais são tão elevadas, como já ressaltado. Além disso, este trabalho se
+diferencia dos demais ao considerar um sistema organizado hierarquicamente,
+ou seja, admite-se que haja grupos de alunos que constituem uma turma e gru-
+pos de turmas que compõem uma escola; isto é, identificam-se dois níveis de
+hierarquia: alunos e escolas, de modo que os resultados encontrados são mais
+precisos e consistentes.
+    Seguindo esta introdução, há uma breve revisão da literatura sobre o tema,
+com o intuito de caracterizar o perfil dos diretores e suas atividades na uni-
+dade escolar. Descrevem-se, posteriormente, os aspectos metodológicos e o
+banco de dados utilizado, apresentando as variáveis que o compõem. Por fim,
+serão apresentados os resultados e as principais conclusões do trabalho.
+
+
+2   Evidências Empíricas Acerca do Efeito das Características dos
+    Diretores sobre a Proficiência Escolar
+
+Já é amplamente reconhecido que a qualidade da educação está associada à
+competência dos educadores. Porém, a contínua busca pela qualidade educaci-
+onal também se fundamenta nas competências dos diretores escolares. Nesse
+sentido, LÜCK (2009) suscita questões acerca do papel do diretor e da organi-
+zação do trabalho escolar como fundamentais no processo educativo. Segundo
+a autora, o diretor equilibra as diferentes áreas de ação da escola e a interação
+entre as pessoas em torno de um ideário educacional comum.
+    Aos gestores compete também a construção da cultura escolar. O profissi-
+onal deve ser guiado, segundo LÜCK (2009), pelos objetivos socioeconômicos
+com foco no desenvolvimento do aluno, para que não ocorram ações centradas
+
+8 Benedicto e Teixeira                             Economia Aplicada, v.24, n.1
+
+
+em interesses pessoais, contrariando os propósitos educacionais. Tais líderes
+devem, portanto, inspirar valores mais amplos, cuja realização promova o ga-
+nho geral.
+    À vista disso, PEREDA et al. (2019) destacam que a gestão dos diretores
+escolares pode impactar o desempenho dos alunos de várias formas. Den-
+tre estas, sabe-se que a assiduidade e a estabilidade dos gestores facilitam a
+realização das tarefas escolares e, consequentemente, contribuem para o de-
+sempenho dos alunos, uma vez que a manutenção das estratégias e objetivos
+pretendidos incrementa os resultados educacionais alcançados.
+    Outra característica que pode influenciar a proficiência dos alunos é a
+maior facilidade de obtenção de recursos por parte dos diretores, seja de fon-
+tes públicas, doações ou de resultado de campanhas diversas. Desse modo, o
+diretor escolar pode assumir a responsabilidade de tanto captar como gerir de
+maneira eficiente os recursos financeiros.
+    Nesse contexto, LÜCK (2009) afirma que o recurso adquirido pode ser uti-
+lizado para aquisição de material permanente, manutenção e conservação de
+pequenos reparos da unidade escolar, capacitação e aperfeiçoamento de pro-
+fissionais da educação, desenvolvimento de atividades educacionais, entre ou-
+tras finalidades. Assim, a gestão eficiente dos recursos escolares é importante,
+dado que uma boa infraestrutura influencia positivamente o desempenho es-
+colar.
+    Em conformidade com LÜCK (2009), DOBBIE & FRYER JUNIOR (2013)
+avaliaram as características gerenciais mais relevantes que explicam o rendi-
+mento dos alunos nas escolas públicas de Nova York, e observaram que as me-
+lhores escolas forneciam mais feedbacks para os professores. Adicionalmente,
+o estudo comprovou que o maior engajamento dos pais é efetivo para a evo-
+lução no aprendizado, sendo importante que as escolas tenham mais reuniões
+para tratar do desempenho e comportamento dos alunos.
+    Estudando o caso das escolas norte-americanas, os trabalhos de EBERTS &
+STONE (1988) e de BÉTEILLE et al. (2012), além de denotarem impacto po-
+sitivo da experiência do diretor sobre a proficiência dos alunos, se destacam
+por trazerem outros resultados distintos. No primeiro caso, os autores eviden-
+ciam que a falta de consenso entre diretores e professores, e a gestão escolar
+realizada de forma excessivamente coercitiva resulta em efeitos negativos so-
+bre a performance dos alunos. Por sua vez, BÉTEILLE et al. (2012) chamam
+atenção para outra relação interessante. Os autores demonstram que a saída
+do diretor está associada com maior rotatividade dos professores, o que pode
+diminuir o desempenho dos alunos.
+    Nesse sentido, utilizando dados longitudinais dos diretores, GRISSOM
+et al. (2013) demonstraram que o tempo gasto em áreas específicas da lide-
+rança, como treinamento e avaliação, está associado com desempenho mais
+elevado em matemática. Com métodos experimentais, FRYER JUNIOR (2014)
+destacou outro aspecto: na média, a adoção de cinco práticas gerenciais em es-
+colas com baixa performance nos Estados Unidos eleva de forma significativa
+o desempenho dos alunos em matemática.
+    Já COELLI & GREEN (2012) utilizaram o desempenho dos alunos em tes-
+tes longitudinais, incluindo efeitos fixos dos alunos, diretores e escolas. O es-
+tudo analisou a variância da eficácia do diretor, comparando períodos em que
+a escola o substitui ou não. O artigo evidenciou que o fato de uma escola ter
+um diretor com eficácia de 1 desvio-padrão acima da média relaciona-se com
+o desempenho dos alunos de aproximadamente 0,05 desvios-padrões acima
+
+                                            Efeito do perfil do diretor escolar   9
+
+
+da média. Por sua vez, BLOOM et al. (2015) analisaram a qualidade da gestão
+escolar em 1.800 escolas de oito países, incluindo o Brasil. Os autores verifi-
+caram que a qualidade na gestão escolar é correlacionada positivamente com
+elevada magnitude com a performance dos alunos, sendo tal efeito superior
+ao tamanho da classe, da competência ou qualidade dos professores.
+    Tratando-se das características pessoais dos diretores e estudando o Brasil,
+PEREDA et al. (2019) revelam que o nível de escolaridade e experiência com
+educação de modo geral podem estar relacionados ao rendimento escolar dos
+alunos. Além disso, há aspectos relevantes alusivos à gestão, como ter habili-
+dades gerenciais, liderança, alcance de metas, influência sobre funcionários e
+alunos por meio de suas motivações, entre outras.
+    Nesse contexto, nota-se que o estudo das competências e atribuições para o
+cargo de diretor escolar é imprescindível, uma vez que o conceito de desempe-
+nho se associa intimamente ao conceito de competências. Segundo CATUNDA
+(2007), os encargos dos gestores escolares são considerados decisivos para o
+êxito das escolas e, consequentemente, para a melhoria dos serviços educaci-
+onais do país. Diante disso, essa concepção se tornou importante objeto de
+análise.
+    Diversas são as organizações que se dedicam ao estudo das competências
+atribuídas às diferentes ocupações no mundo. No Brasil, o Ministério do Tra-
+balho mantém a classificação brasileira de ocupações (CBO) e define as com-
+petências para o cargo de diretor da seguinte forma: “Planejam e avaliam ati-
+vidades educacionais; coordenam atividades administrativas e pedagógicas;
+gerenciam recursos financeiros; participam do planejamento estratégico da
+instituição e interagem com a comunidade e com o setor público (Ministério
+do Trabalho, 2002, não paginado).”
+    De modo semelhante, o ONET - Occupacional Information Network (2017)
+é um banco de dados on-line dos Estados Unidos que contém centenas de defi-
+nições profissionais, entre elas a de diretor escolar. De acordo com essa fonte
+de informação, o diretor de escola primária e secundária deve possuir uma
+série de conhecimentos e habilidades.
+    No que se refere aos conhecimentos mínimos exigidos, destacam-se quatro:
+inicialmente, é necessário que o profissional tenha o conhecimento de princí-
+pios e métodos para a concepção curricular e de formação. Destaca-se ainda o
+conhecimento de negócios e princípios de gestão envolvidos no planejamento
+estratégico, alocação de recursos e técnica de liderança. O terceiro tipo de
+conhecimento exigido concerne aos princípios e processos de prestação de ser-
+viços. Isso inclui avaliação de necessidades dos alunos e atendimento a pa-
+drões de qualidade. Por fim, ressalta-se a importância do conhecimento de
+equipamentos, políticas, procedimentos e estratégias relevantes para promo-
+ver operações de segurança eficazes, de modo a garantir a proteção dos alunos
+e das instituições.
+    Em relação às habilidades, o ONET - Occupacional Information Network
+(2017) alega que o profissional deve discursar clara e fluentemente, ter pensa-
+mento dedutivo, indutivo e crítico, e, por fim, ter sensibilidade a problemas,
+de modo a visualizar em curta distância estratégias educacionais.
+    Embora alguns pontos já tenham sido discutidos acerca das atribuições
+e importância dos diretores escolares, a literatura brasileira ainda é escassa
+quando se trata da influência direta dos gestores sobre o desempenho dos alu-
+nos Para se ter uma ideia, além do estudo de PEREDA et al. (2019), somente
+mais três foram encontrados.
+
+10     Benedicto e Teixeira                                     Economia Aplicada, v.24, n.1
+
+
+    O primeiro trabalho que versou a temática no país foi o de DE BARROS
+& MENDONÇA (1998). Os autores utilizaram dados em painel por estado
+para o período de 1983-1993, com informações do Censo Escolar da Pesquisa
+Nacional por Amostra de Domicílios (PNAD) e do Sistema Nacional de Ava-
+liação da Educação Básica (Saeb), correlacionando o desempenho dos alunos
+com diferentes formas de seleção dos diretores. Os autores verificaram efeito
+positivo, porém diminuto, da forma de seleção do diretor sobre o desempenho
+dos alunos.
+    Posteriormente, MARIONI et al. (2014) investigaram o impacto da gestão
+escolar na proficiência em português e matemática dos alunos de escolas pú-
+blicas e privadas. Para isso, utilizaram microdados em painel do “Estudo
+Longitudinal da Geração Escolar 2005” (Geres) de 2005 a 2008 para avaliar
+diferentes efeitos dos diretores no desempenho dos alunos. Os autores encon-
+traram evidências do efeito positivo da gestão escolar sobre a confiança dos
+professores nos diretores, da atenção do diretor às normas administrativas e
+do diretor que estimula atividades inovadoras.
+    MIRANDA & PAZELLO (2014) analisaram o impacto da rotatividade dos
+diretores de escolas públicas no desempenho dos alunos, utilizando informa-
+ções da Prova Brasil entre 2005 e 2011. Como instrumento que representa
+a rotatividade dos diretores, dado o objetivo de controle da endogeneidade,
+utilizou-se a descontinuidade política nas eleições para prefeito. Como resul-
+tado, os autores verificaram que a troca do diretor diminui o desempenho dos
+alunos em até 11,06 pontos na escala Saeb.
+    Portanto evidencia-se que, além de pouco explorado, o tema ocorre de
+forma direcionada às questões gerais. As abordagens relativas ao desempenho
+escolar não consideram os gestores como determinantes da proficiência. As-
+sim, o presente estudo não somente visa preencher uma lacuna importante no
+desenvolvimento da discussão científica, como também faz uma abordagem
+inédita na literatura ao contemplar as características pessoais e gerenciais dos
+diretores como determinantes do aprendizado dos alunos. Além disso, o mé-
+todo utilizado, a ser descrito na próxima seção, se mostra robusto mediante a
+literatura que tange o tema.
+
+
+3     Metodologia
+
+3.1 Estratégia Econométrica
+Para investigar a associação entre o perfil do diretor e o rendimento escolar
+alcançado pelos estudantes, este trabalho utiliza o modelo de regressão hierár-
+quico1 , ou modelo multinível. Segundo BARBOSA & FERNANDES (2000), o
+modelo é construído com o intuito de respeitar a estrutura de agrupamento
+dos dados. Assim, levam-se em consideração diferentes níveis na variabili-
+dade dos dados.
+    De acordo com BARBOSA & FERNANDES (2000), quando se utiliza o mo-
+delo de regressão clássica, o pesquisador deve escolher a que nível deseja tra-
+balhar - macro ou micro. Se o analista opta por trabalhar com o nível macro,
+a variabilidade intraescola poderá ser perdida. Por outro lado, se o modelo
+estiver a nível micro, será necessário que as variáveis explicativas referentes
+
+     1 O software estatístico utilizado na estimação do modelo econométrico foi o Stata versão 14.0.
+
+                                                Efeito do perfil do diretor escolar   11
+
+
+à escola sejam desmembradas para a unidade micro, podendo levar a conclu-
+sões errôneas.
+    Já o modelo multinível permite a utilização simultânea de dois níveis e pro-
+duz estimativas eficientes. SHIRASU (2014) alega que alunos de uma mesma
+escola são mais semelhantes entre si do que alunos de escolas diferentes, de-
+vido à infraestrutura, aos mesmos professores e até a questões socioeconômi-
+cas. Quando os alunos são tratados de modo independente dos demais, há vio-
+lação da hipótese de que os termos de erro são independentes e identicamente
+distribuídos no modelo de regressão linear clássico, tornando imprópria a es-
+timação por Mínimos Quadrados Ordinários (MQO).
+    Segundo BARBOSA & FERNANDES (2000), quando se considera um mo-
+delo de regressão hierárquico, o intercepto e o coeficiente de inclinação são
+variáveis aleatórias, dependentes da influência do nível hierárquico mais ele-
+vado e variam de escola para escola. Diante disso, o trabalho utilizará o mo-
+delo multinível com estrutura em dois níveis: em que as unidades do primeiro
+nível - os alunos - são agrupadas conforme as unidades do segundo nível, no
+caso, o diretor.
+    Sabe-se que os modelos de regressão multinível descrevem a relação entre
+as variáveis explicativas, que são representadas por x, e a variável dependente,
+no caso y, corresponde à proficiência média em língua portuguesa e matemá-
+tica. Assim, dado que x representa as variáveis explicativas a nível individual
+e w as variáveis a nível agregado, a especificação do modelo será dada pelas
+Equações (1), (2) e (3). Considera-se uma amostra aleatória de dados coletada
+a partir de uma estrutura em dois níveis, em que o primeiro nível (alunos) é
+agrupado em unidades do segundo nível (diretor). Além disso, cada unidade
+de aluno é representada pelo índice i, e cada característica do diretor pelo
+índice j, como se pode verificar:
+
+
+                             Yij = β0j + β1j xij + eij                                (1)
+
+
+                            β0j = y00 + y01 wj + u0j                                  (2)
+
+
+                            β1j = y10 + y11 wj + u1j                                  (3)
+    Em que b0j é o intercepto geral do modelo e b1j é o coeficiente de inclina-
+ção associado à variável x, que representa o impacto da variável explicativa no
+rendimento médio do aluno, ambas definidas como variáveis aleatórias. Além
+dos parâmetros fixos a serem estimados, sabe-se que u0j é o efeito individual
+do diretor, ou seja, o componente de erro aleatório do segundo nível associado
+ao intercepto; já u1j é o componente de erro aleatório do nível do diretor asso-
+ciado ao coeficiente de inclinação, ambos com distribuição normal com média
+                   2     2
+zero e variância su0  e su1 , respectivamente.
+    Substituindo (2) e (3) em (1), obtém-se a expressão:
+
+
+          Yij = y00 + y10 xij + y01 wj + y11 wj xij + u1j xij + u0j + eij             (4)
+   Dado o modelo exposto, os coeficientes apresentam a seguinte interpreta-
+ção: yij representa a proficiência média do i-ésimo aluno da j-ésima escola,
+
+12   Benedicto e Teixeira                          Economia Aplicada, v.24, n.1
+
+
+portanto, dirigida pelo j-ésimo diretor; eij é a componente de erro aleatório
+associado ao aluno, representando o resíduo da medida do rendimento do
+estudante que o modelo não explica. Considera-se o erro do nível do aluno
+independentemente dos erros do nível do diretor; b01 wj simula o impacto
+das variáveis explicativas do nível do diretor, w, no rendimento médio do
+aluno; b11 wj xij representa o termo de interação entre as duas variáveis expli-
+cativas (aluno e diretor).
+    A regressão estimada, portanto, é linear e inclui outras variáveis expli-
+cativas de nível um e também de nível dois, porém a estrutura é análoga à
+apresentado na Equação (4). O modelo multinível com mais variáveis expli-
+cativas permite a obtenção do impacto destas novas variáveis na proficiência
+dos alunos, bem como dos outros termos de interação, de modo a ampliar a
+capacidade de explicação da variável dependente, dado que há diminuição da
+variabilidade total alcançada pelo modelo.
+    Este trabalho utilizará os dados do Saeb/Prova Brasil para o ano de 2013
+no estado de Minas Gerais. Estes se baseiam na aplicação de testes padroni-
+zados de língua portuguesa e matemática e questionários socioeconômicos de
+estudantes da terceira série ensino médio.
+    Diante disso, busca-se relacionar as variáveis explicativas com a variável-
+resposta desempenho escolar. As variáveis explicativas, apresentadas na Ta-
+bela 1, são medidas tanto a nível micro, como as características dos alunos,
+quanto a nível macro, que diz respeito atributos do diretor. A variável-resposta
+é designada por KREFT et al. (1998) como variável de contexto.
+    As variáveis explicativas a nível individual consideram características fí-
+sicas e familiares dos alunos. ALVES & ORTIGÃO (2005) apontam que os
+meninos apresentam maior chance de repetência do que as meninas, assim
+como os alunos negros têm maior probabilidade de repetência do que os bran-
+cos, mesmo entre alunos com maior poder aquisitivo. Diante de uma provável
+atuação de discriminação racial e de gênero nas escolas, criou-se uma dummy
+para etnia do estudante e outra para sexo.
+    ALVES & ORTIGÃO (2005) afirmam ainda que conciliar estudos com tra-
+balho é um dos fatores relacionados ao baixo desempenho escolar. Assim, o
+trabalho é um fator associado ao aumento do risco de repetência. Desse modo,
+incorporou-se uma variável a fim de captar o efeito do trabalho fora de casa
+sobre a proficiência do aluno. Diante das evidências, espera-se sinal negativo
+dessa variável.
+    Adicionalmente, NOGUEIRA et al. (2009) afirmam que as famílias inter-
+ferem na educação dos estudantes, particularmente por meio do provimento
+de condições físicas e do envolvimento direto no processo educacional. Esses
+insumos são mensurados pelas características sociodemográficas das famílias,
+tais como educação e ocupação dos pais, renda, etc. Com o intuito de construir
+um indicador de nível socioeconômico dos alunos, criou-se uma variável para
+escolaridade dos pais. Esta, que abrange tanto a escolaridade da mãe quanto
+do pai.
+    Além disso, foi incluída uma variável que representa a frequência com que
+os pais dos alunos comparecem às reuniões. Essa inclusão se baseia no argu-
+mento de que o acompanhamento escolar do aluno contribui com o processo
+educacional e fornece maior suporte familiar.
+    Por fim, ROAZZI & ALMEIDA (1988) afirmam que o insucesso escolar
+pode ser analisado por diversos prismas. Para os professores, o insucesso re-
+presenta a falta de base, motivação dos profissionais ou, ainda, o mau funcio-
+
+                                                       Efeito do perfil do diretor escolar          13
+
+
+          Tabela 1: Descrição das variáveis explicativas e sinais esperados
+                                                                                 Sinais Esperados
+                                 Dummies                  Dummies
+  Aluno                          Assumem                  Assumem             Língua
+                                  Valor 1                  Valor 0                     Matemática
+                                                                            Portuguesa
+   Sexo                    Masculino                Feminino                      -           +
+
+                           Branco(a)   ou   ama-
+  Raça                                              Pardo(a)/Preto(a)/Indígena    +           +
+                           relo(a)
+
+   Frequência com que
+                           Sempre ou quase sem-
+   os pais comparecem às                            Nunca ou quase nunca          +           +
+                           pre/De vez em quando
+   reuniões
+
+                                                    Nunca estudou ou es-
+   Escolaridade da mãe     Possui ensino superior   tudou até no máximo o         +           +
+                                                    ensino médio
+
+                                                    Nunca estudou ou es-
+   Escolaridade do pai     Possui ensino superior   tudou até no máximo o         +           +
+                                                    ensino médio
+
+                           Nunca abandonou a es-
+   Abandono da escola                               Já abandonou                  +           +
+                           cola
+
+   Reprovação              Nunca reprovou           Já reprovou                   -           -
+
+   Aluno trabalha          Trabalha                 Não trabalha                  -           -
+   Fonte: Elaborada pelos autores a partir dos dados do SAEB - Sistema de Avaliação da
+   Educação Básica (2017).
+
+
+namento das estruturas educativas e sociais. Outros trabalhos apresentam o
+problema em termos meramente individuais: alunos pouco dotados, desmo-
+tivados, com problemas ou carências afetivas e de ordens diversas. De modo
+geral, estes últimos estudos envolvem questões que não se resolvem nas esco-
+las.
+     Algumas pesquisas destacam outra dificuldade nesse contexto. Alunos
+que já foram reprovados podem ser acometidos por sentimentos de incapa-
+cidade, baixa autoestima e fracasso generalizado, de modo a prejudicar seu
+rendimento escolar e, em alguns casos, levá-los a abandonar a escola. Consi-
+derando tais circunstâncias, as últimas variáveis incluídas a nível individual
+buscam captar o efeito do insucesso escolar na ótica das reprovações e aban-
+dono escolar sobre os resultados dos estudantes. Assim, o conjunto de va-
+riáveis denominadas abandono da escola e reprovação foram transformadas
+em um índice que busca identificar se o aluno já foi reprovado alguma vez.
+Para isso, utilizou-se uma técnica de análise multivariada designada Análise
+de Componentes Principais (ACP)2 .
+     As variáveis incluídas a nível agregado têm a finalidade de captar o perfil
+dos diretores. De acordo com LÜCK (2009), a qualidade dos diretores tem
+efeito positivo sobre o desempenho dos alunos, de modo que aqueles com
+maior titulação e mais experiência corroboram para que ocorra desempenho
+escolar mais elevado. Diante disso, inclui-se uma variável que representa a
+escolaridade do diretor e outra que corresponde à experiência, tanto na área
+de educação quanto em direção.
+
+    2 Segundo HONGYU et al. (2016), a ACP é uma técnica multivariada de modelagem da estru-
+tura de covariância que consiste na determinação de uma transformação ortogonal das variáveis
+originais para um novo conjunto de variáveis não correlacionadas, que são obtidas em ordem
+decrescente de importância.
+
+14     Benedicto e Teixeira                                             Economia Aplicada, v.24, n.1
+
+
+
+
+ Tabela 1: Descrição das variáveis explicativas e sinais esperados
+ (continuação)
+                                                                                       Sinais Esperados
+                                     Dummies                    Dummies
+ Escola                              Assumem                    Assumem               Língua
+                                      Valor 1                    Valor 0                       Matemática
+                                                                                    Portuguesa
+     Escolaridade do dire-                                Sem superior ou supe-
+                               Com ensino superior                                      +           +
+     tor                                                  rior incompleto
+
+     Sexo                      Masculino                  Feminino                      +           +
+
+     Apoio de instâncias su-   Há apoio de instâncias     Não há apoio de instân-
+                                                                                        +           +
+     periores                  superiores                 cias superiores
+
+                               Há troca de informa-       Não há trocas de infor-
+     Troca de informações      ções com diretores de      mações com diretores          +           +
+                               outras escolas             de outras escolas
+
+                               Tem apoio da comuni-       Não tem apoio da co-
+     Apoio da comunidade                                                                +           +
+                               dade                       munidade
+
+                               Trabalha com educa-        Trabalha com educa-
+     Anos de trabalho com
+                               ção há mais de seis        ção há menos de seis          +           +
+     educação
+                               anos                       anos
+
+                               Exerce função de di-       Exerce função de dire-
+     Anos exercendo fun-
+                               reção há mais de seis      ção há menos de seis
+     ção de direção
+                               anos                       anos
+
+                               É diretor da mesma es-     É diretor da mesma es-
+     Anos de direção na
+                               cola há mais de seis       cola há menos de seis         +           +
+     mesma escola
+                               anos                       anos
+
+                               Ao menos 50% dos pro-      Menos de 50% dos pro-
+     Rotatividade dos pro-
+                               fessores possuem vín-      fessores possuem vín-         +           +
+     fessores
+                               culo estável na escola     culo estável na escola
+
+     Escolaridade do profes-
+                               Com ensino superior        Sem ensino superior           +           +
+     sor
+
+                               Exerce função de pro-      Exerce função de pro-
+     Anos exercendo a fun-
+                               fessor há mais de seis     fessor há menos de seis       +           +
+     ção de professor
+                               anos                       anos
+
+                               Professor propõe com
+                               frequência as seguin-
+                               tes atividades: [1] De-
+                               ver de casa; [2] De-
+                               senvolvimento de ativi-
+                                                          Professor não propõe
+     Desenvolvimento de        dades em grupo para
+                                                          ou raramente propõe           +           +
+     práticas pedagógicas      que os alunos busquem
+                                                          atividades
+                               soluções de problemas;
+                               [3] Propõe situações de
+                               aprendizagem que se-
+                               jam familiares ou de in-
+                               teresse dos alunos.
+     Fonte: Elaborada pelos autores a partir dos dados do SAEB - Sistema de Avaliação da
+     Educação Básica (2017).
+
+                                           Efeito do perfil do diretor escolar   15
+
+
+    Para captar o efeito da experiência, criou-se um índice por meio da referida
+modelagem ACP, contendo as seguintes variáveis: anos de trabalho com edu-
+cação, anos na função de direção e anos na direção da mesma escola. A análise
+de componentes principais é apropriada, pois as variáveis sob investigação são
+da mesma natureza, transformando-se, assim, um conjunto de variáveis corre-
+lacionadas em um conjunto de variáveis não correlacionadas.
+    No tocante à formação dos gestores escolares, há uma necessidade e, ao
+mesmo tempo, um desafio para os sistemas de ensino. LÜCK (2009) alega
+que a formação básica dos dirigentes escolares não se apoia sobre esta área de
+atuação específica e, mesmo quando esses profissionais a possuem, a formação
+em cursos superiores tem caráter menos prático e mais teórico.
+    Além disso, LÜCK (2009) afirma que existe oferta insuficiente de oportuni-
+dades para formação inicial de gestores escolares, recaindo sobre os sistemas
+de ensino a tarefa e a responsabilidade de promover cursos de capacitação
+para preparação dos diretores, dada a importância da formação continuada
+como condição para acentuar o processo de profissionalização dos dirigentes.
+    Por fim, acredita-se que o movimento pelo aumento da competência da
+escola exige maior competência da gestão. Logo, criou-se a variável gestão a
+partir da ACP. O conjunto original de variáveis que definem a denominada
+gestão é: ter ou não apoio de instâncias superiores e da comunidade à gestão
+e, ainda, se há ou não troca de informações com diretores de outras escolas.
+
+3.2 Dados
+Os dados utilizados provêm do Saeb para o ano de 2017, contemplando alunos
+da terceira série do ensino médio de escolas públicas e particulares do estado
+de Minas Gerais. A escolha por alunos da terceira série do ensino médio se
+deve à possibilidade de utilização da variável que denota se o aluno trabalha
+    A análise exclusiva para o estado de Minas Gerais se justifica por sua pu-
+jança econômica e populacional. Minas Gerais apresenta a terceira maior par-
+ticipação no produto interno bruto (PIB) e é o segundo estado mais populoso
+do país. Além disso, como ressaltado por DOS SANTOS & PALES (2012) nesse
+estudo, o estado possui elevadas desigualdades educacionais entre suas mesor-
+regiões, representadas pelas discrepantes taxas de analfabetismo, o que torna
+este estudo ainda mais relevante.
+
+
+4   Resultados
+
+Esta seção tem como principal objetivo apresentar os resultados obtidos. Ini-
+cialmente, serão analisadas as estatísticas descritivas a fim de apresentar a
+amostra selecionada neste estudo. A Seção 4.2 analisará a relação entre o
+perfil do diretor escolar e a proficiência dos alunos em língua portuguesa e
+matemática.
+
+4.1 Análise Descritiva
+Os dados abrangem 977 alunos do 3º ano do ensino médio para o ano de
+2017, dos quais 551 são do sexo masculino e 426 do sexo feminino. Foram
+aplicados testes de proficiência em língua portuguesa e matemática, sendo
+estas as variáveis-resposta dos modelos.
+
+16    Benedicto e Teixeira                             Economia Aplicada, v.24, n.1
+
+
+    A Prova Brasil fornece a escala de desempenho de matemática e língua
+portuguesa. O nível mínimo analisado de desempenho dos alunos nas duas
+disciplinas é de 225 pontos. Já a pontuação máxima avaliada pela prova é de
+425 pontos para matemática e 475 pontos para língua portuguesa.
+    A média na prova de matemática para a terceira série do ensino médio
+foi de 270,10 pontos, com desvio-padrão de 24,71, valor mais próximo da
+nota mínima obtida, demonstrando indício de assimetria para a direita na
+distribuição das notas, ou seja, maior frequência de notas abaixo da média. A
+distribuição da variável de proficiência em matemática pode ser observada na
+Figura 1, à direita. Já o histograma à esquerda representa os resultados para
+língua portuguesa, sendo a média de 267,23 pontos e desvio-padrão de 22,47.
+    As variáveis explicativas do modelo são associadas ao nível de aluno e
+escola e apresentadas na Tabela 2. Quanto às variáveis do aluno, há prati-
+camente o mesmo número de homens e mulheres, como ressaltado anterior-
+mente. Já para os diretores, há prevalência do sexo feminino no cargo, apro-
+ximadamente 68,13%, enquanto, para o sexo masculino, o percentual é de
+31,87%.
+    Diversos são os trabalhos3 que confirmam a figura feminina como princi-
+pal protagonista da gestão escolar em todos os níveis de ensino. Apesar do
+predomínio feminino nos cargos de educação, DE SOUZA (2009) alega que
+há tendência de crescimento da presença masculina à medida que se avança
+em direção ao ensino médio.
+    Em relação à variável que representa o trabalho fora do domicílio, nota-
+se que o percentual de alunos inseridos no mercado de trabalho é de 29,42%.
+Estudo realizado por BEZERRA (2006) suscita questões acerca de tais estudan-
+tes. Segundo o autor, alunos que apenas frequentam a escola aprendem mais
+quando comparados aos que estudam e trabalham. Além disso, a diminuição
+de rendimento escolar cresce a cada hora adicional de trabalho exercido.
+    No que diz respeito ao abandono da escola durante o período de aulas, o
+percentual de alunos é de 7,27%, valor abaixo daqueles que foram reprovados,
+aproximadamente 33,30% da amostra. Considerando que ambas as variáveis
+constituem o insucesso escolar, MIGUEL et al. (2012) constataram ampla in-
+fluência deste não apenas sobre o desenvolvimento dos indivíduos, mas tam-
+bém em seus resultados escolares, de forma que o atraso escolar é considerado
+um handicap4 significativo.
+    Quanto à frequência de comparecimento dos pais dos alunos às reuniões,
+observou-se que 57,41% dos responsáveis participam. Quando se trata de
+reuniões do conselho das escolas, verifica-se que 90,72% dos colégios não se
+reúnem ou simplesmente ainda não têm um conselho formado.
+    Quanto à escolaridade dos pais, aproximadamente 20,18% das mães dos
+alunos têm formação superior. Já os pais apresentaram percentagem um pouco
+menor: 8,77%. Esta variável é importante, pois filhos de pais mais escolariza-
+dos tendem a apresentar melhores desempenhos nos exames de proficiência,
+conforme MENEZES FILHO et al. (2009).
+    Tratando-se da escolaridade dos diretores, observou-se que 97,23% pos-
+suíam curso superior. Analisaram-se também as modalidades de cursos de
+pós-graduação de mais elevada titulação. Evidenciou-se que 9,80% dos di-
+retores concluíram pelo menos uma especialização. Já para os professores,
+     3 Mais detalhes em DE SOUZA (2009), ECKMAN (2004) e COLLARD (2001).
+     4 O termo indica incapacidade ou desvantagem.
+
+                                               Efeito do perfil do diretor escolar     17
+
+
+
+
+Figura 1: Distribuição das notas de língua portuguesa e matemática dos
+alunos da terceira série do ensino médio em 2017
+
+
+
+
+ Fonte: Elaborada pelos autores a partir dos dados do SAEB - Sistema de Avaliação da
+ Educação Básica (2017).
+
+18   Benedicto e Teixeira                          Economia Aplicada, v.24, n.1
+
+
+constatou-se que 96,08% possuíam curso superior e 3,44% concluíram o mes-
+trado ou doutorado. Tais estatísticas são relevantes, pois a capacitação pro-
+fissional é um meio indispensável para a implementação e o êxito das metas
+propostas.
+    A amostra revela ainda que 96,82% dos diretores trabalham há mais de
+seis anos com educação, contudo, considerando-se a experiência na área de di-
+reção, o percentual cai para 42,02%. Adicionalmente, verifica-se que 30,99%
+trabalham há mais de seis anos na mesma escola e 19,67% exercem outra ativi-
+dade que contribui para sua renda pessoal, além da direção da escola. No que
+diz respeito ao professor, observa-se que 86,05% trabalham nessa atividade
+há mais de seis anos. No mais, ressalta-se que o trabalho abrange tanto es-
+colas públicas quanto privadas, sendo 76% da amostra composta por escolas
+públicas.
+
+4.2 Resultados Econométricos
+A análise dos resultados econométricos denota o desempenho dos alunos em
+língua portuguesa e matemática condicionado à gestão escolar realizada pelo
+diretor. O primeiro modelo foi estimado em dois níveis e ajustado sem va-
+riáveis explicativas. O modelo somente de intercepto ou modelo nulo é útil
+porque proporciona uma estimativa da correlação intraescola (ρ). O valor de
+ρ pode ser calculado por meio da Equação (5):
+
+
+                                       σ 2u
+                              ρ=                                             (5)
+                                   σ 2u + σ 2u e
+
+em que σu 2 é a variância dos resíduos u do nível de diretor, e σε2 é a variância
+dos resíduos e do nível de aluno.
+    O coeficiente de correlação demonstrado na Equação (5) pode variar de 0
+a 100%, sendo que valores próximos a zero significam maior homogeneidade
+entre as escolas, ou seja, o desempenho escolar dos alunos é independente da
+escola frequentada pelos alunos. Por outro lado, valores mais próximos de
+100% demonstram maior dependência entre o rendimento escolar dos alunos
+e as escolas.
+    Assim, o modelo sem variáveis explicativas é essencial, pois por meio deste
+é possível obter o valor das variâncias em cada nível de hierarquia e, conse-
+quentemente, encontrar os valores de ρ. De acordo com RAUDENBUSH &
+BRYK (2002), quanto maior o valor de ρ, mais elevada será a proporção da
+variância que é devida ao segundo nível. Desse modo, o cálculo do ρ auxilia
+na escolha do modelo mais adequado.
+    Substituindo-se as variâncias encontradas na Tabela 3 na Equação (5), a
+correlação intraescola será de aproximadamente 0,4. Assim, o valor da corre-
+lação intraescola indica a necessidade da utilização da modelagem multinível
+em vez de uma regressão tradicional, uma vez que as escolas não são homogê-
+neas entre si, como exposto na Tabela 3.
+    Os resultados indicam valor de 264,63 para o intercepto no modelo de lín-
+gua portuguesa e aproximadamente 268,24 para matemática. Isso pode ser
+interpretado como uma estimativa da média global dos alunos nos testes. A
+variância total para língua portuguesa foi de 62,96, sendo que 17,64 são de res-
+ponsabilidade da variabilidade entre os diferentes diretores (escolas) e 45,32
+
+                                                Efeito do perfil do diretor escolar    19
+
+
+  Tabela 2: Análise descritiva das características dos alunos e diretores
+
+                                                                                 Desvio-
+Características do Aluno                                             Média       padrão
+
+
+ Frequência com que os pais comparecem às reuniões                   57,41%      0, 4847
+
+ Reuniões do conselho das escolas                                    90,72%      0,2902
+
+ Escolaridade dos pais
+     Mãe com superior                                                20,18%      0,4015
+     Pai com superior                                                 8,77%      0,2830
+
+ Aluno trabalha                                                      29,42%      0,4559
+
+ Masculino                                                           43,60%      0,4961
+
+ Branco                                                              28,16%      0,4500
+                                                                                 Desvio-
+Características da Escola                                            Média
+                                                                                 padrão
+
+ Escolaridade do diretor
+     Superior                                                        97,23%      0,2975
+     Pós-graduação                                                    9,8%       0,2975
+
+ Gestão
+     Apoio de instâncias superiores                                  90,58%      0,2920
+     Troca de informações                                            94,03%      0,2368
+     Apoio da comunidade                                             95,15%      0,2147
+
+ Experiência do diretor
+    Anos de trabalho com educação                                     4,85%      0,2148
+    Anos exercendo função de direção                                 66,38%      0,4724
+    Anos de direção na mesma escola                                  27,53%      0,4466
+
+ Escolas com 50% dos professores com vínculo estável (ro-
+                                                                     26,23%      0,4401
+ tatividade)
+
+ Escola pública                                                         76%      0,1824
+
+ Escolaridade do professor
+     Superior                                                        96,07%      0,1943
+     Pós-graduação                                                    3,44%      0,1824
+
+ Mais de seis anos exercendo a função de professor                   86,05%      0,3468
+
+ Existência de biblioteca na escola                                      2%      0,0185
+
+ Desenvolvimento de práticas pedagógicas
+      [1] Propõe dever de casa                                       89,47%      0,3082
+      [2] Desenvolvimento de atividades em grupo para
+                                                                     91,15%      0,2852
+       que os alunos busquem soluções de problemas
+       [3] Professor propõe situações de aprendizagem
+                                                                     98,23%      0,1324
+ que       sejam familiares ou de interesse dos alunos
+Fonte: Elaborada pelos autores a partir dos dados do SAEB - Sistema de Avaliação da
+Educação Básica (2017).
+
+20   Benedicto e Teixeira                                    Economia Aplicada, v.24, n.1
+
+
+           Tabela 3: Resultado da estimação multinível sem variá-
+           veis explicativas para a terceira série do ensino médio
+           em 2017
+
+                                                               Estimativa
+                            Parâmetros                        (Erro-padrão)
+            Resultados para Língua Portuguesa
+
+            Fixos
+                                     Intercepto                  264, 6316∗
+                                                                   (5,4934)
+            Aleatórios
+                                   Nível 2 : σu 2                 17, 6496∗
+                                                                   (4,3470)
+                                    Nível 1: σε2                  45, 3258∗
+                                                                   (1,0201)
+            Resultados para Matemática
+
+            Fixos
+                                     Intercepto                  268, 2408∗
+                                                                   (5,3658)
+            Aleatórios
+                                   Nível 2 : σu 2                 17, 2108∗
+                                                                   (4,2163)
+                                    Nível 1: σε2                  44, 7743∗
+                                                                   (1,0076)
+             Fonte: Elaborada pelos autores.
+             ∗ denota significância a 1%; ∗∗ denota significância a 5%; ∗∗∗
+             denota significância a 10%.
+
+
+daquela existente dentro das escolas, neste caso, devido aos alunos. Quando
+se trata dos resultados para matemática, a variabilidade no nível 2 aumenta
+para 17,21. Por sua vez, no nível 1, a variabilidade é de aproximadamente
+44,77. Ademais, todos os efeitos foram significativos em 1% de significância.
+    A Tabela 4 apresenta o modelo com a inserção das variáveis explicativas,
+tanto a nível individual (aluno) quanto a nível agregado (escola). A escolha
+desse modelo tem base na argumentação de que a variância do intercepto é
+mais bem explicada se comparada ao modelo com a inserção somente das va-
+riáveis a nível individual. Cabe ainda salientar que todas as variáveis apresen-
+taram sinais esperados e significância estatística.
+    Observa-se que houve sensível diminuição na variância do modelo com va-
+riáveis explicativas comparado-se ao modelo nulo. No nível agregado, a vari-
+ância de língua portuguesa foi de 17,64 para 9,71, enquanto para matemática
+foi de 17,21 para 12,13. Esse resultado pode ser explicado pelo fato de que a
+proporção de cada variável inserida é desigualmente distribuída entre as es-
+colas. Por exemplo, existem escolas com diferentes proporções entre brancos
+e negros ou meninas e meninos. Assim, a inclusão das variáveis explicativas
+controla tais efeitos, de modo a ocasionar diminuição na variância do modelo
+multinível ajustado.
+    É possível verificar ainda que o desempenho escolar está intimamente re-
+lacionado à escola em que o aluno frequenta, ou seja, há dependência entre o
+primeiro e segundo nível do modelo. Quanto às variáveis de interesse, isto é,
+
+                                                Efeito do perfil do diretor escolar       21
+
+
+Tabela 4: Resultado do modelo multinível ajustado com variáveis ex-
+plicativas para a terceira série do ensino médio em 2017
+
+ Variáveis Explicativas                        Língua Portuguesa          Matemática
+
+ Nível Individual                                      Efeito                Efeito
+
+  Intercepto                                         257, 5978∗            256, 6635∗
+                                                       (7,4679)              (7,4432)
+
+  Gênero do aluno (masculino)                           0, 9183∗∗∗            3, 5544∗∗
+                                                       (3,6326)              (3,5689)
+
+  Etnia      (outras               versus
+                                                        2, 3060∗∗∗           2, 7470
+  branco/amarelo)                                      (3,9356)              (3,8670)
+
+  Frequência de comparecimento
+                                                        2, 4854∗∗∗           2, 4040
+  dos pais às reuniões                                 (3,5436)              (3,4794)
+
+  Escolaridade dos pais (mães/pais
+                                                        3, 8078∗∗∗           1, 4627
+  ou responsáveis)                                     (3,2344)              (3,1756)
+
+  Aluno nunca reprovou ou abando-
+                                                       4, 1142∗∗              8, 4173∗∗
+  nou a escola                                         (3,0404)              (2,9864)
+
+  Aluno trabalha                                     −2, 4049∗              −2, 8067∗
+                                                       (3,9484)              (3,8777)
+
+  Nível Agregado                                       Efeito                Efeito
+
+  Escolaridade do diretor                              5, 9902∗              6, 2571∗
+                                                       (7,8543)              (9,0363)
+
+  Gênero do diretor (masculino)                       31, 3219∗              0, 0016∗
+                                                      (18,6999)              (0,1905)
+
+  Gestão                                               5, 0216∗              3, 7379∗
+                                                       (4,0671)              (3,2890)
+
+  Experiência do diretor (área da
+                                                       4, 4705∗              0, 00003∗
+  educação e direção)                                  (3,5550)              (0,0002)
+
+  Rotatividade de professores                           2.01e − 09∗          0, 0002∗
+                                                       (1.68e−08)            (0,2900)
+
+  Experiência do professor                             0, 00002∗             0, 00001∗
+                                                       (0,0004)              (0,0003)
+
+  Desenvolvimento de práticas pe-
+                                                       6, 4409∗              4, 7828∗
+  dagógicas                                            (4.2312)              (3,0491)
+ Efeito Aleatório Nível 2 (Agregado) σu 2
+  Variância - intercepto                               9, 7114∗∗            12, 1264∗∗
+                                                       (4,0671)              (8,5398)
+ Efeito Aleatório Nível 1 (Individual) σε2
+  Variância de Rij                                    46, 0612∗∗            45, 2664∗∗
+                                                       (1,2391)              (1,2183)
+ Fonte: Elaborada pelos autores.
+ ∗ denota significância a 1%; ∗∗ denota significância a 5%; ∗∗∗ denota significância a
+ 10%.
+
+22   Benedicto e Teixeira                          Economia Aplicada, v.24, n.1
+
+
+aquelas que caracterizam o perfil dos diretores, conclui-se que a cada novo pa-
+tamar educacional alcançado pelos diretores, mais elevam-se as notas obtidas
+pelos estudantes. Logo constata-se que investimentos em escolaridade reali-
+zados pelos diretores tendem a gerar maior qualidade educacional. Contudo,
+apesar da complementariedade da formação inicial ser importante, LÜCK
+(2009) afirma que esta deve, sobretudo, acentuar o processo de profissiona-
+lização dos dirigentes, de forma a apoiar a evolução do seu desempenho na
+gestão escolar.
+    Em consenso, ABRUCIO (2010) afirma que a formação dos diretores con-
+tribui para a obtenção de melhores resultados escolares. O autor realizou uma
+pesquisa com o intuito de mensurar a qualidade do corpo de gestores, sendo
+um dos critérios utilizados da sua formação. De acordo com o autor, os gesto-
+res que alegaram não ter graduação que os preparassem para a função eram
+os que estavam à frente das piores escolas. Portanto nota-se que a capacitação
+dos gestores não se baseia em apenas ter ou não curso superior, mas sobretudo,
+que tenham se graduado em curso que os habilita para o exercício do cargo.
+    Além disso, salienta-se a significância da escolaridade do professor. ABRU-
+CIO (2010) alega que a capacitação posterior é fator positivo. Entretanto, dada
+a insuficiência do curso de Pedagogia para a função diretiva, o autor ressalta
+a importância da capacitação direcionada à gestão. Apesar de tais indícios
+relacionados aos aspectos formativos na prática da gestão, o efeito da melhor
+formação ficou evidenciado, de modo que os diretores com maior escolaridade
+demonstram mais domínio sobre a profissão.
+    Os resultados evidenciam ainda que uma boa gestão envolve aspectos que
+vão além da formação dos diretores. Dentre eles, destaca-se a experiência ad-
+quirida pelos gestores na área da educação e direção. O efeito positivo da
+experiência sobre a proficiência é significativo, especialmente em língua por-
+tuguesa, em que o aumento de um ano na experiência elevou o desempenho
+dos alunos em 4,47 pontos. Ressalta-se nesse contexto que o tempo de perma-
+nência dos gestores nas escolas contribui para que seus atributos relacionados
+ao exercício da função se revertam no desenvolvimento da qualidade de en-
+sino.
+    Dando continuidade à análise do perfil dos diretores, nota-se que a variá-
+vel gestão também foi significativa, isto é, ter apoio de instâncias superiores e
+da comunidade e trocar informações com diretores de outras escolas impacta
+positivamente o desempenho dos alunos.
+    Cunha et. al. (2012) apresentaram resultados semelhantes. Segundo os
+autores, apesar da importância de oferecer condições adequadas de estudo
+- bibliotecas abastecidas, espaço para esporte, lazer e segurança - uma boa
+gestão se distingue pela participação da comunidade, por melhor controle dos
+processos e maior integração da equipe escolar. Percebe-se, portanto, que a
+interação entre professores, equipe pedagógica, funcionários, alunos, pais e
+comunidade não apenas faz parte das práticas de ensino, como ainda as forma
+e constrói.
+    No que diz respeito ao nível individual (aluno), uma variável que afetou o
+desempenho escolar dos estudantes negativamente foi o trabalho fora de casa.
+A cada aumento de uma unidade na escala de escore padrão de trabalho, o de-
+sempenho médio dos alunos diminui, especialmente para língua portuguesa.
+    BEZERRA (2006) já havia investigado a relação entre desempenho escolar
+e horas trabalhadas. Os resultados aqui apresentados estão em conformidade
+com o que foi evidenciado pelo autor, ou seja, horas a mais de trabalho dos
+
+                                          Efeito do perfil do diretor escolar   23
+
+
+alunos, sejam do sexo feminino ou masculino, contribuem para a queda do
+desempenho. O autor averiguou ainda que alunos que trabalham somente
+dentro do domicílio têm menor prejuízo quanto ao desempenho em relação
+àqueles que trabalham fora do domicílio. É possível atestar também que a
+carga horária de trabalho que demanda maior esforço físico dos estudantes
+implica em menos tempo dedicado aos estudos e, consequentemente, maior
+redução no desempenho escolar.
+    As demais variáveis explicaram a variância no desempenho, só que posi-
+tivamente, exceto para o sexo masculino em língua portuguesa, que teve re-
+lação negativa com a proficiência dos alunos. No que concerne à etnia dos
+alunos, assim como esperado, em todas as séries os alunos brancos/amarelos
+têm desempenho mais satisfatório do que os demais. Além disso, estudan-
+tes com defasagem escolar apresentaram pior proficiência comparando-se aos
+alunos regularmente aprovados, o que já havia sido salientado anteriormente
+por ALVES & ORTIGÃO (2005). No tocante ao desenvolvimento de práticas
+pedagógicas, a relação foi positiva. Desse modo, professores que desenvolvem
+determinadas atividades pedagógicas podem influenciar positivamente a pro-
+ficiência dos alunos, as quais incluem: 1) propor dever de casa; 2) desenvolver
+atividades em grupo para que os alunos busquem soluções de problemas; 3)
+propor situações de aprendizagem que sejam familiares ou de interesse dos
+alunos. Outro fator importante verificado no âmbito escolar diz respeito à
+rotatividade dos professores. Escolas em que há maior vínculo estável de pro-
+fessores também refletem melhor desempenho estudantil.
+    Além disso, um ano a mais de escolaridade do diretor aumenta as notas
+em 5,99 pontos e 6,25 pontos para língua portuguesa e matemática, respecti-
+vamente (Tabela 4). Confirmando a importância da qualificação dos gestores,
+PAZETO (2000) aponta três recomendações de formação: a formação básica
+sólida em educação, qualificação científica e técnica em gestão de instituições
+e formação continuada, visando associar conhecimentos e experiências.
+    Quanto aos alunos do sexo masculino que apresentaram pior desempenho
+em língua portuguesa, segundo estudo de MENEZES FILHO et al. (2009), os
+homens têm, em média, notas maiores em matemática. Esse fato é decorrente,
+segundo o autor, de uma maior facilidade dos meninos para matérias de exa-
+tas e das meninas para matérias de línguas, o que corrobora os resultados
+encontrados. Apesar da distinção entre gêneros no rendimento escolar, SOA-
+RES & TEIXEIRA (2006) afirmam que não há diferenciação entre as escolas
+quanto ao tipo de atendimento dado aos alunos do sexo masculino e feminino
+no sistema de educação.
+    Por fim, SOARES et al. (2004) denotam a importância da participação dos
+pais na vida escolar dos seus filhos. Segundo os autores, o envolvimento das
+famílias na rotina escolar favorece o desenvolvimento dos alunos, como cons-
+tatado na Tabela 4. Nota-se que quanto maior a frequência de compareci-
+mento dos pais às reuniões, mais elevadas são as proficiências escolares de
+seus filhos. Ademais, o comportamento da variável referente à escolaridade
+dos pais é absolutamente coerente com o resultado já verificado por BARBOSA
+& FERNANDES (2000) - de fato, observa-se que há associação positiva com a
+proficiência. Alguns estudos utilizam a escolaridade dos pais para representar
+melhores condições socioeconômicas das famílias. Os resultados, neste caso,
+também são coerentes, de modo que alunos com menor nível socioeconômico
+apresentam menor proficiência. Essa argumentação é considerada em estudos
+adicionais, contudo não é objetivo deste estudo se ater a essa questão.
+
+24   Benedicto e Teixeira                          Economia Aplicada, v.24, n.1
+
+
+5    Considerações Finais
+
+Este estudo examinou a importância do perfil dos dirigentes educacionais na
+determinação do rendimento escolar dos alunos da terceira série do ensino
+médio no estado de Minas Gerais. Para tanto, foram utilizados os dados do
+(SAEB - Sistema de Avaliação da Educação Básica 2017).
+    À vista disso, a primeira conclusão deste artigo é a de que o desempenho es-
+colar dos alunos sofre influência de variáveis de diferentes níveis hierárquicos.
+Nesse sentido, há uma contribuição com a pesquisa científica ao se considerar
+a dependência entre os estudantes de diferentes escolas.
+    Quanto aos resultados obtidos, se consideradas as características do dire-
+tor, verifica-se influência positiva das variáveis que denotam sua escolaridade,
+experiência e capacidade de gestão sobre o desempenho dos alunos mineiros.
+No que se refere à experiência, nota-se que, para ocorrer impacto positivo
+do diretor na vida escolar, é necessário, inicialmente, que este conheça a re-
+alidade da escola e ganhe experiência em gestão (administrativa, pessoal ou
+pedagógica) para, assim, implementar as devidas ações no sistema escolar.
+    Levando-se em consideração a escolaridade dos diretores, observou-se que
+os profissionais que têm formação superior influenciam de maneira mais sig-
+nificativa o desempenho dos alunos, quando comparados aos não graduados.
+Logo o fato de serem profissionais mais escolarizados revela uma caracterís-
+tica pessoal importante para incrementar o desempenho dos alunos. Apesar
+da função de diretor muitas vezes ser mal remunerada ou de haver sobrecarga
+de trabalho, é de extrema importância que as escolas selecionem profissionais
+com elevada experiência na área e maior grau de instrução.
+    Análise similar pode ser realizada considerando-se a escolaridade dos pro-
+fessores, uma vez que a relação com a proficiência em ambas as disciplinas
+também foi positiva. Além disso, escolas cuja rotatividade dos professores é
+menor e, complementarmente, escolas que desenvolvem com frequência ati-
+vidades pedagógicas, como propor situações de aprendizagem que sejam de
+interesse dos alunos, apresentam maiores proficiências.
+    Além disso, é possível perceber algumas condições existentes para uma
+boa gestão, como ter apoio de instâncias superiores e da comunidade. Nesse
+sentido, para fortalecer a base educacional, parece plausível que os diretores
+adotem práticas gerenciais que melhorem a comunicação dentro e fora das
+escolas, de maneira a estimular a troca de informações entre os gestores, espe-
+cialmente entre profissionais mais experientes.
+    É necessário ater-se ainda ao fato de que o equilíbrio entre as questões pe-
+dagógicas e administrativas é imprescindível para uma boa gestão. Sugere-se,
+portanto, que os profissionais tenham domínio de ambas as áreas e que não
+haja priorização de uma delas, pois a negligência poderia prejudicar a gestão.
+À vista disso, é fundamental que haja cursos de capacitação voltados a diri-
+gentes que enfatizem não somente a área da educação, mas também aspectos
+administrativos.
+    Por fim, apesar da significância das variáveis a nível agregado terem sido
+uma evolução nos estudos sobre educação, ainda há fatores que impactam
+o rendimento escolar e não são observáveis, como as habilidades inatas. Há,
+assim, a necessidade de mais estudos, que tenham como objetivo compreender
+os fatores que influenciam a proficiência, para que seja possível investir de
+forma concreta e direta no sistema escolar, dada sua grande importância para
+o desenvolvimento econômico de qualquer país.
+
+                                         Efeito do perfil do diretor escolar   25
+
+
+Referências Bibliográficas
+
+ABRUCIO, F. L. (2010), ‘Gestão escolar e qualidade da educação: um estudo
+sobre dez escolas paulistas’, Estudos e Pesquisas Educacionais (n. 1), p. 241–
+274.
+
+ALVES, F. & ORTIGÃO, I. (2005), ‘A repetência escolar e os diferentes tipos
+de capital: um estudo a partir dos dados do Saeb - 2001’, In: REUNIÃO
+ANUAL DA ANPED, 28 .
+
+BARBOSA, M. E. F. & FERNANDES, C. (2000), ‘Modelo multinível: uma apli-
+cação a dados de avaliação educacional’, Est Aval Educ (n. 22), p. 135–154.
+
+BEZERRA, M. E. G. (2006), O trabalho infantil afeta o desempenho escolar
+no Brasil?, PhD thesis, Tese (Doutorado em Economia Aplicada), Escola Su-
+perior de Agricultura "Luiz de Queiroz", Universidade de São Paulo, Piraci-
+caba, 2006.
+
+BIONDI, R. L. & DE FELÍCIO, F. (2007), Atributos escolares e o desempenho
+dos estudantes: uma análise de painel dos dados do Saeb, Textos para discus-
+são 28, INEP - Instituto Nacional de Estudos e Pesquisas Educacionais, MEC
+- Ministério da Educação, Brasília.
+
+BLOOM, N., LEMOS, R., SADUN, R. & VAN REENEN, J. (2015), ‘Does ma-
+nagement matter in schools’, Econ J v. 125, p. 647–674.
+
+BRASIL. Ministério da Educação, INEP - Instituto Nacional de Estudos e Pes-
+quisas Educacionais, Fundação Santillana (2016), Brasil no PISA 2015: aná-
+lises e reflexões sobre o desempenho dos estudantes brasileiros, Technical
+report, OECD - Organização para a Cooperação e Desenvolvimento Econô-
+mico, Brasília.
+
+BÉTEILLE, T., KALOGRIDES, D. & LOEB, S. (2012), ‘Stepping stones: prin-
+cipal career paths and school outcomes’, Soc Sci Res v. 41(n. 4), p. 904–919.
+
+CATUNDA, A. C. (2007), Relação entre competência do diretor escolar e de-
+sempenho da escola: um estudo de dados da rede estadual de ensino da
+Bahia, Master’s thesis, Universidade Federal da Bahia.
+
+COELLI, M. & GREEN, D. A. (2012), ‘Leadership eﬀects: school principals
+and student outcomes’, Econ Educ Rev v. 31(n. 1), p. 92–109.
+
+COLLARD, J. L. (2001), ‘Leadership and gender an Australian perspective’,
+Educ Manage Adm V. 29(n. 3), p. 343–355.
+
+DE ANDRADE, A. M., FILGUEIRAS, C. A. C. & SALVATO, M. A. (2004),
+‘Educação - objetivo 2 - atingir o ensino básico universal, PUC-Minas (org.)’,
+IDHS - Instituto de Desenvolvimento Humano Sustentável da PUC-Minas p. 102
+p.
+
+DE AQUINO, J. M. (2011), A ampliação da jornada escolar melhora o de-
+sempenho acadêmico dos estudantes? Uma avaliação do programa escola de
+tempo integral da rede, PhD thesis, Tese (Doutorado em Economia Aplicada),
+Escola Superior de Agricultura "Luiz de Queiroz", Universidade de São Paulo,
+Piracicaba, 2011.
+
+26   Benedicto e Teixeira                        Economia Aplicada, v.24, n.1
+
+
+DE BARROS, R. P. & MENDONÇA, R. (1998), O impacto de três inovações
+institucionais na educação brasileira, Texto para discussão n. 566, IPEA - Ins-
+tituto de Pesquisa Econômica Aplicada, Rio de Janeiro.
+DE SOUZA, A. R. (2009), ‘Perfil da gestão da escola pública no Brasil: um
+estudo sobre os diretores escolares e sobre aspectos da gestão democrática’,
+Revista Iberoamericana de Educación v. 49(n. 2), p. 1–12.
+DOBBIE, W. & FRYER JUNIOR, R. G. (2013), ‘Getting beneath the veil of
+eﬀective schools: evidence from New York City’, Am Econ J Appl Econ v. 5(n.
+4), p. 28–60.
+DOS SANTOS, G. R. & PALES, R. C. (2012), ‘Desenvolvimento regional e de-
+sigualdades sociais entre as macrorregiões de planejamento de Minas Gerais’,
+In: ENCONTRO ANUAL DA ANPOCS, 36 .
+EBERTS, R. W. & STONE, J. A. (1988), ‘Student achievement in public scho-
+ols: do principals make a diﬀerence?’, Econ Educ Rev v. 7(n. 3), p. 291–299.
+ECKMAN, E. W. (2004), ‘Similarities and diﬀerences in role conflict, role
+commitment, and job satisfaction for female and male high school princi-
+pals’, Educ Adm Q v. 40(n. 3), p. 366–387.
+FRYER JUNIOR, R. G. (2014), ‘Injecting charter school best practices into tra-
+ditional public schools: evidence from field experiments’, Q J Econ v. 129(n.
+3), p. 1355–1407.
+GRISSOM, J. A., LOEB, S. & MASTER, B. (2013), ‘Eﬀective instructional time
+use for school leaders: longitudinal evidence from observations of princi-
+pals’, Educ Res v. 42(n. 8), p. 433–444.
+HONGYU, K., SANDANIELO, V. L. M. & DE OLIVEIRA JUNIOR, G. J.
+(2016), ‘Análise de componentes principais: resumo teórico, aplicação e in-
+terpretação’, Engineering and Science v. 5(n. 1), p. 83–90.
+KREFT, I. G. G., & DE LEEUW, J. (1998), Introducing multilevel modeling, 1st
+ed. edn, Sage, New York.
+LIMA, E. C. A. S. (1993), ‘A escola e seu diretor: algumas reflexões. O papel
+do diretor e a escola de 1º grau’, FDE - Fundação para o Desenvolvimento da
+Educação, Série Idéias (n. 12), p. 117–124.
+LÜCK, H. (2009), Dimensões de gestão escolar e suas competências, 2nd ed. edn,
+Editora Positivo, Curitiba.
+MACEDO, G. A. (2004), ‘Fatores associados ao rendimento escolar de alunos
+da 5a série (2000) - uma abordagem do valor adicionado’, In: ENCONTRO
+NACIONAL DE ESTUDOS POPULACIONAIS, 14 .
+MACHADO, A. F., MORO, S., MARTINS, L. & RIOS, J. (2008), ‘Qualidade do
+ensino em matemática: determinantes do desempenho de alunos em escolas
+públicas estaduais mineiras’, EconomiA v. 9(n. 1), p. 23–45.
+MARIONI, L. S., FREGUGLIA, R. S. & COSTA, A. B. M. (2014), Impacts
+of school management on educational development: a longitudinal analy-
+sis from the teacher’s perspective, Associação Nacional dos Centros de Pós-
+graduação em Economia - ANPEC, Natal.
+
+                                          Efeito do perfil do diretor escolar   27
+
+
+MENEZES FILHO, N., NUÑEZ, D. F. & RIBEIRO, F. P. (2009), ‘Comparando
+as escolas paulistas com melhor e pior desempenho no Saresp e na prova
+Brasil’, São Paulo Perspec v. 23(n. 1), p. 115–134.
+MIGUEL, R. R., RIJO, D. & LIMA, L. N. (2012), ‘Fatores de risco para o insu-
+cesso escolar: a relevância das variáveis psicológicas e comportamentais do
+aluno’, Revista Portuguesa de Pedagogia (n. 46-1), p. 127–143.
+MIRANDA, J. G. & PAZELLO, E. T. (2014), ‘Rotatividade de diretores e de-
+sempenho da escola’, In: ENCONTRO BRASILEIRO DE ECONOMETRIA, 36
+.
+NOGUEIRA, C. M. M., CUNHA, M. A. A., VIANA, M. J. B. & RESENDE, T. F.
+(2009), ‘A influência da família no desempenho escolar: estudo de dados da
+geração escolar 2005’, Revista Contemporânea de Educação v. 4(n. 8), p. 384–
+401.
+ONET - Occupacional Information Network (2017), Education administrators,
+elementary and secondary school.
+URL: Disponível em: https://www.bls.gov/bls/occupation.htm
+PAZETO, A. E. (2000), ‘Participação: exigências para a qualificação do gestor
+e processo permanente de atualização’, INEP - Instituto Nacional de Estudos e
+Pesquisas Educacionais, Em Aberto v. 17(n. 72), p. 163–166.
+PEREDA, P., LUCCHESI, A., MENDES, K. & BRESOLIN, A. (2019), ‘Evalua-
+ting the impact of the selection process of principal in Brazilian public scho-
+ols’, Nova Econ v. 29(n. 2), p. 591–621.
+RAUDENBUSH, S. W. & BRYK, A. S. (2002), Hierarchical linear models: appli-
+cations and data analysis methods, Vol. v. 1, 2nd ed. edn, Sage, New York.
+ROAZZI, A. & ALMEIDA, L. S. (1988), ‘Insucesso escolar: insucesso do aluno
+ou insucesso do sistema escolar?’, Revista Portuguesa de Educação v. 1(n. 2), p.
+53–60.
+SAEB - Sistema de Avaliação da Educação Básica (2017), Microdados do Insti-
+tuto Nacional de Estudos e Pesquisas Educacionais - INEP.
+URL: Disponível em: http://inep.gov.br/microdados
+SHIRASU, M. R. (2014), Determinantes da evasão e repetência escolar no
+Ceará, PhD thesis, Dissertação (Mestrado em Economia), Faculdade de Eco-
+nomia, Administração, Atuária e Contabilidade, Universidade Federal do Ce-
+ará, Fortaleza, 2014.
+SOARES, M. R. Z., DE SOUZA, S. R. & MARINHO, M. L. (2004), ‘Envolvi-
+mento dos pais: incentivo à habilidade de estudo em crianças’, Estud Psicol v.
+21(n. 3), p. 253–260.
+SOARES, T. M. & TEIXEIRA, L. H. G. (2006), ‘Efeito do perfil do diretor na
+gestão escolar sobre a proficiência do aluno’, Estudos em Avaliação Educacio-
+nal v. 17(n. 34), p. 155–186.

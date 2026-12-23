@@ -1,0 +1,538 @@
+Jurnal Ilmu Manajemen Dan Pendidikan
+                                     Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                              Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                    E-ISSN : 3062-7788
+                                                                   Published by: ITTC INDONESIA
+
+    Tata Kelola Data Pendidikan Digital: Etika, Privasi, dan Keamanan
+                           Informasi Sekolah
+  Sri Pebriyani Abdullaha, Harisa Aprilia Usmanb, Munifa Kaduangac, Farid Djufrid, Darmawan Thalibe
+       a,b,c,d,e
+               Manajemen Pendidikan, Fakultas Ilmu Pendidikan, Universitas Negeri Gorontalo, 01301426102@mahasiswa.ung.ac.id
+
+
+ Abstract
+ Digital transformation has changed how schools collect, store, analyze, and share information. Student records,
+ assessment results, attendance, health information, and teacher data are increasingly managed through learning
+ platforms, school information systems, cloud services, and mobile applications. These tools improve efficiency, evidence-
+ based decision-making, and communication, but also create governance challenges related to ethical use, privacy
+ protection, information security, accountability, and data quality. This article examines educational data governance in
+ the digital era, focusing on ethical principles, privacy risks, cybersecurity, and the responsibilities of school management.
+ It uses a qualitative descriptive approach through a literature review of academic publications, policy frameworks, and
+ relevant Indonesian regulations. The analysis shows effective governance requires more than technology. It depends on
+ clear institutional policies, defined roles and responsibilities, data minimization, lawful and transparent processing,
+ access controls, staff capacity, incident response procedures, and continuous evaluation. Practical challenges include
+ fragmented systems, limited digital literacy, dependence on third-party providers, weak data inventories, and unequal
+ institutional capacity. The article argues that schools should establish an integrated governance framework that places
+ learners' rights and well-being at the center while maintaining the availability, integrity, and confidentiality of
+ information. The proposed direction is a risk-based, accountable, and human-centered model of school data management.
+ Keywords: educational data governance, privacy, information security, school management, data ethics
+
+ Abstrak
+ Transformasi digital mengubah cara sekolah mengumpulkan, menyimpan, menganalisis, dan membagikan informasi. Data
+ peserta didik, hasil penilaian, kehadiran, kesehatan, dan data pendidik dikelola melalui platform pembelajaran, sistem
+ informasi sekolah, komputasi awan, dan aplikasi seluler. Teknologi ini meningkatkan efisiensi dan pengambilan keputusan
+ berbasis bukti, tetapi juga menimbulkan tantangan tata kelola terkait etika, privasi, keamanan informasi, akuntabilitas, dan
+ kualitas data. Artikel ini menganalisis tata kelola data pendidikan di era digital dengan menitikberatkan pada prinsip etika,
+ risiko privasi, keamanan siber, dan tanggung jawab manajemen sekolah. Penelitian menggunakan pendekatan deskriptif-
+ kualitatif melalui studi kepustakaan atas publikasi akademik, kebijakan, dan regulasi Indonesia. Hasil menunjukkan tata
+ kelola efektif memerlukan kebijakan yang jelas, pembagian peran, pembatasan data, pemrosesan yang sah dan transparan,
+ pengendalian akses, peningkatan kapasitas SDM, penanganan insiden, dan evaluasi berkelanjutan. Tantangannya meliputi
+ sistem terfragmentasi, literasi digital belum merata, ketergantungan pada pihak ketiga, dan kesenjangan kapasitas sekolah.
+ Direkomendasikan model pengelolaan data berbasis risiko, akuntabel, dan berpusat pada manusia.
+ Kata kunci: tata kelola data pendidikan, privasi, keamanan informasi, manajemen sekolah, etika data
+
+
+ This work is licensed under Creative Commons Attribution License 4.0 CC-BY International license
+
+
+PENDAHULUAN
+     Perkembangan teknologi informasi dan komunikasi telah mendorong perubahan mendasar dalam
+penyelenggaraan pendidikan. Sekolah tidak lagi hanya mengandalkan dokumen kertas, buku induk, arsip nilai,
+dan komunikasi tatap muka, tetapi semakin menggunakan sistem informasi akademik, aplikasi presensi,
+platform pembelajaran digital, penyimpanan berbasis awan, serta layanan komunikasi daring. Berbagai sistem
+tersebut menghasilkan dan mengolah data dalam jumlah besar dengan kecepatan yang semakin tinggi. Data
+pendidikan kini mencakup identitas peserta didik, riwayat akademik, catatan kehadiran, perilaku belajar,
+kebutuhan dukungan khusus, informasi kesehatan tertentu, data orang tua atau wali, hingga informasi
+kepegawaian dan keuangan sekolah. Dengan demikian, data telah menjadi sumber daya strategis yang
+memengaruhi perencanaan, pelaksanaan, evaluasi, dan pengembangan layanan pendidikan (Lestari, A.P., &
+Dwi, 2024).
+     Digitalisasi pengelolaan sekolah menawarkan manfaat yang nyata. Pencatatan kehadiran dapat dilakukan
+secara lebih cepat, guru dapat memantau perkembangan belajar melalui sistem penilaian, kepala sekolah dapat
+menggunakan laporan untuk merencanakan program, sedangkan orang tua dapat memperoleh informasi
+mengenai perkembangan anak secara lebih mudah. Integrasi data juga berpotensi mengurangi pengulangan
+pekerjaan administratif dan membantu sekolah mengenali kebutuhan peserta didik lebih dini. Apabila dikelola
+secara tepat, data dapat mendukung keputusan yang lebih objektif, memperkuat akuntabilitas, serta
+
+
+ Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                                   1584
+
+                                        Jurnal Ilmu Manajemen Dan Pendidikan
+                                  Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                           Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                E-ISSN : 3062-7788
+                                                               Published by: ITTC INDONESIA
+
+meningkatkan kesinambungan layanan pendidikan. Namun, manfaat tersebut hanya dapat dicapai apabila data
+yang digunakan akurat, relevan, terlindungi, dan ditafsirkan secara bertanggung jawab.
+     Di balik manfaat tersebut terdapat persoalan etika yang tidak dapat diabaikan. Data peserta didik bukan
+sekadar angka atau catatan administratif, melainkan representasi kehidupan seseorang yang sedang berada
+dalam tahap perkembangan. Informasi mengenai prestasi, kedisiplinan, kondisi keluarga, kebutuhan belajar,
+atau keadaan kesehatan dapat memengaruhi cara seseorang diperlakukan oleh guru, teman sebaya, maupun
+lembaga pendidikan. Penggunaan data tanpa konteks dapat menghasilkan pelabelan, diskriminasi, stigma, atau
+keputusan yang tidak adil. Misalnya, skor aktivitas pada platform digital tidak selalu menggambarkan motivasi
+belajar secara utuh karena akses internet, perangkat, kondisi rumah, dan kebutuhan individual peserta didik
+berbeda-beda. Oleh sebab itu, sekolah perlu menilai bukan hanya apakah data dapat digunakan, melainkan juga
+apakah penggunaannya patut, proporsional, dan bermanfaat bagi peserta didik (Syafa’at, 2025).
+     Privasi menjadi isu penting karena proses digital memungkinkan pengumpulan dan penggabungan
+informasi dari berbagai sumber. Data yang semula dikumpulkan untuk tujuan administrasi dapat digunakan
+kembali untuk analisis perilaku, pemetaan kemampuan, promosi layanan, atau kepentingan lain yang tidak
+dipahami oleh peserta didik dan orang tua. Risiko meningkat ketika sekolah menggunakan aplikasi pihak ketiga
+tanpa memahami jenis data yang dikumpulkan, lokasi penyimpanan, masa retensi, pihak yang memperoleh
+akses, serta ketentuan penghapusan data. Persetujuan yang diberikan melalui formulir atau tombol digital juga
+tidak selalu bermakna apabila informasi disampaikan dengan bahasa yang sulit dipahami atau tidak tersedia
+pilihan yang wajar. Perlindungan privasi karena itu harus dibangun melalui transparansi, pembatasan tujuan,
+pengumpulan data minimum, dan penghormatan terhadap hak subjek data (A’yun, 2026).
+     Selain privasi, keamanan informasi merupakan prasyarat agar layanan pendidikan digital dapat berjalan
+secara andal. Sekolah menyimpan informasi yang dapat menjadi sasaran pencurian identitas, penipuan,
+pemerasan, manipulasi nilai, maupun penyalahgunaan akun. Ancaman dapat berasal dari serangan siber
+eksternal, perangkat yang hilang, kata sandi yang lemah, tautan phishing, kesalahan konfigurasi, penggunaan
+jaringan publik, atau kelalaian pengguna. Insiden keamanan tidak hanya menimbulkan kerugian teknis, tetapi
+juga dapat mengganggu proses belajar, merusak kepercayaan orang tua, dan membahayakan peserta didik.
+Karena itu, keamanan tidak dapat dipahami sebatas pemasangan antivirus atau penggunaan kata sandi,
+melainkan harus mencakup kebijakan, prosedur, teknologi, budaya organisasi, dan kesiapan menghadapi insiden
+(Rahman et al., 2025).
+     Dalam konteks Indonesia, tata kelola data pendidikan juga perlu memperhatikan kerangka hukum dan
+kebijakan yang berlaku. Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi memberikan
+dasar penting mengenai pemrosesan data pribadi, hak subjek data, kewajiban pengendali dan prosesor data, serta
+prinsip pelindungan data. Penyelenggaraan sistem elektronik juga berkaitan dengan Undang-Undang Informasi
+dan Transaksi Elektronik beserta perubahannya dan Peraturan Pemerintah Nomor 71 Tahun 2019 tentang
+Penyelenggaraan Sistem dan Transaksi Elektronik. Pada sektor pendidikan, kebijakan mengenai pengelolaan
+data pokok pendidikan dan sistem informasi pendidikan perlu dipahami sesuai ketentuan teknis yang berlaku.
+Kerangka hukum tersebut menuntut sekolah untuk mengenali kedudukan dan tanggung jawabnya ketika
+menentukan tujuan serta cara pemrosesan data, termasuk ketika menggunakan penyedia layanan teknologi.
+     Meski demikian, penerapan tata kelola data di sekolah menghadapi kondisi yang beragam. Sekolah dengan
+sumber daya memadai mungkin memiliki tenaga teknologi informasi, prosedur keamanan, dan sistem
+terintegrasi, sedangkan sekolah lain masih mengandalkan beberapa aplikasi yang tidak saling terhubung,
+perangkat pribadi guru, atau dokumen yang dibagikan melalui grup percakapan. Perbedaan kapasitas tersebut
+dapat menimbulkan ketimpangan perlindungan data. Selain itu, tanggung jawab pengelolaan data sering tersebar
+di antara kepala sekolah, operator, guru, tenaga administrasi, penyedia aplikasi, dan pihak eksternal tanpa
+pembagian kewenangan yang jelas. Dalam situasi seperti ini, masalah bukan semata-mata kekurangan teknologi,
+melainkan juga belum terbentuknya tata kelola kelembagaan yang menyatukan proses, manusia, dan sistem
+(Syafii & Izan, 2026).
+     Berdasarkan latar belakang tersebut, artikel ini membahas bagaimana sekolah dapat membangun tata kelola
+data pendidikan yang etis, melindungi privasi, dan menjaga keamanan informasi dalam lingkungan digital.
+Fokus kajian meliputi prinsip dan ruang lingkup tata kelola data, tantangan etika dan privasi, ancaman
+keamanan informasi, serta strategi implementasi dalam manajemen sekolah. Artikel ini diharapkan memberikan
+kerangka konseptual dan rekomendasi praktis bagi kepala sekolah, guru, tenaga kependidikan, pengelola sistem
+informasi, serta pemangku kebijakan. Tujuan utamanya adalah menegaskan bahwa keberhasilan transformasi
+digital pendidikan tidak cukup diukur dari banyaknya aplikasi yang digunakan, tetapi juga dari kemampuan
+institusi menjaga hak, keselamatan, kepercayaan, dan kepentingan terbaik peserta didik (Aisah & Nugraha,
+2025).
+
+ Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1585
+
+                                         Jurnal Ilmu Manajemen Dan Pendidikan
+                                   Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                            Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                 E-ISSN : 3062-7788
+                                                                Published by: ITTC INDONESIA
+
+
+METODE PENELITIAN
+     Artikel ini menggunakan pendekatan deskriptif-kualitatif dengan metode studi kepustakaan (library
+research). Studi kepustakaan dipilih karena fokus pembahasan adalah mengidentifikasi konsep, prinsip, risiko,
+dan strategi tata kelola data pendidikan berdasarkan pengetahuan yang telah dipublikasikan serta kerangka
+regulasi yang relevan. Bahan kajian meliputi buku dan artikel ilmiah mengenai tata kelola data, etika data,
+privasi, keamanan informasi, transformasi digital pendidikan, serta dokumen kebijakan dan peraturan
+perundang-undangan Indonesia. Kajian juga mempertimbangkan kerangka internasional mengenai tata kelola
+dan keamanan informasi sebagai bahan pembanding konseptual, bukan sebagai pengganti ketentuan hukum
+nasional (Endah Widyati, 2026).
+     Pengumpulan bahan dilakukan melalui penelusuran literatur berdasarkan kata kunci seperti educational data
+governance, student privacy, data ethics, cybersecurity in schools, digital education, information security, dan
+pelindungan data pribadi. Sumber dipilih dengan mempertimbangkan relevansi terhadap fokus artikel,
+kredibilitas penerbit atau lembaga, keterkaitan dengan konteks pendidikan, serta kegunaan konseptualnya.
+Regulasi ditelaah berdasarkan substansi yang berkaitan dengan pemrosesan data pribadi dan penyelenggaraan
+sistem elektronik. Karena artikel ini merupakan kajian kepustakaan, tidak dilakukan wawancara, observasi
+lapangan, survei, ataupun pengukuran statistik terhadap sekolah tertentu.
+     Analisis dilakukan secara deskriptif melalui beberapa tahap, yaitu pengelompokan literatur ke dalam tema
+tata kelola, etika dan privasi, keamanan informasi, serta implementasi manajemen sekolah; identifikasi
+kesamaan dan perbedaan gagasan; sintesis hubungan antartema; dan perumusan rekomendasi. Temuan dalam
+artikel ini merupakan hasil sintesis konseptual dari sumber-sumber yang dikaji, bukan hasil pengujian empiris
+pada populasi sekolah. Batasan tersebut penting agar pembaca memahami bahwa rekomendasi yang
+disampaikan perlu disesuaikan dengan ukuran, karakteristik, tingkat risiko, dan kapasitas masing-masing satuan
+pendidikan.
+
+HASIL DAN PEMBAHASAN
+Hasil Kajian
+     Pertama, kajian menunjukkan bahwa tata kelola data pendidikan merupakan bagian dari tata kelola
+organisasi sekolah, bukan semata-mata urusan operator teknologi informasi. Tata kelola mencakup penetapan
+tujuan pengumpulan data, penentuan dasar pemrosesan, standar kualitas, klasifikasi tingkat sensitivitas, hak
+akses, penyimpanan, penggunaan, pembagian, retensi, hingga pemusnahan data. Seluruh siklus tersebut
+membutuhkan kebijakan yang disahkan pimpinan sekolah dan diterapkan secara konsisten oleh seluruh warga
+sekolah. Tanpa kebijakan yang menyeluruh, setiap unit cenderung membangun kebiasaan sendiri sehingga data
+menjadi tersebar, tidak seragam, dan sulit diawasi (Kencana & Laksana, 2026).
+     Kedua, data pendidikan memiliki tingkat sensitivitas dan konsekuensi yang berbeda. Informasi identitas
+dasar, nilai, catatan konseling, kondisi kesehatan, kebutuhan akomodasi pembelajaran, dan informasi keluarga
+tidak dapat diperlakukan dengan tingkat akses yang sama. Data tertentu dapat menimbulkan risiko lebih besar
+apabila terungkap atau digunakan di luar tujuan awal. Hasil kajian mengarah pada perlunya klasifikasi data
+berdasarkan tingkat kerahasiaan dan dampak apabila terjadi penyalahgunaan. Klasifikasi tersebut menjadi dasar
+untuk menentukan siapa yang boleh mengakses, bagaimana data disimpan, apakah data boleh dibagikan, dan
+perlindungan tambahan apa yang diperlukan.
+     Ketiga, tantangan etika terutama muncul ketika data digunakan untuk membuat keputusan yang berdampak
+pada peserta didik. Analisis kehadiran, nilai, perilaku, atau aktivitas digital dapat membantu guru memahami
+proses belajar, tetapi indikator tersebut tidak selalu mencerminkan kemampuan dan keadaan peserta didik secara
+lengkap. Jika sekolah menggunakan skor atau profil otomatis tanpa penilaian manusia, keputusan dapat
+memperkuat bias yang sudah ada. Karena itu, hasil kajian menempatkan keadilan, proporsionalitas, transparansi,
+akurasi, dan kepentingan terbaik peserta didik sebagai prinsip penting dalam penggunaan data (Suprayitno,
+2026).
+     Keempat, risiko privasi meningkat ketika data dikumpulkan secara berlebihan, digunakan untuk tujuan yang
+berubah, atau dibagikan kepada pihak yang tidak memiliki kebutuhan sah. Penggunaan platform eksternal dapat
+melibatkan pemrosesan oleh penyedia layanan, subprosesor, atau penyimpanan lintas wilayah. Sekolah perlu
+memahami peran masing-masing pihak, ketentuan kontrak, mekanisme pengamanan, dan prosedur
+penghapusan. Transparansi kepada orang tua dan peserta didik harus menjelaskan jenis data, tujuan, dasar
+pemrosesan, pihak penerima, masa penyimpanan, serta saluran untuk mengajukan pertanyaan atau permintaan
+sesuai ketentuan hukum (Hakim, 2025).
+
+
+
+  Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1586
+
+                                         Jurnal Ilmu Manajemen Dan Pendidikan
+                                   Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                            Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                 E-ISSN : 3062-7788
+                                                                Published by: ITTC INDONESIA
+
+     Kelima, keamanan informasi dipengaruhi oleh kombinasi faktor manusia, proses, dan teknologi. Kontrol
+teknis seperti autentikasi multifaktor, enkripsi, pencadangan, pembaruan perangkat lunak, dan pembatasan hak
+akses perlu dilengkapi dengan pelatihan, prosedur kerja, pencatatan aktivitas, serta pengelolaan insiden. Banyak
+risiko justru muncul dari praktik sehari-hari, misalnya berbagi kata sandi, mengirim daftar nilai ke grup yang
+tidak tepat, menggunakan perangkat bersama tanpa keluar dari akun, atau menyimpan dokumen sensitif pada
+penyimpanan pribadi. Oleh sebab itu, keamanan perlu menjadi kebiasaan organisasi, bukan hanya proyek teknis.
+     Keenam, kapasitas tata kelola berbeda antar sekolah sehingga strategi penerapan harus bertahap dan
+berbasis risiko. Sekolah tidak harus memulai dengan sistem mahal atau struktur organisasi yang rumit. Langkah
+awal dapat berupa inventarisasi data dan aplikasi, penunjukan penanggung jawab, penyusunan aturan akses,
+peninjauan kontrak penyedia, pencadangan teratur, dan pelatihan dasar. Setelah fondasi terbentuk, sekolah dapat
+mengembangkan integrasi sistem, penilaian dampak pelindungan data untuk pemrosesan berisiko tinggi, audit
+berkala, serta indikator kinerja. Pendekatan bertahap memungkinkan perbaikan yang realistis tanpa
+mengabaikan standar perlindungan.
+
+Pembahasan
+Tata Kelola Data sebagai Fondasi Manajemen Sekolah Digital
+     Tata kelola data dapat dipahami sebagai seperangkat prinsip, struktur kewenangan, kebijakan, standar, dan
+mekanisme pengawasan yang memastikan data dikelola sebagai aset organisasi secara bertanggung jawab.
+Dalam manajemen sekolah, konsep ini menghubungkan kebutuhan operasional dengan kewajiban perlindungan
+hak individu. Sekolah membutuhkan data untuk menyelenggarakan penerimaan peserta didik, pembelajaran,
+penilaian, layanan bimbingan, pelaporan, dan perencanaan anggaran. Namun, kebutuhan tersebut tidak berarti
+sekolah dapat mengumpulkan semua informasi yang mungkin tersedia. Setiap pengumpulan harus memiliki
+tujuan yang jelas, relevan dengan fungsi pendidikan, dan sebanding dengan manfaat yang hendak dicapai
+(Azzah Naili Falakhiyah et al., 2026).
+     Fondasi pertama tata kelola adalah penetapan peran dan akuntabilitas. Kepala sekolah perlu memastikan
+adanya penanggung jawab kebijakan data, sedangkan operator sistem, guru, wali kelas, tenaga administrasi, dan
+pengelola teknologi memiliki tanggung jawab operasional sesuai kewenangannya. Pembagian tugas perlu
+dituangkan dalam prosedur tertulis agar tidak terjadi anggapan bahwa keamanan data sepenuhnya menjadi
+tanggung jawab operator. Guru, misalnya, bertanggung jawab menjaga kerahasiaan informasi yang diperoleh
+dalam proses pembelajaran dan tidak membagikan data peserta didik di luar kebutuhan profesional. Operator
+bertanggung jawab mengelola akun dan konfigurasi sesuai kewenangan, sementara pimpinan mengawasi
+kepatuhan serta menyediakan sumber daya.
+     Fondasi kedua adalah pengelolaan siklus hidup data. Sekolah perlu mengetahui dari mana data diperoleh,
+untuk tujuan apa data digunakan, siapa yang dapat mengakses, berapa lama data disimpan, kepada siapa data
+dibagikan, dan kapan data harus dihapus atau diarsipkan sesuai ketentuan. Inventarisasi data dan pemetaan alur
+informasi merupakan langkah penting karena data sering berpindah dari formulir pendaftaran ke lembar kerja,
+aplikasi akademik, perangkat pribadi, dan layanan penyimpanan daring. Tanpa pemetaan, sekolah sulit
+mengetahui lokasi salinan data dan pihak yang memiliki akses. Pemetaan sederhana dapat memuat nama sistem,
+kategori data, pemilik proses, penyedia layanan, lokasi penyimpanan, dasar pemrosesan, serta masa retensi
+(Sulistioningrum, 2025).
+     Fondasi ketiga adalah kualitas dan interoperabilitas data. Data yang tidak akurat, tidak mutakhir, ganda,
+atau tidak konsisten dapat menghasilkan keputusan yang keliru. Kesalahan ejaan nama, tanggal lahir, identitas
+wali, atau riwayat penilaian dapat berdampak pada administrasi dan layanan peserta didik. Sekolah perlu
+menetapkan standar format, prosedur verifikasi, mekanisme koreksi, serta penanggung jawab pemutakhiran.
+Integrasi antarsistem juga perlu dilakukan secara terkendali. Kemudahan pertukaran data tidak boleh
+menghilangkan pembatasan tujuan dan hak akses. Dengan kata lain, interoperabilitas yang baik harus berjalan
+bersama kontrol keamanan dan tata kelola yang jelas.
+     Keputusan berbasis data perlu dilengkapi pemahaman konteks. Dashboard kehadiran, analitik hasil belajar,
+dan laporan perkembangan dapat membantu mengidentifikasi pola, tetapi angka tidak selalu menjelaskan
+penyebab. Ketidakhadiran dapat berkaitan dengan jarak tempat tinggal, kondisi ekonomi, kesehatan, tanggung
+jawab keluarga, atau akses transportasi. Nilai yang rendah dapat dipengaruhi kendala perangkat, koneksi
+internet, bahasa pengantar, maupun kebutuhan belajar tertentu. Karena itu, data kuantitatif sebaiknya menjadi
+pemicu pemeriksaan dan dialog, bukan satu-satunya dasar untuk memberi sanksi atau menetapkan label.
+Manajemen sekolah perlu menggabungkan bukti administratif dengan penilaian profesional dan komunikasi
+yang menghormati peserta didik (Putri et al., 2026).
+
+
+
+  Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1587
+
+                                        Jurnal Ilmu Manajemen Dan Pendidikan
+                                  Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                           Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                E-ISSN : 3062-7788
+                                                               Published by: ITTC INDONESIA
+
+     Pada tingkat implementasi, sekolah dapat membentuk tim atau fungsi tata kelola data yang proporsional
+dengan kapasitas institusi. Tim tersebut dapat terdiri atas pimpinan, operator, perwakilan guru, tenaga
+administrasi, dan pengelola teknologi apabila tersedia. Tugasnya meliputi menyusun kebijakan, meninjau
+aplikasi baru, memeriksa hak akses, mengoordinasikan pelatihan, dan mengevaluasi insiden. Sekolah kecil dapat
+menetapkan penanggung jawab lintas fungsi tanpa membentuk unit khusus, selama kewenangan dan jalur
+pelaporan jelas. Tata kelola yang efektif bukan ditentukan oleh banyaknya jabatan, melainkan oleh kejelasan
+tanggung jawab, dokumentasi, konsistensi pelaksanaan, dan komitmen pimpinan.
+
+Etika Penggunaan Data dan Perlindungan Privasi Peserta Didik
+     Etika data dalam pendidikan berangkat dari pengakuan bahwa peserta didik merupakan subjek yang
+memiliki martabat, hak, dan kepentingan yang harus dihormati. Relasi antara sekolah dan peserta didik tidak
+sepenuhnya setara karena sekolah memiliki kewenangan dalam penilaian, disiplin, administrasi, dan pemberian
+layanan. Oleh sebab itu, penggunaan data perlu mempertimbangkan ketimpangan posisi tersebut. Peserta didik
+dan orang tua mungkin merasa harus menyetujui suatu aplikasi agar anak dapat mengikuti pembelajaran,
+meskipun belum memahami seluruh konsekuensi pemrosesan data. Sekolah harus menghindari praktik yang
+menjadikan persetujuan sebagai formalitas semata dan memastikan informasi disampaikan secara jelas, sesuai
+usia, serta mudah dipahami (Haskim, 2026).
+     Prinsip pembatasan tujuan menuntut sekolah menggunakan data sesuai alasan yang telah ditentukan dan
+disampaikan. Data yang dikumpulkan untuk mengelola pembelajaran, misalnya, tidak serta-merta boleh
+digunakan untuk promosi komersial atau kepentingan pihak lain. Jika muncul tujuan baru, sekolah perlu menilai
+kesesuaiannya dengan dasar pemrosesan, ketentuan hukum, dan harapan wajar subjek data. Prinsip minimalisasi
+data juga mengharuskan sekolah hanya meminta informasi yang benar-benar diperlukan. Formulir pendaftaran
+atau aplikasi pembelajaran sebaiknya tidak meminta data yang tidak relevan, sementara akses terhadap data
+sensitif perlu dibatasi secara ketat.
+     Privasi peserta didik harus dipahami secara kontekstual, bukan sekadar sebagai kerahasiaan nama dan
+alamat. Catatan konseling, kondisi kesehatan, kebutuhan khusus, pola perilaku, rekaman suara atau gambar,
+serta riwayat interaksi digital dapat mengungkap aspek personal yang sensitif. Bahkan data yang tampak tidak
+langsung mengidentifikasi seseorang dapat menjadi identitas ketika digabungkan dengan informasi lain.
+Publikasi foto kegiatan sekolah, misalnya, perlu mempertimbangkan tujuan, konteks, audiens, dan risiko
+penyebaran ulang. Sekolah sebaiknya menyediakan aturan yang membedakan dokumentasi internal, publikasi
+terbuka, dan penggunaan materi oleh pihak ketiga, serta memastikan prosesnya menghormati ketentuan dan hak
+yang berlaku (Anshori & Hermina, 2026).
+     Persoalan etis juga timbul dari penggunaan algoritma dan analitik untuk mengelompokkan peserta didik.
+Sistem prediksi risiko putus sekolah, penilaian otomatis, atau rekomendasi pembelajaran dapat membantu
+mengarahkan dukungan, tetapi hasilnya bergantung pada kualitas data dan asumsi model. Apabila data historis
+mengandung ketimpangan, model dapat mengulang atau memperkuat ketimpangan tersebut. Sekolah perlu
+meminta penjelasan yang memadai dari penyedia teknologi, memahami indikator yang digunakan, menguji
+kesesuaian hasil, serta menyediakan mekanisme peninjauan manusia. Keputusan yang berdampak besar
+terhadap kesempatan belajar, penilaian, atau perlakuan terhadap peserta didik tidak seharusnya diserahkan
+sepenuhnya kepada sistem otomatis tanpa pengawasan yang layak.
+     Transparansi merupakan unsur penting dalam perlindungan privasi. Pemberitahuan privasi yang baik
+menjelaskan kategori data yang dikumpulkan, tujuan dan dasar pemrosesan, pihak yang menerima data,
+kemungkinan pemindahan, masa penyimpanan, langkah pengamanan, serta cara menghubungi sekolah.
+Informasi harus diberikan pada saat yang tepat dan dengan bahasa yang dapat dipahami, bukan disembunyikan
+dalam dokumen panjang yang sulit diakses. Untuk peserta didik, penjelasan perlu disesuaikan dengan tingkat
+usia dan pemahaman, sementara orang tua atau wali diberi informasi sesuai peran dan ketentuan hukum.
+Sekolah juga perlu memiliki prosedur untuk menanggapi permintaan akses, koreksi, atau hak lain yang relevan
+berdasarkan peraturan (Suyatno, 2026).
+     Pelindungan data pribadi di Indonesia harus dirujuk pada Undang-Undang Nomor 27 Tahun 2022 beserta
+ketentuan pelaksanaannya yang relevan. Sekolah perlu menilai apakah dalam suatu kegiatan bertindak sebagai
+pengendali data pribadi atau menggunakan prosesor, serta memastikan hubungan dengan penyedia layanan
+diatur secara tepat. Pemrosesan data anak memerlukan perhatian khusus sesuai ketentuan pelindungan data
+pribadi, termasuk mekanisme persetujuan orang tua atau wali apabila diwajibkan. Sekolah juga harus
+memahami bahwa persetujuan bukan satu-satunya kemungkinan dasar pemrosesan; dasar yang tepat perlu
+ditentukan berdasarkan tujuan dan konteks kegiatan. Kepatuhan hukum menjadi batas minimum, sedangkan
+
+
+
+ Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1588
+
+                                         Jurnal Ilmu Manajemen Dan Pendidikan
+                                   Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                            Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                 E-ISSN : 3062-7788
+                                                                Published by: ITTC INDONESIA
+
+etika menuntut sekolah mengambil langkah yang melindungi peserta didik bahkan ketika suatu tindakan secara
+teknis dimungkinkan (Sugiyantoro, 2025).
+
+Keamanan Informasi dan Pengelolaan Risiko Siber di Sekolah
+     Keamanan informasi umumnya diarahkan untuk menjaga kerahasiaan, keutuhan, dan ketersediaan
+informasi. Kerahasiaan berarti data hanya dapat diakses oleh pihak yang berwenang; keutuhan berarti data
+terlindungi dari perubahan atau penghapusan yang tidak sah; sedangkan ketersediaan berarti informasi dan
+layanan dapat digunakan ketika dibutuhkan. Ketiga aspek tersebut saling berkaitan. Sistem yang aman tetapi
+tidak tersedia ketika ujian berlangsung tetap mengganggu layanan pendidikan, sementara sistem yang selalu
+tersedia tetapi membiarkan semua pengguna melihat data pribadi juga tidak dapat disebut aman. Sekolah perlu
+menyeimbangkan ketiganya berdasarkan tingkat risiko dan kebutuhan operasional (Susanto et al., 2026).
+     Ancaman siber di sekolah dapat muncul dalam bentuk phishing, malware, ransomware, pengambilalihan
+akun, kebocoran kredensial, serangan terhadap situs, atau penyalahgunaan akses internal. Serangan phishing
+sering memanfaatkan pesan yang seolah-olah berasal dari pimpinan, penyedia aplikasi, atau institusi resmi untuk
+mendorong pengguna membuka tautan dan memasukkan kata sandi. Ransomware dapat mengunci dokumen
+administrasi dan mengganggu kegiatan belajar. Sementara itu, kesalahan pengiriman file atau pengaturan
+berbagi dokumen yang terlalu terbuka dapat menyebabkan kebocoran tanpa adanya serangan teknis. Oleh
+karena itu, penilaian risiko harus mencakup ancaman eksternal dan kesalahan operasional sehari-hari.
+     Pengendalian akses merupakan langkah dasar yang perlu diterapkan. Setiap pengguna sebaiknya memiliki
+akun individual, hak akses sesuai tugas, dan kata sandi yang kuat serta unik. Akun bersama perlu dihindari
+karena menyulitkan penelusuran aktivitas dan pencabutan akses ketika seseorang tidak lagi bertugas.
+Autentikasi multifaktor perlu digunakan pada sistem yang mendukung, khususnya untuk akun administrator dan
+akses ke data sensitif. Sekolah juga harus melakukan peninjauan akses secara berkala, menonaktifkan akun yang
+tidak digunakan, serta memastikan perubahan peran atau perpindahan pegawai diikuti pembaruan hak akses.
+Prinsip hak akses minimum membantu mengurangi dampak apabila sebuah akun disalahgunakan (Mundzir &
+Laventia, 2025).
+     Perlindungan teknis harus disertai pengelolaan perangkat dan jaringan. Perangkat komputer dan telepon
+seluler yang digunakan untuk mengakses data sekolah perlu memiliki kunci layar, pembaruan sistem,
+perlindungan malware yang sesuai, dan pengaturan penyimpanan yang aman. Jaringan nirkabel sebaiknya
+menggunakan konfigurasi keamanan yang memadai dan memisahkan jaringan tamu dari jaringan administrasi
+apabila memungkinkan. Penggunaan perangkat pribadi perlu diatur melalui kebijakan yang jelas, termasuk
+larangan menyimpan data sensitif secara sembarangan dan kewajiban menghapus salinan lokal ketika tidak lagi
+diperlukan. Untuk data yang disimpan atau dikirim, enkripsi dapat mengurangi risiko apabila perangkat atau
+media penyimpanan jatuh ke tangan pihak yang tidak berwenang.
+     Pencadangan dan pemulihan merupakan unsur penting untuk menjaga kesinambungan layanan. Sekolah
+perlu menentukan data prioritas, frekuensi pencadangan, lokasi salinan, pihak yang bertanggung jawab, serta
+cara menguji pemulihan. Salinan cadangan sebaiknya tidak seluruhnya terhubung secara permanen ke sistem
+utama karena dapat ikut terdampak serangan. Pengujian pemulihan perlu dilakukan secara berkala agar sekolah
+tidak baru mengetahui kegagalan cadangan ketika insiden terjadi. Selain itu, rencana kesinambungan layanan
+harus menetapkan prosedur sementara untuk presensi, penilaian, komunikasi, dan administrasi apabila sistem
+digital tidak dapat digunakan. Rencana yang terdokumentasi membantu sekolah merespons gangguan dengan
+lebih terarah (Zega & Halawa, 2026).
+     Respons insiden harus memiliki jalur pelaporan yang mudah dipahami oleh seluruh warga sekolah. Ketika
+terjadi dugaan kebocoran atau akses tidak sah, pengguna perlu mengetahui kepada siapa laporan disampaikan
+dan informasi apa yang harus dicatat, seperti waktu kejadian, sistem yang terdampak, jenis data, serta tindakan
+awal yang telah dilakukan. Tim yang ditunjuk kemudian melakukan pembatasan dampak, pengamanan bukti,
+penilaian cakupan, pemulihan, dan komunikasi sesuai ketentuan hukum serta kebijakan yang berlaku. Sekolah
+tidak seharusnya menutupi insiden karena keterlambatan penanganan dapat memperbesar dampak. Setelah
+insiden selesai, evaluasi akar masalah perlu menghasilkan perbaikan kontrol, pelatihan, dan prosedur agar
+kejadian serupa tidak berulang.
+
+Strategi Implementasi Tata Kelola Data dalam Manajemen Sekolah
+     Strategi implementasi sebaiknya dimulai dengan pemetaan kondisi awal. Sekolah perlu mengidentifikasi
+seluruh aplikasi dan layanan yang digunakan, jenis data yang dikelola, alur perpindahan informasi, pihak yang
+memiliki akses, serta ketergantungan pada penyedia eksternal. Pemetaan dapat dilakukan melalui inventaris
+sederhana yang diperbarui secara berkala. Dari pemetaan tersebut, sekolah dapat mengenali data yang paling
+
+  Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1589
+
+                                         Jurnal Ilmu Manajemen Dan Pendidikan
+                                   Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                            Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                 E-ISSN : 3062-7788
+                                                                Published by: ITTC INDONESIA
+
+sensitif, sistem yang paling kritis, dan proses yang memiliki risiko tertinggi. Langkah ini membantu sekolah
+menentukan prioritas berdasarkan dampak, bukan sekadar mengikuti tren teknologi atau membeli perangkat
+baru (Pulungan & Purwanto, 2021).
+     Langkah berikutnya adalah menyusun kebijakan dan prosedur operasional. Kebijakan minimal mencakup
+tujuan pengumpulan data, pembatasan akses, penggunaan perangkat, penyimpanan dan pembagian dokumen,
+retensi serta penghapusan, penggunaan aplikasi pihak ketiga, dokumentasi foto dan video, serta pelaporan
+insiden. Prosedur harus disampaikan dengan bahasa yang praktis dan disertai contoh situasi sehari-hari.
+Misalnya, guru perlu mengetahui cara membagikan hasil belajar kepada wali murid secara aman, cara mengirim
+dokumen yang memuat identitas peserta didik, dan tindakan yang harus dilakukan jika salah mengirim file.
+Aturan yang terlalu abstrak akan sulit diterapkan, sedangkan prosedur yang jelas memudahkan kepatuhan.
+     Pemilihan penyedia teknologi perlu menjadi bagian dari tata kelola, bukan hanya keputusan pengadaan.
+Sebelum menggunakan aplikasi, sekolah sebaiknya menilai reputasi dan kemampuan keamanan penyedia, jenis
+data yang dikumpulkan, tujuan pemrosesan, lokasi penyimpanan, mekanisme penghapusan, penggunaan
+subprosesor, pengelolaan insiden, dan ketentuan pengakhiran layanan. Perjanjian dengan penyedia perlu
+menjelaskan peran para pihak, instruksi pemrosesan, kerahasiaan, standar pengamanan, dukungan ketika terjadi
+insiden, serta pengembalian atau penghapusan data setelah kontrak berakhir. Sekolah juga perlu menghindari
+ketergantungan yang tidak sehat pada satu layanan dengan memastikan data dapat diekspor dalam format yang
+dapat digunakan (A’yun, 2026).
+     Peningkatan kapasitas sumber daya manusia merupakan faktor penentu keberhasilan. Pelatihan tidak cukup
+dilakukan satu kali pada awal tahun, melainkan perlu disesuaikan dengan perubahan aplikasi, ancaman, dan
+kebutuhan kerja. Materi dapat meliputi pengenalan data pribadi, etika penggunaan informasi peserta didik,
+keamanan akun, deteksi phishing, pengelolaan dokumen, privasi saat pembelajaran daring, dan prosedur
+pelaporan insiden. Kepala sekolah dan pimpinan perlu menjadi teladan dengan menggunakan kanal resmi,
+menjaga kerahasiaan, dan tidak meminta praktik yang bertentangan dengan kebijakan. Budaya keamanan
+terbentuk ketika setiap orang memahami bahwa perlindungan data merupakan bagian dari mutu layanan
+pendidikan (Lestari, A.P., & Dwi, 2024).
+     Implementasi juga perlu memperhatikan keterlibatan peserta didik dan orang tua. Sekolah dapat
+menyediakan pemberitahuan privasi yang mudah ditemukan, menjelaskan penggunaan platform pembelajaran,
+dan membuka saluran komunikasi untuk pertanyaan atau keluhan. Edukasi literasi digital bagi peserta didik
+perlu membahas jejak digital, pengaturan privasi, keamanan kata sandi, perundungan daring, serta cara
+melaporkan konten atau perilaku yang berisiko. Orang tua perlu memahami bagaimana informasi anak
+digunakan dan bagaimana mereka dapat membantu menjaga keamanan akun di rumah. Keterlibatan ini tidak
+dimaksudkan untuk memindahkan tanggung jawab sekolah kepada keluarga, tetapi untuk membangun
+pemahaman dan kerja sama yang saling mendukung.
+     Terakhir, tata kelola harus dievaluasi dan diperbaiki secara berkelanjutan. Sekolah dapat menggunakan
+indikator sederhana, seperti persentase aplikasi yang telah diinventarisasi, jumlah akun yang ditinjau, kepatuhan
+pencadangan, tingkat penyelesaian pelatihan, jumlah temuan audit, dan waktu respons terhadap insiden.
+Evaluasi juga dapat menilai apakah kebijakan mudah dipahami, apakah hak akses sesuai kebutuhan, dan apakah
+informasi yang diberikan kepada orang tua cukup jelas. Hasil evaluasi perlu ditindaklanjuti dengan rencana
+perbaikan, penanggung jawab, dan tenggat waktu. Dengan siklus perencanaan, pelaksanaan, pemeriksaan, dan
+perbaikan, tata kelola data dapat berkembang seiring perubahan teknologi serta kebutuhan pendidikan (Rahman
+et al., 2025).
+
+SIMPULAN
+     Tata kelola data pendidikan di era digital merupakan kebutuhan mendasar dalam manajemen sekolah karena
+data telah menjadi bagian penting dari proses pembelajaran, administrasi, evaluasi, dan pengambilan keputusan.
+Pemanfaatan sistem digital dapat meningkatkan efisiensi dan mutu layanan, tetapi juga menimbulkan risiko
+etika, privasi, dan keamanan informasi. Oleh karena itu, transformasi digital tidak dapat dinilai hanya dari
+ketersediaan aplikasi dan kecepatan pengolahan informasi, melainkan juga dari kemampuan sekolah mengelola
+data secara sah, adil, transparan, aman, dan bertanggung jawab.
+     Kajian ini menunjukkan bahwa tata kelola data yang efektif harus mencakup kebijakan kelembagaan,
+pembagian peran, inventarisasi dan klasifikasi data, pengendalian kualitas, pembatasan tujuan, minimalisasi
+data, pengaturan hak akses, pengelolaan penyedia layanan, pencadangan, serta prosedur penanganan insiden.
+Etika penggunaan data menuntut sekolah memperhatikan kepentingan terbaik peserta didik, mencegah
+diskriminasi, dan tidak menjadikan analisis otomatis sebagai satu-satunya dasar keputusan yang berdampak
+
+
+
+  Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                     1590
+
+                                            Jurnal Ilmu Manajemen Dan Pendidikan
+                                     Vol. 03 No. 03 Edisi Oktober – Desember 2026 Hal. 1584-1591
+                                               Journal homepage: https://jurnal.kopusindo.com/index.php/jimp/index
+                                                                     E-ISSN : 3062-7788
+                                                                    Published by: ITTC INDONESIA
+
+penting. Perlindungan privasi harus hadir sepanjang siklus hidup data, sedangkan keamanan informasi harus
+memadukan kontrol manusia, proses, dan teknologi.
+     Penguatan tata kelola perlu dilakukan secara bertahap sesuai kapasitas dan tingkat risiko sekolah. Langkah
+awal yang dapat diterapkan adalah memetakan aplikasi dan alur data, menunjuk penanggung jawab, menetapkan
+prosedur akses dan berbagi informasi, meninjau penyedia layanan, meningkatkan literasi digital, serta menguji
+pencadangan dan rencana respons insiden. Selanjutnya, sekolah perlu melakukan evaluasi berkala dan
+memperbarui kebijakan seiring perubahan teknologi maupun regulasi. Penelitian lanjutan dapat menguji
+penerapan kerangka ini melalui studi lapangan pada berbagai jenjang dan jenis sekolah untuk mengetahui
+tingkat kesiapan, hambatan implementasi, serta efektivitas strategi penguatan tata kelola data.
+
+UCAPAN TERIMAKASIH
+     Penulis mengucapkan terima kasih kepada semua pihak yang telah membantu dan mendukung penyusunan
+artikel ini.
+
+DAFTAR PUSTAKA
+A’yun, D. A. Q. (2026). Dashboard Kpi, Big Data, Dan Etika Digital Dalam Tata Kelola Lembaga Pendidikan Islam. Jurnal Manajemen
+    Pendidikan Islam, 95–102. Https://Ejournal.Uinmybatusangkar.Ac.Id/Ojs/Index.Php/Manapi/En/Article/View/17299
+Aisah, D., & Nugraha, M. S. (2025). Integrasi Nilai Islami Dalam Tata Kelola Digital Di Madrasah Tsanawiyah Al Mufasir. Jurnal
+    Manajemen Pendidikan, 13(02), 829–837.
+Anshori, M. F., & Hermina, D. (2026). Permasalahan Dalam Manajemen Informasi Dan Basis Data Dalam Tata Kelola Di Lembaga
+    Pendidikan            Islam.          Jurnal          Riset          Multidisiplin        Edukasi,          3(1),          1010–1016.
+    Https://Journal.Hasbaedukasi.Co.Id/Index.Php/Jurmie/Article/View/1604
+Azzah Naili Falakhiyah, Dina Fika Ariyani, Nanda Nayla Nabila, & Muhlisin. (2026). Peran Satuan Pendidikan Dalam Penguatan Etika
+    Profesi Guru Di Era Digital: Kebijakan, Budaya &Amp; Tata Kelola. Jdp (Jurnal Dinamika Pendidikan), 13(2), 653–661.
+    Https://Doi.Org/10.64540/T2v43q89
+Endah Widyati. (2026). Implementasi Etika Dan Pendidikan Membangun Karakter Di Era Digital. Didaktik : Jurnal Ilmiah Pgsd Fkip
+    Universitas Mandiri, 12.
+Hakim, A. F. (2025). Pemanfaatan Learning Analytics Dalam Pengambilan Keputusan Manajerial Di Sekolah : Peluang Dan Tantangan Di
+    Era Transformasi Digital. Al-Marsus: Jurnal Manajemen Pendidikan Islam, 3(2), 152–169.
+Haskim, M. A. (2026). Rekonstruksi Administrasi Dan Supervisi Pendidikan Di Era Digital : Tantangan,Etika,Dan Kapasitas Profesional
+    Guru Dalam Intergrasi Ai. Journal Didacta, 2(1), 50–62.
+Kencana, A. S., & Laksana, E. B. (2026). Manajemen Pendidikan Di Era Society 5.0: Strategi, Tantangan, Dan Peluang. Jurnal Manajemen
+    Dan Administrasi Pendidikan, 1(1), 29–40.
+Lestari, A.P., & Dwi, I. P. (2023. (2024). Analisis Tantangan Dan Etika Dalam Pendidikan Digital. Jurnal Ilmiah Pendidikan Dasar, 2(04),
+    306–312.
+Mundzir, M., & Laventia, F. (2025). Transformasi Administrasi Pendidikan Di Era Digital:Tantangan Dan Peluang. Jurnal Manajemen Dan
+    Ilmu Administrasi, 1(1), 56–62. Https://Irje.Org/Index.Php/Irje
+Pulungan, M. F., & Purwanto, H. (2021). Transformasi Peran Tenaga Kependidikan Dalam Mengelola Layanan Pendidikan Digital Di Era
+    Society 5.0. Jurnal Ilmiah Pgsd Fkip Universitas Mandiri, 27(2), 635–637.
+Putri, G. A., Hamidah, D. T., Sari, D. R., & Ripai, A. (2026). Peran Sistem Informasi Manajemen Dalam Meningkatkan Efektivitas
+    Pengelolaan      Pendidikan:      Sebuah      Kajian    Literatur.    Jurnal      Manajemen     Pendidikan,     11(3),     3180–3190.
+    Https://Doi.Org/10.34125/Jmp.V11i3.2181
+Rahman, R. N., Agustinova, D. A., Surya, A. A., & Anugerah, S. R. P. (2025). Dampak Teknologi Digital Terhadap Kepemimpinan
+    Nasional: Peluang Dan Tantangan. Jurnal Kepemimpinan & Pengurusan Sekolah, 10(3), 815–829.
+Sugiyantoro. (2025). Teknologi Informasi Dan Komunikasi Dalam Manajemen Pendidikan: Peluang Dan Tantangan Di Era Digital. Jurnal
+    Penelitian Dan Ilmu Pendidikan, 6(3), 500–513.
+Sulistioningrum, K. (2025). Peran Etika Profesi Dalam Meningkatkan Kualitas Dan Integritas Guru Di Era Globalisasi. Jurnal Ilmu
+    Tarbiyah, 4(2), 31–38. Https://Doi.Org/10.66237/Jit.V4i2.126
+Suprayitno, A. (2026). Model Tata Kelola Keamanan Data Pada Ekosistem Pendidikan Muhammadiyah : Sintesis Iso 27001 : 2022 Dan
+    Nilai Phiwm. Peradaban Journal Of Interdisciplinary Educational Research, 4(1), 37–49.
+Susanto, A. J., Hood, H. S., & Anwar, S. (2026). Transformasi Digital Dalam Manajemen Pendidikan Islam. Al-Zayn: Jurnal Ilmu Sosial &
+    Hukum,                                                          4(2),                                                      7683–7698.
+    Https://Eproceeding.Fitkuinjktconferences.Com/Index.Php/Semnas/Article/View/307%0ahttps://Eproceeding.Fitkuinjktconferences.Co
+    m/Index.Php/Semnas/Article/Download/307/147
+Suyatno, A. (2026). Tata Kelola Media Digital Dalam Pembelajaran Ipa Sd: Analisis Peluang Dan Tantangan Administrasi Pendidikan.
+    Jurnal Ilmiah Pendidikan Dasar, 11.
+Syafa’at, M. (2025). An-Nashru : Jurnal Bimbingan Dan Konseling Pendidikan Islam. An-Nashru : Jurnal Bimbingan Dan Konseling
+    Pendidikan Islam, 3(1), 93–113.
+Syafii, I., & Izan, A. N. (2026). Digitalisasi Administrasi Pendidikan : Tantangan Dan Peluang Manajemen Ketatausahaan Di Lembaga
+    Pendidikan       Islam       Pendahuluan.       Manageria:      Jurnal       Manajemen       Pendidikan      …,      1(1),     42–51.
+    Https://Iaimadf.Ac.Id/Index.Php/Mjmpi/Article/View/7%0ahttps://Iaimadf.Ac.Id/Index.Php/Mjmpi/Article/Download/7/9
+Zega, N. A., & Halawa, S. (2026). Transformasi Digital: Mengintegrasikan Artificial Intelligence Dalam Sistem Manajemen Sekolah.
+    Inovasi                  Pembangunan :                   Jurnal                 Kelitbangan,               14(1),                1–9.
+    Https://Jurnal.Balitbangda.Lampungprov.Go.Id/Index.Php/Jip/Article/View/1600
+
+
+
+
+  Jurnal Ilmu Manajemen dan Pendidikan Vol. 03 No. 03 Oktober - Desember 2026                                                     1591

@@ -1,0 +1,951 @@
+929298
+research-article20202020
+                           EROXXX10.1177/2332858420929298Bailes and GutherySystematically Delayed Principal Promotions by Race/Gender
+
+
+
+
+                                                                                                                                                                                                                                                 AERA Open
+                                                                                                                                                                                                                     April-June 2020, Vol. 6, No. 2, pp. 1­–17
+                                                                                                                                                                                                                           DOI: 10.1177/2332858420929298
+                                                                                                                                                                                                                                https://doi.org/
+
+
+
+
+                                                                                                                                                                                                 Article reuse guidelines: sagepub.com/journals-permissions
+                                                                                                                                                                                                © The Author(s) 2020. http://journals.sagepub.com/home/ero
+
+                                                                                                                                        Held Down and Held Back: Systematically Delayed Principal
+                                                                                                                                                    Promotions by Race and Gender
+
+                                                                                                                                                                               Lauren P. Bailes
+                                                                                                                                                                            University of Delaware
+
+                                                                                                                                                                                Sarah Guthery
+                                                                                                                                                                     Texas A&M University-Commerce
+
+                                                                                                                           Recent scholarship highlights the many benefits of diversity among principals, including improved teacher retention and
+                                                                                                                           student outcomes. We use survival analysis to assess the probability and time to promotion for 4,689 assistant principals in
+                                                                                                                           Texas from 2001 to 2017. We find that race and gender are associated with the probability of promotion to school leadership.
+                                                                                                                           Holding education, experience, school level, and urbanicity constant, Black principals are least likely to be promoted and
+                                                                                                                           wait longer for promotion when compared to White assistant principals. Additionally, findings suggest that even though
+                                                                                                                           women have over a year more experience on average before being promoted to assistant principal, they are less likely to be
+                                                                                                                           promoted to high school principal, and when they are, it is after a longer assistant principalship.
+
+                                                                                                                           Keywords: educational policy, leadership, principals, secondary data analysis, survival analysis, urban education
+
+
+                                                                       Nationally, schools of education and school districts have                                                          years (U.S. Department of Education, Office of Planning,
+                                                                       begun placing greater emphasis on increasing the diversity of                                                       Evaluation and Policy Development, Policy and Program
+                                                                       educators and leaders (Aguirre & Martinez, 2002; Karanxha                                                           Studies Service, 2016). Research suggests that, on average,
+                                                                       et al., 2014). While the teacher workforce has diversified                                                          women and people of color teach for longer than their male
+                                                                       substantially in the past three decades, White women still                                                          or White counterparts before becoming principals. The
+                                                                       comprise most of that corps (National Center for Education                                                          amount of time spent in the classroom before women and
+                                                                       Statistics, 1999). Conversely, White men tend to hold a                                                             people of color become principals has implications for the
+                                                                       greater number of school leadership positions than women                                                            supply of principals. Researchers and professional organi-
+                                                                       relative to the proportion of White men in P–12 instructional                                                       zations alike have sounded alarms regarding the impend-
+                                                                       positions (U.S. Bureau of Labor Statistics, n.d.). Therefore,                                                       ing national shortage of principals (see, e.g., National
+                                                                       the national demography of principals does not yet reflect the                                                      Association of Secondary School Principals, 2017;
+                                                                       recent emphasis on diversity (National Center for Education                                                         Clifford & Chiang, 2016; Doyle & Locke, 2014; Mendels,
+                                                                       Statistics, 2016). In the 1987–1988 school year, just 13% of                                                        2016; Whitaker, 2003) while also identifying principals as
+                                                                       all principals were non-White and that proportion increased                                                         pivotal to school improvement (Bryk et al., 2010). Schools
+                                                                       to only 20% in the 2011–2012 school year (National Center                                                           need effective leaders to meet the demands of a growing stu-
+                                                                       for Education Statistics, 2016). The lack of diversity in school                                                    dent population, but questions remain as to whether or not
+                                                                       leadership precludes some students from maximizing educa-                                                           qualified individuals accede to the principalship equitably.
+                                                                       tional opportunity (Bartanen & Grissom, 2019; Grissom,                                                              In sum, new principal demographics are more rapidly chang-
+                                                                       Rodriguez et al., 2017). School diversity demands a corps of                                                        ing in terms of gender than race; however, leadership still
+                                                                       culturally responsive school leaders equipped to dismantle the                                                      fails to reflect either the teaching corps or student body.
+                                                                       inequities faced by students of color (Khalifa et al., 2016) and                                                        Assistant principals and their patterns of promotion are
+                                                                       researchers can identify “no compelling reason that race and                                                        also associated with the supply of principals because they are
+                                                                       gender representation could not or should not be comparable                                                         the primary pool from which future school leaders are drawn
+                                                                       through all stations of educators” (Davis et al., 2017).                                                            (Bryant et al., 2017). Studies based in North Carolina offer
+                                                                       However, there has been little movement in the racial diver-                                                        some insight into the ways in which educators move through
+                                                                       sity of leadership nationally.                                                                                      a pipeline to school leadership. Bastian and Henry (2015)
+                                                                           However, the percentage of female principals increased                                                          examined a sample of 981 novice principals (73% White,
+                                                                       from 25% to 52%—more than doubling over the past 30                                                                 60% women). The vast majority (94%) were previously
+
+                                                                                            Creative Commons Non Commercial CC BY-NC: This article is distributed under the terms of the Creative Commons
+                                                                                            Attribution-NonCommercial 4.0 License (https://creativecommons.org/licenses/by-nc/4.0/) which permits non-commercial use,
+                                                                           reproduction and distribution of the work without further permission provided the original work is attributed as specified on the SAGE and Open
+                                                                           Access pages (https://us.sagepub.com/en-us/nam/open-access-at-sage).
+
+Bailes and Guthery
+
+
+assistant principals in North Carolina public schools.               The inquiries driving this article are as follows: Who is
+Importantly, most principals were found to be “homegrown.”       promoted from assistant principal to principal? How long do
+That is, 11% of first-time principals assumed a leadership       promotions tend to take, and in what contexts do promotions
+position in the same school where they taught and 75% of         occur? Holding education, experience, and school character-
+individuals in the sample were promoted in the same district     istics constant, we find that there are differential effects for
+where they taught. Most were also promoted to principal at       race and gender both in the overall probability of promotion
+the same school level (e.g., elementary, middle, or second-      and in the average time to promotion. There are two main
+ary) in which they taught. First-time principals are likely to   findings: Black assistant principals are less likely to receive
+assume leadership in lower performing schools and, specifi-      a promotion to principal, and if that promotion takes place,
+cally, schools in which fewer students pass the state’s stan-    they are likely to wait longer than their White counterparts.
+dardized assessment, where more students live in poverty,        Additionally, while women comprise half of high school
+and where fewer teachers are highly qualified (Bastian &         assistant principals, they are less likely than men to be pro-
+Henry, 2015).                                                    moted to principalships at that level.
+   Despite the preponderance of homegrown principals,
+school leadership is not demographically representative of
+                                                                                   Review of the Literature
+the teacher corps, in terms of either race or gender. The
+teacher corps, in turn, is not representative of either the         In order to anchor this study in extant literature, we
+nation’s population or student body. The 2012 administra-        review research on gender and race and their influences on
+tion of the Schools and Staffing Survey indicates that most      aspiring leaders’ pathways, including information about the
+principals in the United States are White (80%) and just         experiences of candidates from groups that are historically
+over half (52%) are women (Goldring et al., 2014). Teachers      underrepresented in education leadership. We then turn to
+are nearly as racially homogenous as principals (80.1% of        the equity implications of delayed promotions and the nega-
+teachers are White), and more than three quarters of all         tive outcomes schools experience when they lack diverse
+teachers (77%) are women (Schools and Staffing Survey,           principals.
+2012). As the nation diversifies, researchers continue to           In Texas, the site of the current study, principal patterns
+study implications of the lack of diversity among teachers       reflect slightly more progressive patterns of school leader
+and school leaders.                                              diversity than the nation as a whole: About 65% of princi-
+   In this article, we examine the likelihood that women         pals are women and about 61% are White (Texas Education
+and people of color accede to principalships at rates similar    Agency, 2019a). In Texas, as in the rest of the country,
+to their White, male peers when they possess equivalent,         White people are overrepresented in principalships: In the
+minimal qualifications for the principalship as required by      1987–1988 school year, only 13% of all principals nation-
+Texas state law. Earlier studies (Davis et al., 2017; Fuller     wide were non-White. In the 2011–2012 school year, that
+et al., 2019) examine equity implications of the educator        proportion of non-White principals increased to only 20%
+pathway, either by investigating the time it takes a teacher     (National Center for Education Statistics, 2016). In Texas,
+to achieve a principalship or by predicting the overall prob-    nearly 39% of school leaders in 2018 were people of color—
+ability of promotion from assistant principal to principal.      up from about 36.5% in 2014 (Texas Education Agency,
+This study adds to an emerging literature base both by           2019b). This suggests that the rate at which Texas schools
+examining the time to promotion from assistant principal to      hire principals of color is increasing faster than the national
+principal and by accounting for individual qualifications        average, although a White/non-White gap still exists (Texas
+and contextual variables. We investigate, specifically, not      Education Agency, 2019b). Thus, the context of this study
+just the likelihood of a leadership transition but also          likely illustrates a lower bound for gender and race inequity,
+whether there are systematic delays for equivalently quali-      with greater effects for inequity likely more pronounced in
+fied women and people of color once they have entered the        other states.
+leadership pipeline. Systematic delays in principal promo-          Race and gender, then, remain salient to the study of prin-
+tions have potential implications for individuals’ future        cipal selection and promotion. Research in human resources
+opportunities in higher levels of leadership, where research     indicates that a manager’s race influences hiring. That is,
+(Wagstaff & Fusarelli, 1995) highlights the lack of diver-       non-Black managers hire more White people and fewer
+sity among those individuals sufficiently qualified for          Black people than do Black managers (Giuliano et al., 2009;
+advancement. The findings extend previous research by            Pager et al., 2009). Similar patterns hold in schools: Black
+focusing on time to promotion once an individual has self-       principals are more likely to hire and retain Black teachers
+selected into the leadership track and by including school-      (Bartanen & Grissom, 2019). Because minoritized groups
+level (elementary or secondary) analyses that identify the       remain underrepresented in the teacher corps, they are in turn
+ways in which women are promoted within education                underrepresented in school leadership when compared to
+careers.                                                         their White counterparts. This underrepresentation is likely to
+
+
+2
+
+                                                                     Systematically Delayed Principal Promotions by Race/Gender
+
+
+ripple throughout schools and districts because principals and    were in schools with Latino principals, students were less
+district leaders tend to identify for promotion other educators   likely to be assigned to special education classes or to expe-
+of their same race. So the disproportionate promotion of          rience school discipline and more likely to be assigned to
+White educators suggests that fewer minority educators are        gifted programs than when they were with White principals.
+likely to be identified as aspiring leaders (Gardiner et al.,     These studies indicate that there are clear benefits to stu-
+2000; Williams, 2012).                                            dents and teachers when there is diversity in school
+                                                                  leadership.
+              Race and the Principal Pipeline
+                                                                               Gender and the Principal Pipeline
+    Black people comprise about one fifth (22%) of teach-
+ers nationally while they make up only about 14% of the              Characteristics typical of women’s leadership are empir-
+total workforce (U.S. Equal Employment Opportunity                ically associated with school improvement, including col-
+Commission, 2010). People of color are more likely than           laboration, relationship-building, and effective mentoring
+their White peers to pursue school leadership positions rela-     of emerging educators (Eagly et al., 1992; Urick & Bowers,
+tive to their proportion in the teacher workforce (Williams       2014). While all of these activities are indirectly but posi-
+& Loeb, 2012). However, people of color continue to expe-         tively associated with student achievement (Gipson et al.,
+rience structural obstacles en route to the principalship, as     2017; Urick & Bowers, 2014), women continue to experi-
+only about 13% of principals are non-White. Extant studies        ence substantial barriers to school leadership positions.
+have not conclusively identified the precise mechanisms           Moreover, claims that women do not aspire to leadership at
+that promote or obstruct the entrance of people of color into     the same rates as men are disproven by the rate at which
+the principalship. But prior research indicates an array of       women obtain principal certification or licensure (DeAngelis
+possibilities: a lack of role models and mentors of color,        & O’Connor, 2012; Fuller et al., 2018). Research is clear:
+compressed pay, challenging working conditions, and poor          Lower aspirations do not explain the reduced representation
+retention rates among teachers of color (Burkhauser et al.,       of women in school leadership. These studies conclude that
+2012; Smith & Lemasters, 2010).                                   women not only aspire to school leadership positions but also
+    The ways in which principals influence student learning       prepare for school leadership through the most typical means
+tend to be directed through their work recruiting, training,      of promotion: education and instructional experience.
+and sustaining strong teachers and simultaneously directing          Men’s career trajectories towards the highest levels of
+the contexts in which teachers are empowered to teach             school leadership are marked by a relatively linear motion
+(Grissom & Loeb, 2011). Since leaders of color are most           through successive ranks of leadership positions. Eighty per-
+likely to work in high-poverty urban schools, when they per-      cent of all men in Kim and Brunner’s (2009) study had sec-
+sist in those settings, they are able to exert positive influ-    ondary teaching positions and 63% held athletic coaching
+ences on students of color in terms of academic and affective     responsibilities. Women’s careers, on the other hand, tend to
+outcomes (Fairchild et al., 2012). Teachers of color are more     represent a different pathway, which Kim and Brunner termed
+likely to stay in schools where they work under a principal of    in or out and which comprise a more horizontal than vertical
+the same race, which may result in less turnover and fewer        path (p. 76). The authors went on to show that most men
+resources allocated to replacing faculty (Grissom & Keiser,       moved into assistant secondary principalships or elementary
+2011; Miller, 2013). Furthermore, instructional management        principalships before moving to superintendencies rather
+is likely to be strengthened by principals of color who are       than to central office administrative positions as was typical
+uniquely positioned to improve teacher retention, especially      of women. In fact, the pathways most often tread by women
+in hard-to-staff schools. Minoritized teachers, in addition,      include elementary principalships and elementary teaching
+are most likely to receive encouragement to pursue leader-        positions, which have been found to limit rather than expand
+ship when they work in urban schools under principals of          access to future administrative jobs (Björk, 2000; Brunner &
+color (Myung et al., 2011), thereby increasing the diversity      Peyton-Caire, 2000; Glass et al., 2001). Most often, women
+of school leadership.                                             who work in elementary schools for any amount of time con-
+    Some studies have explored outcomes of racial matches         clude their careers in central office administration rather than
+between principals and students. In a nationally representa-      in high schools or in district administration.
+tive study of elementary schools, Grissom, Rodriguez et al.          Garn and Brown (2008) characterize the elementary prin-
+(2017) found that schools with more Black teachers or a           cipalship as “invisible” so its most probable occupants—
+Black principal also had greater numbers of Black students        women—carry the additional burden of making themselves
+in gifted programs. They also found a similar result for          seen by their school and stakeholder communities (p. 66).
+Hispanic1 students, who are likely to be better represented in    The authors assert that women pay an additional professional
+gifted programs when they are taught by teachers of color.        cost to make themselves visible and to ensure for themselves
+Additionally, Meier (1993) found that where Latino students       continued upward mobility. Taken together, these findings
+
+
+                                                                                                                                3
+
+Bailes and Guthery
+
+
+demonstrate that men’s career advancement is accelerated by                       Data and Descriptive Analysis
+5 or 6 years relative to women. Given the qualitative nature
+                                                                       In order to investigate questions of equity in patterns of
+of these inquiries, it is difficult to identify a generalizable
+                                                                    promotion, we compiled a unique administrative data set of
+theory as to why men’s and women’s career paths differ.
+                                                                    4,689 assistant principals based in Texas. Using this data set,
+However, the position of the secondary principal was identi-
+                                                                    we tracked four cohorts of approximately 1,100 assistant
+fied as a particular access point to superintendencies for men
+                                                                    principals starting in 2001 to 2004 over the course of 10
+but not for women (Grogan, 1996), who tended to enter a
+superintendency by way of a central office director or coordi-      years. These data include every new assistant principal in
+nator position (taking into account that only 14.4% of all          Texas who acceded to that role with a master’s degree from
+superintendents are women; Glass et al., 2001). Because             2001 to 2004. Our research questions focus on the sample of
+women’s pathways are less vertical and visible, opportunities       assistant principals who met the Texas requirement of a mas-
+for selection and guidance—essential components of career           ter’s degree and a principal’s license to minimally qualify for
+advancement for principal candidates from underrepresented          standard promotion to principalship. By selecting only those
+groups—are harder to find (Eagly & Carli, 2007; Peters,             with master’s degrees, and excluding those with doctoral
+2010).                                                              degrees, all candidates possess equivalent minimal educa-
+                                                                    tional credentials to qualify them for promotion. The study is
+                                                                    limited to traditional public schools, as there were not
+                      Research Questions
+                                                                    enough charter school assistant principals with master’s
+    Because White men tend to hold more principal positions         degrees to warrant inclusion in the analysis. We follow each
+than women relative to the number of male teachers, the             of the four cohorts through 2017, the last year in which data
+pathway often characterized as typical is typical only for          were available at the time of analysis, in order to determine
+White men (Peters, 2010). A number of solutions have been           how long it took each candidate to make principal (provided
+posited in order to make access to principalships more equi-        promotion occurred by 2017).
+table, but careful examination suggests that even the variant          Over the 16 years of the study, state data were collected
+pathways uphold exclusionary practices that will not equal-         in several ways, and at times, the Texas Education Agency
+ize outcomes for women and people of color (Kim &                   renamed the categories. We combined all versions of naming
+Brunner, 2009). Leadership selection matters because prin-          to a new variable Race that contains four categories: White,
+cipals exert immense influence on schools and are referred          Black, Hispanic/Latino, and Other. For example, we col-
+to as key “drivers” of school improvement (Bryk et al., 2010,       lapsed “African American” and “Black/African American”
+p. 62). Often, however, veteran leaders are more likely to use      into the single category “Black.” We also collapsed
+mentoring to replicate themselves rather than to coach              “American Indian,” “Native American,” “Native Hawaiian/
+diverse candidates (Normore & Jean-Marie, 2008).                    Other Pacific Islander,” “Asian,” and “Two or more races”
+    A review of the literature summarizes the many benefits         into the “Other” category.
+of diversity among principals, including their ability to effect       We used state classifications for urbanicity, which we
+significant change for school systems, teachers, and stu-           collapsed from nine original state designations to four. We
+dents. But the question remains: How likely are women and           combined four classifications of “suburban” into one that
+people of color to be selected for principalships in which          encompasses all districts adjacent to a major urban district
+they can engineer change, when they are as qualified as their       and those located in a county with a population of at least
+White, male peers? We seek to inform the literature by con-         100,000. Similarly, “nonmetropolitan” represents the com-
+ducting a study of similarly qualified candidates with respect      bination of all locales not directly adjacent to a major metro-
+to education level and years of experience in order to exam-        plex and less than 99,999 people. We also employed the state
+ine systematic differences in principal promotion based on          classifications indicating a charter school. Finally, school
+race and gender.                                                    level (e.g., elementary, middle, and high school) was
+    Our research questions are threefold:                           assigned using the code from the Common Core of Data
+                                                                    from the National Center for Education Statistics.
+    1.   Research Question 1: Holding education, experi-               Table 1 describes the sample of assistant principals who
+         ence, and urbanicity constant, are all assistant princi-   acceded to school leadership with a master’s degree, mean-
+         pals equally likely to be promoted to a principalship?     ing they were qualified at any time thereafter to assume the
+    2.   Research Question 2: If so, to what extent are             principalship in Texas.
+         observable characteristics like gender and race asso-         There are four total cohorts of assistant principals with
+         ciated with the probability of promotion?                  each new cohort comprising about 1,100 assistant principals.
+    3.   Research Question 3: For those who do accede to a          The first cohort attained assistant principals in 2001 and the
+         principalship, are there systematic differences in         last in 2004. The cohorts are relatively evenly distributed,
+         wait times based on gender and race?                       with approximately 25% of the total sample starting in that
+
+
+4
+
+                                                                        Systematically Delayed Principal Promotions by Race/Gender
+
+
+Table 1
+Characteristics of Assistant Principals With Master’s Degree
+
+                                                       Promoted                                           Nonpromoted
+
+Characteristic                                n                         %                         n                         %
+
+School level for assistantship
+  High                                       472                       25.0                      722                       29.5
+  Middle                                     458                       24.3                      740                       30.2
+  Elementary                                 957                       50.7                      988                       40.3
+Locality of assistantship
+  Urban                                      406                       20.2                      733                       28.0
+  Suburban                                   775                       38.5                    1,071                       40.9
+  Nonmetropolitan                            833                       41.4                      817                       31.2
+  Charter                                     16                        0.8                       38                        1.4
+Years of experience
+  0–5                                        323                       15.9                      284                       10.7
+  6–10                                       748                       36.8                      700                       26.3
+  11–15                                      415                       20.4                      455                       17.1
+  ≥16                                        544                       26.8                    1,220                       45.9
+Race/ethnicity
+  African American                           242                       11.9                      448                       16.8
+  Hispanic/Latino                            480                       23.6                      629                       23.7
+  Other                                       41                        2.0                       49                        1.8
+  White                                    1,267                       62.4                    1,533                       57.7
+Gender
+  Male                                       686                       33.8                      875                       32.9
+  Female                                   1,344                       66.2                    1,784                       67.1
+
+                                              M                        SD                        M                         SD
+
+Average salary, $                         49,604.70                  7,389.12                 52,872.80                 9,037.64
+Average years to make                       4.80                       3.10                      N/A                      N/A
+N Assistant principals                                    2,030                                              2,659
+
+
+role in each of the 4 years (the fourth cohort is slightly smaller      Based on the descriptive statistics, assistant principals
+with 900 new assistant principals). Of the assistant principals      starting in an elementary school were promoted to princi-
+in the sample, 66.7% are female and 33.3% are male. For              pal most frequently. Assistant principals placed in high
+comparison, new teacher cohorts starting at the same time in         schools acceded to the principalship the least frequently.
+Texas were 75% female (Guthery & Bailes, 2019).                      Notably, men attain the assistant principalship with statis-
+   Assistant principals in the sample who are White,                 tically significantly less experience than women: that is,
+Hispanic, and of other races were approximately equally              they enter the high school assistant principalship with
+divided between promotion and nonpromotion to principal.             approximately 15 fewer months (1.25 years) of experi-
+However, almost twice as many Black assistant princi-                ence on average. In elementary and middle schools, that
+pals were not promoted (448) as were promoted (242).                 gap is about 20 fewer months (1.62 years) of experience
+Interestingly, the years of experience prior to becoming an          on average for men than for women. Table 2 illustrates the
+assistant principal were consistent across White, Black, and         gender gap in experience at time of promotion to assistant
+Hispanic individuals but people of other races had less              principal.
+experience on average prior to becoming assistant princi-
+pals (Table 2). White assistant principals comprise the
+                                                                                           Methodology
+majority of the school leadership pipeline. This is evidenced
+by the fact that White assistant principals made up nearly              Given that we conceptualized promotion as a onetime
+two thirds of the sample that was promoted to principal and          event and measured time to promotion in equally spaced
+half of the sample who remained unpromoted.                          intervals of years, we used survival analysis to answer our
+
+
+                                                                                                                                  5
+
+Bailes and Guthery
+
+
+Table 2
+Mean Years of Prior Experience in First Year as Assistant Principal
+
+School level               Mean years, M (SD)                   Mean difference                     Race                 Mean years, M (SD)
+
+Elementary/middle
+  Men                           12.43 (8.82)                       −1.62***                       White                      13.92 (8.28)
+  Women                         14.06 (7.92)                                                      Black                      13.95 (8.87)
+High school                                                                                       Hispanic                   13.82 (8.25)
+  Men                           13.93 (9.16)                            −1.25*                    Other                      11.06 (7.61)
+  Women                         15.17 (8.23)
+All levels
+  Men                           13.00 (8.98)                        −1.27**
+  Women                         14.27 (8.00)
+
+*p < .05. **p < .01. ***p < .001.
+
+
+research questions. We employed two forms of survival                            Model 3
+analysis, the Kaplan-Meier method and the Cox hazard
+method. The Cox model is a mulitvariate form of analysis                           hij 
+                                                                            log e           = β Femalei + β2 Blacki + β3 Hispanici + β3Otheri
+that estimates a fixed hazard ratio equally over all points in                     1 − hij  1
+                                                                                           
+time (Allison, 2014). Similar event history analyses (e.g.,
+                                                                                            + β3 Middleij + β3 Highij + β3 6to10ij + β311to15ij
+hazard models; Davis et al., 2017) have been employed to
+examine the pipeline from teacher to principal, but this                                   + β316 plusij + β3 IndTownij + β3 MajSuburbij
+method has not been used to examine the transition from                                    + β3 MajUrbanij + β3 NonMetFastij
+assistant principal to principal. Our interest, then, in the
+varying lengths of time to promotion for assistant princi-                                 + β3 NonMetStableij + β3OtherCentralCityij
+pals based on observable characteristics like race and gen-                                + β3OCCSuburbanij + β3 Ruralij
+der necessitated the use of survival analysis. Using typical
+                                                                                           + β4CampusWhiteij + β5 FRLij
+notation found in Singer and Willet (2003), this model esti-
+mates a conditional probability that an assistant principal                                + β6CampusSizeij .
+will be promoted in any one year, given that they were not
+already promoted.                                                               Models 1, 2, and 3 represent the risk in any one time
+    Model 1                                                                 period of promotion for individual i, in the last time period
+                                                                            observed j. The three equations include many of the same
+       hij                                                                continuous and dummy coded variables; however, the mod-
+log e           = β Femalei + β2 Blacki + β3 Hispanici + β3Otheri         els differ slightly. Models 1 and 3 measure experience in
+       1 − hij  1
+                                                                          bands whereas Model 2 measures experience continuously
+                  + β3 Middleij + β3 Highij + β3 6to10ij + β311to15ij       in years and in years square. We included several demo-
+               + β316 plusij + β3nonMetij + β3 Suburbanij                   graphic controls for school, including the proportion of
+                                                                            White students in the assistant principal’s first campus, the
+               + β3 IndepTownij + β4CampusWhiteij + β5 FRLij
+                                                                            proportion of students who qualify for free or reduced-price
+               +β6CampusSizeij .                                            lunches, and the total number of students. Finally, we
+                                                                            explored the significance of a school’s locale in two different
+    Model 2                                                                 ways. Models 1 and 2 include the combined urbanicity vari-
+                                                                            ables we created as described above. However, Model 3
+       hij                                                                includes the original state designations as a sensitivity check
+log e           = β Femalei + β2 Blacki + β3 Hispanici + β3Otheri
+       1 − hij  1                                                         on the condensed categories.
+               
+                                                                                One benefit to survival analysis is that the method creates
+                  + β3 Middle ij + β3 Highij + β3YrsExpij                   a hazard ratio based on the time period observed without
+               + β3YrsExp 2ij + β3nonMetij + β3 Suburbanij                  biasing the findings with right-censored data. Right-censored
+                                                                            data is the term given to observations where the event could
+               + β3 IndepTownij + β4CampusWhiteij                           still happen but the outcome is unknown because of the ter-
+               + β5 FRLij + β6CampusSizeij .                                mination of the data. Because our data are not historical,
+
+
+
+6
+
+                                                                       Systematically Delayed Principal Promotions by Race/Gender
+
+
+there are currently assistant principals who neither left the      locales. However, this model affirmed the main findings of
+role nor received a promotion when our study ended in 2017.        Black assistant principals being 18% less likely in every time
+So, these individuals have what is considered right-censored       period to be promoted when compared to White assistant prin-
+data. The Cox method handles that bias by using partial like-      cipals. Model 3 provided a sensitivity check on our categoriza-
+lihood estimation. This method capitalizes on the benefits of      tions of experience. It conceptualized prior years of experience
+maximum likelihood by producing unbiased and normally              as counted in the first year of the assistant principalship as a
+distributed estimates in large samples. However, partial like-     continuous variable. The number of years of experience and the
+lihood estimation is based on the number of events observed        square of years of experience replaced the four categorical lev-
+and maximum likelihood is based on the number of indi-             els of experience. The main findings on Black assistant princi-
+viduals observed (Allison, 2014). The Cox method allowed           pals, including the significance and effect size, were consistent
+us to estimate how long promotion would take without cer-          with the findings in Model 1. Finally, we tested the overall
+tainty as to whether or not the assistant principals in the        model significance and report results for each model in Table 3.
+sample were ever promoted. That is, we maximized the data              However, when we analyzed the Cox model for possible
+available by including cases that could have biased estimates      violations of the assumption that the hazard rate is equal
+in logistic regression due to right censorship.                    over every time period, race did vary by time. We analyzed
+    We also tested whether or not there are differential wait-     the time to promotion with varying risk across multiple time
+ing times for assistant principals which are attributable to       periods using the Kaplan-Meier model. The majority of prin-
+race and gender. By using a Kaplan-Meier model, we could           cipal promotions happen in the first 6 years of an assistant
+estimate risk in each time period. This method includes all        principalship. Black assistant principals are 4% to 5% less
+assistant principals in Time Period 1 and then excludes from       likely in the first 4 years of an assistant principalship to
+the set count assistant principals who have left and those         make principal, but by Years 5 and 6 the gap is widest. They
+who have been promoted each year. This method is best              are 9% less likely to be promoted in Year 5. The average
+suited to univariate analysis and, unlike the Cox model,           time for a Black candidate to make principal is 5.27 years,
+allows the risk to vary over time (Allison, 2014). Using these     while White assistant principals wait an average of 4.67
+two methods, we estimate the extent to which observable            years before promotion for a 0.6-year gap attributable to race
+characteristics influence the time to and probability of pro-      (see Figure 1). Notably, the shortest wait is for assistant prin-
+motion and if there are systematic differences in wait times       cipals in the Other race category and they wait an average of
+based on gender and race.                                          4.39 years (see Appendix A).
+                                                                       Based on our findings in the descriptive analyses, we also
+                                                                   examined the promotion rates in high school as a subset of
+                           Results
+                                                                   the primary analysis. When examining the high school con-
+    When using the Cox model to estimate the possibility of        text, a Kaplan-Meier analysis shows that men and women
+promotion for individuals in each period of time equally, we       have statistically significantly different hazard risks over
+find that assistant principals in low-socioeconomic urban          time. We found that women spend 5.62 years as an assistant
+schools are more likely to be promoted, while those in wealth-     principal versus 4.94 years for men (Appendix B). Women
+ier, nonmetropolitan schools are less likely to be promoted to     assigned to assistant principal roles in high schools are less
+the position of principal (see Table 3). Additionally, we find     likely than men to be promoted to principalships in high
+that Black assistant principals are 18% less likely to be pro-     schools. As the candidates gain years of experience, the like-
+moted across all time periods relative to White candidates         lihood of promotion for women decreases relative to male
+holding education, gender, experience, urbanicity, and school-     assistant principals. Interestingly, the gender gap for promo-
+level constant. Interestingly, the amount of time between pro-     tion in high school widens when individuals have been assis-
+motion from assistant principal to principal for a Hispanic        tant principals for 5 to 11 years, and during that time, men’s
+candidate did not differ statistically significantly from White    promotion rates are 5% to 7% higher than women’s in every
+candidates. We suspect that this finding may be contextually       time period. Even controlling for almost a decade of prior
+specific to Texas (and possibly the southwest) where 52.6% of      experience, men spend an average of 5.06 years as an assis-
+all students enrolled in Texas public schools are Hispanic         tant principal and women spend an average of 6.27 years in
+(Texas Education Agency, 2019b). The results of the Cox            that position (an average gap of 1.21 years).
+model indicate that gender is not a significant predictor of           We tested for the possibility that being double-identified
+time to promotion to the principalship controlling for multiple    (e.g., identifying as both a woman and Black) could further
+variables and assuming risk is equal over all time periods.        lengthen the average tenure as an assistant principal. We
+    Models 2 and 3 test assumptions made in the first analysis.    tested this in several ways: one as White male compared to all
+In Model 2, we included the original nine state designations for   others; a four-way comparison of White men, White women,
+locale. In this model, we found that a higher proportion of free   Black men, and Black women; and an eight-way comparison
+lunch eligibility (a proxy for contextual poverty) was no longer   of all races and genders. The results were not statistically sig-
+statistically significant when compared to Model 1’s four          nificantly different for double-identified individuals.
+
+                                                                                                                                  7
+
+8
+
+    Table 3
+    Cox Hazard Model Results
+
+                                                      1                                          2                                     3
+
+                                              Main findings model               Expanded locale variable model            Continuous experience model
+
+    Explanatory variables                 B                 z       Exp(b)     b                     z         Exp(b)      b               z         Exp(b)
+
+    Gender: Female                      −0.06             −1.20      0.94    −0.05               −1.01           0.95   −0.07           −1.24           0.94
+    Ethnicity: Black                    −0.18**           −2.23      0.83    −0.18**             −2.18           0.84   −0.19**         −2.33           0.83
+    Ethnicity: Hispanic                  0.03              0.38      1.03     0.01                0.11           1.01    0.001           0.02           1.00
+    Ethnicity: Other                     0.11              0.67      1.12     0.10                0.54           1.10    0.12            0.72           1.13
+    % White                              0.003***          2.69      1.00     0.003**             2.04           1.00    0.003**         2.37           1.00
+    % Lunch                              0.29**            2.42      1.33     0.19                1.54           1.20    0.25**          2.11           1.28
+    Total students                      −0.002***         −4.02      1.00    −0.0001**           −2.47           0.99    −.0002***      −3.88           1.00
+    Campus: Middle                      −0.08             −1.28      0.93    −0.11*              −1.87           0.89   −0.10           −1.57           0.91
+    Campus: High                        −0.04             −0.55      0.96    −0.14               −1.62           0.87   −0.05           −0.64           0.95
+    Experience: 6–10                    −0.11             −1.56      0.89    −0.15**             −2.02           0.87
+    Experience: 11–15                    0.04              0.45      1.04     0.01                0.16           1.01
+    Experience: ≥16                      0.19**            2.45      1.20     0.15*               1.92           1.16
+    Experience continuous                                                                                               −0.02**         −2.06           0.98
+    Experience Square                                                                                                    0.002***        3.93           1.00
+    Locale: Nonmet                      −0.15**           −2.11      0.86                                               −0.12*          −1.75           0.89
+    Locale: Suburban                    −0.05             −0.71      0.95                                               −0.03           −0.50           0.97
+    Locale: Independent town                                                 −0.62               −1.34           0.54
+    Locale: Major suburban                                                   −0.84*              −1.84           0.43
+    Locale: Major urban                                                      −0.72               −1.59           0.48
+    Locale: Nonmet fast                                                      −1.22**             −2.14           0.30
+    Locale: Nonmet stable                                                    −0.45               −0.96           0.64
+    Locale: Other central city                                               −0.94**             −2.04           0.39
+    Locale: Central city suburban                                            −0.81*              −1.75           0.45
+    Locale: rural                                                            −0.89*              −1.73           0.41
+    Log-likelihood                                –12,060.99                                 –12,085.61                             –12,052.29
+    Wald test                                 80.000*** (df = 14)                        109.76*** (df = 20)                   104.55*** (df = 13)
+    Likelihood ratio test                     82.457*** (df = 14)                        108.48*** (df = 20)                    99.86*** (df = 13)
+    Logrank test                              80.33*** (df = 14)                         111.07*** (df = 20)                   105.21*** (df = 13)
+
+    *p < .05. **p < .01. ***p < .001.
+
+                                                                        Systematically Delayed Principal Promotions by Race/Gender
+
+
+
+
+Figure 1. Average number of years from assistant principal to principal.
+Infographic designed by Lisa Marie Patterson.
+
+
+                             Limitations                            experience, we would expect the strongest effect of outside
+                                                                    experience to appear as a wider gender gap initially and trail
+    There are several limitations in this study. First, we use
+                                                                    off after the first few years. However, we find that the greatest
+initial setting (the first school in which individuals are placed
+                                                                    difference in the rates of promotion occurs 5 to 8 years after an
+as assistant principals) as a control for the urbanicity of the
+                                                                    individual advances to the assistant principalship, indicating
+district in which assistant principals first accede to principal-
+                                                                    that gender is not solely a proxy for outside experience.
+ships. Bastian and Henry (2015) also found that assistant
+principals do not experience significant movement during
+                                                                                        Summary of Findings
+their tenure, which permits us to use initial setting as a
+sufficient—although imperfect—control. Because we do                   This study answers the research questions in the follow-
+not annually check each assistant principal’s school assign-        ing ways. Research Question 1 asked whether, controlling
+ment during their tenure, there could be movement that is           for individual and school characteristics, all assistant princi-
+masked from the study. Additionally, controlling for urban-         pals were equally likely to be promoted to a principalship.
+icity and school level of the assistant principal’s initial set-    Our second question asked to what extent observable indi-
+ting does not address quality of the setting. Ample research        vidual characteristics are associated with different rates of
+has addressed the importance of mentorship and coaching             promotion. Our findings suggest that White assistant princi-
+(see, e.g., Normore & Jean-Marie, 2008; Skrla, 2000), but           pals have the greatest probability of being promoted, hold-
+this study does not control for the quality of the assistant        ing constant experience, education, and school level. That is,
+principal’s preparation or experience. Furthermore, this            people of color are less likely to be promoted and those pro-
+study solely focuses on promotion as a binary outcome and           motions are likely to take longer for them than for White
+does not assess the individual’s success thereafter.                assistant principals (Figure 2). We did not find, in the gener-
+    When controlling for experience, we use only the reported       alized setting, that women and men face statistically signifi-
+years of experience in accredited Texas public schools. For         cantly different rates of promotion once they reach the
+example, men may have outside management or administra-             assistant principalship. However, women have, on average,
+tive experience not counted on the school step schedule, and        over 1 year of experience more than men before initial
+therefore, when we control for years of experience, gender          movement into the assistant principalship.
+may serve as a proxy for experience gained outside the public          In answer to the third research question, we find that
+school system. However, when we observe gender effects by           systematic differences in wait times for promotion are
+time with the Kaplan-Meier method, gender is significant            associated with race (Figure 3). This study indicates that
+only in promotions within high schools and the effect is most       Black assistant principals are both less likely to be pro-
+pronounced at the midpoint of the assistant principalship. If       moted to principal positions and more likely to wait longer
+the gender differential actually captured noneducational            for promotions, should they ever be awarded. When we
+
+
+                                                                                                                                   9
+
+Bailes and Guthery
+
+
+
+
+Figure 2.   Cox hazard proportion model.
+
+
+analyzed high school promotions, we found that there was       they served as assistant principals at that level (indicating
+a gender differential in both the time to promotion and the    their equivalent preparedness for and aspiration to leader-
+overall likelihood of promotion. Women are less likely to      ship in high schools, relative to their male counterparts).
+be promoted to principalships, and wait longer for promo-      We address each of these findings in turn and discuss their
+tions in high schools (Figure 4). This is the case even when   implications for policy, practice, and future research.
+
+10
+
+                                                                     Systematically Delayed Principal Promotions by Race/Gender
+
+
+
+
+Figure 3. Differential promotion over time based on race.
+
+
+                        Implications                              Black principal increases the probability of hiring a Black
+                                                                  teacher by 5 to 7 percentage points and that, subsequently,
+   We compare time to promotion for assistant principals
+                                                                  Black teacher turnover is also reduced in the presence of a
+who possess equivalent qualifications and experience in
+                                                                  Black principal. Students of color also experience the bene-
+similar school contexts. This study adds to a coalescing lit-     fits of both a Black principal and Black teachers. The math
+erature base indicating that race and gender systematically       achievement of Black students tends to increase when they
+influence promotion to school leadership (Davis et al.,           are taught by Black teachers, and when a school has a major-
+2017; Fuller et al., 2019). This study examines a specific        ity of Black teachers, more Black students are assigned to
+transition in an educator’s career as well as the degree to       gifted and talented programs (Grissom, Rodriguez et al.,
+which individual and contextual characteristics influence         2017). The systematic nonpromotion of Black principal can-
+that transition. Two conclusions emerged, both of which           didates, then, has consequences for Black teachers and stu-
+underscore and extend current research.                           dents throughout the entire school system. Given the
+   First, race is a significant predictor of both promotion and   dramatic difference in achievement between White and non-
+time to promotion from assistant principal to principal.          White students nationally and the potential benefit to stu-
+There are systemic implications of this finding beyond indi-      dents of color when schools are led by principals of color,
+viduals’ reduced career earning potential. Recent work by         hiring Black principals is imperative to closing achievement
+Bartanen and Grissom (2019) found that the presence of a          gaps.
+
+                                                                                                                            11
+
+Bailes and Guthery
+
+
+
+
+Figure 4.    Differential promotion in high schools over time based on gender.
+
+
+   Second, women occupy nearly two thirds of all assistant              Moreover, there is a perception gap in the prestige of lead-
+principalships in Texas, yet gender is a significant predictor       ing a high school as opposed to an elementary or middle
+of time to promotion when accounting for school level.               school (Oplatka & Hertz-Lazarowitz, 2006). The pathway to
+Notably, women are hired as principals in elementary                 a superintendency or district leadership tends to be through
+schools even when they worked as high school assistant               high school principalships because of the organizational
+principals. This finding suggests that women’s aspirations           management experience attributed to principals at that level
+for leadership are not different from their male colleagues,         (see, e.g., Smulyan, 2000). Women are also more likely to
+although their rates of promotion in high schools are statis-        occupy principalships in a district when those districts are
+tically significantly different. Despite the fact that class-        headed by female superintendents; female superintendents
+room teachers are predominantly female, men comprise a               are more likely to be hired by boards with greater than aver-
+disproportionately large percentage of school and district           age female representation (Glass et al., 2001). Thus, while
+leadership relative to the number of men in teaching posi-           women’s leadership is concentrated in lower schools, from
+tions (National Center for Education Statistics, 2012). This         which women are less likely to be tapped for upper school
+study contributes to an existing body of research (e.g., Joy,        and district leadership, we are unlikely to see rapid growth in
+1998): Women are less frequently identified as candidates            the proportion of women in district leadership or board
+for administrative positions, spend more time in assistant           governance.
+positions, and are less likely to be promoted from assistant            The likely delay of promotions for people of color and the
+principal to principal.                                              disproportionate assignation of men to high schools and of
+
+
+12
+
+                                                                            Systematically Delayed Principal Promotions by Race/Gender
+
+
+women to elementary schools result in a series of pay and               requirement of that test continues to eliminate a dispropor-
+prestige disparities that are empirically associated with race          tionate number of Black candidates.
+and gender. When individuals’ careers conclude in an assis-                 Additionally, further research is necessary to examine
+tant principal position or in an elementary or middle school            issues of promotion by school level. While gender initially
+principalship, their salaries (and subsequent retirement dis-           appeared not to be a predictor of principal promotion, the
+tributions) are lower on average. A t test of means for the             disaggregated figures showed that women—who comprised
+average elementary and high school principal salary (in their           nearly two thirds of all assistant principals—were over-
+first year following promotion) yields a statistically signifi-         whelmingly promoted to principalships in lower schools
+cant difference of $7,070.76 (Texas Education Agency,                   (elementary and middle). Finally, more research targeting
+2019a). Calculated over a career, an elementary principal’s             the principal pipeline in charter schools is needed in order to
+lifetime earnings are reduced when compared to high school              understand patterns of promotion and their relationship to
+principals’. The resulting wage disparity exists even when              school choice. We eliminated charter school assistant princi-
+both the high and low earners have been assistant principals            pals from inclusion in our study because so few held mas-
+in a high school.                                                       ter’s degrees. This is likely to have equity implications for
+    Superintendents are best positioned to enact practical              students who attend charter schools and teachers who work
+responses to these findings in their districts. Those who wish          in them. It is critical to research these implications, especially
+to rectify race and gender equity gaps in their districts first         as charter schools continue to proliferate throughout Texas.
+need to examine the rates of promotion and the average time                 The findings of this study indicate that there are signifi-
+to promotion for women and assistant principals of color in             cant gender and race effects in the probability and timing of
+their own districts. Additionally, placing more value on ele-           promotion for assistant principals. However, the principal
+mentary principalships as preparatory experiences for dis-              pipeline does not start with assistant principals so it is neces-
+trict leadership may result in increased equality at higher             sary to examine the ways in which instructional pathways
+ranks. Should inequities be identified, research has shown              increase qualified individuals’ likelihood of success as they
+that mentorship can also be a mechanism for increasing                  pursue school leadership. Further studies may investigate the
+diversity among principals (Echols, 2006). There is a base of           pathways by which women and candidates of color enter the
+burgeoning literature that illustrates the positive influence of        teaching profession, the structures that facilitate their longev-
+mentorship for assistant principals, resulting in increased             ity in the profession, and the rates at which they are promoted
+promotion rates when mentors and mentees share character-               into leadership positions. It is also necessary to consider the
+istics like race and gender (e.g., Ensher & Murphy, 1997).              full instructional pipeline and ways of creating more equita-
+    One practical move, then, to increase the number of                 ble opportunities for educators interested in school leader-
+women and people of color in principalships may be to                   ship. Even when women and people of color have the
+assign assistant principals to apprenticeships with principals          education and experience to assume school leadership posi-
+who have a track record of successfully training and promot-            tions, the first steps to accessing those roles are the steepest.
+ing a diverse group of assistant principals. Furthermore,               School leadership continues to experience equity gaps attrib-
+states and districts may reconsider mandatory licensure                 utable to gender and race with lasting, detrimental effects
+tests, such as School Leaders Licensure Assessment, that                throughout school systems. Closing those gaps is essential. In
+have been shown to reduce access to the pipeline for non-               absence of equitable pathways to leadership, many educators
+white candidates (Grissom, Mitani et al., 2017). Given the              experience careers that are curtailed or truncated. School
+small baseline number of principal candidates of color, states          improvement is an urgent mandate and increasing the diver-
+may take the initial step of auditing their licensure exams             sity of school leadership is likely to result in addressing the
+and cutoff scores in order to evaluate whether the                      academic needs of an increasingly diverse student body.
+
+Appendix A
+Kaplan-Meier Survival Analysis of Assistant Principal Promotion by Race
+
+                                      White                                                              Black
+Time
+period        Risk n        Event n        Survival rate           SE           Risk n        Event n         Survival rate          SE
+
+ 1            1,267          142                0.89               0.01          242             18               0.93              0.02
+ 2            1,125          199                0.73               0.01          224             36               0.78              0.03
+ 3              926          192                0.58               0.01          188             36               0.63              0.03
+ 4              734          194                0.43               0.01          152             38               0.47              0.03
+ 5              540          150                0.31               0.01          114             18               0.40              0.03
+ 6              390          109                0.22               0.01           96             25               0.29              0.03
+                                                                                                                               (continued)
+
+                                                                                                                                       13
+
+Bailes and Guthery
+
+
+Appendix A. (continued)
+
+                                              White                                                           Black
+Time
+period         Risk n          Event n              Survival rate         SE     Risk n           Event n         Survival rate              SE
+
+ 8               201                43                  0.12             0.01      52                 9                  0.18               0.02
+ 9               158                46                  0.09             0.01      43                10                  0.14               0.02
+10               112                26                  0.07             0.01      33                12                  0.09               0.02
+11                86                35                  0.04             0.01      21                 5                  0.07               0.02
+12                51                21                  0.02             0.004     16                 4                  0.05               0.01
+13                30                13                  0.01             0.003     12                 5                  0.03               0.01
+14                17                13                  0.003            0.002      7                 3                  0.02               0.01
+15                 4                 2                  0.002            0.001      4                 4                  0.00               NA
+16                 2                 2                  0.00              NA        0                 0                  NA                 NA
+
+Mean wait time for promotion in high school by race
+
+Kaplan-Meier summary
+
+                                    M                    SE                      Event n                                           p
+
+White                            4.67                   0.09                      1,267                                           .03*
+Black                            5.27                   0.23                       242
+
+*p < .05. **p < .01. ***p < .001.
+
+
+Appendix B
+Kaplan-Meier Survival Analysis of High School Assistant Principal Promotion by Gender
+
+                                              Men                                                           Women
+
+Time                                                  Survival                                                        Survival
+period          Risk n              Event n             rate            SE       Risk n             Event n             rate               SE
+
+ 1                250                 34                0.86            0.02      222                 23               0.90                0.02
+ 2                216                 31                0.74            0.03      199                 26               0.78                0.03
+ 3                185                 40                0.58            0.03      173                 32               0.64                0.03
+ 4                145                 28                0.47            0.03      141                 27               0.51                0.03
+ 5                117                 30                0.35            0.03      114                 23               0.41                0.03
+ 6                 87                 22                0.26            0.03       91                 18               0.33                0.03
+ 7                 65                 16                0.20            0.03       73                 16               0.26                0.03
+ 8                 49                  7                0.17            0.02       57                  8               0.22                0.03
+ 9                 42                 11                0.12            0.02       49                 10               0.17                0.03
+10                 31                  8                0.09            0.02       39                  6               0.15                0.02
+11                 23                 11                0.05            0.01       33                 11               0.10                0.02
+12                 12                  5                0.03            0.01       22                  6               0.07                0.02
+13                  7                  3                0.02            0.01       16                  6               0.04                0.01
+14                  4                  2                0.01            0.01       10                  4               0.03                0.01
+15                  2                  1                0.004           0.004       6                  4               0.01               0.002
+16                  1                  1                0.00            NA          2                  2               0.00                NA
+
+Mean wait time for promotion in high school by gender
+
+Kaplan-Meier summary
+
+                           M                                     SE                       Event n                                 p
+
+Men                       4.94                                   0.21                       250                                  .028**
+Women                     5.62                                   0.25                       222
+
+*p < .05. **p < .01. ***p < .001.
+
+
+14
+
+                                                                            Systematically Delayed Principal Promotions by Race/Gender
+
+
+                       Acknowledgments                                     of teachers with administrator certification. American
+                                                                           Educational Research Journal, 54(2), 207–240. https://doi.
+We wish to sincerely thank the anonymous reviewers whose feed-
+                                                                           org/10.3102/0002831216687530
+back enhanced the quality of this article. This article utilizes con-
+                                                                        DeAngelis, K. J., & O’Connor, N. K. (2012). Examining the pipe-
+fidential data from the State of Texas provided by the Texas
+                                                                           line into educational administration: An analysis of applications
+Education Authority. The views expressed in this article are those
+                                                                           and job offers. Educational Administration Quarterly, 48(3),
+of the authors and any errors or omissions are attributable to the
+                                                                           468–505. https://doi.org/10.1177/0013161X11436269
+authors alone.
+                                                                        Doyle, D., & Locke, G. (2014). Lacking leaders: The challenges
+                                                                           of principal recruitment, selection, and placement. Thomas B.
+                               Note                                        Fordham Institute. https://fordhaminstitute.org/sites/default/
+    1. Throughout the article, we defer to the Texas state designa-        files/publication/pdfs/lacking-leaders-challenges-principal-
+tion of “Hispanic,” which, depending on the year, represents indi-         recruitment-selection-and-placement-final.pdf
+viduals who identify as either Hispanic or Latinx. In cases where       Eagly, A. H., & Carli, L. L. (2007). Through the labyrinth: The
+authors use “Latino” in their studies, we also use that descriptor.        truth about how women become leaders. Harvard Business
+                                                                           School Press.
+                           References                                   Eagly, A. H., Karau, S. J., & Johnson, B. T. (1992). Gender and
+                                                                           leadership style among school principals: A meta-analysis.
+Allison, P. D. (2014). Event history and survival analysis:
+                                                                           Educational Administration Quarterly, 28(1), 76–102. https://
+   Regression for longitudinal event data (Vol. 46). Sage. https://
+                                                                           doi.org/10.1177/0013161X92028001004
+   doi.org/10.4135/9781452270029
+                                                                        Echols, C. (2006). Challenges facing Black American principals:
+Aguirre, A., Jr., & Martinez, R. (2002). Leadership practices and
+                                                                           A conversation about coping. National Council of Professors
+   diversity in higher education: Transitional and transformational
+                                                                           of Educational Administration. https://www.cwu.edu/teaching-
+   frameworks. Journal of Leadership & Organizational Studies,
+                                                                           learning/sites/cts.cwu.edu.teaching-learning/files/documents/
+   8(3), 53–62. https://doi.org/10.1177/107179190200800305
+                                                                           black_principals.pdf
+Bartanen, B., & Grissom, J. (2019). School principal race
+                                                                        Ensher, E. A., & Murphy, S. E. (1997). Effects of race, gender, per-
+   and the hiring and retention of racially diverse teachers
+                                                                           ceived similarity, and contact on mentor relationships. Journal
+   (EdWorkingPaper No. 19-59). Annenberg Institute at Brown
+                                                                           of Vocational Behavior, 50(3), 460–481. https://doi.org/10.1006/
+   University. https://doi.org/10.26300/ny03-zw18
+                                                                           jvbe.1996.1547
+Bastian, K. C., & Henry, G. T. (2015). The apprentice: Pathways
+                                                                        Fairchild, S., Tobias, R., Corcoran, S., Djukic, M., Kovner, C., &
+   to the principalship and student achievement. Educational
+                                                                           Noguera, P. (2012). White and Black teachers’ job satisfaction:
+   Administration Quarterly, 51(4), 600–639. https://doi.org
+   /10.1177/0013161X14562213                                               Does relational demography matter? Urban Education, 47(1),
+Björk, L. G. (2000). Introduction: Women in the superintendency—           170–197. https://doi.org/10.1177/0042085911429582
+   Advances in research and theory. Educational Administration          Fuller, E., Hollingworth, L., & An, B. P. (2019). Exploring inter-
+   Quarterly, 36(1), 5–17. https://doi.org/10.1177/00131610021             sectionality and the employment of school leaders. Journal
+   968877                                                                  of Educational Administration, 57(2), 134–151. https://doi.
+Brunner, C. C., & Peyton-Caire, L. (2000). Seeking representation:         org/10.1108/JEA-07-2018-0133
+   Supporting Black female graduate students who aspire to the          Fuller, E. J., Pendola, A., & LeMay, M. (2018). Who should be our
+   superintendency. Urban Education, 35(5), 532–548. https://doi.          leader? Examining female representation in the principalship
+   org/10.1177/0042085900355004                                            across geographic locales in Texas public schools. Journal of
+Bryant, J. E., Escalante, K., & Selva, A. (2017). Promising prac-          Research in Rural Education, 34(4). https://jrre.psu.edu/sites/
+   tices: Building the next generation of school leaders. Journal          default/files/2019-06/34-4_0.pdf
+   of School Administration Research and Development, 2(1),             Gardiner, M. E., Enomoto, E., & Grogan, M. (2000). Coloring out-
+   32–41. https://files.eric.ed.gov/fulltext/EJ1158096.pdf                 side the lines: Mentoring women into school leadership. Suny
+Bryk, A. S., Sebring, P. B., Allensworth, E., Easton, J. Q., &             Press.
+   Luppescu, S. (2010). Organizing schools for improvement:             Garn, G., & Brown, C. (2008). Women and the superintendency:
+   Lessons from Chicago. University of Chicago Press. https://doi.         Perceptions of gender bias. Journal of Women in Educational
+   org/10.7208/chicago/9780226078014.001.0001                              Leadership, 6(1), 49–71.
+Burkhauser, S., Gates, S. M., Hamilton, L. S., & Ikemoto, G. S.         Gipson, A. N., Pfaff, D. L., Mendelsohn, D. B., Catenacci, L. T., &
+   (2012). First-Year principals in urban school districts: How            Burke, W. W. (2017). Women and leadership: Selection, devel-
+   actions and working conditions relate to outcomes [Technical            opment, leadership style, and performance. Journal of Applied
+   Report]. Rand Corporation. https://www.rand.org/content/dam/            Behavioral Science, 53(1), 32–65. https://doi.org/10.1177
+   rand/pubs/technical_reports/2012/RAND_TR1191.pdf                        /0021886316687247
+Clifford, M., & Chiang, E. (2016). The great American principal turn-   Giuliano, L., Levine, D. I., & Leonard, J. (2009). Manager race
+   over-and how districts can stop the churn. RealClear Education.         and the race of new hires. Journal of Labor Economics, 27(4),
+   https://www.realcleareducation.com/articles/2016/08/25/the_             589–631. https://doi.org/10.1086/605946
+   great_american_principal_turnover_1303.html                          Glass, T. E., Bjork, L., & Brunner, C. C. (2001). The study of the
+Davis, B. W., Gooden, M. A., & Bowers, A. J. (2017). Pathways              American superintendency, 2000: A look at the superintendent
+   to the principalship: An event history analysis of the careers          of education in the new millennium. R&L Education.
+
+
+
+                                                                                                                                         15
+
+Bailes and Guthery
+
+
+Goldring, R., Taie, S., & Riddles, M. (2014). Teacher attrition and      Myung, J., Loeb, S., & Horng, E. (2011). Tapping the princi-
+   mobility: Results from the 2012–13 teacher follow-up survey              pal pipeline: Identifying talent for future school leadership
+   (NCES 2014-077). U.S. Department of Education. Washington,               in the absence of formal succession management programs.
+   DC: National Center for Education Statistics. Retrieved from             Educational Administration Quarterly, 47(5), 695–727. https://
+   http://nces.ed.gov/pubsearch.                                            doi.org/10.1177/0013161x11406112
+Grissom, J. A., & Keiser, L. R. (2011). A supervisor like me: Race,      National Association of Secondary School Principals. (2017).
+   representation, and the satisfaction and turnover decisions of pub-      Position statement: Principal shortage. https://www.nassp.org/
+   lic sector employees. Journal of Policy Analysis and Management,         policy-advocacy-center/nassp-position-statements/principal-
+   30(3), 557–580. https://doi.org/10.1002/pam.20579                        shortage/
+Grissom, J. A., & Loeb, S. (2011). Triangulating principal effec-        National Center for Education Statistics. (1999). SASS, Schools
+   tiveness: How perspectives of parents, teachers, and assistant           and Staffing Survey. Office of Educational Research and
+   principals identify the central importance of managerial skills.         Improvement, U.S. Department of Education.
+   American Educational Research Journal, 48(5), 1091–1123.              National Center for Education Statistics. (2016). Trends in public
+   https://doi.org/10.3102/0002831211402663                                 and private school principal demographics and qualifications:
+Grissom, J. A., Mitani, H., & Blissett, R. S. (2017). Principal             1987-88 to 2011-12. U.S. Department of Education. https://
+   licensure exams and future job performance: Evidence from                nces.ed.gov/pubs2016/2016189.pdf
+   the School Leaders Licensure Assessment. Educational                  Normore, A. H., & Jean-Marie, G. (2008). Female secondary school
+   Evaluation and Policy Analysis, 39(2), 248–280. https://doi.             leaders: At the helm of social justice, democratic schooling
+   org/10.3102/0162373716680293                                             and equity. Leadership & Organization Development Journal,
+Grissom, J. A., Rodriguez, L. A., & Kern, E. C. (2017). Teacher             29(2), 182–205. https://doi.org/10.1108/01437730810852515
+   and principal diversity and the representation of students of         Oplatka, I., & Hertz-Lazarowitz, R. (Eds.). (2006). Women
+   color in gifted programs: Evidence from national data. The               principals in a multicultural society: New insights into femi-
+                                                                            nist educational leadership. Sense. https://doi.org/10.1163
+   Elementary School Journal, 117(3), 396–422. https://doi.
+                                                                            /9789087901141
+   org/10.1086/690274
+                                                                         Pager, D., Bonikowski, B., & Western, B. (2009). Discrimination
+Grogan, M. (1996).Voices of women aspiring to the superinten-
+                                                                            in a low-wage labor market: A field experiment. American
+   dency. State University of New York Press.
+                                                                            Sociological Review, 74(5), 777–799. https://doi.org/10.1177
+Guthery, S., & Bailes, L. P. (2019). Patterns of teacher attrition
+                                                                            /000312240907400505
+   by preparation pathway and initial school type. Educational
+                                                                         Peters, A. (2010). Elements of successful mentoring of a female
+   Policy. Advance online publication. https://doi.org/10.1177
+                                                                            school leader. Leadership and Policy in Schools, 9(1), 108–129.
+   /0895904819874754
+                                                                            https://doi.org/10.1080/15700760903026755
+Joy, L. (1998). Why are women underrepresented in public school
+                                                                         Schools and Staffing Survey. (2012). Private school principal
+   administration? An empirical test of promotion discrimination.
+                                                                            questionnaire. National Center for Education Statistics, U.S.
+   Economics of Education Review, 17(2), 193–204. https://doi.              Department of Education.
+   org/10.1016/S0272-7757(97)00021-6                                     Singer, J. D., & Willet, J. B. (2003). A framework for investigat-
+Karanxha, Z., Agosto, V., & Bellara, A. P. (2014). The hidden cur-          ing change over time. In Applied longitudinal data analysis:
+   riculum: Candidate diversity in educational leadership prepa-            Modeling change and event occurrence (pp. 3–10). Oxford
+   ration. Journal of Research on Leadership Education, 9(1),               University Press. https://doi.org/10.1093/acprof:oso/978019
+   34–58. https://doi.org/10.1177/1942775113498374                          5152968.003.0001
+Khalifa, M. A., Gooden, M. A., & Davis, J. E. (2016). Culturally         Skrla, L. (2000). The social construction of gender in the super-
+   responsive school leadership: A synthesis of the literature.             intendency. Journal of Educational Policy, 15(3), 293–316.
+   Review of Educational Research, 86(4), 1272–1311. https://doi.           https://doi.org/10.1080/02680930050030446
+   org/10.3102/0034654316630383                                          Smith, M., & Lemasters, L. (2010). What happened to all the Black
+Kim, Y. L., & Brunner, C. C. (2009). School administrators’ career          principals after Brown. International Journal of Educational
+   mobility to the superintendency: Gender differences in career            Leadership Preparation, 5(4), 1–9.
+   development. Journal of Educational Administration, 47(1),            Smulyan, L. (2000). Balancing acts: Women principals at work.
+   75–107. https://doi.org/10.1108/09578230910928098                        State University of New York Press.
+Meier, K. J. (1993). Latinos and representative bureaucracy testing      Texas Education Agency. (2019a). Employed principal demo-
+   the Thompson and Henderson hypotheses. Journal of Public                 graphics, 2014-2018. https://tea.texas.gov/sites/default/files/
+   Administration Research and Theory, 3(4), 393–414. https://              Employed%20Principal%20Demographics%202014-2018.pdf
+   doi.org/10.1093/oxfordjournals.jpart.a037178                          Texas Education Agency. (2019b). Enrollment in Texas public
+Mendels, P. (2016). Perspective: Building principal pipelines.              schools, 2018-19 (Document No. GE19 601 13). https://tea.
+   The Wallace Foundation. https://www.wallacefoundation.org/               texas.gov/sites/default/files/enroll_2018-19.pdf
+   knowledge-center/Documents/Perspective-Building-Principal-            Urick, A., & Bowers, A. J. (2014). What are the different types of
+   Pipelines.pdf                                                            principals across the United States? A latent class analysis of
+Miller, A. (2013). Principal turnover and student achievement.              principal perception of leadership. Educational Administration
+   Economics of Education Review, 36, 60–72. https://doi.                   Quarterly, 50(1), 96–134. https://doi.org/10.1177/001316
+   org/10.1016/j.econedurev.2013.05.004                                     1X13489019
+
+
+
+16
+
+                                                                          Systematically Delayed Principal Promotions by Race/Gender
+
+
+U.S. Bureau of Labor Statistics. (n.d.). National employ-             Williams, I. (2012). Manager-Employee relations in schools: The
+   ment matrix. https://data.bls.gov/projections/nationalMatrix         relationship between principal- teacher racial matching and
+   ?queryParams=11-9032&ioType=o                                        teacher employment outcomes.
+U.S. Department of Education, Office of Planning, Evaluation          Williams, I., & Loeb, S. (2012). Race and the principal pipeline:
+   and Policy Development, Policy and Program Studies Service.          The prevalence of minority principals in light of a largely
+   (2016). The state of racial diversity in the educator workforce.     white teacher workforce. Stanford Center for Education Policy
+   https://www2.ed.gov/rschstat/eval/highered/racial-diversity/         Analysis. https://cepa.stanford.edu/content/race-and-principal-
+   state-racial-diversity-workforce.pdf                                 pipeline-prevalence-minority-principals-light-largely-white-
+U.S. Equal Employment Opportunity Commission. (2010).                   teacher-workforce
+   Annual report on the federal work force, part I: EEO com-
+   plaints processing (Fiscal year 2010). https://www.eeoc.gov/
+   federal-sector/reports/annual-report-federal-work-force-part-i-                               Authors
+   eeo-complaints-processing-fiscal                                   LAUREN P. BAILES is an assistant professor of education
+Wagstaff, L., & Fusarelli, L. (1995). The racial minority para-       leadership in the School of Education at the University of
+   dox: New leadership for learning in communities of diver-          Delaware. She researches school leadership preparation and
+   sity [Paper Presentation]. Annual Meeting of the University        evaluation, school organizational characteristics, and the inter-
+   Council for Educational Administration, Salt Lake City, UT,        section of school leadership and policy.
+   United States.
+Whitaker, K. S. (2003). Principal role changes and influence on       SARAH GUTHERY is an assistant professor at Texas A&M
+   principal recruitment and selection: An international perspec-     University-Commerce. Her research and teaching focus on new
+   tive. Journal of Educational Administration, 41(1), 37–54.         teacher training and the influence of educational policy on labor
+   https://doi.org/10.1108/09578230310457420                          market outcomes.
+
+
+
+
+                                                                                                                                    17

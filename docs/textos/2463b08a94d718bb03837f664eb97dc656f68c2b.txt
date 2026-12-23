@@ -1,0 +1,362 @@
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+               Análisis del patrón de diseño para el desarrollo de un sistema de gestión escolar
+
+                 Design pattern analysis for the development of a school management system
+
+           DOI: 10.46932/sfjdv3n6-026
+
+           Received in: October 24th, 2022
+           Accepted in: November 21th, 2022
+
+                                             Diana Concepción Mex Alvarez
+                                                  Doctorante en Proyectos
+                                    Institución: Universidad Autónoma de Campeche
+           Dirección: Av. Agustin Melgar, s/n, entre Calle 20 y Juan de la Barrera, Colonia Buenavista, C.P. 24039
+                                        Correo electrónico: diancmex@uacam.mx
+
+                                                Luz María Hernández Cruz
+                                                    Doctora en Proyectos
+                                    Institución: Universidad Autónoma de Campeche
+           Dirección: Av. Agustin Melgar, s/n, entre Calle 20 y Juan de la Barrera, Colonia Buenavista, C.P. 24039
+                                        Correo electrónico: lmhernan@uacam.mx
+
+                                          Charlotte Monserrat Llanes Chiquini
+                                        Doctora en Ciencias de la Administración
+                                    Institución: Universidad Autónoma de Campeche
+           Dirección: Av. Agustin Melgar, s/n, entre Calle 20 y Juan de la Barrera, Colonia Buenavista, C.P. 24039
+                                        Correo electrónico: chmllane@uacam.mx
+
+                                            Julio Antonio Gutiérrez González
+                                                  Doctorante en Proyectos
+                                    Institución: Universidad Autónoma de Campeche
+           Dirección: Av. Agustin Melgar, s/n, entre Calle 20 y Juan de la Barrera, Colonia Buenavista, C.P. 24039
+                                         Correo electrónico: jagutiea@uacam.mx
+
+           RESUMEN
+           El trabajo presenta un análisis comparativo para valorar el patrón de arquitectura idóneo a implementar
+           en el desarrollo de un portal web de gestión escolar de los posgrados vigentes y liquidados de la Facultad
+           de Ingeniería de la Universidad Autónoma de Campeche. El portal permite el registro y la consulta de los
+           programas educativos, ciclos escolares, docentes, estudiantes, materias, grupos y calificaciones; así como
+           la generación de reportes, certificados y estadísticas. Los patrones de arquitectura aseguran la correcta
+           implementación de un sistema, debido a que facilitan el desarrollo de aplicaciones, solucionan los
+           problemas más comunes y con ello se optimizan el proceso. El Modelo Vista Controlador (MVC), fue el
+           patrón de diseño valorado como el más acorde a las características y requerimientos del portal web, en el
+           trabajo se describen sus elementos y se clasifican las tecnologías implementadas.
+
+           Palabras clave: desarrollo web, patrones de arquitectura, software, aplicación.
+
+           ABSTRACT
+           This paper presents a comparative analysis to assess the ideal architecture pattern to implement in the
+           development of a web portal for school management of current and settled graduate programs of the
+           Faculty of Engineering of the Autonomous University of Campeche. The portal allows the registration
+
+                                                                                                                6759
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+           and consultation of educational programs, school cycles, teachers, students, subjects, groups and grades,
+           as well as the generation of reports, certificates and statistics. The architecture patterns ensure the correct
+           implementation of a system, because they facilitate the development of applications, solve the most
+           common problems and thus optimize the process. The Model View Controller View (MVC), was the
+           design pattern valued as the most appropriate to the characteristics and requirements of the web portal, in
+           the work its elements are described and the implemented technologies are classified.
+
+           Keywords: Web development, architecture patterns, software, application.
+
+
+
+           1 INTRODUCCIÓN
+                    Este trabajo propone el desarrollo de un portal web que automatice los procesos administrativos y
+           almacene la información de alumnos, materias, calificaciones y docentes de 14 generaciones de 4
+           programas educativos. El sistema debe satisfacer las necesidades de 4 tipos de usuarios: administrador,
+           coordinador, docente y estudiante.
+                    El presente trabajo propone el patrón arquitectónico adecuado, entre varios existentes, para el
+           desarrollo del portal web descrito. Es ineludible elegir el patrón arquitectónico adecuado, ya que junto
+           con un estilo arquitectónico da forma a la estructura general de un sistema (Sommerville, 2011).
+                    El principal objetivo de un estilo arquitectónico es establecer una disposición y función para cada
+           uno los elementos del sistema. Para construir un software se debe partir de un estilo arquitectónico. Los
+           estilos clasifican los sistemas de acuerdo a:
+                    1.       Un conjunto de componentes que realizan una función requerida por el sistema.
+                    2.       Un conjunto de conectores que permiten la “comunicación, coordinación y cooperación”
+                    entre los componentes.
+                    3.       Restricciones que definen cómo se integran los componentes para formar el sistema.
+                    4.       Modelos semánticos que permiten que un diseñador entienda las propiedades generales del
+                    sistema al analizar las propiedades conocidas de sus partes constituyentes (Bass, Clements, &
+                    Kazman, 2003).
+                    Por su parte, un patrón arquitectónico, se centra en un aspecto de la arquitectura más que en el
+           total de ésta, impone una regla a la arquitectura, describiendo la manera en la que el software operará
+           ciertos aspectos de su funcionalidad en el nivel de la infraestructura y tiende abocarse a aspectos
+           específicos del comportamiento en el entorno de la arquitectura. (Bosch, 2000)
+
+
+           2 DESCRIPCIÓN DEL MÉTODO
+           2.1 ANÁLISIS DE LOS DIVERSOS PATRONES ARQUITECTÓNICOS
+                    Después de una exhaustiva investigación documental de los distintos patrones arquitectónicos que
+           conducen y facilitan el desarrollo de software, se realizó la Tabla 1, para facilitar la visualización de las
+                                                                                                                     6760
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+           ventajas y desventajas de cinco patrones arquitectónicos, para que partiendo de ella se determine el patrón
+           de diseño cuyas características favorecen el desarrollo de nuestro sitio web.
+
+
+                                          Tabla 1. Ventajas y desventajas de los patrones arquitectónicos.
+                      Patrones                       Ventajas                                    Desventajas
+                   arquitectónicos
+
+                      Capas                       Reduce el tráfico de información en la      Difícil la separación limpia entre
+                                                  red por lo que mejora su rendimiento.       capas.
+                                                  Sustitución y reutilización de capas        Poco rendimiento, debido a
+                                                  completas siempre que se conserve la        múltiples niveles de interpretación
+                                                  interfaz.                                   entre capas.
+                                                  Pueden incluirse facilidades redundantes.   Pérdida de eficiencia, debido a la
+                                                  Facilita la estandarización                 cascada de cambios en varias
+                                                  Disminución de cambios a pocas capas        capas.
+
+                      MVC(llamada y retorno)      Permite que los datos cambien               Puede implicar código adicional y
+                                                  independientemente de su representación     complejidad de código cuando el
+                                                  y viceversa, ofreciendo múltiples formas    modelo de datos y las
+                                                  de ver e interactuar con los datos.         interacciones son simples
+                                                  Soporta en diferentes formas la             Requiere desarrollar un mayor
+                                                  presentación de los mismos datos, y los     número de clases que en otros
+                                                  cambios en una representación se            entornos de desarrollo
+                                                  muestran en todos ellos.                    Es un patrón de diseño orientado a
+                                                  Permite la reutilización del código.        objetos
+                                                  Facilita la extensibilidad, si se
+                                                  desconocen requerimientos futuros.
+                                                  Permite que el sistema sea escalable.
+                                                  Facilita la mantenibilidad y el manejo de
+                                                  errores.
+
+                      Repositorio                 Los componentes pueden ser                  Los problemas en el repositorio
+                                                  independientes, no necesitan conocer la     afectan a todo el sistema.
+                                                  existencia de otros componentes.            Ineficiencias al organizar toda la
+                                                  Los cambios hechos por un componente        comunicación a través del
+                                                  se pueden propagar hacia todos los          repositorio.
+                                                  componentes.                                Dificultad en distribuir el
+                                                  La totalidad de datos se puede gestionar    repositorio por medio de varias
+                                                  de manera consistente.                      computadoras.
+                                                  Es útil cuando el problema a resolver es    Ineficiente, respecto al tiempo
+                                                  extremadamente complejo.                    necesario para resolver el
+                                                                                              problema.
+
+                      Cliente-Servidor            Los servidores se pueden distribuir a       Es susceptible a ataques de
+                                                  través de una red.                          rechazo de servicio o a fallas del
+                                                  La funcionalidad general no necesita        servidor.
+                                                  implementarse en todos los servicios, ya    El rendimiento es varía de acuerdo
+                                                  que está disponible a todos los clientes.   a la red.
+                                                                                              Problemas logísticos si los
+                                                                                              servidores son propiedad de
+                                                                                              diferentes organizaciones.
+
+                      Tuberías                    Fácil de entender, ya que coincide con la   Estandarización del formato para
+                                                  estructura de muchos procesos               la transferencia de datos que se
+                                                  empresariales.                              comunican entre ellas.
+                                                  Soporta la reutilización de                 Todas las transformaciones deben
+                                                  transformación.                             analizar sus entradas y sintetizar
+
+
+                                                                                                                                    6761
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+                                                  La evolución al agregar transformaciones    sus salidas al formato acordado.
+                                                  es directa.                                 Difícil reutilizar transformaciones
+                                                  Puede implementarse en un sistema           debido a la carga del sistema.
+                                                  secuencial o concurrente.                   Aumenta la posibilidad de generar
+                                                                                              estructuras de datos incompatibles.
+              (Alonso, Casati, Kuno, & Machiraju, 1998), (Buschmann, Meunier, Rohnert, Sommerlad, & Stal, 1996), (Sommerville,
+                                                                   2011)
+
+
+                    De acuerdo a la Tabla 1 y aplicando la técnica Delphi para conocer los puntos de vista de los
+           integrantes del equipo de trabajo, se determinó que el patrón que más se adapta a nuestro sistema es el
+           modelo vista controlador (MVC), por su fácil implementación debido a que se adapta mejor a los
+           requerimientos del cliente, es escalable y extensible, se convierte en atractiva su implementación si por
+           diversos motivos se desconocen requerimientos futuros para la interacción y presentación. El MVC surge
+           precisamente en el entorno de aplicaciones clientes con interfaces interactivas de usuario. Muchos creen
+           que es una técnica usada exclusivamente en aplicaciones Web, sin embargo es una técnica con más de 35
+           años, ideada para el lenguaje Smalltalk. (Gos)
+                    El Modelo plasma la lógica de negocio implementando reglas y procesos que acceden a los datos.
+           El modelo contiene el código para la lógica de la aplicación y los datos del estado de la aplicación. El
+           modelo es el encargado de:
+                    •        Exponer la funcionalidad de la aplicación.
+                    •        Notificar a la vista de los cambios que se producen en su contenido.
+                    •        Encapsular el estado de la aplicación y permite que ese estado (contenido del modelo) se
+                    consulte por la vista.
+                    •        Notificar a las vistas que se han registrado en el modelo de los cambios en su contenido.
+                    Esta notificación puede "acompañarse" del propio contenido, o simplemente una notificación si
+                    usamos tecnología sincrónica.
+                    La Vista visualiza el contenido del modelo (el estado de la aplicación), especificando la forma en
+           que debe presentarse ese contenido, cambia acorde a los cambios que se producen en el modelo. Para que
+           la vista presente los cambios en el modelo, hay que resolver una de dos cosas: que la vista se "registre"
+           con el modelo para que los cambios en éste sean reflejados en la vista, o que la vista se responsabilice de
+           consultar el modelo cuando se requiera los datos más actualizados. Sus funciones son:
+                    •        Visualizar ("renders") el contenido del modelo.
+                    •        Obtener el contenido del modelo cuando este último le notifica que cambió y se actualiza
+                    acorde con ese nuevo contenido.
+                    •        Enviar las acciones del usuario al controlador. Estas acciones se envían al controlador
+                    mediante los métodos de request del protocolo HTTP (Post, Get, Put, Delete).
+
+                                                                                                                                    6762
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+                    El Controlador interpreta las interacciones del usuario con la vista, en acciones que realizará el
+           modelo, que casi siempre modifican el contenido del modelo y generan una nueva vista.
+                    Tiene como funciones:
+                    •        Definir el comportamiento de la aplicación.
+                    •        Distribuir las tareas a los diferentes componentes del modelo, de acuerdo a las peticiones
+                    del usuario.
+                    •        Seleccionar la vista que corresponde al caso de uso invocado por el usuario.
+                    Además, las interacciones entre la Vista, el Controlador y el Modelo, pueden tener variantes en
+           sus funciones siempre y cuando se preserve la esencia. (Pressman, 2002)
+                    Después de todo lo mencionado, el Modelo Vista Controlador con la filosofía de encapsular datos
+           y procesamientos (Modelo), aislándolo de su manipulación (Controlador) y presentación (Vista) es el
+           patrón más apropiado para nuestro sistema.
+
+
+           2.2 IMPLEMENTACIÓN DEL PATRÓN MVC EN NUESTRO SISTEMA
+                    El Modelo en nuestra aplicación se implementó con el lenguaje de programación orientado a
+           objetos JAVA usando la API Java Persistence que admite servicios centrados en datos, y proporciona una
+           plataforma para la programación que eleva el nivel de abstracción del nivel lógico relacional al nivel
+           conceptual. Al permitir a los programadores trabajar con datos en un nivel de abstracción superior, JPA
+           admite código independientemente del motor de almacenamiento de datos. Esta capa de datos trabaja
+           actualmente con MariaDB 10.2, que a su vez tiene servidores respaldando los datos constantemente para
+           asegurar la integridad.
+                    En la Figura 1, se muestra la capa de modelo que implementa Entity que son clases Java para
+           representar la base de datos relacional. Los objetos cuando son requeridos se adjuntan a la capa de la vista
+           y en ella se encarga de renderizar la información contenida en el Entity.
+                    En la capa de controlador, la tecnología usada fueron los Servlets, estos reciben dos parámetros
+           que el “request” y el “response”.
+                    Esta es una especificación dentro de Java Enterprise Edition (JavaEE). JavaEE es una agrupación
+           de librerías que permiten desarrollar aplicaciones empresariales robustas. Las aplicaciones de JavaEE al
+           ser modulares permiten el mantenimiento del código fuente.
+                    Esto facilito el desarrollo para que cada servlet sepa la vista que le corresponde de acuerdo a los
+           proyectos operativos de registro de calificaciones, altas de alumnos y docentes; generación de reportes y
+           certificados. La capa se apoya en la de modelo para realizar las transacciones en la base de datos,
+           resolviendo con el parámetro “response” para que la vista muestre la información.
+
+
+                                                                                                                  6763
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+                                                                      Figura 1.
+
+
+
+
+                                                            Fuente: Elaborado por autor
+
+
+                                                                      Figura 2.
+
+
+
+
+                                                            Fuente: Elaborado por autor.
+
+
+                    La vista usa la tecnología de JavaServer Pages (JSP), como se muestra en la Figura 3, para la
+           renderización de lde la información que se manda de la capa modelo.
+                    Para esta capa de vista, se emplearon plugins de JavaScripts que ayudan a que la información se
+           presente de una mejor manera, como es el caso de DataTables JS y las librerias jQuery, Bootstrap, Font
+           Awesome, PACE JS, DataTables.
+                    En la aplicación se utiliza el modelo “Push”, donde el controlador recupera todos los datos que
+           necesita la vista y determina la plantilla a utilizar, produciendo el resultado que el usuario final visualiza.
+                    En síntesis, los pasos que se siguen en este modelo son:
+                    1.       La petición llega al servidor
+                    2.       El dispatcher redirige la petición al controlador
+                    3.       El controlador solicita los datos a la base de datos
+                                                                                                                     6764
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+                    4.       El controlador obtiene los datos de la base de datos
+                    5.       El controlador redirige a la vista y le envía los datos que necesita
+                    6.       La vista genera el contenido y se envía al cliente
+
+
+                                                                      Figura 3.
+
+
+
+
+                                                            Fuente: Elaborado por autor
+
+
+           3 CONCLUSIONES
+                    En este trabajo investigativo se estudió los posibles patrones arquitectónicos para el desarrollo de
+           un portal web de gestión escolar, deliberando que el más conveniente de acuerdo a las características del
+           software fue el Modelo Vista Controlador. El resultado de la investigación incluye la documentación de
+           las tecnologías implementadas y la manera de estructurarlas de acuerdo al MVC.
+                    Los resultados demuestran la necesidad de estructurar el desarrollo de un portal web con el MVC,
+           ya que facilita los cambios de manera independiente, suscitando la reutilización del código.              Es
+           indispensable que de acuerdo a las características de cada software se realice un análisis profundo del
+           patrón de arquitectura que mejor lo describa, es por ello que el presente trabajo propone los escenarios
+           para emplear el MVC
+
+
+                                                          RECOMENDACIONES
+
+
+           Los investigadores interesados en continuar nuestra investigación podrían concentrarse las variantes que
+           abarca el MVC que facilite la separación de cada uno de sus componentes. Podríamos sugerir que hay un
+           abundante campo todavía por explorarse en lo que se refiere a los patrones de diseño de acuerdo a cada
+           desarrollo de software.
+
+
+
+
+                                                                                                                   6765
+
+South Florida Journal of Development, Miami, v.3, n.6. p. 6759-6766, nov/dec., 2022. ISSN 2675-5459
+
+
+
+
+                                                               REFERENCIAS
+           Alonso, G., Casati, F., Kuno, H., & Machiraju, V. (1998). Web Services. Palo Alto, CA, USA: Springer.
+           Bass, L., Clements, P., & Kazman, R. (2003). Software Architecture in Practice (2nd ed.). Addison
+           Wesley.
+           Bosch, J. (2000). Design & Use of Software Architectures. New York: Addison-Wesley.
+           Buschmann, F., Meunier, R., Rohnert, H., Sommerlad, P., & Stal, M. (1996). Pattern-Oriented Software
+           Arquitecture. West Sussex P019 IUD. England: John Wilwy & Sons.
+           Gos, M. A. (s.f.). MVC desde Smalltalk a la Web: Análisis de la Arquitectura que produjo un cambio en
+           el diseño de aplicaciones . Universidad Nacional de la Plata, Argentina. Recuperado el 27 de 04 de 2018,
+           de
+           http://sedici.unlp.edu.ar/bitstream/handle/10915/3908/Documento_completo__.%20A.%20MVC%20de
+           sde%20Smalltalk%20a%20la%20web.pdf-PDFA.pdf?sequence=1
+           Pressman, R. S. (2002). Ingeniería del software Un enfoque práctico (7ma ed.). New York, Estados
+           Unidos: McGraw-Hill. Recuperado el 02 de 05 de 2022
+           Sommerville, I. (2011). Ingeniería de Software (9 ed.). (L. M. Cruz Castillo, Ed.) México: Pearson
+           Education. Recuperado el 26 de 07 de 2022
+
+
+
+
+                                                                                                              6766

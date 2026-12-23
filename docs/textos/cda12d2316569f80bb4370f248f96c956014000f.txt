@@ -1,0 +1,558 @@
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+
+Desigualdades socioeconómicas y territoriales en el
+desempeño educativo de estudiantes peruanos de 15
+años: análisis comparativo de PISA 2018 y 2025
+Microdatos oficiales y estimación con valores plausibles y ponderaciones
+
+Mg. Eduardo Martín Fiestas Samamé
+Universidad de San Martín de Porres (USMP), Perú
+Correspondencia: eduardo_fiestas@usmp.pe
+ORCID: https://orcid.org/0009-0005-0226-8291
+
+Resumen
+El promedio nacional del desempeño educativo no describe cómo se distribuyen los aprendizajes
+entre grupos sociales y territoriales. Este estudio compara las muestras peruanas de PISA 2018 y
+2025 y examina sus diferencias por posición socioeconómica y localidad escolar. Se analizaron los
+archivos públicos de estudiantes y escuelas de la OCDE, correspondientes a 6 086 estudiantes en
+2018 y 6 991 en 2025. Se calcularon medias de desempeño, brechas entre cuartiles nacionales del
+índice económico, social y cultural (ESCS), diferencias según el tamaño de la localidad y modelos
+lineales ponderados. Todos los análisis incorporaron diez valores plausibles por dominio, el peso
+final y 80 réplicas de replicación repetida balanceada de Fay. En 2018 y 2025, las medias fueron,
+respectivamente, de 400,5 y 390,1 puntos en lectura; 399,8 y 382,4 en matemática; y 404,2 y 405,6
+en ciencias. En este último dominio, la brecha entre los cuartiles superior e inferior del ESCS
+(Q4−Q1) pasó de 92,4 a 77,5 puntos, mientras que la diferencia entre las localidades de mayor y
+menor tamaño pasó de 58,3 a 50,4 puntos. Al ajustar por ESCS, sexo y gestión escolar, el contraste
+territorial se redujo. Los resultados muestran una asociación persistente del desempeño con la
+posición social y el contexto escolar. Sin embargo, la localidad declarada no equivale al
+departamento ni a la residencia urbano-rural. Además, las diferencias entre ciclos deben
+interpretarse de forma descriptiva, dados los cambios en el ESCS y la ausencia de una corrección
+por el error de enlace. El estudio no permite establecer relaciones causales y sus resultados no se
+extienden a los adolescentes que quedan fuera de la población escolar objetivo.
+Palabras clave: PISA; desigualdad educativa; condición socioeconómica; territorio; valores
+plausibles; Perú.
+
+Abstract
+National averages can conceal differences in learning outcomes across social groups and school
+localities. This study compares the Peruvian samples from PISA 2018 and 2025 by socioeconomic
+status and school locality size. Public OECD student and school data were analyzed for 6,086
+students in 2018 and 6,991 in 2025. The analysis estimated mean scores, gaps between national
+quartiles of the index of economic, social and cultural status (ESCS), differences by locality size,
+and weighted linear regression models. All estimates incorporated ten plausible values per domain,
+the final sampling weight, and 80 Fay balanced repeated replication weights. Mean scores in 2018
+and 2025 were, respectively, 400.5 and 390.1 in reading, 399.8 and 382.4 in mathematics, and 404.2
+and 405.6 in science. In science, the gap between the highest and lowest ESCS quartiles (Q4−Q1)
+was 92.4 points in 2018 and 77.5 in 2025; the gap between the largest and smallest school localities
+was 58.3 and 50.4 points, respectively. The territorial contrast narrowed after adjustment for ESCS,
+sex, and school management type. Performance remained associated with socioeconomic status and
+
+                                                             1
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+school context. School locality, however, does not identify administrative department or urban–rural
+residence. Differences between cycles are descriptive because the ESCS changed and linking error
+was not incorporated. The findings do not establish causal relationships or represent adolescents
+outside the target school population.
+Keywords: PISA; educational inequality; socioeconomic status; territory; plausible values; Peru.
+
+Introducción
+Las diferencias educativas de un país pueden estar invisibilizadas cuando se habla de la media
+nacional o internacional. Dos sistemas educativos que comparten una media similar pueden otorgar
+distintas oportunidades de aprendizaje a sus estudiantes. En el Perú, para evaluar esa distribución
+hay que pensar en la condición socioeconómica y en los contextos territoriales donde se encuentran
+ubicadas las escuelas. La comparación de PISA 2018 y 2025 permite describir esa distribución en
+dos momentos, a partir de los instrumentos y procedimientos de estimación publicados por la
+OCDE.
+La revisión de Tan (2024) ubica la relación entre la condición socioeconómica y el aprendizaje en
+una óptica integradora de los recursos individuales y colectivos y los procesos de los contextos del
+hogar y del ámbito escolar. La condición social no opera como un mecanismo único, tampoco
+permite reducir las diferencias de desempeño a una de las características del estudiante. Su relación
+con el resultado podría servir para incluir otras desventajas y cambiar en función de cómo se mide.
+Esa óptica permite orientar el análisis de las brechas sin tener la necesidad de pasar la correlación a
+explicaciones deterministas.
+La evidencia sudamericana también apuntaba a analizar los hogares junto con las escuelas. Míguez
+(2023) nos da información sobre estudiantes más pobres en 6 países, entre ellos Perú, a partir del
+PISA de 2018 donde estudia las asociaciones entre las condiciones del hogar, las condiciones
+escolares y los logros. Para el caso del Perú Sánchez Alcalde y col. (2025) muestran que vale la
+pena el análisis espacial de los resultados de aprendizajes de otras épocas. Ambos antecedentes
+apoyan la importancia del mismo contexto, aunque ninguno establece los resultados de PISA 2025
+ni permite trasladar automáticamente sus estimaciones a esta comparación.
+El territorio puede denotar concentración de recursos, oferta educativa y también condiciones de
+escolarización; sin embargo, una variable territorial tiene que ser interpretada según la unidad que
+realmente observa. PISA pregunta al director de la escuela por el tamaño de la comunidad en donde
+está situada la escuela. Esa información sirve para comparar contextos de localidad (pero no permite
+por sí misma clasificar el lugar de residencia del estudiante ni identificar su departamento). La
+revisión de políticas educativas peruanas de la OECD (2026a) brinda un contexto para interrogarnos
+sobre la calidad y las desigualdades de provisión; en el presente trabajo no se opera una lectura
+directa de esos mecanismos.
+Conservar la precisión estadística de PISA es otra exigencia. Los valores plausibles no representan
+puntuaciones individuales observadas, y la selección de estudiantes y escuelas responde a un diseño
+muestral complejo. Corresponden a partes diferentes de la incertidumbre los valores plausibles y los
+pesos de replicación; las estimaciones y sus intervalos pueden alterarse si se ignoran. El análisis de
+la OECD (2009) es el fundamento del uso conjunto de esas dos herramientas; las notas técnicas
+PISA 2025 (OECD, 2026c) precisan las cautelas para los contrastes temporales.
+El propósito de este estudio es describir y comparar el rendimiento en lectura, matemática y ciencias
+de los estudiantes peruanos de la población objetivo de la prueba PISA 2018 y PISA 2025;
+determinar la magnitud de las brechas por cuartiles de la posición socioeconómica, y tamaños de
+localidad escolar; y examinar la variación del contraste territorial a partir del ajuste lineal por ESCS,
+sexo y gestión de la escuela. La aportación incluye resultados distribucionales y aporta una
+
+
+                                                             2
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+estimación reproducible a partir de todos los valores plausibles y réplicas. La comparación no busca
+atribuir los resultados a una política ni seguir la evolución de los mismos estudiantes. El análisis de
+las brechas contrasta con el enfoque de equidad educativa del informe de 2018 (OECD, 2019b) de
+la prueba PISA.
+
+Metodología
+Diseño, población y fuentes
+Se llevó a cabo un estudio cuantitativo observacional a partir de cortes transversales repetidos. Se
+usaron los archivos públicos de los cuestionarios de los estudiantes y las escuelas de PISA 2018 y
+PISA 2025 que se encuentran disponibles en el índice oficial de las bases de datos de la OCDE
+(OECD, s. f.). El periodo de consulta finalizó el 8 de octubre de 2026. Los archivos descargados se
+verificaron mediante tamaño, integridad del archivo comprimido y huellas SHA256. El análisis
+emplea los ciclos de evaluación indicados; el año de publicación de sus informes no se trata como
+un ciclo adicional.
+La población objetivo corresponde a estudiantes de aproximadamente 15 años, entre 15 años y 3
+meses y 16 años y 2 meses al inicio del periodo de evaluación, matriculados en grado 7 o superior,
+de acuerdo con los criterios de PISA. Por ello, las estimaciones representan a la población escolar
+cubierta por el diseño y no a todos los adolescentes del país. Los estudiantes fuera de la escuela, los
+grados inferiores y las exclusiones del diseño no se recuperan mediante los pesos del archivo. Las
+dos muestras son independientes para los fines del estudio y no forman una cohorte individual
+(OECD, 2019a, 2026c).
+Se seleccionó CNT=PER en cada archivo. El conjunto de estudiantes incluye 6 086 observaciones
+en 2018 y 6 991 en 2025, asociadas a 340 y 258 escuelas. La unión con el cuestionario escolar se
+realizó por CNTSCHID dentro de cada ciclo, verificando la unicidad de la clave en escuelas y la
+correspondencia completa de los estudiantes. Se verificó la unicidad del identificador CNTSTUID
+por ciclo. Estos registros no se vincularon con la ENAHO ni con ESCALE, pues no se dispone de
+un identificador individual común válido.
+Con respecto a la verificación externa, las medias calculadas, redondeadas al entero más cercano,
+coinciden con las cifras oficiales de lectura, matemática y ciencias de 2018 (401, 400 y 404) y 2025
+(390, 382 y 406). La diferencia entre cuartiles extremos en ciencias de 2025 se redondea a 78 puntos
+de la nota país. La hoja Verificación recupera las fuentes y las operaciones de contraste. Esta
+verificación valida siete estimaciones puntuales al redondeo publicado, y no constituye una
+verificación independiente de todos los errores estándar o modelos (OECD, 2019a, 2026c).
+
+Variables y comparabilidad
+Las puntuaciones de lectura, matemática y ciencias se obtuvieron a partir de los PV1–PV10READ,
+PV1–PV10MATH y PV1–PV10SCIE. Los valores plausibles permiten estimar parámetros de la
+distribución de competencias de la población y no deben promediarse para construir una puntuación
+individual. Se conservaron el peso final W_FSTUWT, y los 80 pesos W_FSTURWT1–
+W_FSTURWT80 como se generan por defecto; en el Excel estos valen BRR01–BRR80 y en el
+diccionario se mantienen los nombres oficiales originales.
+La condición socioeconómica, en los ciclos de PISA, se recoge a partir del ESCS, y se consideran
+cuartiles nacionales una vez ponderados entre los estudiantes con un ESCS válido. Cada umbral se
+define como el primer valor cuya acumulación de peso alcanza los percentiles 25, 50 o 75; los
+empates, que pueden producirse, se asignan al grupo inferior de forma que las proporciones pueden
+alejarse levemente del 25,0%. Los cortes se vuelven a calcular para cada peso de replicación para
+
+
+                                                             3
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+incorporar la variación de la clasificación. El cuartil 1 identifica la posición socioeconómica relativa
+más baja, mientras que el cuartil 4, la más alta, para cada muestra nacional.
+No se contrastaron los niveles absolutos del ESCS como si este último mantuviera una
+inalterabilidad entre 2018 y 2025. Avvisati y Wuyts (2024) examinan las dificultades para mantener
+la relevancia, la cobertura y la continuidad del índice; el marco del PISA de 2025 documenta
+cambios de sus componentes y de las preguntas (OECD, 2026b). El análisis que se ejecuta utiliza el
+índice publicado para cada ciclo e, incluso, no reconstruye un índice armonizado en función de los
+ítems comunes. Por ello, una diferencia entre brechas entre cuartiles hace referencia a los grupos
+relativos que ha identificado cada instrumento, comportando el hecho de que no muestra un cambio
+estructural de desigualdad entre grupos sociales asimilables.
+Los valores del contexto territorial se derivaron de SC001Q01TA del cuestionario escolar. Se
+compusieron tres niveles: el de localidad menor, los códigos 1-2, que engloban a las localidades que
+tienen hasta alrededor de 15 000 habitantes; el intermedio, código 3, que abarca aproximadamente
+de 15 000 a 100 000 habitantes; y el mayor, códigos 4-5 en 2018 y 4-6 en 2025, que incluyen
+localidades de alrededor de 100 000 habitantes o más. La categoría de megaciudad de 2025 se
+incluyó en la clase mayor para poder mantener un agregado común. Se trata de rangos aproximados
+declarados por los directores, no se trata de medidas censales comprobadas.
+La localidad escolar no se interpretó como el área urbana o rural de residencia del estudiante.
+Tampoco se utilizaron los códigos de estratificación para identificar departamentos, al no contar con
+una equivalencia oficial entre ciclos. Por ello, el análisis territorial se limitó al tamaño de la localidad
+escolar registrado en los archivos. Como variables de ajuste se utilizaron el sexo que se informaba
+en ST004D01T (mujeres=1 y varones=2) y la gestión que agrupaba en SC013Q01TA (pública=1 y
+privada=2). Las especiales categorías y las respuestas que faltaban se mantuvieron en la variable
+original y se excluyeron del agrupamiento correspondiente.
+
+Estimación, incertidumbre y modelos
+Las medias se calcularon como la suma de los productos entre puntuación y peso, dividida por la
+suma de pesos, para cada valor plausible y ponderación. La brecha social fue calculada como media
+de Q4 menos media de Q1; la territorial, como media de localidad mayor menos media de localidad
+menor; y la de gestión, como privada menos pública. Cada contraste se calculó al interior del mismo
+valor plausible y réplica previo a calcular su varianza, preservándose la covarianza entre las medias
+de los grupos.
+La varianza de la serie de estimaciones de un valor plausible se estimó por replicación repetida
+balanceada (BRR) con el ajuste de Fay de 0,5, donde la varianza del conjunto de estimaciones es
+U=0,05×Σ(estimación réplica−estimación final)² en 80 réplicas. La estimación combinada
+representa la media de diez estimadores. Si B es su varianza muestral respecto a los valores
+plausibles, la varianza total se obtiene como promedio(U)+(1+1/10)×B, el error estándar se presenta
+como raíz de la varianza y el intervalo puntual de un 95% como estimación+/-1,96×error estándar.
+Las hojas de replicación y estimaciones permiten revisar estas operaciones (OECD, 2009).
+Se ajustaron modelos de regresión lineales separados por dominio y por ciclo mediante mínimos
+cuadrados ponderados; así, cada modelo se ajustó con un término de intercepción y el ESCS
+expresado por una desviación estándar nacional, además de incorporar el sexo, dos indicadores de
+localidad y gestión. Para los efectos de referencia se consideraron los varones, localidad mayor y
+gestión pública. La media y la desviación estándar de ESCS se calcularon entre todos los estudiantes
+peruanos con dato válido y se recalcularon bajo cada ponderación de replicación. Los coeficientes
+se estimaron con cada valor plausible y réplica y se combinaron mediante el mismo procedimiento
+de varianzas.
+
+
+                                                             4
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+Los modelos incluyeron casos completos, sin imputar covariables faltantes. El contraste entre
+localidades menores y mayores expresa una asociación condicionada a las covariables incluidas en
+el modelo. No identifica el efecto de situar una escuela en un territorio: la selección escolar y
+características no observadas pueden explicar buena parte del contraste. También se utilizan los
+pesos y las réplicas, en lugar de los errores estándar de un muestreo aleatorio simple.
+Los intervalos que aparecen son puntuales en todos los ciclos y no están sometidos a una corrección
+que ajuste los resultados por comparación múltiple. Las magnitudes y la precisión son presentadas,
+pero no se formula una conclusión estadística conjunta para todas las comparaciones. Las
+diferencias de 2025 frente a 2018 se encuentran únicamente presentadas de forma descriptiva ya
+que no se calcularon intervalos ni pruebas de significación del cambio temporal, al no haberse
+incorporado el error de enlace de las escalas. La OECD (2026c) señala que los análisis que
+involucran más de un ciclo deben tener en cuenta esta otra fuente de incertidumbre. La comparación
+del ESCS también implica las limitaciones de medición ya comentadas.
+
+Tabla 1. Muestras peruanas y disponibilidad de las covariables
+  Ciclo       Estudiantes        Escuelas         ESCS faltante          Localidad faltante     Casos del modelo
+  2018           6 086              340                0,7%                    0,4%                  6 019
+  2025           6 991              258                4,7%                    2,4%                  6 494
+Nota. Porcentajes de falta de respuesta ponderados sobre la muestra nacional. Los n son conteos sin ponderar. Los
+modelos requieren ESCS, sexo, localidad y gestión válidos.
+Fuente: microdatos oficiales OCDE-PISA
+Elaboración: propia.
+
+Resultados
+Desempeño nacional y composición de las muestras
+Las medias nacionales de lectura fueron 400,5 puntos en 2018 y 390,1 en 2025; en matemática,
+399,8 y 382,4; y en ciencias, 404,2 y 405,6. Las diferencias finales menos iniciales fueron -10,4, -
+17,4 y 1,4 puntos, respectivamente. Estas diferencias son descriptivas; la tabla 2 y la figura 1 ofrecen
+intervalos de cada media dentro de su ciclo, no un intervalo del cambio temporal.
+
+Tabla 2. Medias nacionales de desempeño y precisión dentro de cada ciclo
+  Ciclo            Dominio                  Media            Error estándar     IC95 inferior      IC95 superior
+  2018              Lectura                 400,5                  3,0                394,7            406,3
+  2018            Matemática                399,8                  2,6                394,7            404,9
+  2018              Ciencias                404,2                  2,7                399,0            409,4
+  2025              Lectura                 390,1                  2,9                384,4            395,8
+  2025            Matemática                382,4                  2,4                377,6            387,2
+  2025              Ciencias                405,6                  2,5                400,6            410,6
+Nota. Puntos de las escalas PISA. Diez valores plausibles y 80 réplicas BRR de Fay por dominio y ciclo. IC95 =
+intervalo puntual de confianza de 95%.
+Fuente: OCDE-PISA; cálculo propio.
+
+
+
+
+                                                               5
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+Figura 1. Medias nacionales en lectura, matemática y ciencias con intervalos de 95%
+
+
+
+
+Nota. Cada intervalo corresponde a la media de un ciclo. Su solapamiento no constituye una prueba del cambio entre
+ciclos. La escala horizontal se muestra en puntos PISA.
+Fuente: cálculo propio con microdatos OCDE-PISA.
+
+Las localidades menores concentraron 58,2% del peso nacional en 2018 y 55,5% en 2025; las
+mayores, 15,8% y 15,4%. La gestión privada representó 24,7% y 28,4%. Estas proporciones
+describen estudiantes cubiertos por PISA. Los faltantes explican que ciertas sumas no alcancen
+100%.
+
+Brechas por posición socioeconómica
+Los promedios por cuartiles muestran un gradiente socioeconómico en los tres dominios. En 2018,
+las diferencias Q4−Q1 fueron 109,9 puntos en lectura, 98,1 en matemática y 92,4 en ciencias. En
+2025 fueron 82,0, 74,5 y 77,5 puntos, respectivamente. La tabla 3 permite observar las medias de
+los cuatro grupos y los intervalos de los contrastes extremos; la figura 2 muestra la distribución sin
+reducirla a una única diferencia.
+
+Tabla 3. Medias por cuartil nacional del ESCS y brecha entre extremos
+  Ciclo         Dominio             Q1            Q2             Q3       Q4                Q4−Q1 [IC95]
+
+  2018          Lectura           348,6          385,5       410,2      458,5             109,9 [99,2; 120,5]
+
+  2018        Matemática          352,2          387,2       410,4      450,3             98,1 [88,0; 108,2]
+
+  2018          Ciencias          361,6          389,2       412,5      454,0             92,4 [82,8; 102,1]
+
+  2025          Lectura           354,9          381,2       400,4      437,0              82,0 [70,7; 93,4]
+
+  2025        Matemática          350,4          372,4       392,4      424,9              74,5 [64,4; 84,6]
+
+  2025          Ciencias          372,5          396,3       415,7      450,0              77,5 [67,1; 88,0]
+Nota. Puntos PISA. Cuartiles ponderados del ESCS válido de cada ciclo. Los cortes se recalculan en las réplicas; los
+empates pueden producir grupos ligeramente distintos de 25%. Los índices publicados no constituyen una escala
+absoluta común entre ciclos.
+Fuente: cálculo propio.
+
+
+
+
+                                                             6
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+Figura 2. Desempeño por cuartil socioeconómico nacional en cada dominio
+
+
+
+
+Nota. Medias e intervalos puntuales de 95%. Las líneas conectan grupos ordenados dentro de cada ciclo, no personas
+seguidas en el tiempo. Q1 y Q4 son posiciones relativas bajo el ESCS de su año.
+Fuente: cálculo propio con microdatos OCDE-PISA.
+
+En ciencias, los estudiantes de Q1 registraron 361,6 puntos en 2018 y 372,5 en 2025, mientras que
+Q4 registró 454,0 y 450,0. La comparación de ambos extremos aporta información que una variación
+de la brecha no expresa por sí sola. No obstante, esos grupos no contienen a las mismas personas ni
+representan una condición económica absoluta constante; por ello, la diferencia de magnitudes no
+se interpreta como una estimación causal o estructural de convergencia social.
+
+Diferencias entre localidades y gestión escolar
+Las localidades mayores presentan medias superiores a las menores en ambos ciclos. Las brechas
+fueron de 66,2, 58,5 y 58,3 puntos en 2018 para lectura, matemática y ciencias; en 2025 alcanzaron
+55,5, 49,4 y 50,4. Las medias de las localidades intermedias se incluyen en la tabla 4 para conservar
+la distribución entre los tres tamaños de comunidad.
+
+Tabla 4. Medias por tamaño de localidad escolar y contraste entre extremos
+  Ciclo         Dominio             Menor            Intermedia     Mayor             Mayor−menor [IC95]
+
+  2018          Lectura              381,0              415,9        447,2               66,2 [49,1; 83,4]
+
+  2018        Matemática             382,3              414,6        440,8               58,5 [41,9; 75,1]
+
+  2018          Ciencias             388,4              413,9        446,8               58,3 [42,8; 73,8]
+
+  2025          Lectura              368,2              412,6        423,7               55,5 [37,9; 73,1]
+
+  2025        Matemática             364,8              398,0        414,2               49,4 [33,1; 65,6]
+
+  2025          Ciencias             386,2              424,7        436,6               50,4 [34,6; 66,2]
+Nota. Localidad menor: códigos 1–2; intermedia: código 3; mayor: códigos 4–5 de 2018 y 4–6 de 2025 en
+SC001Q01TA. La información describe la comunidad de la escuela según el director. No equivale a un indicador de
+residencia urbano-rural.
+Fuente: cálculo propio.
+
+El contraste de gestión escolar también favorece, en promedio, al grupo privado. En ciencias fue de
+59,8 puntos en 2018 y 58,3 en 2025. Estas diferencias no estiman una ventaja causal de la gestión
+privada, pues los grupos pueden diferir por selección, condiciones familiares y características
+
+
+                                                                7
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+escolares. Sus estimaciones completas por dominio y ciclo se conservan en la base Excel, junto con
+la composición ponderada de cada grupo.
+
+Asociaciones ajustadas
+El coeficiente del ESCS por una desviación estándar nacional fue positivo en todos los dominios.
+En ciencias se estimó en 28,5 puntos en 2018 y 19,7 en 2025, condicionado a sexo, localidad y
+gestión. La comparación corresponde a una unidad relativa dentro del ciclo; no implica que esa
+desviación estándar exprese el mismo conjunto de recursos materiales y culturales en ambos años.
+
+Tabla 5. Asociaciones ajustadas seleccionadas con el desempeño
+  Ciclo         Dominio           ESCS por DE [IC95]             Menor−mayor [IC95]       Privada−pública [IC95]
+
+  2018          Lectura              33,6 [29,3; 37,8]            -27,1 [-39,3; -15,0]         29,9 [19,9; 39,9]
+  2018        Matemática             30,1 [26,2; 34,0]            -23,8 [-36,0; -11,6]         24,8 [16,3; 33,4]
+
+  2018          Ciencias             28,5 [24,5; 32,5]            -25,7 [-37,5; -13,8]         23,4 [13,9; 32,9]
+  2025          Lectura              20,4 [16,4; 24,4]            -29,9 [-43,3; -16,5]         34,7 [25,5; 43,9]
+
+  2025        Matemática             18,5 [14,9; 22,1]            -27,3 [-39,0; -15,5]         33,7 [24,5; 42,9]
+
+  2025          Ciencias             19,7 [16,0; 23,3]            -27,9 [-40,0; -15,7]         30,9 [22,3; 39,5]
+Nota. Coeficientes e IC95 en puntos PISA, con diez PV y 80 réplicas. ESCS por DE nacional; referencias: varones,
+localidad mayor y escuela pública.
+Fuente: cálculo propio.
+
+En ciencias, el contraste mayor menos menor pasó de 58,3 a 25,7 puntos al ajustar las covariables
+en 2018; en 2025 pasó de 50,4 a 27,9. Los signos se invierten aquí respecto del coeficiente menor
+menos mayor de la tabla 5 para conservar la dirección del contraste bruto. La atenuación muestra
+que las covariables incluidas están relacionadas con la diferencia territorial observada; no cuantifica
+una mediación causal ni atribuye el resto a la localidad por sí misma.
+Figura 3. Contraste de localidades mayores frente a menores antes y después del ajuste
+
+
+
+
+Nota. Puntos e intervalos puntuales de 95% para cada contraste. El contraste ajustado es el negativo del coeficiente de
+localidad menor frente a mayor. Los contrastes brutos utilizan los casos con localidad válida y los modelos emplean
+casos completos, por lo que la comparación también puede incorporar diferencias de selección.
+Fuente: cálculo propio.
+
+
+                                                             8
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+
+
+Los modelos utilizaron 6 019 casos en 2018 y 6 494 en 2025, equivalentes a 98,9% y 93,0% del
+peso nacional. Los contrastes brutos usan los casos válidos de cada variable y los ajustados requieren
+todas las covariables. Por ello, la diferencia entre ambos no debe interpretarse como una
+descomposición exacta sobre una población analítica idéntica. La información de faltantes y
+selección permite valorar esta limitación.
+
+Discusión
+La comparación muestra que el desempeño nacional y su distribución social aportan información
+complementaria. Los resultados de los tres dominios no necesariamente se encuentran alineados en
+sus movimientos a lo largo de los ciclos, ya que los promedios nacionales no muestran las distancias
+entre los cuartiles y la presencia de brechas socioeconómicas amplias en ambas muestras hace que
+la descripción del nivel medio deba estar acompañada del análisis sobre la distribución. Esta última
+conclusión se refiere a las poblaciones sobre las que PISA opera, no a la población de los
+adolescentes peruanos en su totalidad.
+La relación ajustada del ESCS continúa siendo importante, incluso al ajustar por sexo, localidad y
+gestión escolar. El enfoque de Tan (2024) permite interpretar ese patrón como una relación que
+puede incorporar recursos y procesos de diferentes niveles. A su vez, el estudio sudamericano que
+realiza Míguez (2023) sitúa las condiciones domésticas y escolares en el análisis de estudiantes de
+la clase baja. Los propios resultados son compatibles con la necesidad de analizar ambos contextos,
+pero no localizan cuáles de esos mecanismos son los que operan para producir las diferencias
+observadas ni comparan las intervenciones de forma causal.
+La modificación en el contraste territorial tras el ajuste sugiere que la distribución social y la
+organización escolar son parte constitutiva del contexto que explica las diferencias entre
+localizaciones. El resto de la asociación no se debe plantear como una explicación geográfica
+prescindiendo del resto de la investigación. El tamaño de la localidad puede estar asociado a
+selección escolar, trayectorias previas, oferta, lengua de escolarización o condiciones familiares que
+no aparecen en el modelo. La perspectiva espacial de Sánchez Alcalde et al. (2025) destaca la
+importancia de la organización territorial de los resultados mediante información y unidades
+diferentes a las de la presente investigación.
+La mayor media del grupo privado también requiere tal lectura. Es decir, los modelos controlan las
+variables observadas, pero no excluyen la selección por preferencias, por costes, por logro previo ni
+por otras características de las escuelas o de las familias no consideradas en el análisis. De ahí que
+los coeficientes de gestión sean asociaciones condicionadas, no una medida de la eficacia
+comparativa. Una recomendación de política que atribuyera sin más esa distancia a la forma de
+gestión sería ir más allá de los resultados. La revisión de la OECD (2026a) sí permite situarlos en el
+debate sobre calidad y provisión sin resolver esas relaciones causales.
+La precaución con el ESCS afecta de forma especial la lectura temporal de las brechas; el uso de
+cuartiles nacionales evita tener que suponer umbrales monetarios o niveles absolutos de bienestar,
+pero no garantiza que las modificaciones de preguntas y escalado permitan preservar todas las
+posiciones relativas. Avvisati y Wuyts (2024) describen ese problema de medición. El marco PISA
+2025 acepta la evolución de los componentes del índice (OECD, 2026b). Por lo tanto, el estudio
+efectúa una comparación entre dos distribuciones señaladas con los instrumentos que se han
+publicado. La diferencia entre brechas no constituye evidencia definitiva de una reducción o un
+aumento de la desigualdad estructural.
+El uso de los diez valores plausibles y de los pesos finales y de replicación permite incorporar el
+diseño de PISA en la estimación. La varianza de las diferencias se obtiene del contraste replicado,
+
+
+                                                             9
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+por lo que no se suman errores de dos medias considerándolas independientes en el ciclo. La base
+de datos Excel de valores plausibles mantiene la diferencia de cada réplica, su varianza por valor
+plausible y su combinación. Este registro permite recuperar los resultados y distinguir la
+incertidumbre por muestreo de la asociada a los valores plausibles, aunque no evita errores de
+medición sobre las covariables ni sesgos de no respuesta.
+Los resultados aportan un diagnóstico de equidad que contemple a la vez posición social y contexto
+escolar. Las localidades menores y los estudiantes que ocupan el cuartil inferior son escenarios
+relevantes a la hora de profundizar el análisis de las oportunidades de aprendizaje. Esta prioridad no
+implica que todos sus miembros tengan exactamente la misma situación, ni tampoco que la unidad
+territorial condicione su desempeño. Para concretar la formulación de medidas concretas se
+requieren datos de oferta, trayectorias, características lingüísticas, condiciones de atención y
+evaluación del alcance y de la eficacia de las políticas formuladas.
+El presente estudio presenta notables límites. La cobertura escolar de PISA puede variar entre ciclos
+y no contempla una fracción de la población adolescente. Para los fines de este artículo, la
+localización declarada no computa residencia ni distancia efectiva, y sus categorías son
+aproximativas. Los modelos son lineales, de casos completos y, además, no incluyen interacciones
+o efectos contextuales separados entre escuelas. Los intervalos son puntuales sin llevar a cabo
+correcciones por multiplicidad. No se integró el error de enlace en los cambios temporales, ni se
+armonizaron los ítems del ESCS. Estas limitaciones hacen que no se pueda considerar que los
+resultados reflejen trayectorias individuales, diferencias en términos departamentales o efectos
+causales.
+
+Conclusiones
+PISA 2018 y PISA 2025 con muestras peruanas evidencian diferencias entre contextos
+socioeconómicos y entre tamaños de las localidades escolares en lectura, matemática y ciencias. En
+este último caso, se puede poner de manifiesto una brecha de 92,4 y 77,5 puntos entre cuartiles
+extremos del ESCS, y una brecha de 58,3 y 50,4 entre localidades de mayor tamaño y menor tamaño.
+El ajuste a través de covariables del contraste territorial hace que no se elimine la necesidad de
+pensar conjuntamente las condiciones sociales y escolares.
+La comparación proporciona una descripción reproducible de dos distribuciones educativas,
+calculada a partir de diez valores plausibles y 80 pesos de replicación por dominio. Las diferencias
+entre ciclos conservan una función descriptiva a causa de la incertidumbre del enlace entre escalas
+y los cambios del ESCS. La evidencia alimenta la propuesta de extender el diagnóstico de
+oportunidades de aprendizaje para grupos sociales y localidades, claramente con menores
+promedios, sin atribuir sus resultados a un único mecanismo causal. La extensión a los
+departamentos o a todos los adolescentes requeriría información territorial y poblacional no
+identificada en la base.
+
+Disponibilidad de datos y declaraciones
+Los datos originales de estudiantes y escuelas son públicos y proceden de las bases oficiales PISA
+2018 y PISA 2025 de la OCDE. El archivo complementario Base_PISA_2018_2025.xlsx reúne la
+muestra peruana, las variables originales y derivadas, los valores plausibles, los pesos finales y de
+replicación, la composición de los grupos, los puntos de corte del ESCS, las estimaciones y sus
+varianzas. Incluye un diccionario y documenta los enlaces de descarga y las huellas SHA256 de los
+archivos de origen. La base se entrega como material complementario del manuscrito. Se utilizaron
+datos anónimos de acceso público y no se contactó a los participantes.
+
+
+
+                                                             10
+
+Desigualdades socioeconómicas y territoriales en PISA Perú
+
+
+Contribuciones. Eduardo Martín Fiestas Samamé participó en el planteamiento del estudio, la
+revisión de las fuentes, el análisis e interpretación de los resultados y la elaboración y revisión del
+manuscrito. La aprobación de la versión final corresponde al autor.
+Financiamiento. El estudio se realizó con recursos propios del autor y no recibió financiamiento
+externo.
+Conflictos de interés. El autor declara no tener conflictos de interés relacionados con este estudio.
+
+Referencias bibliográficas
+Avvisati, F., & Wuyts, C. (2024). The measurement of socio-economic status in PISA (OECD
+    Education Working Papers, No. 321). OECD Publishing. https://doi.org/10.1787/0c5b793c-en
+Míguez, D. (2023). ¿Por qué varía el desempeño entre estudiantes de baja condición social?
+    Factores escolares y domésticos asociados al logro en seis países sudamericanos. Archivos
+    Analíticos de Políticas Educativas, 31(17). https://doi.org/10.14507/epaa.31.7092
+OECD. (s. f.). PISA 2018 database [Conjunto de datos].
+    https://www.oecd.org/en/data/datasets/pisa-2018-database.html
+    OECD. (s. f.). PISA 2025 database [Conjunto de datos].
+    https://www.oecd.org/en/data/datasets/pisa-2025-database.html
+OECD. (2009). PISA data analysis manual: SPSS, second edition. OECD Publishing.
+    https://doi.org/10.1787/9789264056275-en
+OECD. (2019a). PISA 2018 results (Volume I): What students know and can do. OECD
+    Publishing. https://doi.org/10.1787/5f07c754-en
+OECD. (2019b). PISA 2018 results (Volume II): Where all students can succeed. OECD
+    Publishing. https://doi.org/10.1787/b5fd1b8f-en
+OECD. (2026a). Education and skills in Peru. OECD Publishing.
+    https://doi.org/10.1787/7d430d1b-en
+OECD. (2026b). PISA 2025 assessment and analytical framework. OECD Publishing.
+    https://doi.org/10.1787/86c36975-en
+OECD. (2026c). PISA 2025 results (Volume I): Future-ready students. OECD Publishing.
+    https://doi.org/10.1787/73451bc5-en
+Sánchez Alcalde, L. A., Pérez Méndez, M. A., & Fernández Sánchez, J. R. T. (2025). Desigualdad
+    de los resultados educativos en el Perú. Un enfoque espacial. Educación, 34(67), 251–274.
+    https://doi.org/10.18800/educacion.202502.a012
+Tan, C. Y. (2024). Socioeconomic status and student learning: Insights from an umbrella review.
+    Educational Psychology Review, 36, Article 100. https://doi.org/10.1007/s10648-024-09929-3
+
+
+
+
+                                                             11

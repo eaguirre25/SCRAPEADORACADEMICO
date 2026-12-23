@@ -1,0 +1,1161 @@
+Institutions, school management and technical
+            e ciency in foundational learning
+            Kouassi Sylvain Assienin
+
+
+
+             Université Jean Lorougnon Guédé https://orcid.org/0009-0005-5704-4711
+            Christian K. N’da
+             Université Jean Lorougnon Guédé https://orcid.org/0000-0002-8642-2006
+            Auguste K. Kouakou
+             Université Jean Lorougnon Guédé https://orcid.org/0000-0002-4486-2046
+
+
+
+            Research Article
+
+            Keywords: school governance, technical e ciency, stochastic frontier analysis, metafrontier, machine
+            learning, PASEC, sub-Saharan Africa
+
+            Posted Date: December 16th, 2026
+
+            DOI: https://doi.org/10.21203/rs.3.rs-12125816/v1
+
+            License:   This work is licensed under a Creative Commons Attribution 4.0 International License.
+            Read Full License
+
+            Additional Declarations: The authors declare no competing interests.
+
+
+
+
+ffi
+      ffi
+
+     Institutions, school management and technical efficiency in foundational learning
+                                      Kouassi Sylvain Assienin
+  Laboratoire de Recherche en Économie et Gestion, Université Jean LOROUGNON GUEDÉ,
+                                      Côte d'Ivoire
+            ksylvainassienin@gmail.com | https://orcid.org/0009-0005-5704-4711
+                                      Christian K. N’da
+                     Université Jean LOROUGNON GUEDÉ, Côte d'Ivoire
+                nda.christian@gmail.com | https://orcid.org/0000-0002-8642-2006
+                                     Auguste K. Kouakou
+                     Université Jean LOROUGNON GUEDÉ, Côte d'Ivoire
+                 augustekk@gmail.com | https://orcid.org/0000-0002-4486-2046
+Abstract
+
+Sub-Saharan Africa faces a learning crisis, and scarce resources make the efficiency with which
+schools use them a policy question. We ask whether better school governance makes primary
+schools technically more efficient in producing foundational learning, or whether the shortfall
+mainly reflects the technology and resources available in each country. A model of managerial
+effort predicts that governance lowers inefficiency, that most of the gap to the regional frontier is
+a technology gap, and that resources predict performance better than governance. We use
+PASEC2024 grade 6 data for 1,520 schools in 16 countries. We estimate school-level production
+frontiers for reliability-adjusted reading and mathematics scores using stochastic frontiers, a
+stochastic metafrontier, DEA and FDH, complemented by machine learning with leave-one-
+country-out validation and double machine learning. Mean efficiency relative to country frontiers
+is high (0.95), but the technology gap ratio is 0.83, so efficiency relative to the metafrontier is 0.79:
+most of the shortfall lies between countries. Governance indices show no robust association with
+efficiency, school rankings differ across estimators (Kendall's W = 0.56), and school socio-
+economic status and infrastructure predict performance far better than governance. Efficiency
+scores describe school systems better than individual schools. Policy should prioritise the
+conditions that make inputs productive and improve the measurement of school management.
+
+Keywords: school governance; technical efficiency; stochastic frontier analysis; metafrontier;
+machine learning; PASEC; sub-Saharan Africa
+
+JEL classification: I21; I28; O15; D24; H52
+
+1. Introduction
+
+Sub-Saharan Africa faces a learning crisis. The World Bank estimated that 89% of ten-year-olds
+in the region could not read and understand a simple text in 2022 (World Bank, 2022). PASEC2024
+documents the same shortfall in the school systems that it assesses. At the end of primary school,
+in the countries observed in successive cycles, the share of pupils reaching the minimum reading
+threshold fell from 49% in 2019 to 38% in 2025, and the share reaching the mathematics threshold
+fell from 43% in 2014 to 30% (PASEC, 2026a). At the start of primary, 59.5% of pupils reach the
+reading threshold and 73.6% the mathematics threshold, so 40.5% and 26.4% start below it. At the
+end of lower secondary, only 32.7% of pupils reach the reading success threshold and 22.6% the
+mathematics threshold (PASEC, 2026b). Resources are scarce at the level of the classroom: seven
+pupils in ten have a reading textbook in class and six in ten a mathematics textbook, and among
+them only 51.1% and 46.7% can take it home; having a reading textbook in class is associated with
+35 more points in reading, and 34 after controls (PASEC, 2026a).
+
+Scarce resources make the efficiency with which they are used a policy question in its own right.
+PASEC makes the point itself: differences in performance between countries are not explained by
+spending alone but also by how effectively it is used, and the primary report proposes a ‘cost per
+competent pupil’, total spending divided by the number of pupils above the competence threshold,
+as a planning indicator (PASEC, 2026a). Reviews of the evidence agree that adding inputs seldom
+raises learning unless the way schools are run changes (Glewwe & Muralidharan, 2016; Hanushek,
+2003), and that school management quality varies widely and is correlated with pupil outcomes
+(Bloom and al., 2015). The teacher survey shows that governance instruments are present in most
+systems: 82.6% of tested teachers report that the head intervenes in classrooms, and 76.6% were
+visited by a pedagogical supervisor during the survey year, 90.7% of these visits being linked to
+an inspection (PASEC, 2026c). Whether such governance translates into more learning per unit of
+resource is the question that this article investigates with the school-level data of PASEC2024.
+
+Four difficulties make the question hard. First, efficiency is not observed. It is the distance to a
+best-practice frontier that must be estimated, and the score of a school rests on a single tested class,
+so that sampling noise can be mistaken for inefficiency. Second, technologies differ across
+systems: a school in a country with weak infrastructure and teacher supply cannot reach the output
+of a school elsewhere with the same measured inputs, so a pooled frontier confuses management
+
+with the institutional environment. Third, governance is measured by a few questionnaire items
+that are only loosely related to one another, and school heads who manage well may also be those
+who work in schools that already perform. Fourth, efficiency estimators rest on different
+assumptions and may rank the same schools differently. To our knowledge no study combines
+these elements for the final year of primary school across sixteen African systems.
+
+We ask three questions. How large is technical inefficiency in primary schools, and how much of
+the gap to the best practice reflects the national technology rather than school management? Is
+school governance associated with efficiency and with performance once resources, the school
+environment and country effects are controlled? How sensitive are efficiency scores to the
+estimator, and what distinguishes resilient schools, those serving poor pupils with high
+performance? We test four hypotheses: that better governance is associated with higher technical
+efficiency (H1); that a large share of the gap to the global frontier reflects technology gaps between
+countries rather than management within countries (H2); that the association between governance
+and efficiency is robust across estimators (H3); and that resources and the school environment
+predict performance better than governance does (H4). Section 2 reviews the literature, Section 3
+presents the data and the theoretical and empirical framework, Section 4 reports the results and
+discusses them, and Section 5 concludes with policy implications and limitations.
+
+2. Critical literature review
+
+2.1 Theoretical review
+
+The efficiency framework starts from the observation that a school produces learning from
+resources and does not always do so at the best attainable level. Farrell (1957) defined technical
+efficiency as the distance between observed output and the maximum output attainable from the
+same inputs. Aigner and al. (1977) and Meeusen & van Den Broeck (1977) turned this into the
+stochastic frontier, in which the error is composed of symmetric noise and a one-sided inefficiency
+term, so that measurement error is not mistaken for inefficiency. Battese & Coelli (1995) let the
+determinants of inefficiency enter the mean of that term in a single step, which avoids the
+inconsistency of regressing estimated efficiency scores on covariates in a second stage, a criticism
+formalised for non-parametric scores by Simar & Wilson (2007). When producers face different
+technologies, a pooled frontier attributes to inefficiency what is a technology gap; the metafrontier
+
+of Battese and al. (2004) and O’Donnell et al. (2008) envelops the group frontiers and splits the
+shortfall into a within-group inefficiency and a technology gap ratio. This is the natural device for
+comparing school systems with different institutions.
+
+Two strands of economic theory give governance a role in this framework. The first treats
+management as a technology. Bloom & Van Reenen (2007) show that management practices raise
+productivity and vary widely across organisations, and Bloom et al. (2015) extend the argument
+to schools. The second is the education production function literature, in which Hanushek (1986,
+2003) and Pritchett & Filmer (1999) document that the measured effect of inputs is small and
+unstable, which is what one would expect if the use of inputs, rather than their quantity, determines
+output. Several mechanisms nevertheless make a governance effect hard to detect in survey data.
+Governance indicators are noisy proxies of a latent practice, so that a regression on them is biased
+towards zero in proportion to their reliability; practices may be adopted by schools that already
+perform, which reverses the causal arrow; and inputs and management may be complements, so
+that neither shows an effect on its own. Mbiti and al. (2019) demonstrate such complementarity
+experimentally. Section 3 formalises these points.
+
+2.2 Empirical review
+
+Witte & López-Torres (2017) review the literature on efficiency in education and conclude that
+results depend strongly on the estimator and on the treatment of the environment and of noise, and
+that most studies concern high-income systems. Different frontier estimators, including data
+envelopment analysis, stochastic frontiers, convex non-parametric least squares (Kuosmanen &
+Kortelainen, 2012), zero-inefficiency models Kumbhakar and al. (2013) and heteroskedastic
+specifications (Wang, 2002), are known to give different levels and sometimes different rankings.
+A second concern is the noise of school-level outcomes. Kane & Staiger (2002) show that school
+means based on small samples are very imprecise and that their year-to-year variation largely
+reflects noise, which justifies shrinking school means towards a reference mean before they are
+used as outputs.
+
+Bloom and al. (2015) find that management quality in schools in several countries is correlated
+with pupil outcomes, but the correlation is observational. Experimental studies in Africa are more
+cautious. Duflo and al. (2015) study how school governance interacts with teacher incentives in
+Kenyan primary schools. Bold et al. (2018) show that a reform that worked when run by a non-
+
+governmental organisation had no effect when implemented through the government system,
+which points to the importance of implementation capacity. Mbiti and al. (2019) find in Tanzania
+that school grants and teacher incentives separately had little effect on learning but had large
+effects in combination. Glewwe & Muralidharan (2016) conclude from their review that the effect
+of inputs depends on how they are used and on incentives, and that governance reforms have
+heterogeneous effects.
+
+The evidence on school-level efficiency in Sub-Saharan Africa is thin and rarely compares systems
+on a common assessment. To our knowledge no study estimates a stochastic metafrontier for the
+final year of primary school across the PASEC countries, measures how much of the shortfall is a
+technology gap, and checks whether the estimated link between governance and efficiency
+survives a range of estimators, double machine learning and sensitivity analysis. We fill this gap,
+and we use a model of school production to state what each estimator can and cannot identify.
+
+3. Methodology and data
+
+3.1 Data and sample
+
+We use the PASEC2024 grade 6 (CM2) dataset, which contains 86,352 pupils with the pupil,
+teacher and school questionnaires. The unit of analysis is the school. One class is tested per school,
+so that the school mean score is noisy; we therefore shrink it towards the country mean (Section
+3.3). Of 3,612 schools, 1,520 (42%) in 16 countries remain after the missing-data rule: a school is
+dropped when a frontier variable (output, inputs, environment) is missing and its share of missing
+values exceeds 10%; the remaining missing values are replaced by the mode (indicators) or the
+mean (quantitative variables). Governance items, the strike indicator and the territorial planning
+index are imputed without deleting schools, and the frontier output is never imputed. The mean
+reliability of the school means is 0.96 for reading and for mathematics. Metafrontier groups are
+the countries with at least 30 schools, so that 14 countries enter the group frontiers; Guinea-Bissau
+(13 schools) and São Tomé and Príncipe (11) are used only in the pooled models.
+
+3.2 Dictionary of variables
+
+The table gives the analysis variable, its construction and the PASEC code in the CM2 file. Where
+a code carries labels, they are given as printed in the file.
+
+Analysis variable              Definition and construction          PASEC code (CM2)
+
+PAYS,               ID_ECOLE, Country,      school    and    pupil PAYS,           ID_ECOLE,
+ID_ELEVE                       identifiers; school = country and ID_ELEVE
+                               ID_ECOLE; country used as fixed
+                               effect and as metafrontier group
+
+LANGUE                         Test language, extracted but not LANGUE
+                               used in the models
+
+Weight                         Final sampling weight, used to rwgt0
+                               average pupil scores in a school
+
+Reading, mathematics           Plausible values 1–5, weighted LECT_PV1–
+                               mean by school                       LECT_PV5,
+                                                                    MATHS_PV1–
+                                                                    MATHS_PV5
+
+L_eb, M_eb, rel_L, rel_M       Reading and mathematics school derived
+                               means shrunk towards the country
+                               mean, and their reliability
+
+school_score                   (L_eb + M_eb) / 2: output of the derived
+                               frontier, in levels
+
+log_school_score               Logarithm       of    school_score: derived
+                               frontier output; log_reading_score
+                               and log_math_score are the same
+                               for each subject
+
+log_class_size                 Logarithm of class size              Taille_class
+
+log_operating_budget           log(1 + operating budget / 1000), qde_89, qde_88 (1 = yes,
+                               budget set to zero without budget    2 = no)
+
+Analysis variable            Definition and construction               PASEC code (CM2)
+
+log_textbooks_per_student    log(textbooks per pupil + 0.05); qep_26a,               qep_26b,
+                             textbooks = mean of the two Taille_class
+                             teacher items divided by class size
+
+equipment_index              Classroom        equipment        index ind_equip_classe
+                             (PASEC)
+
+infrastructure_index         School        infrastructure      index ind_infra_scolaire
+                             (PASEC)
+
+log_teacher_experience       log(1 + teacher experience in years) qep_10
+
+log_weekly_teaching_hours    Logarithm of weekly teaching qep_13_1_2,
+                             hours, reading plus mathematics           qep_13_2_2
+
+school_mean_ses              Weighted mean of the pupils' SES SES
+                             index in the school
+
+urban_location               1 if the school is in a city or a qde_19
+                             suburb of a large city (codes 1 and
+                             2), 0 if in a large or small village
+                             (codes 3 and 4)
+
+private_school               1 if private (code 2, private under qde_10
+                             public-private      partnership      or
+                             NGO), 0 if public (1) or community
+                             (3)
+
+teacher_strike               1 = a strike took place during the qde_28
+                             school year
+
+territorial_planning_index   Territorial     planning       indicator ind_amenagement_terri
+                             (PASEC)
+
+dir_exp                      Head's experience (ordinal item)          qde_03
+
+Analysis variable               Definition and construction                 PASEC code (CM2)
+
+dir_train                       Duration of the head's training, 0 if qde_05_1_2
+                                none
+
+proj                            1 = the school has a school project         qde_85
+
+proj_doc                        1   =     the    school     project    is qde_87
+                                documented, 0 if no project
+
+budget_flag,                    1 = the school has an operating qde_88
+has_operating_budget            budget
+
+reg_eff                         1 = internal regulations in force           qde_78
+
+inspected                       1 = the school was inspected                qde_30
+
+n_insp                          Number of inspection visits, 0 if qde_31
+                                none
+
+advised                         1 = the school received pedagogical qde_33
+                                advice
+
+support_act                     1 = pedagogical support activity            qde_32_1
+
+ape_active                      1 = parents' association active (1 = qde_54_01
+                                non-existent, 2 = inactive, 3 =
+                                active)
+
+cogest_active                   1 = school management committee qde_54_10
+                                active
+
+remedial                        1 = remedial teaching offered               qde_70
+
+inclusive                       1 = inclusive-education practices           qde_75
+
+G_leadership,       G_steering, First        principal      component, derived
+G_supervision,                  standardised,      of     dir_exp     and
+G_community, G_practices        dir_train;        proj,       proj_doc,
+
+ Analysis variable                Definition and construction             PASEC code (CM2)
+
+                                  budget_flag and reg_eff; inspected,
+                                  n_insp, advised and support_act;
+                                  ape_active     and    cogest_active;
+                                  remedial and inclusive
+
+ governance_index_overall         First     principal      component, derived
+                                  standardised, of the 14 items
+
+ ETA_bc95,           ETA_group Efficiency relative to the BC95 derived
+ (ETA),       TGR,        ETM, frontier, to the country frontier,
+ ETA_DEA_groupe,                  technology gap ratio, efficiency
+ ETA_consensus                    relative to the metafrontier (ETM =
+                                  ETA × TGR), DEA efficiency by
+                                  country, and mean rank-percentile
+                                  across methods
+
+The extraction also loads qde_01, qde_02, qde_18, qde_67, qep_01, qep_02, qep_15, qep_17,
+qep_34 and the indices ind_ressour_scolaires, ind_conditions_travail and ind_implicat_communu;
+they are not used in the models reported here. The meaning of the governance items follows the
+variable names and item codes and should be checked against the PASEC codebook.
+
+3.3 Theoretical model
+
+We first state the economic problem that a school faces and only then transform it into the
+empirical models. The section proceeds in five steps: the theoretical foundations, presented author
+by author in chronological order; the basic model of production and managerial effort, from which
+the hypotheses are derived; its transformation into a stochastic frontier and a metafrontier, with the
+derivations that justify the estimators; the two measurement problems that condition what the data
+can show; and the justification of the machine-learning and non-parametric estimators as ways of
+relaxing the functional form.
+
+The model of this paper does not come from a single theory. It combines the theory of productive
+efficiency, the economics of education production, the theory of effort under incentives and the
+
+theory of technology gaps, and each contribution is recalled here in chronological order, with what
+the present model takes from it.
+
+The starting point is Debreu (1951), who defined the coefficient of resource utilisation: the largest
+proportional reduction of the inputs, or expansion of the output, that remains feasible, so that waste
+is measured radially from a production set. Farrell (1957) turned this idea into an empirical
+measure. He defined technical efficiency as the distance between the observed output of a unit and
+the best output that the same inputs could produce, and he proposed to estimate the efficient
+frontier from the data themselves. The paper uses this definition: the efficiency of a school is the
+ratio of its learning to the frontier learning for its inputs.
+
+Aigner and al. (1977) and, independently, Meeusen & van Den Broeck (1977) added the random
+shock. The deviation from the frontier is the sum of a symmetric noise term and a one-sided
+inefficiency term, so that a school below the frontier is not necessarily inefficient. This is the
+composed-error structure of the basic model below. Jondrow and al. (1982) then showed how to
+recover the inefficiency of each unit as the conditional expectation of the one-sided term given the
+composed residual, which makes school-level efficiency scores possible.
+
+On the side of education, Hanushek (1986) reviewed the estimates of educational production
+functions and concluded that the measured resources of schools are weakly and inconsistently
+related to the learning of pupils, which suggests that what schools do with their resources matters
+as much as the resources themselves. Todd & Wolpin (2003) later specified the conditions under
+which the cross-section regression of achievement on school inputs identifies a production
+function: the whole history of inputs, the endowment of the child and the response of families
+would have to be controlled. These conditions are not met by a single grade 6 cross-section, which
+is why we read the estimates as associations.
+
+Holmstrom & Milgrom (1991) provide the theory of effort. An agent who allocates effort between
+tasks responds to the strength of the incentives attached to what is rewarded and to the cost of the
+effort, and incentives on measurable results may distort effort away from tasks that are hard to
+measure. The effort problem of the school head in the basic model is a one-task simplification of
+this logic, in which governance changes the stakes of the result and the cost of effort. Lazear (2000)
+gives the empirical counterpart: when pay was tied to output in a firm, productivity rose both
+because workers supplied more effort and because the composition of the workforce changed. The
+
+prediction that stronger stakes raise effort therefore has a documented precedent, but the paper
+does not test the contract of the head, only the association between declared practices and
+efficiency.
+
+Battese & Coelli (1995) joined the two strands in a way that suits our question: the inefficiency of
+a unit is a truncated normal variable whose mean depends on observed determinants, which are
+estimated at the same time as the frontier. Governance and the environment enter the mean of
+inefficiency in the empirical model of this paper through this device. Battese and al. (2004) and
+O’Donnell and al. (2008) extended the frontier to units that operate under different technologies.
+The metafrontier envelops the frontiers of all the groups, and the distance between a group frontier
+and the metafrontier is a technology gap that the unit cannot close by managerial effort. We use it
+because the countries of PASEC differ in curriculum, language of instruction and teacher supply.
+
+Three recent contributions bear on the hypotheses. Bloom & Van Reenen (2007) measured the
+management practices of firms and found that better practices are associated with higher
+productivity, and Bloom and al. (2015) found a similar association between the management of
+schools and the results of pupils. Mbiti and al. (2019) showed that school grants and teacher
+incentives raised learning in Tanzania only when they were combined, which is the
+complementarity between resources and incentives that we allow for in the prediction by the
+random forest. Finally, Chernozhukov and al. (2018) supply the orthogonal score that allows the
+association between governance and learning to be estimated with flexible learners without
+regularisation bias. The sections that follow state the model in formal terms, starting from the
+economic problem and only then moving to the empirical specification.
+
+Consider school j in country c. It transforms a vector of inputs 𝑥 (class size, operating budget,
+textbooks, equipment, infrastructure, teacher experience and teaching time) into learning      , in an
+environment     (the socio-economic status of the pupils, location, type of school, strikes) that the
+school does not control. The technology available in country c, which depends on the curriculum,
+the language of instruction and the system of teacher training and deployment, defines a frontier
+  (x, E), the largest learning that the inputs can produce in that country. Realised learning is below
+the frontier by a factor that depends on the managerial effort      of the school head (organisation
+of teaching time, supervision of teachers, use of textbooks, relations with the parents), and is also
+subject to a random shock     that the head does not control:
+
+     =    (𝑥 ,    ) exp(− ) exp( ),                  =       ( ) = max{0, ‾ −           },                     (1)
+
+where       ≥ 0 is the proportional shortfall from the frontier (inefficiency), ̅ is the shortfall of a
+head who makes no effort and ρ > 0 is the productivity of effort. The head chooses effort to
+maximise a payoff that rewards the result and penalises the cost of effort. The weight s( ) given
+to the result depends on governance            : inspection, a school project, an active parents' association
+or a management committee raise the stakes of the result for the head. The cost of effort ψ( ,                    )
+depends on governance too, because training, pedagogical advice and support lower it, and on the
+environment, because strikes and remoteness raise it. With a quadratic cost, the problem of the
+head is
+
+          ( )=− ( )                ( ) − 1⁄2                 2
+max                                            ( ,   )           .                                             (2)
+  ≥0
+
+
+The first-order condition s(G)ρ = ψ(G, E)a gives the optimal effort and the resulting shortfall, when
+it is positive,
+
+ ∗
+            ( )                ∗           2
+                                               ( )
+     =                ,            = ‾ −                 .                                                     (3)
+          ( ,     )                            ( ,   )
+
+The comparative statics give the first hypothesis. If governance raises the stakes (s' > 0) or lowers
+the cost of effort (       ≤ 0, with at least one strict inequality),
+
+                  ′( )
+∂ ∗                       − ( )
+    =− 2                   2
+                                        < 0,                                                                   (4)
+∂
+
+and an increase in an adverse environment (                  > 0) raises the shortfall. The first prediction, which
+corresponds to hypothesis H1, is that better governance lowers the shortfall. The result also says
+when the prediction fails: if the practices recorded in the questionnaire exist on paper but change
+neither the stakes nor the cost of effort (s' = 0 and                = 0), the derivative is zero and governance
+and efficiency are unrelated even though effort is optimised. Heterogeneity between schools in ū,
+ρ, s and ψ that the data do not record adds an unobserved component to the shortfall, so that the
+realised shortfall is the sum of its predicted value u*( ) and a normal term of variance σu²,
+observed only when it is non-negative. This is the distribution of Battese & Coelli (1995), with
+=( ,       ) and a mean that is linear in Z to a first approximation, δ' .
+
+A school cannot use techniques that lie outside the technology of its country: its language of
+                                                                                                        ∗
+instruction, curriculum and supply of teachers are given. Let                                               be the metafrontier, the envelope
+                                                               ∗
+of the country frontiers, so that                                  (x, E) ≥       (x, E) for every country c. The shortfall of school j
+with respect to the best technology of the region is then the sum of three terms,
+
+     ∗                                     ∗
+         (𝑥 ,   )                              (𝑥 ,        )
+ln                  =           + ln                           −       ,                                                                          (5)
+                                           (𝑥 ,            )
+                                               ⏟
+                                       (       , )≥0
+
+
+where the first term is managerial and the second is a technology gap that the head cannot reduce
+by effort. The technology gap ratio is TGR = exp(−                                              ) ∈ (0, 1]. The second prediction, which
+corresponds to hypothesis H2, is that the mean of TGR is clearly below 1 and varies between
+countries more than the mean of efficiency relative to the country frontier.
+
+To obtain an equation that can be estimated we give the frontier a log-linear form,                                                      = exp(    +
+β'ln x + γ'E), where the country effect                                        carries the level of the technology of country c. Taking
+logarithms of the production relation of the basic model gives the composed-error model of Aigner
+and al. (1977) and Meeusen & van Den Broeck (1977),
+
+                                                                                          (0,    2 ),             +         2
+     ln     =       + ′ln𝑥 + ′                         +           −       ,         ∼                        ∼       ( ,       ),        = ′ ,
+
+where N⁺ denotes the normal distribution truncated at zero. The parameter                                                            is the empirical
+counterpart of ∂u*/∂G, so that P1 is tested by the sign of                                         . With ε = v − u, σ² = σu² + σv² and λ
+= σu/σv, the density of the composed error is
+
+
+            1               +          (           −       )
+ ( )=               (           )                              ,                                                                                  (6)
+                                               (       )
+
+and the parameters are estimated by maximum likelihood. Technical efficiency is the conditional
+expectation of exp(−u) given the residual (Battese & Coelli, 1988; Jondrow et al., 1982),
+
+                                                   ∗
+                                       (               −   ∗)
+                −                               ∗
+      = [               ∣       ]=                     ∗           exp(− ∗ + 1⁄2 ∗2 ),                                                            (7)
+                                                ( )
+                                                       ∗
+
+  ∗
+          − 2   +       2
+                                       2
+                                                2 2
+      =          2
+                            ,          ∗ =       2
+                                                      .                                                      (8)
+
+The marginal effect of a variable                of Z on the mean shortfall is
+
+∂ [ ]                                                                         ( )
+      =         {1 −        (      +    )},                =     ,        =         ,                        (9)
+ ∂                                                                            ( )
+
+so that the sign of             gives the sign of the effect and the term in braces, which lies in (0, 1), scales
+it.
+
+The frontier is identified by the asymmetry of the error. In the half-normal case (μ = 0) the third
+central moment of ε is
+
+      3 = −√2⁄       (4⁄ − 1) 3 < 0.                                                                       (10)
+
+If the residuals of the least-squares regression have a positive skewness, the likelihood is
+maximised at σu → 0 and γ = σu²/σ² → 0: the model then reports no inefficiency, which cannot be
+told apart from an efficient sample (the wrong-skewness problem). We therefore test the sign of
+the skewness country by country and do not interpret frontiers that fail it. A second difficulty arises
+because the environment E enters both the frontier, through γ, and the mean of the shortfall,
+through δ. When μ is a linear function of many correlated covariates the likelihood is flat in some
+directions and the Hessian is ill-conditioned (Kumbhakar et al., 2013; Wang, 2002); this matters
+for the results below.
+
+With the country frontiers              = exp(x' ), the metafrontier of Battese and al. 2004) and O’Donnell
+and al. (2008) is the log-linear function that lies on or above all of them and is as close to them as
+possible. Its parameters β* solve the linear programme
+
+                                                     ′ ∗        ′̂ ( )
+min
+ ∗
+    ∑ (𝑥 ′ ∗ − 𝑥 ′ ̂ ( ) )               s.t.    𝑥         ≥𝑥            ∀.                                (11)
+
+
+Efficiency relative to the metafrontier is the product of efficiency relative to the country frontier
+and the technology gap ratio,
+
+                            (𝑥 )
+ ∗ (𝑥 )
+          =             ×   ∗ (𝑥 )
+                                      ⇒                  =       ×     ,                                   (12)
+                (𝑥 )
+                ⏟            ⏟
+
+
+
+which is the empirical counterpart of the decomposition of the basic model: −                            =u +
+ln(1/TGR).
+
+Only one class is tested in each school, so that the school mean is a noisy measure of learning. If
+the observed mean is ȳ = θ + e, with θ ~ N(                  , τ²) and e ~ N(0, s²/ ), the posterior mean of the
+true school level is
+
+                                                     2
+̂ =         +       (‾ −      ),            =                ,                                             (13)
+                                                2+   2/
+
+
+
+which is the weight applied in Section 3.2;                  is also the reliability of the school mean. Without
+the shrinkage the variance of v would be inflated by s²/                   and small samples would be read as
+inefficiency.
+
+Governance is a latent variable measured by an index Ĝ =                            + η with reliability      =
+Var(      )/Var(Ĝ). In a regression of a school outcome on Ĝ the coefficient converges to
+
+plim ̂ =            ,       0≤       ≤ 1,                                                                  (14)
+
+so that a noisy index biases the effect towards zero, the more so the lower its reliability. Cronbach's
+alpha is a lower bound of            under tau-equivalence. A second threat is reverse causality: if schools
+with good results attract inspections and community support, Cov(G, u) ≠ 0 even when δ = 0. The
+estimates of Section 4 are therefore associations.
+
+The log-linear frontier is a restriction. Let W gather the inputs, the environment, the governance
+items and the country, and let g(W) = E[ln y | W] be the conditional mean of learning. A learner
+approximates g without assuming its form. What matters for the policy use of the models is their
+risk in a country not used for training, R(f) = E[(ln y − f(W))²] in a new country, which leave-one-
+country-out validation estimates. We retain the two learners with the best out-of-sample
+performance: ridge regression, which minimises the sum of squared residuals plus a penalty on the
+coefficients,
+
+                                                 2
+̂           = argmin ∑ (ln        −            ′ ) +     ∥    ∥2 = (   ′
+                                                                           +     )−1   ′
+                                                                                           ln ,                (15)
+
+
+which trades a small bias for a lower variance when the regressors are correlated, and the random
+forest, which averages regression trees grown on bootstrap samples and so captures non-linearities
+and interactions, in particular the complementarity of governance and resources found by Mbiti
+and al. (2019). The predictive gain over the mean of the training countries is measured by the skill
+score
+
+                                    2
+                     ∑ (ln    −̂)
+        = 1−                              2,                                                                   (16)
+                ∑ (ln        −‾       )
+
+Where ̂ is the prediction for a school of a country that was left out of the training sample. A
+learner that minimises expected squared loss relies on the features that carry most information on
+the output. The third prediction, which corresponds to hypothesis H3, is that the association of
+governance with efficiency has the same sign and a similar rank across estimators. The fourth
+prediction, which corresponds to hypothesis H4, is that resources and environment carry more
+predictive information than governance.
+
+To measure the association of a governance index G with learning net of the high-dimensional
+controls W without imposing the form of g, we use the partially linear model
+
+    =   0    + ( )+ ,                   =       ( )+ ,            [ ∣      , ] = 0,    [ ∣        ] = 0.       (17)
+
+The moment condition that identifies                 0 is the orthogonal score
+
+
+            ( ; ℓ,    ) = ( − ℓ( ) − ( −                     ( ))) ( −      ( )),          ℓ( ) = [ ∣      ]
+
+                     =   0   ( ) + ( ).                                                                        (18)
+
+It is orthogonal to the nuisance functions: the derivative of E[ψ] at the truth in the direction h of ℓ
+is −E[V h(W)] = 0, and in the direction h of m it is θ_0E[V h(W)] − E[ζ h(W)] = 0, because V and
+ζ have conditional mean zero. An error in the estimation of ℓ and m therefore has no first-order
+effect on θ, which is why flexible learners can be used. With cross-fitted nuisance functions the
+estimator is
+
+       ∑ ̃ ̃
+̂=           ,        ̃ =   − ℓ̂(       ),   ̃ =   − ̂(    ),                                    (19)
+        ∑ ̃2
+
+Chernozhukov and al. (2018). It is robust to the regularisation bias of the learners but not to
+unobserved confounding; we gauge the latter with the robustness value of Cinelli & Hazlett (2020).
+
+The output-oriented DEA score of school j with variable returns to scale solves
+
+max        s.t.   ∑         ≥       ,    ∑    𝑥 ≤𝑥,       ∑     = 1,     ≥ 0,                    (20)
+  ,
+
+
+
+and TE(DEA) = 1/φ (Banker and al. 1984; Charnes and al. 1978). The estimator has no noise term:
+every deviation from the frontier is read as inefficiency, which overstates it when the output is
+noisy. Free disposal hull and order-m estimators reduce the sensitivity to outliers (Cazals et al.,
+2002; Deprins et al., 2006).
+
+To see whether the different efficiency measures lead to the same ranking of schools, we use
+Kendall's coefficient of concordance form measures and n schools,
+
+        12 ∑ =1( − ‾ )2
+      =     2( 3− )
+                        ,                                                                        (21)
+
+
+where      is the sum of the ranks of school i; W = 1 means perfect agreement and W = 0 none.
+
+3.4 Estimation strategy
+
+The empirical work follows the theoretical model in six steps, which are described here in the
+order in which the results are presented. The 14 governance items of Section 3.2 are first combined
+by principal component analysis into five dimension indices and one overall index. Sampling
+adequacy (Kaiser–Meyer–Olkin), sphericity (Bartlett), internal consistency (Cronbach's alpha and
+McDonald's omega) and the number of components (parallel analysis) are reported because they
+bound what the indices can reveal, as shown by the measurement argument of Section 3.3. A log-
+linear production function with country fixed effects is then estimated by ordinary least squares,
+and we report the skewness of its residuals, which is the condition for a stochastic frontier to exist,
+together with variance inflation factors.
+
+The stochastic frontiers follow. We estimate the half-normal and truncated-normal models and the
+one-step model of Battese & Coelli (1995), with governance and environment in the mean of
+inefficiency, first on the pooled sample and then country by country. The robustness battery adds
+corrected and modified least squares, the exponential model, the heteroskedastic model of Caudill
+and al. (1995), the model of Wang (2002), a zero-inefficiency mixture, a translog form, a quantile
+frontier, spline frontiers, StoNED (Kuosmanen & Kortelainen, 2012), and machine-learning and
+deep-learning frontiers. The country frontiers are then enveloped by the linear programme of
+Section 3.3, and efficiency relative to the metafrontier is decomposed into efficiency relative to
+the country frontier and the technology gap ratio; only groups with at least 30 schools and a frontier
+that passes the skewness test enter the decomposition.
+
+Non-parametric frontiers and second-stage regressions come next. DEA scores (variable, constant
+and non-increasing returns), free disposal hull and order-m scores are computed by country.
+Efficiency is then regressed on governance and controls by a fractional logit, and by the bootstrap
+procedure of Simar & Wilson (2007) for DEA scores. The sensitivity of the associations to omitted
+variables is summarised by the robustness value of Cinelli & Hazlett (2020), and the family of
+tests of the governance coefficient (one for each estimator and index) is corrected for multiple
+testing by the Holm and Benjamini–Hochberg procedures.
+
+The last step uses machine learning, restricted to the learners that perform best out of sample.
+Ridge regression and random forests predict school learning from inputs, environment and
+governance, and their performance is measured by leave-one-country-out validation, which
+mimics the prediction for a country that is not in the sample. SHAP values (Lundberg & Lee, 2017)
+and permutation importance of the random forest rank the features. Double machine learning with
+random-forest nuisance functions, cross-fitted by school, gives the association of each governance
+index with learning (Section 3.3). A resilient school is a school of the lowest tercile of socio-
+economic status in its country whose performance is in the highest tercile; a logit and a random-
+forest classifier, validated by leave-one-country-out, and a Gaussian mixture typology describe
+their profile.
+
+The agreement between the 33 efficiency measures obtained in steps 3 to 5 is summarised by
+Kendall's W and by Spearman rank correlations. All frontier estimates are computed on the
+reduced sample of Section 3.1.
+
+4. Results and analysis
+
+4.1 Descriptive statistics
+
+The analysis sample contains 1,520 schools in 16 countries. The mean reliability of the school
+means is 0.96, so that shrinkage changes the school scores little, but it matters for the smallest
+classes. School performance varies strongly between countries: the country means of the school
+score (the average of reading and mathematics) range from about 446 to 561 points, a gap of more
+than one pupil-level standard deviation of the PASEC scale, and the scores are positively related
+to the socio-economic status of the school (Figure 1).
+
+Figure 1. Distribution of school scores by country, governance indices and the relation between
+school score and socio-economic status
+
+
+
+
+Source: author's calculations from PASEC2024.
+
+The governance indices are weak instruments of measurement. The overall index is built from 14
+items with a Kaiser–Meyer–Olkin measure of 0.560, which is barely above the threshold of
+adequacy, Bartlett's test rejects sphericity (χ² = 1,675.2 with 91 degrees of freedom, p < 0.001),
+but Cronbach's alpha of the items is 0.025 (Figure 2). In other words, the items correlate enough
+to be summarised by a principal component, but they do not measure one common construct. By
+Section 3.3, this attenuates any association with the index towards zero. The five dimension indices
+have reliabilities that are also low, so that no dimension can be treated as a precise measure.
+
+Figure 2. Principal component analysis of the governance items.
+
+Source: author's calculations from PASEC2024.
+
+The ordinary-least-squares production function with country fixed effects gives residuals with a
+skewness of −1.228 (z = −15.66, p < 0.001) and an excess kurtosis of 12.01. The sign is the one a
+production frontier requires, but the heavy tails indicate that a few schools have very low residuals;
+3.7% of the observations have a Cook's distance above 4/n. The condition number of the design is
+1,272, so that the inputs are collinear to an extent that matters for the maximum likelihood
+estimation reported below.
+
+4.2 Model performance
+
+Table 2 reports the three stochastic frontier models on the pooled sample. The likelihood-ratio tests
+reject the absence of inefficiency in the three cases (LR = 57.5, 157.8 and 286.2), and the mean
+efficiency is 0.918 (half-normal), 0.947 (truncated normal) and 0.960 (Battese & Coelli, 1995).
+None of the three converged to a well-defined maximum. The share of the variance due to
+inefficiency is 0.656 in the half-normal model but 0.997 and 0.988 in the other two, that is at the
+boundary; in the one-step model the standard errors cannot be computed and the constant of the
+inefficiency equation is −71, an absurd value; for mathematics alone the Hessian has a condition
+number of 4.5 × 10¹². The one-step model is thus not identified in these data, and we do not
+interpret its coefficients as estimates of effects.
+
+Table 2. Pooled stochastic frontier models. γ = σu²/(σu² + σv²).
+
+ Model                 Log-          Parameters       LR test of no   γ       Mean         Converged
+                       likelihood                     inefficiency            efficiency
+ Half-normal           1,276.4       25               57.5            0.656   0.918        No
+ Truncated normal      1,326.5       26               157.8           0.997   0.947        No
+ Battese–Coelli 1995   1,390.8       34               286.2           0.988   0.960        No
+
+Source: author's estimates from PASEC 2024.
+
+The same difficulty appears with the country frontiers. Of the 14 groups, 7 give an identified
+frontier (Gabon, Senegal, Guinea, Côte d'Ivoire, Congo, Madagascar and Chad). In Benin,
+Burundi, Djibouti, Mali and Togo the skewness of the residuals has the wrong sign, γ = 0 and
+efficiency is 1 by construction; in Cameroon and Nigeria γ is 0.384 and 0.127 and the likelihood-
+ratio test does not reject the absence of inefficiency. For these seven groups the efficiency relative
+to the country frontier carries no information and the technology gap ratio is the only informative
+component (Figure 3).
+
+Figure 3. Technical efficiency from the stochastic frontier: distribution, by country, and marginal
+effects.
+
+
+
+
+Source: author's calculations from PASEC2024.
+
+The estimators do not agree. The rank correlation between the efficiency from the country
+stochastic frontiers and the output-oriented DEA score is 0.129 over 1,496 schools; StoNED,
+which separates noise from inefficiency without a parametric form, finds a much smaller
+inefficiency (σu = 0.074 against σv = 0.069) than the corrected least squares (σu = 0.189, σv = 0).
+Across the 33 efficiency measures, Kendall's coefficient of concordance is 0.555 (Figure 4): the
+measures share a common component, but the rank of a given school depends strongly on the
+estimator.
+
+Figure 4. Technical efficiency by estimator and Spearman rank correlations between measures.
+
+Source: author's calculations from PASEC2024.
+
+Table 3 gives the out-of-sample performance of the two best-performing learners. Under leave-
+one-country-out validation the best model is the random forest (R² = 0.138; RMSE = 56.8 points),
+followed by the ridge regression (R² = 0.118; RMSE = 57.6 points). With a random split of schools
+the R² are much larger (0.349 for the ridge and 0.409 for the random forest), because the school
+scores of a country share a country-specific level that the models learn when schools of the same
+country are in the training set (Figure 5).
+
+Table 3. Prediction of the school score.
+
+ Learner        RMSE, leave-one-country-   R², leave-one-country-   RMSE,   random   R², random split
+                out                        out                      split
+ Ridge          57.6                       0.118                    53.7             0.349
+ Random         56.8                       0.138                    51.1             0.409
+ forest
+Source: author's estimates from PASEC 2024.
+
+Figure 5. Leave-one-country-out prediction of the log school score by the random forest: predicted
+against observed values, distribution of the residuals and residuals against predictions.
+
+Source: author's calculations from PASEC2024.
+
+4.3 Results
+
+The metafrontier decomposition gives a mean efficiency relative to the country frontier of 0.947,
+a mean technology gap ratio of 0.831 and a mean efficiency relative to the metafrontier of 0.785.
+The shortfall with respect to the regional frontier is therefore mostly a technology gap, which in
+the seven countries with an identified frontier ranges from 0.722 (Chad) to 0.884 (Gabon) in
+metafrontier efficiency. In the five countries where the frontier is not identified the metafrontier
+efficiency equals the technology gap ratio, which is the lowest in Mali (0.712), Djibouti (0.731)
+and Togo (0.777), and the highest in Burundi (0.809). Table 4 gives the decomposition by country.
+
+Table 4. Metafrontier decomposition by country. Guinea-Bissau (13 schools) and São Tomé and
+Príncipe (11) are not in the group frontiers.
+
+ Country          Schools    Efficiency (country   Technology   gap   Efficiency       Country
+                             frontier)             ratio              (metafrontier)   frontier
+                                                                                       identified
+ Gabon            102        0.947                 0.933              0.884            Yes
+ Senegal          113        0.918                 0.931              0.855            Yes
+ Guinea           82         0.932                 0.899              0.837            Yes
+ Burundi          118        1.000                 0.809              0.808            No
+ Côte d'Ivoire    121        0.867                 0.923              0.800            Yes
+ Congo            65         0.886                 0.897              0.794            Yes
+ Benin            112        0.999                 0.783              0.783            No
+ Cameroon         158        0.945                 0.823              0.778            No
+ Nigeria          104        0.968                 0.803              0.777            No
+ Togo             87         0.999                 0.777              0.777            No
+
+ Madagascar       152        0.954               0.778              0.742              Yes
+ Djibouti         81         1.000               0.731              0.731              No
+ Chad             142        0.887               0.815              0.722              Yes
+ Mali             59         1.000               0.712              0.711              No
+Source: author's estimates from PASEC 2024.
+
+The pooled one-step model cannot answer the question (Section 4.2). In the second-stage
+regression of efficiency on the governance indices, with country effects and robust standard errors,
+the coefficients are small and mostly of the unexpected sign: −0.006 for practices (t = −5.48),
+−0.003 for supervision (t = −4.46), −0.002 for community involvement (t = −2.23), +0.002 for
+steering (t = 1.96) and 0.000 for leadership. The partial R² does not exceed 0.020 and the robustness
+values, which measure the strength an omitted confounder needs to cancel the association, do not
+exceed 0.132 for the effect to be zero and 0.087 for it to be non-significant. Because the dependent
+variable is the efficiency of the non-identified model, these associations cannot be read as effects;
+they only show that the governance indices do not predict a higher efficiency in these data.
+
+The double machine learning estimate points in the same direction. The partially linear model with
+cross-fitting with random-forest nuisance functions gives θ = −0.002 (standard error 0.003, z =
+−0.67, p = 0.506) for one standard deviation of the overall governance index, with the controls
+explaining 35.6% of the variance of the log score and 10.2% of the variance of the governance
+index. The association with learning is thus statistically and economically close to zero. The
+permutation importance of the random forest, the best-performing model, is largest for the socio-
+economic status of the school (0.192) and for the infrastructure index (0.151); then come private
+status (0.035) and weekly teaching hours (0.015), followed by the equipment index and the
+territorial planning index (0.010 each). The other inputs and every governance item have an
+importance of 0.009 or less (Figure 6). Resources and environment thus dominate governance in
+prediction.
+
+Figure 6. SHAP values of the random forest (14 most important features).
+
+Source: author's calculations from PASEC2024.
+
+Among the 513 schools of the lowest socio-economic tercile of their country, 77 (15%) are in the
+highest performance tercile. The share does not change systematically with governance (χ² test
+across quintiles p = 0.322; Kendall τ = −0.033, p = 0.359), and the classifiers that use school
+characteristics only modestly beat chance when tested in countries they have not seen (area under
+the ROC curve 0.595 for the logit and 0.589 for the random forest; Figure 7).
+
+Figure 7. Random-forest classifier of resilient schools under leave-one-country-out validation:
+ROC curve (pooled AUC = 0.601), precision-recall curve and confusion matrix at a threshold of
+0.30.
+
+Source: author's calculations from PASEC2024.
+
+A Gaussian mixture on the inputs and governance items retains five types (BIC; the silhouette is
+low, 0.19). One type of 121 schools stands out by its low score (453), low SES, very small classes
+(23 pupils on average) and rural location (15% urban); the other four have mean scores between
+482 and 498 and differ mostly by class size and private status. Governance is not what separates
+the best and the worst types. Figure 8 projects the schools on the first two principal components
+and colours them by type, and Figure 9 reports the BIC and the silhouette coefficient for two to
+six components, the criterion retaining five.
+
+Figure 8. School typology by Gaussian mixture (k = 5).
+
+
+
+
+Source: author's estimates from PASEC 2024.
+
+4.4 Discussion
+
+The data do not support the first hypothesis: better governance is not associated with higher
+efficiency: the pooled one-step model is not identified, the second-stage coefficients are small and
+
+mostly wrongly signed, and the double machine learning estimate is zero. This does not mean that
+governance does not matter. The indices have a reliability close to zero (alpha = 0.025), and by
+Section 3.3 attenuation can by itself reduce any real association to nothing; the data are cross-
+sectional and the governance items measure practices as reported by the head, not their quality.
+The result is in line with the literature that finds that management and accountability reforms raise
+learning only when the practices are implemented well and in combination with resources and
+capacity (Bloom et al., 2015; Glewwe & Muralidharan, 2016; Mbiti et al., 2019), and with the
+finding that the ranking of schools by simple efficiency or value-added scores is noisy (Kane &
+Staiger, 2002).
+
+The data support the second hypothesis: mean efficiency relative to the country frontier is high
+(0.947) but this is largely a feature of the estimation: it is 1 by construction in five countries and
+not significantly different from 1 in two more. The informative quantity is the technology gap ratio
+(0.831), which varies between 0.712 and 0.933 across countries. The shortfall of the school
+systems relative to the best technology of the region is thus mostly a difference between systems
+in the productivity of the same inputs. This agrees with the view that what separates systems is the
+environment and the institutions that determine how inputs become learning (Hanushek &
+Woessmann, 2015; Pritchett & Filmer, 1999). The result must be read with care because the
+metafrontier is only as good as the country frontiers that it envelops and seven of fourteen are
+identified.
+
+The data do not support the third hypothesis: the efficiency scores depend strongly on the
+estimator: Kendall's W is 0.555 across 33 measures, the correlation between the stochastic and
+DEA scores is 0.129, and the average inefficiency of the pooled models ranges from 4% to 8% of
+output according to the distribution assumed, and is nil by construction in five country frontiers.
+Any statement about the efficiency of an individual school, or about the effect of governance on
+it, is thus conditional on the method; this is consistent with the observation that deterministic
+frontiers attribute noise to inefficiency and stochastic ones depend on the distributional assumption
+(Kumbhakar and al., 2013; Witte & López-Torres, 2017).
+
+The data support the fourth hypothesis: in out-of-sample prediction and in the importance of the
+features, the socio-economic status of the school, the infrastructure and the type of school are far
+ahead of governance, and the overall predictive ability across countries is low (R² of 0.14 at best).
+
+The fact that most of the explanatory power of random validation disappears in leave-one-country-
+out validation indicates that what the models learn is largely a country effect. This calls for caution
+in the use of school-level predictors to target support in a country for which there are no data.
+
+5. Conclusion
+
+This paper asked whether the governance and management of primary schools are associated with
+the technical efficiency with which they turn resources into foundational learning, and how much
+of the shortfall relative to the best practice of the region is due to differences in technology between
+countries. We used the PASEC 2024 grade 6 data for 1,520 schools in 16 countries, estimated
+stochastic frontiers, a stochastic metafrontier and non-parametric frontiers, and complemented
+them with machine learning and double machine learning.
+
+Three results stand out. First, governance, as measured by the PASEC items, is not associated with
+higher efficiency or with higher learning once resources, environment and country are controlled
+for: the double machine learning coefficient is −0.002 (p = 0.506) and the second-stage
+associations are small and mostly wrongly signed. Second, most of the gap between schools and
+the regional frontier is a technology gap: mean efficiency relative to the metafrontier is 0.785, of
+which the country-frontier component is 0.947 and the technology gap ratio 0.831. Third, the
+efficiency scores are fragile: the Battese–Coelli model is not identified, only 7 of 14 country
+frontiers are, and the 33 measures agree only moderately (Kendall's W = 0.555). The socio-
+economic status of the school and its infrastructure predict performance better than any governance
+item, and a model trained on other countries explains at most 14% of the variance of school scores
+in a new country. The contribution is therefore as much methodological as substantive. Frontier
+efficiency in school systems depends on distributional assumptions and on the quality of the
+measures of governance, and a stochastic frontier whose identification is not checked can return a
+convincing but empty number. The evidence is better used to rank systems by technology than
+schools by efficiency.
+
+5.1. Policy implications
+
+The first implication is that the technology gap should be treated as the first-order problem. The
+shortfall of most systems relative to the regional frontier is a difference in the productivity of inputs
+that the school head does not control, so policy should address the conditions that make inputs
+
+productive (teacher training and deployment, the language of instruction, the curriculum and the
+supply of textbooks that reach the pupils) before it relies on school-level managerial reforms. The
+second concerns the allocation of resources: infrastructure and socio-economic composition are
+the strongest predictors of learning, so allocation formulas that give more to schools with poor
+infrastructure and poor pupils are better supported by these data than formulas that reward
+management scores.
+
+The third and fourth implications concern measurement. Frontier efficiency scores should not be
+used for school accountability, because they depend on the estimator, the correlation between
+methods can be as low as 0.13 and the score of a school can be an artefact of noise; they can
+describe systems but should not rank or reward individual schools. The management of schools
+should also be measured better before it is used for policy: the PASEC governance items have a
+reliability close to zero in this sample, and validated instruments that observe practice and do not
+rely only on the declarations of the head, together with repeated measurement, would make it
+possible to test whether management matters. Finally, qualitative and longitudinal work should
+learn from the 15% of schools that are resilient, since the data do not show what makes them so
+and case studies and panel data would.
+
+5.2. Limitations
+
+The study has six main limitations. First, only 1,520 of 3,612 schools (42%) have complete data
+on the frontier variables; the schools retained may differ from the others, and the imputed
+governance items add noise. Second, the one-step Battese–Coelli model does not converge, so its
+determinants of inefficiency are not interpretable, and only 7 of 14 country frontiers are identified;
+in the others efficiency is uninformative. Third, the governance indices have very low reliability
+(alpha = 0.025), which attenuates associations, and the items are reported by the head and measure
+the existence of practices, not their quality.
+
+Fourth, the data are a cross-section, so that the associations may reflect reverse causality (better
+schools attract inspections and support) or omitted variables, and the robustness values do not rule
+these out. Fifth, only one class is tested in each school, so that school scores are noisy even after
+shrinkage and cover reading and mathematics in grade 6 only, and the inputs are coarse indices.
+Sixth, the machine-learning models perform modestly when tested leave-one-country-out (R² of
+
+0.14 at best), which limits their use for a country with no data, and the results apply to the countries
+of PASEC 2024 and not to Sub-Saharan Africa as a whole.
+
+References
+
+Aigner, D., Lovell, C. K., & Schmidt, P. (1977). Formulation and estimation of stochastic frontier
+       production      function        models.     Journal    of     Econometrics,         6(1),     21–37.
+       https://www.sciencedirect.com/science/article/pii/0304407677900525
+Banker, R. D., Charnes, A., & Cooper, W. W. (1984). Some Models for Estimating Technical and
+       Scale Inefficiencies in Data Envelopment Analysis. Management Science, 30(9), 1078–
+       1092. https://doi.org/10.1287/mnsc.30.9.1078
+Battese, G. E., & Coelli, T. J. (1988). Prediction of firm-level technical efficiencies with a
+       generalized frontier production function and panel data. Journal of Econometrics, 38(3),
+        387–399. https://www.sciencedirect.com/science/article/pii/030440768890053X
+Battese, G. E., & Coelli, T. J. (1995). A model for technical inefficiency effects in a stochastic
+       frontier production function for panel data. Empirical Economics, 20(2), 325–332.
+        https://doi.org/10.1007/BF01205442
+Battese, G. E., Rao, D. S. P., & O’Donnell, C. J. (2004). A Metafrontier Production Function for
+       Estimation of Technical Efficiencies and Technology Gaps for Firms Operating Under
+       Different     Technologies.       Journal     of   Productivity      Analysis,   21(1),      91–103.
+       https://doi.org/10.1023/B:PROD.0000012454.06094.29
+Bloom, N., Lemos, R., Sadun, R., & Van Reenen, J. (2015). Does management matter in schools?
+       The    Economic      Journal,     125(584),    647–674.     https://academic.oup.com/ej/article-
+       abstract/125/584/647/5077880
+Bloom, N., & Van Reenen, J. (2007). Measuring and explaining management practices across
+       firms and countries. The Quarterly Journal of Economics, 122(4), 1351–1408.
+       https://academic.oup.com/qje/article-abstract/122/4/1351/1850493
+Bold, T., Kimenyi, M., Mwabu, G., & Sandefur, J. (2018). Experimental evidence on scaling up
+       education     reforms      in   Kenya.      Journal   of    Public     Economics,     168,     1–20.
+       https://www.sciencedirect.com/science/article/pii/S0047272718301518
+
+Caudill, S. B., Ford, J. M., & Gropper, D. M. (1995). Frontier Estimation and Firm-Specific
+       Inefficiency Measures in the Presence of Heteroscedasticity. Journal of Business &
+       Economic Statistics, 13(1), 105–111. https://doi.org/10.1080/07350015.1995.10524583
+Cazals, C., Florens, J.-P., & Simar, L. (2002). Nonparametric frontier estimation: A robust
+       approach.            Journal         of            Econometrics,             106(1),           1–25.
+       https://www.sciencedirect.com/science/article/pii/S030440760100080X
+Charnes, A., Cooper, W. W., & Rhodes, E. (1978). Measuring the efficiency of decision making
+       units.    European       Journal      of        Operational      Research,      2(6),   429–444.
+       https://www.sciencedirect.com/science/article/pii/0377221778901388
+Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W., & Robins,
+       J. (2018). Double/debiased machine learning for treatment and structural parameters.
+       Oxford      University    Press     Oxford,       UK.     https://academic.oup.com/ectj/article-
+       abstract/21/1/C1/5056401
+Cinelli, C., & Hazlett, C. (2020). Making Sense of Sensitivity: Extending Omitted Variable Bias.
+       Journal of the Royal Statistical Society Series B: Statistical Methodology, 82(1), 39–67.
+       https://doi.org/10.1111/rssb.12348
+Debreu, G. (1951). The coefficient of resource utilization. Econometrica: Journal of the
+       Econometric Society, 273–292. https://www.jstor.org/stable/1906814
+Deprins, D., Simar, L., & Tulkens, H. (2006). Measuring Labor-Efficiency in Post Offices. In P.
+       Chander, J. Drèze, C. K. Lovell, & J. Mintz (Eds), Public goods, environmental
+       externalities      and    fiscal     competition         (pp.     285–309).       Springer      US.
+       https://doi.org/10.1007/978-0-387-25534-7_16
+Duflo, E., Dupas, P., & Kremer, M. (2015). School governance, teacher incentives, and pupil–
+       teacher ratios: Experimental evidence from Kenyan primary schools. Journal of Public
+       Economics,                                        123,                                       92–110.
+       https://www.sciencedirect.com/science/article/pii/S0047272714002412
+Farrell, M. J. (1957). The measurement of productive efficiency. Journal of the Royal Statistical
+       Society         Series    a:       Statistics       in        Society,       120(3),    253–281.
+       https://academic.oup.com/jrsssa/article-abstract/120/3/253/7101561
+Glewwe, P., & Muralidharan, K. (2016). Improving education outcomes in developing countries:
+       Evidence, knowledge gaps, and policy implications. In Handbook of the Economics of
+
+       Education            (Vol.               5,        pp.           653–743).              Elsevier.
+       https://www.sciencedirect.com/science/article/pii/B9780444634597000105
+Hanushek, E. A. (1986). The economics of schooling: Production and efficiency in public schools.
+       Journal of Economic Literature, 24(3), 1141–1177. https://www.jstor.org/stable/2725865
+Hanushek, E. A. (2003). The Failure of Input‐based Schooling Policies. The Economic Journal,
+       113(485), F64–F98. https://doi.org/10.1111/1468-0297.00099
+Hanushek, E. A., & Woessmann, L. (2015). The knowledge capital of nations: Education and the
+       economics                  of                 growth.                MIT                   press.
+       https://doi.org/10.7551/mitpress/9780262029179.001.0001
+Holmstrom, B., & Milgrom, P. (1991). Multitask principal–agent analyses: Incentive contracts,
+       asset ownership, and job design. The Journal of Law, Economics, and Organization,
+       7(special_issue),                  24–52.                https://academic.oup.com/jleo/article-
+       abstract/7/special_issue/24/2194011
+Jondrow, J., Lovell, C. K., Materov, I. S., & Schmidt, P. (1982). On the estimation of technical
+       inefficiency in the stochastic frontier production function model. Journal of Econometrics,
+       19(2–3), 233–238. https://www.sciencedirect.com/science/article/pii/0304407682900045
+Kane, T. J., & Staiger, D. O. (2002). The promise and pitfalls of using imprecise school
+       accountability measures. Journal of Economic Perspectives, 16(4), 91–114.
+Kumbhakar, S. C., Parmeter, C. F., & Tsionas, E. G. (2013). A zero inefficiency stochastic frontier
+       model.          Journal             of          Econometrics,           172(1),          66–76.
+       https://www.sciencedirect.com/science/article/pii/S0304407612002163
+Kuosmanen, T., & Kortelainen, M. (2012). Stochastic non-smooth envelopment of data: Semi-
+       parametric frontier estimation subject to shape constraints. Journal of Productivity
+       Analysis, 38(1), 11–28. https://doi.org/10.1007/s11123-010-0201-3
+Lazear, E. P. (2000). Performance pay and productivity. American Economic Review, 90(5), 1346–
+       1361. https://www.aeaweb.org/articles?id=10.1257/aer.90.5.1346
+Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions.
+       Advances        in        Neural          Information      Processing        Systems,        30.
+       https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-
+       Abstract.html
+
+Mbiti, I., Muralidharan, K., Romero, M., Schipper, Y., Manda, C., & Rajani, R. (2019). Inputs,
+       incentives, and complementarities in education: Experimental evidence from Tanzania.
+       The         Quarterly       Journal           of      Economics,        134(3),          1627–1673.
+       https://academic.oup.com/qje/article-abstract/134/3/1627/5479257
+Meeusen, W., & van Den Broeck, J. (1977). Efficiency estimation from Cobb-Douglas production
+       functions     with   composed        error.    International     Economic      Review,      435–444.
+       https://www.jstor.org/stable/2525757
+O’Donnell, C. J., Rao, D. S. P., & Battese, G. E. (2008). Metafrontier frameworks for the study of
+       firm-level efficiencies and technology ratios. Empirical Economics, 34(2), 231–255.
+       https://doi.org/10.1007/s00181-007-0119-4
+PASEC. (2026a). Bilan des acquis d’apprentissage du primaire Afrique subsaharienne.
+       CONFEMEN                        PASEC.                        https://pasec2024.confemen.org/wp-
+       content/uploads/2026/10/RAPPORT-INTERNATIONAL-PASEC2024-PRIMAIRE-
+       FR.pdf
+PASEC. (2026b). Bilan des compétences des élèves en fin de collège Afrique Subsaharienne.
+       CONFEMEN                                           PASEC.                                  https://api-
+       services.pasec.confemen.org/uploads/pasec2024/RAPPORT_INTERNATIONAL-
+       PASEC2024-COLLEGE-FR-1792593688389-801636415.pdf
+PASEC. (2026c). Les compétences des enseignants du primaire Afrique Subsaharienne.
+       CONFEMEN                        PASEC.                        https://pasec2024.confemen.org/wp-
+       content/uploads/2026/10/PASEC-RAPPORT-INTERNATIONAL-PASEC2024-
+       ENSEIGNANTS-FR.pdf
+Pritchett, L., & Filmer, D. (1999). What education production functions really show: A positive
+       theory of education expenditures. Economics of Education Review, 18(2), 223–239.
+       https://www.sciencedirect.com/science/article/pii/S027277579800034X
+Simar, L., & Wilson, P. W. (2007). Estimation and inference in two-stage, semi-parametric models
+       of    production        processes.      Journal       of      Econometrics,      136(1),       31–64.
+       https://www.sciencedirect.com/science/article/pii/S0304407605001594
+Todd, P. E., & Wolpin, K. I. (2003). On the specification and estimation of the production function
+       for    cognitive     achievement.       The        Economic     Journal,      113(485),      F3–F33.
+       https://academic.oup.com/ej/article-abstract/113/485/F3/5079558
+
+Wang, H.-J. (2002). Heteroscedasticity and Non-Monotonic Efficiency Effects of a Stochastic
+       Frontier    Model.      Journal     of    Productivity    Analysis,     18(3),    241–253.
+       https://doi.org/10.1023/A:1020638827640
+Witte, K. D., & López-Torres, L. (2017). Efficiency in education: A review of literature and a way
+       forward.    Journal     of   the   Operational    Research   Society,    68(4),   339–363.
+       https://doi.org/10.1057/jors.2015.92
+World Bank. (2022). The State of Global Learning Poverty: 2022 Update (p. 77) [Conference
+       Edition].                The              World                Bank                Group.
+       https://thedocs.worldbank.org/en/doc/e52f55322528903b27f1b7e61238e416-
+       0200022022/original/Learning-poverty-report-2022-06-21-final-V7-0-
+       conferenceEdition.pdf

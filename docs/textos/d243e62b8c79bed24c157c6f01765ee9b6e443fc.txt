@@ -1,0 +1,1083 @@
+TYPE Original Research
+                                                                                                            PUBLISHED 21 December 2026
+                                                                                                            DOI 10.3389/feduc.2026.1983568
+
+
+
+
+                                             Measuring school AI leadership
+                                             and readiness: a Rasch Rating
+EDITED BY
+Margaret Grogan,
+                                             Scale Model analysis
+Chapman University, United States
+
+REVIEWED BY
+                                             Hou Yue1,2, Mohd Ali Samsudin1*, Kok Ming Goh3 and
+Wahidullah Enayat,
+Ondokuz Mayıs University, Türkiye            Junaidi Abdullah4
+Zi Jian Oh,
+                                             1
+Kolej Vokasional Batu Lanchang,              School of Educational Studies, Universiti Sains Malaysia, Gelugor, Pulau Pinang, Malaysia, 2Luoyang
+Malaysia                                     Vocational College of Commerce, Luoyang, China, 3SJKC Hua Lian 1, Taiping, Perak, Malaysia, 4Faculty
+                                             of Computing and Informatics, Multimedia University, Cyberjaya, Selangor, Malaysia
+*CORRESPONDENCE
+Mohd Ali Samsudin
+  alisamsudin@usm.my
+                                             Introduction: The rapid integration of artificial intelligence (AI) into education has
+RECEIVED 31 August 2026
+REVISED 29 October 2026
+                                             increased the need to assess school leadership practices and organizational
+ACCEPTED 20 November 2026                    readiness for AI implementation. This study examined the psychometric
+PUBLISHED 21 December 2026
+                                             properties of the 20-item School AI Leadership and Readiness Scale (SAILRS).
+CITATION                                     Methods: A cross-sectional survey was conducted involving 398 teachers. The
+Yue H, Samsudin MA, Goh KM and
+Abdullah J (2026) Measuring school AI        original Malay-language questionnaire used five response categories, and the
+leadership and readiness: a Rasch Rating     responses were evaluated using the Rasch Rating Scale Model in Winsteps 3.74.0.
+Scale Model analysis.                        Results: The Rasch measures explained 63.2% of the variance, with a first
+Front. Educ. 11:1983568.
+doi: 10.3389/feduc.2026.1983568              residual contrast of 2.3 eigenvalue units. Person and item reliabilities were
+                                             0.93 and 0.97, and separation indices were 3.74 and 5.84, respectively. Item
+COPYRIGHT
+© 2026 Yue, Samsudin, Goh and                S2 demonstrated substantial misfit (infit = 1.70; outfit = 1.93), while S9
+Abdullah. This is an open-access article     showed elevated outfit (1.59). Fifty-three teachers (13.3%) endorsed every item
+distributed under the terms of the           at the highest category, suggesting an upper-end targeting limitation. The
+Creative Commons Attribution License
+(CC BY). The use, distribution or            calibrated hierarchy placed AI-supported administrative decision-making (S2;
+reproduction in other forums is              1.95 logits) and institutional AI literacy (S9; 1.93 logits) among the hardest-to-
+permitted, provided the original author(s)   endorse statements and innovation support (S4; −1.01 logits) as the easiest.
+and the copyright owner(s) are credited
+and that the original publication in this    Discussion: Although these results provide encouraging preliminary
+journal is cited, in accordance with         measurement evidence, the school identifiers require reconciliation, and full
+accepted academic practice. No use,          rating-scale, invariance, and sensitivity diagnostics remain necessary. The scale
+distribution or reproduction is permitted
+which does not comply with these             should currently be interpreted as measuring teachers’ perceptions of school
+terms.                                       AI leadership and readiness, rather than objectively verified institutional capability.
+
+                                             KEYWORDS
+
+                                             artificial intelligence, school AI leadership, organizational readiness, Rasch Rating Scale
+                                             Model, teacher perceptions, psychometric evaluation
+
+
+
+
+                                             1 Introduction
+                                                  Artificial Intelligence (AI) is changing education throughout the world. Various
+                                             innovations in generative AI, learning analytics, tutoring systems, and content
+                                             generation have provided schools with unprecedented possibilities for learning
+                                             customization and improvement of pedagogical practice and organizational decision-
+                                             making, among other things. As AI technologies are introduced into educational
+                                             settings, schools are expected to embrace innovations and develop the leadership and
+                                             organizational readiness needed for successful implementation. However, the successful
+                                             introduction of AI technologies into education calls for more than just having the right
+                                             technical equipment and access to digital means. Rather, more evidence suggests that
+                                             factors related to organizational functioning, for instance, leadership vision and the
+                                             culture of innovation, impact the success of educational technologies as much as
+
+
+Frontiers in Education                                             01                                                             frontiersin.org
+
+Yue et al.                                                                                                                          10.3389/feduc.2026.1983568
+
+
+
+
+technical aspects do (Adams and Thompson, 2025; Fullan, 2014;                using AI innovation, developing AI professionals, creating
+OECD, 2021). School leaders are increasingly expected to lead                communities for collaborative learning, bringing out AI vision,
+the implementation of AI technologies and build the                          and making decisions using AI. In this respect, teachers are
+institutions’ capacity to deal with the new technologies that                particularly relevant as they are considered the most appropriate
+emerge (Avidov-Ungar and Ganon-Shilon, 2026; Sianipar and                    group of respondents about their role in school leadership
+Angelia, 2026). Consequently, AI integration is increasingly                 activities. The experience of the entire group will provide
+viewed as a leadership and organizational challenge rather than              insights into how visible the AI systems are in schools, how they
+merely a technological innovation.                                           are functioning, and whether they are in wide use among
+     It would be true to say that this development has contributed           educational institutions.
+to an increase in interest in the concepts of School AI Leadership                Evaluating school AI leadership and readiness creates some
+and School AI Readiness. School AI leadership denotes the ability            methodological difficulties as both terms are latent and
+of educational leaders to formulate a strategic vision, practice             unobservable. One can only assess them indirectly by means of
+innovation, advocate for the responsible use of AI, and facilitate           their indicators such as skills in leadership, culture of innovation,
+the process of organizational changes related to AI                          ability to communicate, collaborate with colleagues, develop
+implementation (Adams and Thompson, 2025). At the same                       professionally, use technologies, and formulate strategies.
+time, school AI readiness is associated with the degree to which             Therefore, the focus on validity and reliability of measurement
+a school has the necessary structures, resources, competencies,              instruments is essential. Failure to apply valid tools may lead to
+learning culture, and organizational support for the successful              misguided conclusions concerning school AI readiness and the
+introduction of AI (Garzón et al., 2025; OECD, 2021). All the                effectiveness of its leadership and thus, unproductive research
+mentioned terms combined create a basis for consideration of                 findings (Bond and Fox, 2015; Boone et al., 2014). Rasch
+what it takes to adapt the technologies involved in AI to the                Measurement Theory offers a thorough ground for evaluating the
+processes of education. Despite the considerable increase of the             psychometric quality of educational instruments. Rasch analysis
+literature concerning AI in education in recent times, the                   differs from Classical Test Theory-based methods since it assesses
+investigations directly applied to the issue of measuring school             how respondents interact with the instrument’s items. Rasch
+AI leadership and readiness are still scarce. Out of the existing            analysis allows us to evaluate the validity of constructs and
+works, the analysis of relevant constructs is more prevalent like            construct dimensions, reliability, and the way in which
+technology acceptance (Davis, 1989; Venkatesh et al., 2003),                 respondents respond to items (Bond and Fox, 2015; Boone et al.,
+digital leadership (Durnalı, 2022; Lokman et al., 2025),                     2014). In fact, the Rasch Rating Scale Model (RSM) can be used
+technological leadership practices (Kokkonos et al., 2025), and              to analyse items sharing a common rating structure, subject to
+teachers’ utilization of digital technologies (Scherer et al., 2019).        empirical evaluation of category functioning, as RSM enables the
+Although these works provide valuable findings regarding the                 calibration of item difficulty and respondent-scored responses
+implementation of educational technology, they do not reflect                simultaneously (Andrich, 1978; Linacre, 1994). Thus, even though
+the organizational and leadership aspects relevant to AI                     the instrument evaluation using Rasch analysis seems to be
+integration. Besides, there are few works aiming at creating or              rigorous, it also allows researchers to interpret measures in the
+evaluating the psychometric properties of those devices capable              context of school AI leadership and readiness.
+of measuring AI leadership and readiness in schools.
+     Another challenge in the field involves determining the right
+subjects for studying schools’ leadership efficacy and readiness.            TABLE 1 Provisional distribution of respondent school labels (398 teachers).
+Established patterns in studying school leadership often assume
+principals or school leaders to be the only sources of information            Provisional school code                            Level                Teachers
+on the issue. However, self-evaluations may suffer from some bias              School 01                                        Primary                     68
+of social desirability and may not demonstrate the true picture of
+                                                                               School 02                                        Primary                     24
+leadership practices used by the members of the organization
+(Hallinger, 2011). Studies of educational leadership show that                 School 03                                        Primary                     31
+
+teachers serve as reliable evaluators of the effectiveness of school           School 04                                        Primary                     15
+leadership because they directly experience it through                         School 05                                        Primary                     24
+communications, allocation of resources, availability of funds for
+                                                                               School 06                                        Primary                     19
+professional development, realization of educational policies, and
+                                                                               School 07                                        Secondary                   39
+all kinds of support to the school (Hallinger, 2011; Leithwood
+et al., 2020). Thus, it is possible to say that they can assess the            School 08                                        Secondary                   39
+effectiveness of the leadership intentions.                                    School 09                                        Secondary                   31
+     The view in question applies even more to the current research            School 10                                        Secondary                   31
+since the School AI Leadership and Readiness Scale was developed
+                                                                               School 11                                        Secondary                   27
+with a focus on measuring school-related characteristics rather
+than those related to individuals. Each statement refers to                    School 12                                        Secondary                   26
+
+organizational practices rather than the abilities of individual               School 13                                        Secondary                   18
+school leaders, but each response remains an individual teacher                School 14                                        Secondary                    6
+perception rather than an independently verified school-level
+                                                                               Total                                                                        398
+measure. For instance, aspects evaluate whether the school is
+
+
+Frontiers in Education                                                  02                                                                             frontiersin.org
+
+Yue et al.                                                                                                       10.3389/feduc.2026.1983568
+
+
+
+
+    Rasch analysis not only includes psychometric evaluation but          3 Literature review
+also offers a way to study the relative levels of teachers’
+endorsement of school-referenced AI practices. The Wright                 3.1 Artificial intelligence in school
+Map, which is created through Rasch calibration, allows                   education
+identifying those practices that are perceived by teachers as
+being established and require efforts to implement in schools.                The impact of Artificial Intelligence (AI) on contemporary
+Therefore, the outcome of the presented evaluation is something           education cannot be overstated. Instead of discussing artificial
+that can be of great help for policymakers and school                     intelligence in general terms, which can confuse people in non-
+administration, as it shows which perceived AI-related practices          technical fields, we will explore the concept of artificial
+may warrant closer institutional investigation. All the data              intelligence from educational practice. Thus, Artificial
+received from the analysis are important for schools that are             Intelligence (AI), which is represented in terms of the following
+keen to go from the basic level of AI implementation to the               technologies: intelligent tutoring systems, adaptive learning
+advanced one. The study’s primary goal is to assess the                   platforms, learning analytics, and predictive analytics, including
+psychometric characteristics of the School AI Leadership and              generative AI applications, is one of the major innovations in
+Readiness Scale. The objective is to analyze the                          modern education. Educational institutions realize the
+unidimensionality, reliability, validity, item performance, and           importance of using these technologies at the institutional level
+measurement efficiency of the scale according to teachers’                and consider AI an important benefit that will help reshape
+opinions concerning AI leadership and readiness practices in              teaching, learning, assessment, and school management in the
+their schools. Moreover, this research is aimed at investigating          future. The advancement of generative AI technologies,
+the hierarchy of item responses provided by the Wright Map to             including ChatGPT, Copilot, Gemini, and modern large
+determine what aspects of school AI leadership and readiness              language models, has fast-tracked the integration of AI into
+are regarded as the most basic and advanced. Hence, the                   education. Thus, AI technologies are already being used in
+research will be performed in the newly emerging field of AI              educational solutions for such tasks as creating educational
+leadership in education by supplying a measurement tool backed            materials, facilitating differentiated learning, automating
+by modern psychometric theory.                                            repetitive processes, and improving the process of teaching
+                                                                          higher-order thinking ( Jaldemark et al., 2025; Salleh et al.,
+                                                                          2026). Despite these opportunities, effective implementation of
+2 Research gap                                                            AI technologies is not easy. Research demonstrates that the
+                                                                          adoption of technology alone cannot be enough to make
+     The current research seeks to fill in three major gaps in the        significant changes in education. Schools need to create
+available works on the subject. First, although AI research in            organizational systems, enhance their leadership capability,
+education is a rapidly growing field, there are very few                  promote a professional development culture, and be ready to
+psychometrically approved instruments that measure School AI              apply a strategic approach to using AI effectively and correctly
+Leadership and Readiness on an institutional level. Its                   (Garzón et al., 2025; Williamson and Eynon, 2020). This is why
+predecessors have concentrated mainly on teacher AI readiness             scholars highlight the importance of leadership and
+and literacy, and to a lesser extent on school leadership and AI          organizational readiness in making AI technologies successful
+readiness concepts (Ramazanoğlu and Akın, 2025). Second,                  in education.
+Rasch Measurement Theory (RMT) has been little applied in
+researching AI in education. Although it has been shown that
+Rasch modeling can be used effectively to validate AI literacy
+and digital competence measuring instruments, the way it can              3.2 School AI leadership
+be applied to measuring AI leadership and organizational
+readiness has not been studied in detail (Bond and Fox, 2015;                 Leadership has always been considered one of the key
+Boone et al., 2014). Thirdly, the existing literature lacks               contributors to improving education and bringing
+empirical evidence on School AI Leadership and School AI                  organizational changes. Effective leaders in schools create a
+Readiness aspects from the perspective of educators. The                  vision for the future, build the capabilities of the organization,
+literature has previously emphasized the importance of school             promote innovative approaches, and support ongoing
+leadership in adopting AI technologies and creating schools               professional development of teachers (Fullan, 2014). With the
+where teachers could become competent at using AI in                      advent of AI in schools, the role of school leaders has
+education, but the studies analyzing the effectiveness of school          significantly changed in that it has expanded from the
+leadership in the area under consideration are still few                  functions of management to the functions of governance,
+(Leithwood et al., 2020; Weiner, 2009). Hence, the gap                    implementation, and ethical management of the technologies.
+identified allows the study to contribute to both educational             The notion of School AI Leadership is therefore wider than
+leadership research and AI-related studies in terms of                    technology leadership as it implies the use of AI to improve
+developing a sound measurement tool based on Rasch                        educational processes. Adams and Thompson (2025) highlight
+Measurement Theory and generating data applicable in                      that effective school leaders create a shared vision of how AI
+empirical research and managerial activities aimed at creating            should be applied, advocate innovation, support the learning of
+proper     conditions    for    using     AI     technologies   in        others, and help the projects with AI implementation comply
+educational establishments.                                               with the educational strategic plans. Sianipar and Angelia
+
+
+Frontiers in Education                                               03                                                        frontiersin.org
+
+Yue et al.                                                                                                          10.3389/feduc.2026.1983568
+
+
+
+
+(2026) emphasize the importance of balancing technological                  3.4 Measurement of school AI leadership
+development and human-centered values to ensure that AI                     and readiness using Rasch measurement
+serves to improve education. Recent research has identified                 theory
+several aspects that contribute to AI leadership effectiveness.
+This includes strategic vision, communication skills, innovation                Precise measurement is key to improving research and
+cues, career development, collaborative spirit, organizational              development in educational leadership and organizational
+flexibility, and ethical governance, among others (Avidov-                  readiness. As both school AI leadership and readiness are
+Ungar and Ganon-Shilon, 2026; OECD, 2021). Leaders who                      impossible to observe directly as they are latent traits, they need
+stimulate experiments, foster learning, and promote ethical AI              to be deduced from observable variables. This makes any
+use are more likely to develop favorable conditions for the use             measurement tool crucial in terms of validity and reliability. In
+of AI in their organizations. Schools lacking leadership                    the past, research in educational leadership was mostly based on
+backing, on the contrary, show examples of teacher resistance               Classical Test Theory (CTT) methods (for example, exploratory
+due to inefficient implementation and lack of sustainability                factor analysis and confirmatory factor analysis as well as
+(Garzón et al., 2025). Interestingly, research indicates that the           internal consistency checks) (Durnalı, 2022; Lokman et al.,
+effectiveness of leadership should be measured not only from                2025). Although these techniques provide important data, they
+the leaders’ perspective but also from the perspective of the               have drawbacks, including the reliance on sample characteristics,
+people whose leadership is practiced. As teachers deal with                 as well as their failure to reveal information about the
+various leadership styles daily, they can provide useful                    performance of single items (Bond and Fox, 2015).
+information regarding the effectiveness of the leadership                       Rasch Measurement Theory uses an intricate process for
+practice as well (Hallinger, 2011; Leithwood et al., 2020).                 analyzing instruments based on the behavior respondents
+                                                                            exhibit toward items in terms of a single measure (Boone et al.,
+                                                                            2014). In Rasch measurement, the difficulty of items and
+                                                                            endorsement level of respondents are assessed together, which
+3.3 School AI readiness                                                     helps scientists to establish the contribution of items toward
+                                                                            measuring a latent variable accurately. Rasch is a strong tool for
+     Although leadership gives strategic direction, organizational          the calculation of reliability, item and person fit, functioning of
+readiness indicates the degree to which schools can implement               the rating scale, local independence, and dimensionality of the
+and keep innovation alive in practice. The term “organizational             approach used. The most significant outcome of Rasch is the
+readiness” is usually used to signify the readiness and ability of          Wright Map that places respondents and items along the same
+the people working in the organization to accept and implement              logic. Thus, the Wright Map provides scientists with a
+something new. In the context of education, organizational                  possibility to analyze item endorsement hierarchically and
+readiness means some important aspects, including knowledge,                determine which dimension is easier or harder for respondents
+skills, infrastructure, professional development opportunities,             to accept (Bond and Fox, 2015).
+and collaboration. In addition to technology-related issues,                    In terms of school AI leadership and readiness, this type of
+organizational readiness in the case of school implementation of            analysis gives a view of which school-referenced practices are
+AI technologies must deal with the presence of the right                    relatively easier or harder for teachers to endorse. Thus, the
+organizational culture. UNESCO and OECD state that it is                    Rasch analysis supports psychometric evaluation and gives
+necessary for the organization to have an environment                       valuable information about AI leadership and preparation of
+promoting learning, ethical behavior, and planning to be                    schools. As the role of AI in education is becoming increasingly
+successful in AI technology implementation.                                 important, and the measurement evidence for school-referenced
+     Earlier research has revealed several factors determining              AI leadership and readiness instruments remains limited, the
+digital and AI readiness in educational institutions. They include          use of Rasch evaluation of the School AI Leadership and
+technology skills, culture of innovation, flexibility of the                Readiness Scale is timely and relevant. This study is concerned
+organization, continuous education, professional society, and               with the learning and government practices relied on for
+strategic leadership (Kokkonos et al., 2025; Lokman et al., 2025).          education and compares them with hierarchies that exist within
+Moreover, it has been shown that if teachers considered their               AI practices.
+school supportive, innovative, and aimed at continuous
+professional development, they were more willing to adopt new
+technologies (Scherer et al., 2019; Venkatesh et al., 2003).
+Nevertheless, readiness should not be regarded as a binary state            4 Methodology
+when a school is either ready for AI or not. Rather, readiness
+should be understood as a range of development. The degree of               4.1 Research design
+readiness can vary; for example, some characteristics, like being
+open to innovation, can be well established, while more                         To investigate the psychometric features of the School AI
+sophisticated features, like decision-making aided by AI,                   Leadership and Readiness Scale, a quantitative cross-sectional
+collecting institutional experience, or strategic governance,               survey design was used. The Rasch method was chosen for its
+require lengthy organizational development. That is why the                 accomplishment of measurement analysis that involves
+ability to distinguish different readiness levels is crucial for any        dimensionality, item functioning, reliability, separation indices,
+improvement initiatives for schools.                                        and construct validity (Bond and Fox, 2015; Boone et al., 2014).
+
+
+Frontiers in Education                                                 04                                                         frontiersin.org
+
+Yue et al.                                                                                                          10.3389/feduc.2026.1983568
+
+
+
+
+Rasch differs from conventional methods of Classical Test Theory,          English translation is not represented as an independently
+as it provides an analysis of person measures and item measures at         validated or administered instrument. The administered verbal
+the same time on the same logit scale, thus giving the chance for          response anchors, item-by-source mapping, expert review,
+better analysis of the instrument of measurement (Linacre, 1994).          content-validation results, pilot testing, and translation
+The attention was directed to the teachers’ perception toward              procedure could not be confirmed from the supplied records
+leadership practices and readiness for implementation of AI                and must not be presented as completed procedures without
+ideas in their schools. The subjects for the research were chosen          documentary evidence.
+according to the fact that the teachers are the ones to get the
+effects of leadership practices directly and thus can evaluate the
+degree of implementation of the AI-based policies, strategies,             4.4 Data collection
+professional development practices, and organizational support
+systems (Hallinger, 2011; Leithwood et al., 2020).                             The study data were collected through a structured teacher
+     The unit of response and Rasch calibration was the individual         questionnaire. The original research description states that
+teacher. The instrument asks about the school, but aggregation to          teachers were informed about the purpose of the study,
+school-level scores requires separate evidence of within-school            participated voluntarily, and gave informed consent. The
+agreement and clustering. The cross-sectional design does not              uploaded response workbook, however, contains identifiable
+establish change over time.                                                respondent information and free-text entries. Thus, the original
+                                                                           claim that no personal identifiers were recorded cannot be
+                                                                           maintained. Only the de-identified item-response matrix was
+4.2 Participants                                                           used in the reported statistical summaries; no personally
+                                                                           identifiable information is reproduced here. Recruitment mode,
+    A total of 398 teachers completed the questionnaire. The               administration dates, consent procedure, data protection
+original research context concerned schools involved in AI-                arrangements and the ethics approval or documented exemption
+related educational initiatives, and teachers were selected                must be verified from primary institutional records prior
+because they experience leadership practices and contribute to             to submission.
+AI-related teaching and organizational processes. The available
+respondent workbook contains 398 complete 20-item records.
+After consolidation of unambiguous school-name variants, 392               4.5 Data analysis
+responses could be provisionally assigned to at least 13
+institutions (six primary schools, n = 181; seven secondary                    Data was analysed with the help of the Rasch Rating Scale
+schools, n = 211), while six school labels could not be assigned           Model (RSM) using Winsteps Version 3.74.0. The Rating Scale
+unambiguously. Consequently, the earlier eight-school                      Model was used as this method was appropriate given that the
+description and the precise sampling frame must be reconciled              measurement tools provided a standard five-point Likert rating
+against recruitment records before submission. The dataset                 scale, thus enabling the evaluation of item difficulties and
+provides sufficient responses for the reported person and item             respondents’ abilities through the same scale (Andrich, 1978;
+calibration, but teachers within the same school are not                   Linacre, 1994). Rasch analysis was employed in assessing the
+independent organizational observations. Recruitment dates,                psychometric characteristics of the School AI Leadership and
+invitation denominator, response rate, participation criteria and          Readiness Scale (SAILRS), to examine rather than assume its
+relevant teacher characteristics require verification from original        measurement properties. In addressing the issue of construct
+records. The sample should not be regarded as representative of            validity, we started by checking unidimensionality through the
+all Malaysian schools. The provisional distribution of respondent          PCA of Rasch standardized residuals. According to the
+school labels is presented in Table 1.                                     standards of Rasch measurement, variance explained above 40%
+                                                                           and a first residual contrast below three eigenvalue units were
+                                                                           used as screening conventions, not definitive proof of
+4.3 Instrumentation                                                        unidimensionality (Bond and Fox, 2015; Linacre, 1994).
+                                                                               Item fit statistics were then assessed with Infit Mean Square
+    The School AI Leadership and Readiness Scale (SAILRS)                  and Outfit Mean Square indices. These statistics measure the
+comprises 20 school-referenced statements concerning strategic             degree to which the items function in a consistent manner with
+AI vision, decision-making, innovation, professional learning,             the underlying trait that has been measured. Consistent with the
+communication, collaboration, AI literacy, and technical                   Rasch model, values of item fit in the 0.50–1.50 range were
+capacity. Items were answered on a five-category scale coded 1–            deemed acceptable, which signals productive measurement.
+5. The instrument was conceptually informed by educational                 Items whose fit values fell outside of the range were scrutinized
+leadership, digital leadership, organizational readiness and               for possible misfits, duplications, or inconsistencies that may call
+technological leadership literature (Durnalı, 2022; Kokkonos               into question their validity (Boone et al., 2014; Linacre, 1994).
+et al., 2025; Lokman et al., 2025). All statements refer to ’my            Measurement accuracy and consistency were assessed by means
+school’ (Sekolah saya) and therefore elicit teachers’ perceptions          of person reliability, item reliability, person separation, and item
+of school practices rather than direct observations of objective           separation indices. Reliability coefficients greater than 0.80 were
+school readiness. The exact Malay item wording is reproduced               interpreted as indicating good internal consistency and
+in Appendix A with an English reporting translation; the                   measurement stability. Also, separation indices of values over
+
+
+Frontiers in Education                                                05                                                         frontiersin.org
+
+Yue et al.                                                                                                                    10.3389/feduc.2026.1983568
+
+
+
+
+2.0 were regarded as signaling that the test allows for                              category functioning, and intended score use (Bond and Fox,
+differentiation of levels of perception and difficulties of items                    2015; Boone et al., 2014; Linacre, 1994).
+(Bond and Fox, 2015).
+    The next step involved examining the point-measure
+correlation coefficients (PTMEA Corr.) to determine the                              5 Findings
+functionality of the items. The PTMEA Corr. coefficients
+indicate that the items function as expected and have a positive                     5.1 Evidence of unidimensional
+relationship with the latent variable being measured. Thus,                          measurement
+positive values of PTMEA Corr. indicate the expected direction
+of association but do not overcome excessive item infit or outfit                        The first objective of the Rasch analysis was to determine
+(Linacre, 1994). The final analysis involved the use of a Wright                     whether the School AI Leadership and Readiness Scale measures
+Map, or an Item-Person Map, that illustrates the relationship                        a single underlying construct. Unidimensionality was examined
+between respondents and items on the same latent construct.                          through Principal Component Analysis (PCA) of Rasch
+The Wright Map made it possible to assess how the items allow                        residuals. Table 3 presents the PCA results. The PCA analysis of
+respondents to be targeted and how ratings differ for the                            the Rasch residuals led to the observation that the variability
+conceptualization of School AI Leadership and Readiness in the                       explained by the Rasch measures reached 63.2%, above the
+context of item placements and endorsements. In this sense, the                      prespecified 40% screening convention. The unexplained
+Wright Map analysis helped in the assessment of highly and less                      variability associated with the first contrast was 2.3 eigenvalue
+frequently endorsed organizational practices of School AI                            units, accounting for 11.6% of variability and remaining within
+Leadership and Readiness, as well as the hierarchical list of                        the acceptable range of being below three eigenvalue units.
+features from the concept of School AI Leadership and Readiness.                     These statistics indicate a dominant common measurement
+    The original Winsteps 3.74.0 tables (output dated 26 August                      dimension, although the first residual contrast warrants
+2026) were used to report item calibrations, standardized fit,                       examination of possible secondary response patterns. Item
+residual PCA, reliability and the Wright Map; the same 398 x 20                      loadings in the first contrast were S2 (.67), S9 (.51), S1 (.43) and
+response matrix was checked against the participant workbook.                        S14 (.32) on one side, and S16 (−.57), S13 (−.46), S17 (−.41)
+The 7,960 response entries contain no missing item responses.                        and S12 (−.38) on the other. They do not, by themselves,
+The five-category RSM assumes common thresholds; the                                 demonstrate that theoretically different forms of leadership and
+supplied exports do not include complete Andrich threshold                           readiness constitute a confirmed single school-level construct.
+estimates, category probability curves, or a comparison with the                     However, although the mentioned dimensions may seem to be
+Partial Credit Model. Differential item functioning, person-fit                      different from each other, the results suggest that teachers
+frequencies, and full Rasch re-estimation after excluding S2 and/                    comprehend them as part of a bigger construct of readiness for
+or S9 remain outstanding. A provisional one-way ICC of 0.052                         AI implementation on an organizational level.
+on 20-item mean ratings for 392 provisionally classified                                 The present evidence concurs with modern views on the
+respondents across 14 institutions is descriptive only and should                    process of educational digital transformation. It highlights the
+be recomputed after school labels are verified.                                      pivotal role of the interaction of leadership, organizational
+                                                                                     culture, professional learning, and technological capability in the
+                                                                                     success of technology usage (Fullan, 2014; OECD, 2021;
+                                                                                     UNESCO, 2021). Moreover, Adams and Thompson (2025)
+4.6 Evaluation criteria                                                              pointed out that the new forms of leadership in AI require school
+                                                                                     leaders to jointly manage the strategic, cultural, pedagogical, and
+    Table 2 summarizes the criteria used to evaluate the                             technical aspects of change. The results are compatible with
+psychometric quality of the instrument. These screening                              teachers perceiving interconnected leadership and readiness
+conventions aid interpretation, but cannot independently                             practices, but further content, dimensionality, and school-level
+establish validity without examining content, residual structure,                    evidence are required. The unidimensionality evidence serves as
+                                                                                     another support for Weiner’s (2009) readiness theory based on
+                                                                                     the notion that readiness is a collective state of the organization
+TABLE 2 Rasch measurement screening criteria.
+                                                                                     established by the collective commitment and ability. The present
+ Criterion              Screening guideline               Interpretive               residual evidence supports continued investigation of a composite
+                                                           limitation                scale rather than conclusively establishing its theoretical unity.
+ Rasch variance         Explained >40%; first         Assess residual-loading
+                        contrast <3 eigenvalues       structure
+                                                                                     5.2 Item functioning and construct validity
+ Item fit               Infit/Outfit MNSQ 0.50–1.50   Review content and
+                                                      standardized fit                   Rasch fit analysis suggested that most items were within the
+ Reliability            Person/item ≥0.80             Not proof of validity          prespecified screening range, but two statements raised concerns
+ Separation             Person/item >2.0              Depends on targeting           (Table 4). Across the 20 items, Infit MNSQ ranged from 0.63 to
+                                                                                     1.70 and Outfit MNSQ from 0.52 to 1.93. S2, concerning AI-
+ Point–measure          Positive                      Does not offset item
+                                                                                     supported administrative decisions using student and teacher
+ correlation                                          misfit
+                                                                                     data, had Infit MNSQ = 1.70 and Outfit MNSQ = 1.93. S9,
+
+
+Frontiers in Education                                                          06                                                         frontiersin.org
+
+Yue et al.                                                                                                                            10.3389/feduc.2026.1983568
+
+
+
+
+TABLE 3 Principal-component analysis of standardised Rasch residuals.
+
+
+ Component                                 Eigenvalue units                    Percentage of total variance             Percentage of residual variance
+ Explained by Rasch measures                            34.4                                  63.2                                          –
+
+ Unexplained (total)                                    20.0                                  36.8                                        100.0
+
+ First contrast                                         2.3                                   4.3                                         11.6
+
+ Second contrast                                        2.0                                   3.7                                         10.0
+
+ Third contrast                                         1.6                                   2.9                                          8.0
+
+ Fourth contrast                                        1.3                                   2.4                                          6.6
+
+ Fifth contrast                                         1.3                                   2.3                                          6.3
+
+
+
+
+TABLE 4 Complete item measures and fit statistics from archived Winsteps 3.74.0.
+
+
+ Item                   Logits                   SE                 Infit             Infit Z             Outfit             Outfit Z              PTMEA
+ S1                       −0.67                  0.13                   1.34            3.6                 1.40                2.7                   0.76
+
+ S2                       1.95                   0.12                   1.70            7.8                 1.93                8.4                   0.74
+
+ S3                       −0.63                  0.13                   1.21            2.3                 1.24                1.7                   0.77
+
+ S4                       −1.01                  0.13                   1.19            2.1                 1.28                1.8                   0.76
+
+ S5                       −0.22                  0.13                   0.85           −1.7                 0.67               −2.9                   0.83
+
+ S6                       −0.52                  0.13                   0.78           −2.6                 0.74               −2.1                   0.84
+
+ S7                       0.12                   0.13                   0.90           −1.1                 0.83               −1.4                   0.84
+
+ S8                       0.65                   0.13                   0.88           −1.4                 0.80               −1.9                   0.85
+
+ S9                       1.93                   0.12                   1.42            5.0                 1.59                5.7                   0.80
+
+ S10                      −0.38                  0.13                   0.86           −1.6                 0.70               −2.6                   0.83
+
+ S11                      0.20                   0.13                   0.78           −2.6                 0.69               −2.9                   0.85
+
+ S12                      −0.52                  0.13                   0.91           −1.0                 0.93               −0.5                   0.83
+
+ S13                      −0.70                  0.13                   0.78           −2.7                 0.71               −2.4                   0.83
+
+ S14                      1.23                   0.12                   1.02            0.3                 1.00                0.0                   0.84
+
+ S15                      −0.54                  0.13                   0.90           −1.1                 0.85               −1.1                   0.82
+
+ S16                      −0.43                  0.13                   0.64           −4.7                 0.53               −4.4                   0.86
+
+ S17                      −0.29                  0.13                   0.63           −4.8                 0.52               −4.5                   0.86
+
+ S18                      −0.22                  0.13                   0.66           −4.2                 0.54               −4.4                   0.86
+
+ S19                      −0.18                  0.13                   1.20            2.1                 1.27                2.1                   0.79
+
+ S20                      0.22                   0.13                   0.77           −2.8                 0.63               −3.6                   0.86
+
+
+
+
+concerning the school’s status as an AI-literacy exemplar, had Infit                       Likewise, the variation associated with Item S9 suggests that
+MNSQ = 1.42 and Outfit MNSQ = 1.59. Thus, S2 exceeds the 0.50–                             teachers might utilize different criteria in assessing whether their
+1.50 guideline on both indices and S9 on outfit. These results may                         schools are genuinely AI-literate entities. Recent studies reveal
+reflect differences in how teachers understand the relatively                              that institutional AI literacy often comprises extended
+complex statements, but misfit alone cannot be attributed to                               competence beyond core technologies and involves organizational
+institutional maturity. The potential content and response-                                AI ethics awareness, governance readiness, responsible
+process explanations are examined below.                                                   implementation knowledge, and pedagogical integration
+     The same situation can be noted about item S9 that reflects a                         capabilities (Holmes et al., 2019; Ng et al., 2021). This
+possible divergence in the standards applied by teachers to assess                         interpretation is a plausible explanation for further qualitative or
+whether the institutions in question are really AI-literate.                               cognitive testing, not a demonstrated cause of the observed misfit.
+Literature analysis shows that institutional AI literacy goes beyond                           Although S2 and S9 had positive point-measure correlations of
+technology skills and includes understanding of AI ethics,                                 .74 and .80, respectively, those coefficients do not negate their
+governance, responsible application, and pedagogical aspects in                            excessive model-fit statistics. The item-level response summaries
+real life. As a result, survey respondents can differ in their                             show that both items received 110 neutral ratings; the relatively
+understanding of what an AI-literate education organization is.                            low frequency of the lowest categories further complicates
+
+
+Frontiers in Education                                                                07                                                           frontiersin.org
+
+Yue et al.                                                                                                                                        10.3389/feduc.2026.1983568
+
+
+
+
+diagnosis. Sensitivity to these items was inspected descriptively                           whereas ratings 1 and 2 account for 86 responses (1.1%). This
+using Cronbach’s alpha:.9760 for all 20 items,.9764 without                                 strong positive skew is consistent with the 53 maximum-score
+S2,.9756 without S9, and .9763 without both items. These small                              respondents and suggests sparse use of the lower rating
+changes in a classical-test-theory coefficient are not Rasch                                categories. The largest positive residual correlations reported in
+recalibration. A retention decision should be based on item-                                the archived Winsteps table are .29 for S12–S13 and S16–S17,
+content importance, category response patterns, residual                                    and .23 for S2–S9. Although these values are below a provisional
+diagnostics and separately re-estimated 20-, 19-, and 18-item                               .30 flag, category threshold ordering and probability curves
+Rasch models; these re-estimations have not yet been documented.                            remain unavailable, so the five-category structure cannot yet be
+                                                                                            declared fully functional. The item-response dataset showed no
+                                                                                            missing item ratings.
+5.3 Reliability and measurement precision                                                       Supplementary classical-test-theory sensitivity showed
+                                                                                            Cronbach’s alpha of .9760 for the full 20-item form, .9764 after
+    The reliability and separation statistics were analysed to assess                       omitting S2, .9756 after omitting S9, and .9763 after omitting
+the precision of SAILRS measures (Table 5). Winsteps reported                               both. These values are not Rasch model re-estimates and cannot
+person reliability = .93 and person separation = 3.74 for all 398                           by themselves justify either retaining or deleting the
+respondents, including 53 extreme-score cases. Among 345 non-                               misfitting statements.
+extreme respondents, person reliability was .95 and
+separation = 4.24. Item reliability was .97 and item
+separation = 5.84. The average person measure was 5.65 logits                               6 Discussion
+for the full sample, or 4.73 logits for non-extreme respondents,
+compared with an item mean of 0 logits. Fifty-three respondents                             6.1 Hierarchy of school AI leadership and
+(13.3%) achieved the maximum total score. These estimates                                   readiness
+indicate differentiation within the observed respondent and item
+distributions, but the large person-item gap and upper-end                                       Beyond psychometric validation, the key discovery that this
+concentration also indicate that additional harder-to-endorse                               study provided was drawn from the analysis of the Wright Map.
+items may be needed. High person reliability does not establish                             The Wright Map has been studied to determine the links
+that respondents within the same school agree on the school’s                               between the levels of approval by respondents and the difficulty
+AI readiness or validate school-level score aggregation.                                    of the items. Figure 1 illustrates how the respondents and items
+                                                                                            are situated on the logit scale. The Wright Map uncovered a
+                                                                                            certain gap between the person distribution and the item
+5.4 Response-category functioning and                                                       distribution. Most participants fall into the range between 4 and
+local independence                                                                          6 logits, while most of the items fall into the range of
+                                                                                            approximately −1 and +2 logits. This means that generally,
+   The 398 complete records contain 7,960 valid ratings                                     respondents showed higher levels of approval compared to the
+(Table 6). Ratings 4 and 5 account for 6,822 responses (85.7%),                             items’ difficulty levels, indicating high levels of endorsement in
+                                                                                            this selected respondent sample, not independently verified
+                                                                                            implementation of AI practices at the institutional level. It also
+TABLE 5 Rasch reliability, separation and item-person targeting.
+                                                                                            illustrates recent claims that educational institutions steadily
+ Statistic                    Including                       Non-extreme                   follow AI evolution as a part of the overall digital
+                          extreme persons                     persons/item                  transformation. Simultaneously, it is noteworthy that 53 teachers
+                                                                summary                     (13.3%) rating every item at the highest category indicate a
+                                                                                            ceiling effect, as it shows that many educators regard their
+  Person n                           398                                 345
+                                                                                            respective schools positively when it comes to most aspects of
+  Person mean                        5.65                                4.73
+                                                                                            AI leadership and readiness.
+  (logits)                                                                                       Despite the psychometric implication of this conclusion being
+  Person reliability                 0.93                                0.95               that future versions of the instrument should probably include
+  (real)                                                                                    more difficult items, its substantive implication is that educators
+  Person separation                  3.74                                4.24
+  (real)                                                                                    TABLE 6 Observed distribution of five response categories.
+
+  Item n                              20                                  20
+                                                                                             Rating code              Responses (n)              Share of 7,960 ratings
+  Item mean (logits)                 0.00                                0.00
+                                                                                             1                                  7                          0.09%
+  Item reliability                   0.97                                0.97
+                                                                                             2                                  79                         0.99%
+  (real)
+                                                                                             3                                1,052                        13.22%
+  Item separation                    5.84                                5.84
+  (real)                                                                                     4                                4,048                        50.85%
+
+  Maximum-score                  53 (13.3%)               Excluded from non-extreme          5                                2,774                        34.85%
+
+  respondents                                                      person statistics         Total                            7,960                       100.00%
+
+
+
+
+Frontiers in Education                                                                 08                                                                      frontiersin.org
+
+Yue et al.                                                                                                            10.3389/feduc.2026.1983568
+
+
+
+
+                                                                             role of school leadership in promoting innovation (Avidov-
+                                                                             Ungar and Ganon-Shilon, 2026; Hallinger, 2011). Nevertheless,
+                                                                             relative endorsement does not establish that these practices were
+                                                                             objectively implemented or were acquired before more complex
+                                                                             AI-related capabilities.
+                                                                                  At the other end of the hierarchy, respondents found it
+                                                                             comparatively harder to endorse S2 (“My school uses AI-
+                                                                             supported student and teacher data to make effective
+                                                                             administrative decisions”; 1.95 logits), S9 (“My school serves as
+                                                                             an example of AI-literate educators”; 1.93 logits), and S14 (“My
+                                                                             school possesses AI-related technical skills and relevant domain
+                                                                             knowledge”; 1.23 logits). These items refer to more demanding
+                                                                             or less directly observable organizational practices involving
+                                                                             administrative decisions, institutional expertise and technical
+                                                                             capacity. AI-supported decision-making may require dependable
+                                                                             data systems, technical expertise, governance arrangements and
+                                                                             leadership commitment. However, S2 and S9 also exhibited
+                                                                             misfit, so their observed positions should not be treated as
+                                                                             precise indicators of institutional maturity without follow-up
+                                                                             item analyses.
+                                                                                  In addition, the fact that institutional AI literacy rate is
+                                                                             classified among the hardest means that respondents were more
+                                                                             cautious about the broad claim that their institutions exemplify
+                                                                             AI literacy. Current studies offer a new way of understanding AI
+                                                                             literacy, defining it as a multidimensional concept encompassing
+                                                                             technical knowledge, ethical understanding, critical thinking,
+                                                                             pedagogical availability, and organization management rather
+                                                                             than simply knowing something about AI (Long and Magerko,
+                                                                             2020; Ng et al., 2021). Thus, being an AI-literate organization
+                                                                             can be seen as much more advanced in terms of its ability to
+                                                                             use AI than just having the ability to promote AI use among
+   FIGURE 1
+   Winsteps person-item (wright) map for SAILRS, 398 teachers, and 20
+                                                                             teachers. Also, the difficulties concerning the technical
+   items.                                                                    competence of AI suggest that even if educational institutions
+                                                                             show readiness to accept AI innovations, they might still lack
+                                                                             experience to implement projects successfully. This supports
+are largely open to the idea of AI in their workplaces. The                  previous research demonstrating that lack of technical
+significance of this acceptance lies in the fact that perceived              knowledge can be an essential obstacle on the way to AI
+organizational support is a well-established predictor of                    introduction in education (Chen et al., 2020; Holmes et al.,
+technology adoption and implementation of innovations (Davis,                2019). Therefore, the pattern may reflect greater endorsement of
+1989; Venkatesh et al., 2003). Importantly, the Wright Map                   general innovation support than of specialised AI capability, but
+offered some interesting observations concerning the relative                there are still many difficulties left related to the development of
+endorsement difficulty of statements of School AI Leadership                 strategic, technical, and organizational capacities.
+and Readiness. The hierarchy offers scientific data about which
+school-referenced practices were easier or harder for the
+surveyed teachers to endorse. The hierarchy of elements’
+locations makes it possible for one to clarify how difficult it is           6.2 Developmental stages of school AI
+to agree with a certain aspect of School AI Leadership and                   readiness
+Readiness.
+    The Wright Map analysis also showed a clear hierarchy in the                 The Wright Map suggests a descriptive grouping of the school
+relative difficulty of endorsing school AI leadership and readiness          AI leadership and readiness statements, which we retain as a
+statements. The easiest statement was S4 (“My school encourages              tentative conceptual framework rather than empirically
+creativity and innovation in the use of AI among teachers and                established stages of organizational maturity. Cultural AI
+students”; −1.01 logits), followed by S13 (−0.70), S1 (−0.67) and            Readiness concerns innovation, openness to change,
+S3 (−0.63). Teachers therefore tended to agree more readily with             experimentation and encouragement of AI use. Professional AI
+statements addressing encouragement, innovation and                          Readiness refers to communication, collaboration, professional
+responsiveness to AI-related change. This pattern is compatible              learning, shared vision and organizational support. Strategic AI
+with Rogers (2003) Diffusion of Innovations Theory, which                    Leadership Readiness concerns AI-supported decision-making,
+highlights the importance of attitudes and an environment                    institutional AI literacy and technical competence. These
+supportive of experimentation, and with studies emphasising the              groupings preserve the study’s theoretical interest in differences
+
+
+Frontiers in Education                                                  09                                                         frontiersin.org
+
+Yue et al.                                                                                                           10.3389/feduc.2026.1983568
+
+
+
+
+among school practices, but neither their boundaries nor a                  establish empirically that schools pass through them in sequence
+temporal order has been tested with the cross-sectional data.               or that the groupings form separate validated dimensions.
+     Cultural AI Readiness, as a proposed conceptual grouping,              Future longitudinal and multilevel research should test the
+which includes readiness to innovate, configurability, knowledge            proposed Cultural, Professional and Strategic AI Readiness
+of AI, and creation of the environment where AI is encouraged.              framework against independently measured school practices and
+These elements create the preconditions for the perception of               alternative readiness models (Rogers, 2003; Weiner, 2009).
+innovation within organizations. Rogers (2003) Diffusion of
+Innovations Theory stipulates that people in organizations will
+adopt innovations more readily if they see the innovation                   6.3 Implications
+positively and if they are ready to try new practices. Other
+scholars researching educational changes have noted that to                 6.3.1 Theoretical implications
+meaningfully transform schools, one must foster an innovative
+environment that enables continuous improvement and                              The present study presents the following significant
+collaborative learning (Fullan, 2014; Hallinger, 2011). In this             contributions to the field of educational leadership, readiness for
+sense, cultural readiness may be one enabling condition for AI-             organizational change, and artificial intelligence (AI) adoption in
+related change in educational establishments.                               schools. First, the findings offer preliminary support for a
+     Professional AI Readiness, another proposed grouping,                  dominant shared response dimension underlying SAILRS, while
+consists of communication, collaboration, professional learning,            leaving the organizational interpretation and possible secondary
+shared vision, and support from the system. Conceptually, this              dimensions to further testing. Even if the research tool includes
+grouping emphasizes capacity building alongside cultural                    several dimensions, that are strategic vision, innovation,
+acceptance. The theory of organizational readiness by Weiner                collaboration, technology related professional development, AI
+(2009) states that readiness increases when members of the                  literacy, and technological expertise, the Rasch results are
+organization have both the commitment and the skills required               compatible with a common teacher-perception measure across
+for proper implementation of changes. In educational                        these areas. This finding supports current views claiming that AI
+implementation, this capacity is gained through professional                adoption is an organizational change process rather than some
+learning, collaboration, and support. Schools seeking sustainable           individual initiatives.
+AI implementation may build the needed professional structures                   Secondly, the item hierarchy informs theory development by
+to provide their teachers with the necessary knowledge, skills,             suggesting that different organizational AI practices vary in
+and comprehension required for AI implementation.                           endorsement difficulty, without demonstrating a developmental
+     Strategic AI Leadership Readiness, the third proposed grouping,        sequence. A possible relationship among cultural, professional
+refers to AI-enhanced ability to make decisions, organizational AI          and strategic capabilities remains a theoretical proposition for
+literacy and the required level of AI competencies. These                   longitudinal evaluation. This aspect corresponds to the views of
+statements concern advanced forms of AI-related organizational              Weiner (2009) on organizational readiness, which imply that it
+activity, but teachers’ endorsement does not independently                  is a collective commitment and ability to perform some tasks
+establish actual capability. Unlike in the previous levels, being           that grow with time due to the acquisition of the necessary
+strategically ready means allowing the school to go beyond                  resources, structures, and skills by organizations.
+promotion of the use of AI in the institution and engage into use                Additionally, this study contributes to the field of educational
+of AI for organizational intelligence, evidence-based decision              technology. The findings indicate that institutional AI literacy is a
+making, and transformation. Current trends in digital                       complex concept, requiring several forms of knowledge and
+transformation prove that the real impact of technology is ensured          abilities. The ongoing research is showing that AI literacy can be
+when it is brought into organizational strategy and leadership and          understood as a multidimensional construct that includes
+data-based improvement (OECD, 2021; UNESCO, 2021).                          technical understanding, critical analysis, ethical concerns,
+     The three-group interpretation is theoretically consistent with        implementation in practice, and governance. The current
+the possibility that innovation culture, professional learning and          research extends that line of inquiry by suggesting that the
+strategic capability interact during organizational change.                 development of institutional AI literacy is related to leadership
+Weiner’s (2009) organizational readiness theory emphasizes                  coordination, professional development, governance, and
+shared commitment and collective capability, while Rogers (2003)            organizational support systems. Finally, the findings make a
+diffusion framework highlights how innovations become                       significant contribution to the theory of educational leadership.
+understood, adopted and institutionalized. Neither theory nor the           The findings support the idea of teachers as valuable sources of
+present cross-sectional Wright Map confirms a fixed progression             information on leaders’ effectiveness. Teachers are in a unique
+from one grouping to another in these participating schools. The            position to see whether leadership plans and intentions are
+proposed framework should be examined with independent                      reflected in the practice of support and daily activities of
+organizational evidence and longitudinal observations.                      schools. This approach is a great addition to the existing
+     These conceptual groupings accord with arguments that                  theories that focus on distributed and practice-oriented leadership.
+schools require supportive organizational cultures, professional
+learning opportunities and technical or strategic capabilities for          6.3.2 Practical implications
+sustainable digital transformation. The present data provide an
+item-endorsement hierarchy that can inform hypotheses about                    The findings yield suggestions for stakeholders, such as
+relationships among these forms of readiness, but do not                    administrators, education systems, and policymakers, aiming at
+
+
+Frontiers in Education                                                 10                                                          frontiersin.org
+
+Yue et al.                                                                                                         10.3389/feduc.2026.1983568
+
+
+
+
+promoting AI readiness among educational institutions. For                coming up with new ways of using AI in practice, the need for
+starters, SAILRS may serve as a preliminary tool for examining            robust measurement tools in psychology to produce reliable
+teachers’ perceptions of AI-related school practices, but further         findings and enhance theoretical understanding of the
+validation is needed before school-level diagnostic use. Given            educational phenomena connected to AI is growing.
+that the tool covers a variety of dimensions of leadership and
+readiness, namely strategic visioning, professional development,
+cooperation, AI literacy, and facilitation of implementation, the         6.4 Limitations
+assessment of organizational readiness is much more detailed
+than any assessments addressing this problem from the                         In addition to its contributions, this research offers certain
+viewpoint of using technology only.                                       limitations that must be considered. To begin with, the research
+    Second, the hierarchy embodied in the Wright map offers a             has been conducted in a specific educational environment, which
+hypothesis-generating view of practices warranting further                confines the applicability of results in various educational systems,
+institutional inquiry. Although innovation-support items were             policy framework, and AI deployment level. As the speed of
+more readily endorsed in this particular sample in terms of               development of AI policies and implementation techniques in the
+willingness to innovate, test new ideas, and use AI, more                 world is high, the need for further evaluation in other cultural
+developed dimensions pertinent to AI-driven decision making,              and institutional contexts to determine the reliability and
+organizational AI literacy, and technical skills are                      crossway applicability of the SAILR scale is evident. Recent
+underdeveloped. Therefore, professional development should                studies show a considerable dissimilarity of how different
+address organisational and technical capability as well as                approaches educational institutions treat AI governance,
+encouraging adoption. Recent research has pointed out some                leadership, and implementation, which suggests that the local
+existing challenges indicating that there is a discrepancy between        environment may have an important impact on AI readiness and
+the application of AI on the level of classroom and the level of          leadership perceptions (OECD, 2021; Weiner, 2009).
+institution-wide leadership in the field of AI technology (Kim                Another limitation is its reliance upon teachers’ self-reported
+et al., 2026; Radday, 2026; Roberts and Richardson, 2024).                perceptions of AI school leadership and readiness. The
+    Third, the research emphasizes how important continuous               perceptions given by the teachers may yield useful insights into
+professional development is for the effective use of AI                   leadership implementation in the educational institutions, but
+technologies. To be able to move from the cultural preparedness           the self-reported data may still suffer from response bias and
+to strategic use of AI, educators and managerial staff in schools         meanings created by the individual regarding AI notions. It
+should develop competences which go beyond being able to                  would be useful for future studies to consider multiple
+operate AI technologies. Therefore, professional development              stakeholders’ perspectives by including answers from school
+should include not just technical skills training but also issues         management, technology coordinators, decision-makers, and
+related to the ethics of AI technologies, data literacy,                  other stakeholders in academia. The use of mixed-methods
+governance, evaluation of the technology, and pedagogical use of          approach that would combine surveys and interviews,
+it. Therefore, the research suggests that the field of leadership         observations, and analyses of the organizations’ documents may
+education and professional development should be improved to              help in gaining higher understanding of the real nature of AI
+provide school managers with sufficient leadership skills in              leadership in educational institutions. More recent publications
+managing the use of AI technology in educational settings.                underline the significance of the use of organizational,
+                                                                          leadership and governance perspectives while researching the
+6.3.3 Methodological implications                                         issue of AI readiness and not merely relying on the perceptions
+                                                                          of the individuals (Hallinger, 2011; Weiner, 2009).
+     This research shows the effectiveness of Rasch Measurement               Thirdly, the use of a cross-sectional design restricts the
+Theory in studying AI-relevant concepts. Compared to                      possibility of knowing the way the School AI Leadership and
+Traditional Test Theory based methods, Rasch analysis offers              Readiness undergoes changes over a period. The Wright Map
+more information on construct properties like dimensionality,             orders item endorsement difficulty but cannot establish
+functioning of items, measurement accuracy, and adjustment of             progression from Cultural to Professional to Strategic AI
+questionnaires to target respondents. The encouraging reliability         Readiness. Accordingly, longitudinal studies are required to find
+and separation indices, considered alongside item misfit and              out whether schools tend to follow these stages, and which factors
+ceiling effects, demonstrate the value of Rasch diagnostics for           help or hinder moving on to a higher level of AI readiness. Given
+identifying both strengths and limitations. In addition, the              that organizational readiness theory defines readiness as dynamic
+research further demonstrates additional analytical potential of          and evolving rather than a fixed state, such studies fit well within
+Wright maps apart from its classical psychometric purposes. Its           the approach of Weiner (2009) as well. Fourthly, although Rasch
+findings not only assessed the degree of the interaction between          analysis pointed at a high level of reliability and validity, further
+the instrument and the respondents but provided a descriptive             psychometric investigations are necessary. Future research should
+hierarchy of item endorsement that may inform future                      focus on conducting the investigation of the Differential Item
+theoretical testing. This illustrates the complementary                   Functioning (DIF) about demographic and organizational variables
+measurement and hypothesis-generating functions of Rasch                  such as teaching experience and leadership roles, level, type, and
+analysis. As a result, future research on educational leadership,         geographic location of schools.
+digital transformation, and AI inclusion might benefit from a                 The archived responses demonstrate upper-end saturation: 53
+greater uptake of the Rasch methods. Since schools are rapidly            of 398 respondents (13.3%) scored at the maximum, and 85.7% of
+
+
+Frontiers in Education                                               11                                                          frontiersin.org
+
+Yue et al.                                                                                                             10.3389/feduc.2026.1983568
+
+
+
+
+all ratings fell in categories 4 or 5. Therefore, the instrument in its        7 Conclusion
+present state might lack the necessary power to differentiate
+schools with high levels of AI competence. The future                              The advancement in the use of artificial intelligence in school
+development of the scale has to take into consideration more                   systems has prompted schools to work toward the establishment
+demanding questions in the context of AI governance, ethical                   of leadership and organizational readiness needed for efficient,
+AI utilization, algorithmic accountability, predictive analytics, AI           effective, and sustainable use of AI. While the previous studies
+strategy in educational institutions, and data-driven leadership.              have mainly concentrated in the area of technology adoption,
+Today, the frameworks drawing upon the notion of AI                            digital leadership or AI implementation separately (Adams and
+competence and governance imply that these aspects will gain in                Thompson, 2025; OECD, 2021; UNESCO, 2021), very little
+importance in the process of going beyond initial stages of AI                 effort has been made in developing reliable measurement tools
+utilization (UNESCO, 2024).                                                    that can measure the level of AI leadership and readiness at the
+     Additional limitations concern inconsistencies in the source              level of school. This study has addressed this gap by measuring
+school labels (at least 13 identifiable schools, six unresolved                the psychometric properties of the School AI Leadership and
+cases); unavailable recruitment and participation records; absent              Readiness Scale based on the Rasch Rating Scale Model. Based
+item-development and ethics documentation; and incomplete                      on the results of the analysis it has been shown that the
+category-threshold, person-fit, DIF, RSM-versus-PCM, and                       reported results show encouraging initial reliability, separation
+Rasch item-deletion sensitivity analyses. The exploratory                      and a dominant measurement dimension, alongside important
+ICC = .052 should be recomputed after institutional coding is                  item-fit and targeting limitations requiring further validation.
+verified. These limitations restrict any claim that the scale has                  Aside from the psychometric validation, the research
+undergone comprehensive validation or supports objective                       significantly contributed to the field by showing the hierarchy of
+school-level scores.                                                           AI leadership and AI readiness dimensions based on the Wright
+                                                                               Map analysis. The results showed that teachers were more prone
+                                                                               to support dimensions related to innovation, readiness for
+6.5 Future directions                                                          change, knowledge sharing, and encouragement of AI-enhanced
+                                                                               teaching. On the other hand, AI-oriented decision-making,
+     Building on these limitations, several important directions for           institutional literacy about AI, and technical expertise in AI
+future research emerge. First, future research should include                  appeared to be the hardest dimensions to accept. The pattern
+cross-cultural validation of the SAILRS to see if the dimensions               motivates a tentative conceptual distinction among Cultural,
+of School AI Leadership and Readiness have the same effect in                  Professional and Strategic AI Readiness; however, longitudinal
+different education systems. Second, researchers should examine                progression has not been demonstrated. According to the
+the predictive validity of the theoretical construct via correlation           theories of organizational change and diffusion of innovations
+with outcome variables like teacher AI acceptance, instructional               (Fullan, 2014; Rogers, 2003; Weiner, 2009), before switching to
+innovation, organizational learning, digital transformation,                   the complex forms of AI leadership, schools ensure initial
+educational effectiveness, and student engagement. Current                     cultural prerequisites. Thus, AI readiness should not be
+research in educational leadership indicates that readiness for AI             considered as something static or either/or condition but rather
+adoption contributes significantly to shaping institutional                    as developmental process.
+responses to digital transformation and innovation (OECD, 2021;                    The results further support the new claims that the
+Weiner, 2009). The third suggestion is to empirically validate and             introduction of artificial intelligence in education is primarily a
+refine the three-tiered framework introduced in the article. The               leadership issue, rather than a purely technological one (Adams
+movement from AI Readiness in Culture to AI Readiness in                       and Thompson, 2025; Avidov-Ungar and Ganon-Shilon, 2026).
+Strategy is like maturity models used in the studies of                        The argument is that though schools may manage to initiate
+organizational change and digital transformation processes. Thus,              various AI-related experiments and innovations, they often fail
+longitudinal and multilevel studies should be undertaken to                    to embed advanced AI in their practices when it comes to its
+identify whether the depicted process reflects the reality of AI               systematic governance, technical know-how, and decision-
+readiness changes in educational institutions and which                        making based on data. As a result, the successful
+leadership skills contribute to moving from one level to another.              implementation of artificial intelligence requires educational
+Fourth, various methods, including structural equation modeling,               leaders to pass the stage of technological adoption and to create
+multilevel modeling, and longitudinal Rasch modeling can be                    the necessary structures, capacities, and leadership systems that
+used in further studies aimed at discovering the channels,                     would facilitate long-term transformation. It is important to
+through which AI Leadership and Readiness influence the process                mention that the current research contributes to the growing
+of AI adoption and its effect on organizational changes. Finally, it           domain of AI leadership in education as it provides, on one
+is worth working on designing an overarching School AI                         hand, a promising but not yet fully validated measurement
+Readiness Maturity Model that brings together concepts of                      instrument and, on the other hand, empirical evidence on the
+leadership, governance, AI literacy, professional development, and             relative endorsement difficulty of school-referenced AI practices
+organization capability. The developed model can serve both as a               in this selected sample. Therefore, the present study’s findings
+theoretical model and a practical tool helping in the development              could serve as a basis for further studies aimed at defining how
+of evidence-based strategies, aimed at applying AI in schools                  educational institutions can be ready for all the opportunities
+(UNESCO, 2024; Weiner, 2009).                                                  and challenges connected to artificial intelligence in education.
+
+
+
+Frontiers in Education                                                    12                                                         frontiersin.org
+
+Yue et al.                                                                                                                                         10.3389/feduc.2026.1983568
+
+
+
+
+Data availability statement                                                                      contributions to this study. The authors are also grateful to the
+                                                                                                 experts and colleagues who provided constructive feedback
+   The raw data supporting the conclusions of this article will be                               during the instrument development and validation processes.
+made available by the authors, without undue reservation.                                        Their support and insights contributed significantly to the
+                                                                                                 successful completion of this research.
+
+
+Ethics statement
+                                                                                                 Conflict of interest
+    Ethical approval was not required for the studies involving humans
+because the study data were gathered through a structured                                            The author(s) declared that this work was conducted in the
+questionnaire given to teachers of participating schools. Before the                             absence of any commercial or financial relationships that could
+study began, the respondents were informed about the study’s                                     be construed as a potential conflict of interest.
+objectives, voluntary participation, confidentiality assurance, and data
+usage in research. The participants were told that all answers would
+remain anonymous and would be used exclusively for academic
+purposes. The questionnaire was filled out by individual respondents                             Generative AI statement
+to ensure their independent responses and to help minimize bias in
+their responses. Personal identification details were not recorded to                                 The author(s) declared that generative AI was used in the creation
+ensure the confidentiality and anonymity of the research participants.                           of this manuscript. Generative artificial intelligence (AI) tools were
+Their participation was entirely voluntary, and their informed                                   used to assist with language refinement, grammatical editing,
+consent was obtained before completing the questionnaire. The                                    formatting, and the improvement of academic writing clarity during
+ethical principles of informed consent, confidentiality, and freedom                             manuscript preparation. The authors reviewed, verified, and edited
+were fulfilled during the entire data collection process.                                        all AI-generated content and take full responsibility for the accuracy,
+                                                                                                 integrity, and originality of the manuscript. No generative AI tools
+                                                                                                 were used for data collection, data analysis, interpretation of results,
+Author contributions                                                                             or the generation of research findings.
+                                                                                                      Any alternative text (alt text) provided alongside figures in this
+    YH: Formal analysis, Investigation, Data curation, Writing –                                 article has been generated by Frontiers with the support of
+original draft, Writing – review & editing, Project                                              artificial intelligence and reasonable efforts have been made to
+administration, Funding acquisition. MAS: Conceptualization,                                     ensure accuracy, including review by the authors wherever
+Methodology, Validation, Formal analysis, Data curation,                                         possible. If you identify any issues, please contact us.
+Writing – original draft, Writing – review & editing,
+Supervision, Project administration. KMG: Conceptualization,
+Software, Validation, Investigation, Resources, Writing – review                                 Publisher’s note
+& editing, Visualization. JA: Conceptualization, Methodology,
+Validation, Resources, Writing – review & editing, Supervision.                                      All claims expressed in this article are solely those of the
+                                                                                                 authors and do not necessarily represent those of their affiliated
+                                                                                                 organizations, or those of the publisher, the editors and the
+Funding                                                                                          reviewers. Any product that may be evaluated in this article, or
+                                                                                                 claim that may be made by its manufacturer, is not guaranteed
+   The author(s) declared that financial support was received for this                           or endorsed by the publisher.
+work and/or its publication. This work was supported by the Social
+Innovation and Research Fund (Reference No.: #2025/488/DNS14).
+
+                                                                                                 Supplementary material
+Acknowledgments
+                                                                                                     The Supplementary Material for this article can be found
+    The authors would like to express their sincere appreciation to                              online at: https://www.frontiersin.org/articles/10.3389/feduc.2026.
+all participating teachers and schools for their valuable                                        1983568/full#supplementary-material
+
+
+
+References
+Adams, D., and Thompson, P. (2025). Transforming school leadership with artificial               intelligence in education (AIED) policy. Artif. Intell. Educ. 2 (3), 70–84. doi: 10.
+intelligence: applications, implications, and future directions. Leadersh. Policy Sch. 24        1108/AIIE-08-2025-0205
+(1), 77–89. doi: 10.1080/15700763.2024.2411295
+                                                                                                 Bond, T. G., and Fox, C. M. (2015). Applying the Rasch Model:
+Andrich, D. (1978). A rating formulation for ordered response categories.                        Fundamental Measurement in the Human Sciences, 3rd Edn. New York:
+Psychometrika 43 (4), 561–573. doi: 10.1007/BF02293814                                           Routledge.
+Avidov-Ungar, O., and Ganon-Shilon, S. (2026). School principals’ technology and                 Boone, W. J., Staver, J. R., and Yale, M. S. (2014). Rasch Analysis in the Human
+transformational leadership practices for spreading the adoption of an artificial                Sciences. Dordrecht: Springer.
+
+
+
+
+Frontiers in Education                                                                      13                                                                      frontiersin.org
+
+Yue et al.                                                                                                                                           10.3389/feduc.2026.1983568
+
+
+
+
+Chen, L., Chen, P., and Lin, Z. (2020). Artificial intelligence in education: a review.        Computing Systems (New York: Association for Computing Machinery), 1–16.
+IEEE Access 8, 75264–75278. doi: 10.1109/ACCESS.2020.2988510                                   doi: 10.1145/3313831.3376727
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance          Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., and Qiao, M. S. (2021). Conceptualizing
+of information technology. MIS Q. 13 (3), 319–340. doi: 10.2307/249008                         AI literacy: an exploratory review. Comput. Educ. Artif. Intell. 2, 100041. doi: 10.1016/
+                                                                                               j.caeai.2021.100041
+Durnalı, M. (2022). The development and validation of technological leadership
+behavior instrument for school principal. J. Learn. Teach. Digit. Age 7 (2),                   OECD (2021). OECD Digital Education Outlook 2021: Pushing the Frontiers with AI,
+210–221. doi: 10.53850/joltida.1035591                                                         Blockchain and Robots. Paris: OECD Publishing. doi: 10.1787/589b283f-en
+
+Fullan, M. (2014). The Principal: Three Keys to Maximizing Impact. San Francisco,              Radday, E. A. (2026). Leading from the classroom in the age of AI. Phi Delta Kappan
+CA: Jossey-Bass.                                                                               107 (7–8), 26–29. doi: 10.1177/00317217261452859
+
+Garzón, J., Patiño, E., and Marulanda, C. (2025). Systematic review of artificial              Ramazanoğlu, M., and Akın, T. (2025). AI readiness scale for teachers:
+intelligence in education: trends, benefits, and challenges. Multimodal Technol.               development and validation. Educ. Inf. Technol. 30 (6), 6869–6897. doi: 10.1007/
+Interact. 9 (8), 84. doi: 10.3390/mti9080084                                                   s10639-024-13087-y
+
+Hallinger, P. (2011). Leadership for learning: lessons from 40 years of empirical              Roberts, A., and Richardson, J. W. (2024). The role of artificial intelligence in schools:
+research. J. Educ. Adm. 49 (2), 125–142. doi: 10.1108/09578231111116699                        a case of policy formation. J. Cases Educ. Leadersh. 28 (1), 136–146. doi: 10.1177/
+                                                                                               15554589241299320
+Holmes, W., Bialik, M., and Fadel, C. (2019). Artificial Intelligence in Education:
+Promises and Implications for Teaching and Learning. Boston, MA: Center for                    Rogers, E. M. (2003). Diffusion of Innovations, 5th Edn. New York: Free Press.
+Curriculum Redesign.                                                                           Salleh, N. I., Sritharan, N., Chang, J. S. G., and Ramalingam, H. (2026). AI integration in
+Jaldemark, J., Cleveland-Innes, M., Lindqvist, M. H., and Mozelius, P. (2025).                 higher education: a systematic literature review of tools, perceptions, and pedagogical
+Reimagining professional development in the age of artificial intelligence. Proc. Int.         impacts. Int. J. Serv. Manag. Sustain. 11 (1), 117–137. doi: 10.24191/ijsms.v11i1.24243
+Conf. AI Res. 5 (1), 165–171. doi: 10.34190/icair.5.1.4237                                     Scherer, R., Siddiq, F., and Tondeur, J. (2019). The technology acceptance model
+Kim, J., Cheah, Y. H., and Wargo, E. (2026). Transforming K–12 education with AI:              (TAM): a meta-analytic structural equation modeling approach to explaining
+educational leaders’ perspectives and policy implications. J. Sch. Leadersh. 36 (3),           teachers’ adoption of digital technology in education. Comput. Educ. 128, 13–35.
+396–415. doi: 10.1177/10526846251413036                                                        doi: 10.1016/j.compedu.2018.09.009
+
+Kokkonos, A., Travlos, A., Antonopoulou, P., and Korre, M. P. (2025). Questionnaire            Sianipar, A., and Angelia, W. (2026). AI in education and online learning:
+for digital technologies and leadership practices: the validity and reliability study.         educational leadership for human-centred digital and artificial intelligence
+Int. J. Eval. Res. Educ. 14 (1), 133–145. doi: 10.11591/ijere.v14i1.29885                      transformation. Persp. Ilmu Pend. 39 (2), 174–186. doi: 10.21009/PIP.392.10
+
+Leithwood, K., Harris, A., and Hopkins, D. (2020). Seven strong claims about                   UNESCO (2021). AI and Education: Guidance for Policy-Makers. Paris: UNESCO.
+successful school leadership revisited. Sch. Leadersh. Manag. 40 (1), 5–22. doi: 10.           UNESCO 2024. AI Competency Framework for Teachers. Paris: UNESCO. doi: 10.
+1080/13632434.2019.1596077                                                                     54675/ZJTE2084
+Linacre, J. M. (1994). Sample size and item calibration stability. Rasch Meas. Trans. 7        Venkatesh, V., Morris, M. G., Davis, G. B., and Davis, F. D. (2003). User acceptance
+(4), 328. Available online at: https://www.rasch.org/rmt/rmt74m.htm.                           of information technology: toward a unified view. MIS Q. 27 (3), 425–478. doi: 10.
+                                                                                               2307/30036540
+Lokman, M. T., Hassan, R., Rosli, M. S., Aziz, N. A., and Abdullah, N. J. (2025).
+Development and validation of a digital leadership instrument for Malaysian                    Weiner, B. J. (2009). A theory of organizational readiness for change. Implement. Sci.
+primary school principals. Asian J. Univ. Educ. 21 (3), 918–935. doi: 10.24191/ajue.           4 (67), 1–9. doi: 10.1186/1748-5908-4-67
+v21i3.61
+                                                                                               Williamson, B., and Eynon, R. (2020). Historical threads, missing links, and future
+Long, D., and Magerko, B. (2020). “What is AI literacy? Competencies and design                directions in artificial intelligence in education. Learn. Media Technol. 45 (3),
+considerations,” in Proceedings of the 2020 CHI Conference on Human Factors in                 223–235. doi: 10.1080/17439884.2020.1798995
+
+
+
+
+Frontiers in Education                                                                    14                                                                            frontiersin.org
+
+Yue et al.                                                                                                                                     10.3389/feduc.2026.1983568
+
+
+
+
+Appendix A                                                                                  for international readers, not a separately validated or
+School AI leadership and readiness                                                          administered version. All responses were coded from 1 to 5; the
+scale (SAILRS).                                                                             exact administered verbal anchors require confirmation from the
+                                                                                            original survey form.
+    The complete original 20-item Malay statements are
+reproduced below. The English column is a reporting translation
+
+
+
+APPENDIX TABLE A1 Original Malay items and English reporting translations.
+
+
+ Item                                 Original Malay wording                                                        English reporting translation
+ S1          Sekolah saya sentiasa mengikuti perkembangan terkini dalam bidang AI                   My school continually keeps abreast of the latest developments in AI.
+
+ S2          Sekolah saya menggunakan data murid dan guru berbantukan AI untuk membuat              My school uses AI-supported student and teacher data to make effective
+             keputusan pentadbiran yang berkesan                                                    administrative decisions.
+
+ S3          Sekolah saya menerima perubahan dan melihat cabaran penggunaan AI sebagai              My school accepts change and views challenges associated with AI use as
+             peluang penambahbaikan                                                                 opportunities for improvement.
+
+ S4          Sekolah saya menggalakkan kreativiti dan inovasi dalam penggunaan AI dalam             My school encourages creativity and innovation in the use of AI among
+             kalangan guru dan murid                                                                teachers and students.
+
+ S5          Sekolah saya mengenal pasti bakat guru untuk memimpin bidang atau tugasan              My school identifies teachers’ talents to lead areas or specific tasks
+             tertentu yang melibatkan teknologi AI                                                  involving AI technology.
+
+ S6          Sekolah saya memupuk semangat dan motivasi guru untuk menggunakan AI                   My school fosters teachers’ motivation to use AI through support and
+             melalui sokongan dan pengiktirafan                                                     recognition.
+
+ S7          Sekolah saya mengamalkan komunikasi terbuka dan dua hala dengan guru serta             My school practices open, two-way communication with teachers and
+             warga sekolah berkaitan penggunaan AI                                                  school community members about AI use.
+
+ S8          Sekolah saya berkongsi visi strategik sekolah tentang hala tuju AI di sekolah dengan   My school clearly communicates its strategic vision for the direction of AI
+             jelas kepada warga sekolah                                                             to the school community.
+
+ S9          Sekolah saya menjadi contoh pendidik yang berliterasi AI                               My school serves as an example of AI-literate educators.
+
+ S10         Sekolah saya menyokong kerjasama dan komitmen guru dalam melaksanakan                  My school supports teachers’ collaboration and commitment in
+             tugasan yang melibatkan penggunaan teknologi AI                                        completing tasks involving AI technology.
+
+ S11         Sekolah saya menggunakan teknologi AI bagi meningkatkan nilai tambah terhadap          My school uses AI technology to add value to school achievement.
+             pencapaian sekolah
+
+ S12         Sekolah saya berkongsi pengetahuan terkini berkaitan ilmu AI                           My school shares up-to-date knowledge about AI.
+
+ S13         Sekolah saya menggalakkan penggunaan alat AI dalam pengajaran dan                      My school encourages AI tools in teaching and learning.
+             pembelajaran
+
+ S14         Sekolah saya mempunyai kemahiran teknikal AI serta pengetahuan domain yang             My school possesses AI-related technical skills and relevant domain
+             berkaitan                                                                              knowledge.
+
+ S15         Sekolah saya memberi peluang yang saksama kepada warga sekolah untuk                   My school offers equitable opportunities for school community members
+             menggunakan teknologi AI                                                               to use AI technology.
+
+ S16         Sekolah saya menggalakkan peningkatan profesional berterusan guru berkaitan AI         My school promotes teachers’ continuing professional development
+             dalam pengajaran dan pembelajaran                                                      relating to AI in teaching and learning.
+
+ S17         Sekolah saya menyesuaikan diri dengan perubahan berterusan dalam dunia AI              My school adapts to continuing changes in the world of AI.
+
+ S18         Sekolah saya mempunyai kesedaran kendiri terhadap kekuatan dan kelemahan               My school is aware of its strengths and weaknesses in AI technology skills.
+             berkaitan kemahiran penggunaan teknologi AI
+
+ S19         Sekolah saya mewujudkan Komuniti Pembelajaran Profesional (PLC) untuk                  My school establishes Professional Learning Communities (PLCs) to
+             meningkatkan kemahiran pedagogi berkaitan AI                                           improve AI-related pedagogical skills.
+
+ S20         Sekolah saya mempunyai pemikiran secara menyeluruh dalam merancang hala tuju           My school takes a holistic approach when planning the direction of AI
+             penggunaan AI                                                                          use.
+
+
+
+
+Frontiers in Education                                                                 15                                                                        frontiersin.org

@@ -1,107 +1,120 @@
 {
-  "record_order_sha256": "dcdc2ec2f106fb5bfff8a0ad239626ff8d8d9a9e0fa45f3d447b82d1a56c5914",
+  "record_order_sha256": "d052c7a6c0c6cd2c70b2104058a2d25a6f8e021606e2dbe02e377ed6e8444454",
   "embeddings": "no solicitados",
   "content": {
-    "without_usable_abstract": 933,
-    "records_with_repeated_sentences": 193,
-    "nodes": 9563,
+    "without_usable_abstract": 955,
+    "records_with_repeated_sentences": 231,
+    "nodes": 10142,
     "method": "tfidf",
     "k": 5,
     "threshold": 0.2,
     "min_shared_words": 2,
-    "edges": 4043,
-    "connected": 4121,
-    "isolated": 5442,
-    "without_vector": 81,
-    "possible_duplicate_edges": 165,
-    "cross_language_edges": 274,
+    "edges": 4188,
+    "connected": 4323,
+    "isolated": 5819,
+    "without_vector": 82,
+    "possible_duplicate_edges": 161,
+    "cross_language_edges": 280,
     "sensitivity": [
       {
         "k": 3,
         "threshold": 0.15,
-        "edges": 3878,
-        "connected": 4917,
-        "isolated": 4646
+        "edges": 4118,
+        "connected": 5199,
+        "isolated": 4943
       },
       {
         "k": 3,
         "threshold": 0.2,
-        "edges": 2820,
-        "connected": 3650,
-        "isolated": 5913
+        "edges": 2935,
+        "connected": 3824,
+        "isolated": 6318
       },
       {
         "k": 3,
         "threshold": 0.25,
-        "edges": 1906,
-        "connected": 2573,
-        "isolated": 6990
-      },
-      {
-        "k": 3,
-        "threshold": 0.3,
-        "edges": 1279,
-        "connected": 1794,
-        "isolated": 7769
-      },
-      {
-        "k": 5,
-        "threshold": 0.15,
-        "edges": 6295,
-        "connected": 5916,
-        "isolated": 3647
-      },
-      {
-        "k": 5,
-        "threshold": 0.2,
-        "edges": 4043,
-        "connected": 4121,
-        "isolated": 5442
-      },
-      {
-        "k": 5,
-        "threshold": 0.25,
-        "edges": 2520,
-        "connected": 2824,
-        "isolated": 6739
-      },
-      {
-        "k": 5,
-        "threshold": 0.3,
-        "edges": 1606,
-        "connected": 1942,
-        "isolated": 7621
-      },
-      {
-        "k": 10,
-        "threshold": 0.15,
-        "edges": 11059,
-        "connected": 6737,
-        "isolated": 2826
-      },
-      {
-        "k": 10,
-        "threshold": 0.2,
-        "edges": 6013,
-        "connected": 4532,
-        "isolated": 5031
-      },
-      {
-        "k": 10,
-        "threshold": 0.25,
-        "edges": 3433,
-        "connected": 3049,
-        "isolated": 6514
-      },
-      {
-        "k": 10,
-        "threshold": 0.3,
-        "edges": 2050,
-        "connected": 2050,
+        "edges": 1950,
+        "connected": 2629,
         "isolated": 7513
+      },
+      {
+        "k": 3,
+        "threshold": 0.3,
+        "edges": 1300,
+        "connected": 1822,
+        "isolated": 8320
+      },
+      {
+        "k": 5,
+        "threshold": 0.15,
+        "edges": 6637,
+        "connected": 6237,
+        "isolated": 3905
+      },
+      {
+        "k": 5,
+        "threshold": 0.2,
+        "edges": 4188,
+        "connected": 4323,
+        "isolated": 5819
+      },
+      {
+        "k": 5,
+        "threshold": 0.25,
+        "edges": 2566,
+        "connected": 2894,
+        "isolated": 7248
+      },
+      {
+        "k": 5,
+        "threshold": 0.3,
+        "edges": 1628,
+        "connected": 1970,
+        "isolated": 8172
+      },
+      {
+        "k": 10,
+        "threshold": 0.15,
+        "edges": 11648,
+        "connected": 7120,
+        "isolated": 3022
+      },
+      {
+        "k": 10,
+        "threshold": 0.2,
+        "edges": 6222,
+        "connected": 4762,
+        "isolated": 5380
+      },
+      {
+        "k": 10,
+        "threshold": 0.25,
+        "edges": 3483,
+        "connected": 3123,
+        "isolated": 7019
+      },
+      {
+        "k": 10,
+        "threshold": 0.3,
+        "edges": 2060,
+        "connected": 2090,
+        "isolated": 8052
       }
     ],
-    "bytes": 283960
+    "bytes": 295366
   },
-  "citation": null
+  "citation": {
+    "nodes": 10142,
+    "edges": 22439,
+    "connected": 5446,
+    "isolated": 4696,
+    "direct_citations": 11098,
+    "couplings": 12168,
+    "records_with_references": 7411,
+    "threshold": 0.1,
+    "min_shared_references": 2,
+    "min_references": 5,
+    "max_coupling_per_document": 10,
+    "bytes": 994761
+  }
 }

@@ -1,0 +1,574 @@
+​
+     Revista FT | ISSN 1678-0817 | v. 30, n. 165, 2026 | DOI: 10.69849/7wc9wh64
+
+
+
+EFG SmartLab: plataforma web para monitoramento ambiental
+                  e inovação sustentável
+    EFG SmartLab: a web platform for environmental monitoring and sustainable
+                                  innovation
+
+                                                           Raphael de Sousa Silva dos Santos1
+                                                            Weslley Wilker Oliveira da Costa2
+                                                                 Victor Ugor Garcia Bezerra3
+
+Resumo: A utilização de tecnologias digitais para organização e análise de dados oferece
+possibilidades de aprimoramento do diagnóstico dos ambientes escolares. Este artigo
+apresenta a fundamentação teórica e a proposta conceitual do EFG SmartLab, iniciativa da
+Escola do Futuro de Goiás Sarah Luísa Lemos Kubitschek de Oliveira (SLLKO). O objetivo
+é discutir como uma plataforma web de monitoramento ambiental e operacional pode apoiar
+a gestão sustentável dos espaços escolares e a formação científica e tecnológica dos
+estudantes. O trabalho tem caráter bibliográfico, exploratório e propositivo, com base em
+literatura sobre educação inteligente, monitoramento ambiental, ciência de dados,
+engenharia de software e aprendizagem baseada em projetos, articulada à proposta original
+do Grupo de Pesquisa e Inovação. A solução prevê registro manual de temperatura, umidade
+relativa do ar e iluminância, armazenamento estruturado, API REST e dashboards, com
+possibilidade de futura integração a dispositivos de Internet das Coisas. A discussão indica
+que a organização sistemática dos dados e a participação dos estudantes podem estabelecer
+condições para o diagnóstico ambiental e a aprendizagem prática, sem que tais contribuições
+estejam demonstradas empiricamente. O estudo delimita os fundamentos e as possibilidades
+de uma futura implementação e avaliação. Não houve desenvolvimento de software, coleta
+de medições ou validação da plataforma nesta etapa.
+Palavras-chave: Desenvolvimento Web; Monitoramento Ambiental; Sustentabilidade;
+Ciência de Dados; Educação Tecnológica.
+
+
+Abstract: The use of digital technologies to organize and analyze data offers opportunities
+to improve the assessment of school environments. This article presents the theoretical
+
+1
+  Escola do Futuro de Goiás Sarah Luísa Lemos Kubitschek de Oliveira – EFG SLLKO. Coordenador do
+projeto.
+2
+  Escola do Futuro de Goiás Sarah Luísa Lemos Kubitschek de Oliveira – EFG SLLKO. E-mail:
+weslleywilker2@gmail.com.
+3
+  Escola do Futuro de Goiás Sarah Luísa Lemos Kubitschek de Oliveira – EFG SLLKO. E-mail:
+victorhugor63@gmail.com
+
+foundations and conceptual proposal of EFG SmartLab, an initiative at the Escola do Futuro
+de Goiás Sarah Luísa Lemos Kubitschek de Oliveira (SLLKO), Brazil. Its aim is to discuss
+how a web platform for environmental and operational monitoring could support sustainable
+school management and students’ scientific and technological education. The study adopts a
+literature-based, exploratory and propositional approach, drawing on smart education,
+environmental monitoring, data science, software engineering and project-based learning, in
+conjunction with the original Research and Innovation Group proposal. The envisioned
+solution includes manual recording of temperature, relative humidity and illuminance,
+structured storage, a REST API and dashboards, with possible future integration of Internet
+of Things devices. The discussion suggests that systematic data organization and student
+participation could establish conditions for environmental assessment and practical learning,
+although these contributions have not been empirically demonstrated. The study outlines
+foundations and opportunities for future implementation and evaluation. No software
+development, environmental measurements or platform validation took place at this stage.
+Keywords: Web Development; Environmental Monitoring; Sustainability; Data Science;
+Technology Education.
+
+
+1​INTRODUÇÃO ​
+
+A transformação digital da educação deixou de se restringir à oferta de dispositivos e de
+ambientes virtuais de aprendizagem e passou a envolver a forma como as instituições
+produzem, organizam e utilizam informações sobre o próprio funcionamento. O Relatório de
+Monitoramento Global da Educação de 2023, dedicado à tecnologia, identifica a gestão dos
+sistemas educacionais como um dos campos em que a tecnologia pode oferecer respostas,
+mas adverte que a velocidade com que os produtos tecnológicos mudam supera a capacidade
+de avaliá-los e que a maior parte das evidências disponíveis provém de países de alta renda
+(UNESCO, 2023). A advertência desloca a discussão da adoção para a avaliação: interessa
+menos saber se uma escola utiliza tecnologia e mais compreender para qual finalidade, em
+quais condições e com quais resultados verificáveis.
+Nessa perspectiva, a noção de educação inteligente (smart education) tem sido tratada em
+documentos internacionais como um projeto que articula aprendizagem, avaliação,
+infraestrutura, sustentabilidade e equidade, e não como sinônimo de equipamentos
+conectados. O relatório do Instituto da UNESCO para Tecnologias da Informação na
+Educação descreve a evolução das políticas de educação digital em estágios de digitalização,
+de aproveitamento dos dados como elemento de gestão e de adoção de tecnologias
+inteligentes (UNESCO IITE, 2024; Huang et al., 2024). O segundo estágio é particularmente
+relevante para escolas que ainda não dispõem de sensores ou sistemas automatizados, porque
+indica que o uso sistemático de dados pode preceder a automação.
+Entre os dados que uma escola pode produzir sobre si mesma, as condições ambientais dos
+espaços de ensino ocupam posição particular. Temperatura, umidade relativa do ar e
+iluminação interferem no conforto de estudantes e docentes, e a literatura reúne evidências
+de associação entre essas variáveis e o desempenho em tarefas escolares (Wargocki; Porras-
+Salazar; Contreras-Espinoza, 2019; Brink et al., 2021). Ainda assim, essas condições
+costumam ser percebidas de forma difusa e registradas apenas quando há reclamações. Um
+
+estudo realizado em nove salas de aula de uma escola portuguesa verificou que a percepção
+dos docentes sobre a qualidade do ambiente nem sempre correspondia às medições
+realizadas (Canha et al., 2024), o que reforça a necessidade de registros sistemáticos para
+apoiar o diagnóstico.
+O monitoramento ambiental de espaços educacionais também se aproxima da agenda de
+sustentabilidade. A educação para o desenvolvimento sustentável, conforme o roteiro da
+UNESCO para 2030, pressupõe que as instituições de ensino incorporem a sustentabilidade
+às suas práticas, e não apenas aos conteúdos curriculares (UNESCO, 2020). Conhecer as
+condições dos ambientes é uma etapa anterior a qualquer decisão sobre ventilação, uso de
+iluminação artificial ou climatização, decisões com efeitos sobre o bem-estar dos ocupantes
+e sobre o uso de recursos.
+A literatura sobre Internet das Coisas (Internet of Things, IoT) aplicada à educação mostra
+que o monitoramento de ambientes escolares é tecnicamente viável e tem sido explorado em
+diferentes contextos, desde sistemas de monitoramento e alerta (Qureshi et al., 2021) até
+serviços de informação ambiental baseados na chamada Internet das Coisas Educacionais
+(Rukhiran; Phaokla; Netinant, 2022). Revisões da área destacam benefícios para gestores,
+professores e estudantes, mas também restrições de segurança, privacidade, escalabilidade,
+confiabilidade e desumanização (Zeeshan; Hämäläinen; Neittaanmäki, 2022; Kassab;
+DeFranco; Laplante, 2020). Grande parte desses trabalhos parte da disponibilidade de
+sensores e de infraestrutura de rede e concentra a avaliação no desempenho técnico ou na
+aceitação do sistema pelos usuários.
+A proposta explora a articulação entre três aspectos: uma plataforma de dados ambientais
+com coleta inicialmente manual, a participação de estudantes da educação profissional na
+construção da solução e o potencial uso do artefato para gestão e aprendizagem. Iniciativas
+como o SchoolAIR, desenvolvido em Portugal, aproximam-se dessa abordagem ao envolver
+a comunidade escolar em atividades de ciência cidadã com sensores de baixo custo (Barros
+et al., 2023). A distinção aqui é conceitual e contextual; não se afirma a inexistência de
+soluções semelhantes, pois não se realizou revisão sistemática da literatura.
+As Escolas do Futuro de Goiás (EFGs) oferecem um contexto adequado para essa
+investigação, por reunirem formação profissional e tecnológica e ambientes que podem ser
+utilizados como espaços de experimentação. Na unidade SLLKO, o projeto EFG SmartLab
+foi proposto no âmbito de um Grupo de Pesquisa e Inovação (GPI) da área de
+Desenvolvimento Web e Mobile, com a participação de estudantes bolsistas de iniciação
+científica. A proposta parte da constatação de que as informações sobre as condições
+ambientais e operacionais dos espaços escolares podem não estar organizadas de forma
+sistemática, o que dificulta a identificação de padrões, o diagnóstico de situações que exigem
+atenção e o acompanhamento de eventuais melhorias.
+Diante desse cenário, a questão norteadora é: de que modo uma proposta de plataforma web
+para coleta, organização, visualização e análise de dados ambientais e operacionais pode
+contribuir, em perspectiva teórica, para o diagnóstico dos espaços escolares, a
+sustentabilidade e a formação tecnológica e científica dos estudantes das Escolas do Futuro
+de Goiás?
+
+A justificativa do estudo apoia-se em três argumentos. O primeiro é de natureza diagnóstica:
+a coleta isolada de dados não produz conhecimento sem organização, visualização e análise
+que permitam interpretá-los e apoiar decisões. O segundo é pedagógico: a construção de
+uma solução para um problema do próprio ambiente escolar coloca os estudantes diante de
+requisitos, restrições e dados reais, condição associada às abordagens de aprendizagem
+baseada em projetos (Kokotsaki; Menzies; Wiggins, 2016). O terceiro é de replicabilidade:
+uma metodologia documentada, de baixo custo e baseada em tecnologias de código aberto
+pode ser adaptada por outras unidades da rede.
+O objetivo deste artigo é fundamentar teoricamente e descrever a proposta conceitual do
+EFG SmartLab, discutindo suas possíveis contribuições ao diagnóstico ambiental, à gestão
+sustentável e à aprendizagem prática. Especificamente, busca-se discutir os indicadores
+ambientais pertinentes, os fundamentos para coleta e organização dos dados, o papel dos
+dashboards, a arquitetura conceitual e a dimensão formativa da iniciativa. O
+desenvolvimento e a avaliação do protótipo permanecem como objetivos do projeto original,
+a serem realizados em etapa posterior.
+
+2​FUNDAMENTAÇÃO TEÓRICA ​
+
+
+2.1​Transformação digital na educação
+A presença de tecnologias digitais nas instituições de ensino não garante, por si, melhoria
+educacional. O relatório da UNESCO (2023) reconhece contribuições da tecnologia para o
+acesso, a equidade, a qualidade e a gestão dos sistemas educacionais, mas registra que as
+evidências robustas sobre seu valor agregado são escassas e frequentemente produzidas
+pelos próprios fornecedores. A recomendação central do documento é que decisões sobre
+tecnologia na educação considerem se o uso pretendido é adequado ao contexto, equitativo,
+escalável e sustentável. Esses critérios orientam o EFG SmartLab em dois pontos: a escolha
+de uma solução de baixo custo, viável sem a compra de equipamentos especializados, e a
+inclusão de uma etapa formal de avaliação no desenho da pesquisa.
+O conceito de educação inteligente tem recebido definições variadas. Zhu, Yu e Riezebos
+(2016) propuseram um quadro de pesquisa no qual ambientes inteligentes, pedagogias e
+sujeitos se articulam com a finalidade de desenvolver aprendizes capazes de lidar com
+problemas complexos, e não apenas de utilizar tecnologia. O relatório do UNESCO IITE
+(2024), resultado de análise de 48 políticas de educação digital e de seminários com
+participantes de diferentes países, distingue características de desempenho da educação
+inteligente (aprendizagem, avaliação, infraestrutura, sustentabilidade e equidade) e
+características constitutivas (estudantes, professores, tecnologia digital, políticas e
+parcerias). A versão revisada por pares do mesmo estudo destaca que infraestrutura e
+formação das pessoas aparecem como elementos integrais das políticas analisadas (Huang et
+al., 2024).
+Para escolas como as EFGs, a distinção entre estágios de digitalização, de uso dos dados e de
+adoção de tecnologias inteligentes (UNESCO IITE, 2024) tem consequência prática. Uma
+unidade que ainda não dispõe de sensores pode avançar no uso sistemático de dados por
+meio de registros padronizados, desde que existam procedimentos de coleta, um repositório
+organizado e formas de visualização. A proposta do EFG SmartLab situa-se nesse estágio
+
+intermediário: não pretende ser uma escola automatizada, e sim um instrumento para que a
+escola passe a registrar e interpretar informações sobre seus próprios espaços.
+A gestão baseada em dados também exige cautela conceitual. Mandinach e Schildkamp
+(2021), ao examinarem concepções equivocadas sobre a tomada de decisão baseada em
+dados na educação, argumentam que o processo não se reduz ao uso de resultados de
+avaliações padronizadas nem à disponibilidade de sistemas de informação, pois depende de
+perguntas bem formuladas, de letramento em dados e de um ciclo contínuo de coleta,
+análise, interpretação e ação. Essa leitura sustenta a centralidade, no projeto, do ciclo coleta,
+organização, visualização, análise, interpretação e tomada de decisão, que orienta a proposta
+conceitual.
+
+2.2​Monitoramento ambiental em espaços escolares
+A qualidade do ambiente interno (indoor environmental quality) costuma ser descrita por
+quatro grupos de condições: térmicas, luminosas, de qualidade do ar e acústicas (Hernandez;
+Cañas, 2024). O EFG SmartLab propõe monitorar inicialmente variáveis de dois desses
+grupos, as condições térmicas, por meio da temperatura do ar e da umidade relativa, e as
+condições luminosas, por meio da iluminância. Qualidade do ar (por exemplo, concentração
+de dióxido de carbono e material particulado) e ruído são discutidos na literatura e
+mencionados aqui para delimitar o escopo, mas não integram a primeira versão do protocolo.
+Temperatura e conforto térmico. Wargocki, Porras-Salazar e Contreras-Espinoza (2019)
+realizaram uma meta-análise de estudos sobre a temperatura de salas de aula e o
+desempenho de crianças em testes psicológicos e tarefas escolares. A relação obtida indica
+aumento médio de cerca de 20% no desempenho quando a temperatura é reduzida de 30 °C
+para 20 °C, com desempenho ótimo abaixo de 22 °C. Os próprios autores derivam essa
+relação de estudos com condições e populações distintas, o que limita sua transposição direta
+para outros contextos. O conforto térmico, por sua vez, não depende apenas da temperatura
+do ar, mas também de umidade, velocidade do ar, temperatura radiante, vestimenta e
+atividade metabólica. A revisão de Lala e Hagishima (2022) sobre escolas de ensino
+fundamental mostra que as crianças percebem o ambiente térmico de modo diferente dos
+adultos e que modelos de conforto desenvolvidos para adultos podem não descrever
+adequadamente essa população.
+Umidade relativa do ar. A umidade influencia a sensação térmica e a percepção da
+qualidade do ar. No contexto brasileiro, a ABNT NBR 17037:2023 apresenta padrões
+referenciais para ambientes não residenciais climatizados artificialmente (ABNT, 2023). A
+aplicação desses parâmetros a salas naturalmente ventiladas exige cautela, dado o escopo da
+norma. A definição de limites para a proposta dependerá da consulta à norma e das
+características dos espaços a serem monitorados.
+Luminosidade e conforto visual. Na proposta, o termo luminosidade pode ser
+operacionalizado como iluminância, isto é, o fluxo luminoso incidente por unidade de área,
+medido em lux no plano de trabalho. A ABNT NBR ISO/CIE 8995-1:2013 constitui uma
+referência para a iluminação de ambientes de trabalho, incluindo atividades educacionais
+(ABNT, 2013). A seleção de valores de referência dependerá da consulta à norma e do tipo
+de ambiente; não se apresentam neste trabalho limites numéricos nem avaliações de
+conformidade.
+
+Condições ambientais, bem-estar e aprendizagem. A revisão sistemática de Brink et al.
+(2021), que reuniu estudos sobre salas de aula do ensino superior, concluiu que a qualidade
+do ambiente interno pode contribuir para a qualidade da aprendizagem e para o desempenho
+acadêmico de curto prazo, mas que a influência sobre a qualidade do ensino e sobre o
+desempenho de longo prazo ainda não pôde ser determinada. Em contexto brasileiro,
+Franceschini, Liguori e Neves (2022) analisaram salas de aula naturalmente ventiladas e
+mostraram que a obtenção de conforto térmico e de qualidade do ar adequada depende da
+renovação do ar, aspecto relevante porque a ventilação natural é a estratégia predominante
+em grande parte das escolas de climas tropicais e subtropicais. A literatura sustenta,
+portanto, a relevância do monitoramento, mas não autoriza inferir efeitos sobre a
+aprendizagem a partir apenas das medições previstas neste estudo. A proposta não inclui a
+medição do desempenho acadêmico e não pretende estabelecer relações causais entre as
+condições ambientais e a aprendizagem.
+2.3​Ciência de dados aplicada à gestão escolar
+A utilidade de uma plataforma de monitoramento depende da qualidade dos dados que ela
+armazena. Wang e Strong (1996) definiram qualidade de dados como adequação ao uso
+pelos consumidores da informação e organizaram suas dimensões em quatro categorias:
+intrínseca (por exemplo, exatidão e credibilidade), contextual (relevância, completude e
+atualidade), representacional (interpretabilidade e consistência de representação) e de
+acessibilidade. Essas categorias são úteis para o EFG SmartLab porque deslocam a avaliação
+do dado isolado para o seu uso. Uma medição de temperatura pode estar correta e ser inútil
+para o diagnóstico se não registrar o horário, o ponto de medição ou a condição de ocupação
+do ambiente.
+A coleta manual introduz riscos específicos de qualidade: erros de digitação, variação de
+procedimento entre coletores, horários irregulares e ausência de registro. Por isso, o
+tratamento dos dados é concebido no projeto como etapa explícita, que inclui validação na
+entrada, detecção de duplicidades e de valores implausíveis e registro de dados ausentes. A
+análise exploratória, entendida como a descrição e a visualização das distribuições e das
+variações antes de qualquer inferência, é a forma de análise compatível com o volume e o
+delineamento previstos.
+Os dashboards, por sua vez, não constituem um gênero único. Sarikaya et al. (2019)
+analisaram um amplo conjunto de painéis e identificaram finalidades distintas, como apoio a
+decisões estratégicas, monitoramento operacional e aprendizagem, cada uma com exigências
+próprias de interatividade, atualização e público. Para o EFG SmartLab, a consequência é
+que os painéis devem ser projetados a partir de perguntas definidas com os usuários, por
+exemplo: quais ambientes apresentam temperaturas mais elevadas no período da tarde ou
+quais salas permanecem abaixo da iluminância de referência. A avaliação da utilidade dos
+painéis parte dessas perguntas.
+A articulação entre esses elementos configura o ciclo que orienta o projeto: coleta,
+organização, visualização, análise, interpretação e tomada de decisão. Na leitura de
+Mandinach e Schildkamp (2021), esse ciclo só se completa quando os dados levam a uma
+ação e quando os efeitos dessa ação são novamente observados. Uma avaliação futura
+deverá considerar até que ponto o ciclo foi realizado; a interpretação e a tomada de decisão
+dependem também da participação da gestão escolar.
+
+2.4​Desenvolvimento web e arquitetura de sistemas
+As decisões de arquitetura do EFG SmartLab respondem a três exigências da pesquisa:
+disponibilidade do sistema para diferentes usuários da escola, separação entre a coleta e a
+apresentação dos dados e possibilidade de incorporar novas fontes de dados sem reconstruir
+a aplicação. A arquitetura cliente servidor atende à primeira exigência ao concentrar regras e
+dados em um servidor acessado por navegadores, dispensando a instalação nos
+computadores da unidade.
+O estilo arquitetural REST (Representational State Transfer), formulado por Fielding (2000),
+organiza a comunicação entre cliente e servidor em torno de recursos identificados e
+manipulados por uma interface uniforme, com interações sem estado e possibilidade de
+camadas intermediárias. Para o projeto, a principal consequência é que o registro manual
+feito por um formulário web e o envio automatizado por um sensor podem utilizar o mesmo
+recurso de medições na API. Essa é a base técnica da afirmação de que a arquitetura está
+preparada para integração com IoT, a ser verificada quando houver dispositivos disponíveis.
+O banco de dados relacional é adequado ao problema porque as entidades centrais, como
+unidade escolar, ambiente, indicador, instrumento, coleta e medição, têm relações estáveis e
+exigem integridade referencial. Restrições de chave estrangeira e de unicidade impedem, por
+exemplo, uma medição sem ambiente associado ou duas medições idênticas para o mesmo
+ambiente, indicador e horário.
+As tecnologias previstas na proposta são HTML, CSS e JavaScript na interface, Java com
+Spring Boot no servidor e MySQL como sistema gerenciador de banco de dados. A escolha
+busca favorecer a viabilidade econômica e aproximar o projeto das tecnologias trabalhadas
+na formação técnica. Trata-se de uma indicação inicial, não de uma descrição de tecnologia
+já implementada.
+O desenvolvimento incremental, no qual o sistema é construído em versões sucessivas que
+acrescentam funcionalidades, permite obter retorno dos usuários cedo e reduzir o custo de
+mudanças nos requisitos (Sommerville, 2018). A esse modelo associa-se o conceito de
+Produto Mínimo Viável (MVP), versão com o menor conjunto de funcionalidades capaz de
+permitir aprendizado validado sobre o problema (Ries, 2011). No EFG SmartLab, o MVP
+proposto corresponde ao cadastro de ambientes, ao registro de medições e à visualização
+básica, enquanto análises comparativas, exportação de dados e integração com sensores são
+incrementos posteriores. A modularidade, entendida como a separação entre camadas de
+apresentação, regras de negócio e persistência, é a condição para que esses incrementos
+sejam incorporados sem reescrever o núcleo do sistema.
+
+2.5​Internet das Coisas e ambientes inteligentes
+A Internet das Coisas designa a conexão de objetos físicos dotados de sensores e capacidade
+de comunicação a redes, permitindo a coleta e a troca de dados sem intervenção humana
+contínua. Na educação, Zeeshan, Hämäläinen e Neittaanmäki (2022) organizaram as
+aplicações de IoT segundo três perspectivas: a da gestão escolar, a dos professores e a dos
+estudantes. Na perspectiva da gestão, inclui- se o monitoramento de ambientes, o controle de
+presença, a segurança e a gestão de energia. Os autores relacionam essas aplicações à ideia
+de educação sustentável com qualidade e equidade, mas apontam segurança, privacidade,
+escalabilidade, confiabilidade e desumanização como restrições centrais. A revisão
+
+sistemática de Kassab, DeFranco e Laplante (2020) também identifica, ao lado dos
+benefícios, desafios de implantação, entre os quais questões de segurança e privacidade.
+O termo Internet das Coisas Educacionais (Internet of Educational Things, IoET) refere-se à
+aplicação desses dispositivos especificamente a instituições de ensino. Rukhiran, Phaokla e
+Netinant (2022) propuseram um serviço de chatbot de informações ambientais para escolas
+inteligentes, baseado em IoET, que disponibiliza dados como material particulado fino
+(PM2,5), temperatura, umidade e monóxido de carbono, com o objetivo de proteger a saúde
+e a segurança de estudantes e professores. A partir do modelo da Teoria Unificada de
+Aceitação e Uso de Tecnologia (UTAUT) e de modelagem de equações estruturais, os
+autores verificaram efeitos significativos de expectativa de desempenho, expectativa de
+esforço, influência social, condições facilitadoras e percepção de saúde e segurança sobre a
+intenção e o uso do serviço. O estudo, conduzido em universidades da Tailândia, mostra que
+a utilidade percebida da informação ambiental depende da forma como ela chega aos
+usuários, e não apenas da existência de sensores. Essa constatação reforça, no EFG
+SmartLab, a atenção à camada de visualização.
+Outros trabalhos indicam a amplitude das aplicações possíveis. Qureshi et al. (2021)
+descreveram um sistema de monitoramento e alerta para escolas com ênfase em segurança
+da informação; Tagliabue et al. (2021) utilizaram dados de uma rede IoT para prever a
+qualidade do ar interior em edificações educacionais; e Hernandez e Cañas (2024)
+desenvolveram um dispositivo único para medir temperatura, umidade, iluminância, dióxido
+de carbono e ruído em implantações densas em salas de aula. Esses estudos funcionam, para
+o EFG SmartLab, como referência de evolução, e não como descrição do que o projeto
+implementa.
+A primeira versão prevista não dependerá de sensores. A integração com dispositivos IoT é
+uma possibilidade de evolução futura, condicionada à aquisição de equipamentos, à
+infraestrutura de rede da unidade e à avaliação dos riscos de segurança e privacidade
+apontados na literatura. A coleta manual, além de compatível com o orçamento, tem valor
+metodológico próprio, porque expõe os estudantes às decisões de medição, como onde
+posicionar o instrumento, em que horário medir e como registrar a ocupação, que um
+sistema automatizado tenderia a ocultar.
+2.6​Sustentabilidade e aprendizagem prática
+A educação para o desenvolvimento sustentável, conforme o roteiro da UNESCO (2020),
+propõe que as instituições de ensino sejam, elas próprias, ambientes de aprendizagem sobre
+sustentabilidade, o que inclui a forma como gerem seus espaços e recursos. A Agenda 2030
+(ONU, 2015) oferece o referencial dos Objetivos de Desenvolvimento Sustentável (ODS). A
+associação do EFG SmartLab ao ODS 4 (Educação de Qualidade) pode ser fundamentada
+em três metas: a meta 4.4, que trata do aumento do número de jovens e adultos com
+competências técnicas e profissionais; a meta 4.7, relativa à aquisição de conhecimentos e
+habilidades para promover o desenvolvimento sustentável; e a meta 4.a, que se refere a
+instalações educacionais e ambientes de aprendizagem seguros e eficazes. A associação a
+outros objetivos, como o ODS 7 (Energia Limpa e Acessível), só seria justificável se o
+projeto monitorasse consumo de energia, o que está previsto apenas como trabalho futuro.
+Por isso, essa associação não é reivindicada neste estudo.
+
+No plano pedagógico, o projeto aproxima-se da aprendizagem baseada em projetos e da
+aprendizagem baseada em problemas. As duas abordagens se diferenciam pela ênfase. Na
+primeira, o centro é a produção de um artefato ao longo de um período. Na segunda, o centro
+é a investigação de um problema aberto. A proposta aproxima-se de ambas, já que o artefato
+(a plataforma) seria construído para responder a um problema real (a falta de informação
+organizada sobre os ambientes). A revisão de Kokotsaki, Menzies e Wiggins (2016) indica
+que a aprendizagem baseada em projetos favorece autonomia, colaboração e aplicação de
+conhecimentos, mas depende de apoio docente, de organização do tempo e de formas de
+avaliação coerentes com a proposta.
+A literatura internacional oferece exemplos de uso da própria escola e do território como
+objeto de investigação. Kusmin, Saar e Laanpere (2018) desenvolveram kits de IoT para
+projetos em disciplinas STEM no contexto de uma "escola inteligente"; Benita et al. (2021)
+propuseram um ecossistema de aprendizagem voltado ao desenvolvimento do pensamento
+orientado por dados em educação STEM; e o SchoolAIR (Barros et al., 2023) envolveu a
+comunidade escolar no monitoramento da qualidade do ar com sensores de baixo custo, em
+uma abordagem de ciência cidadã voltada também ao letramento científico. A proposta do
+EFG SmartLab enfatiza a participação de estudantes da educação profissional como futuros
+desenvolvedores e analistas da solução, e não apenas como usuários ou coletores de dados.
+Na iniciação científica, a participação prevista abrangerá o levantamento de requisitos, a
+modelagem do banco de dados, a coleta e o tratamento dos dados, os testes, a análise e a
+documentação. Cada etapa corresponde a competências técnicas (programação, modelagem,
+análise de dados) e científicas (formulação de perguntas, definição de procedimentos,
+interpretação crítica de resultados). A avaliação dessas competências permanece como
+objetivo de uma etapa futura do projeto.
+
+3​PERCURSO METODOLÓGICO ​
+
+O presente manuscrito é de caráter teórico e propositivo, com abordagem bibliográfica e
+objetivos exploratórios. Sua elaboração articula a literatura apresentada na fundamentação
+teórica ao documento de proposta do Grupo de Pesquisa e Inovação e ao resumo acadêmico
+do EFG SmartLab. A revisão tem natureza narrativa, sem pretensão de constituir uma
+revisão sistemática ou de cobrir exaustivamente a literatura. A classificação refere-se ao
+recorte deste artigo, e não à pesquisa aplicada mais ampla prevista no projeto.
+A análise organiza-se em três eixos: fundamentos do monitoramento ambiental de espaços
+escolares, requisitos conceituais para organização e visualização de informações e possíveis
+contribuições para a formação tecnológica e a sustentabilidade. A partir desses eixos,
+descreve-se uma proposta de solução web, sem atribuir a ela funcionalidades executadas ou
+resultados de uso. Não foram realizadas medições ambientais, desenvolvimento de software,
+testes funcionais, entrevistas ou avaliação de usuários nesta etapa. ​
+
+4​PROPOSTA CONCEITUAL DO EFG SMARTLAB ​
+
+
+4.1​Indicadores ambientais e organização dos dados
+O projeto prevê três indicadores iniciais: temperatura do ar, umidade relativa do ar e
+luminosidade, operacionalizada como iluminância. O registro manual constitui a alternativa
+inicialmente planejada, sem dependência de sensores conectados. As medições futuras
+poderão ser contextualizadas por ambiente, data, horário, instrumento e condições de
+ocupação, ventilação, climatização e iluminação. A definição do protocolo, dos pontos de
+medição e das referências de interpretação será necessária antes de qualquer coleta.
+A organização dessas informações em um banco de dados relacional permitiria relacionar
+ambientes, indicadores e registros de coleta, facilitando consultas e comparações. A
+qualidade dos dados, na perspectiva de Wang e Strong (1996), depende da adequação ao uso;
+por isso, completude, consistência e rastreabilidade devem orientar a futura especificação.
+
+4.2​Arquitetura conceitual e visualização
+A arquitetura proposta organiza a solução em três camadas: apresentação, serviços e
+persistência. A primeira corresponderia à interface web de cadastro e visualização; a
+segunda, à API REST responsável pela comunicação e pelas regras de validação; e a
+terceira, ao banco de dados relacional. Essa separação, em consonância com os fundamentos
+de REST discutidos por Fielding (2000), permitiria estudar a incorporação futura de
+diferentes fontes de dados sem alterar necessariamente a interface de visualização.
+Os dashboards previstos teriam como finalidade apresentar registros e estatísticas
+descritivas, permitir a comparação entre ambientes e períodos e subsidiar a formulação de
+perguntas sobre as condições escolares. Conforme Sarikaya et al. (2019), o desenho de
+painéis depende de sua finalidade e de seu público. A definição das visualizações deverá,
+portanto, considerar as necessidades dos potenciais usuários da unidade.
+O ciclo conceitual da proposta compreende coleta, organização, visualização, análise,
+interpretação e tomada de decisão. A eventual incorporação de sensores IoT poderá ampliar
+a frequência de registro, desde que sejam consideradas as condições de infraestrutura,
+segurança, privacidade e confiabilidade discutidas por Zeeshan, Hämäläinen e Neittaanmäki
+(2022). Nenhum desses componentes foi implementado até o momento.
+
+4.3​Potencial formativo e sustentabilidade
+A participação de estudantes-bolsistas nas futuras etapas de levantamento de requisitos,
+modelagem, desenvolvimento, coleta e análise de dados está alinhada à aprendizagem
+baseada em projetos, discutida por Kokotsaki, Menzies e Wiggins (2016). A proposta
+permite relacionar conteúdos da formação profissional à investigação de um problema do
+cotidiano escolar, mas os efeitos dessa participação sobre as competências dos estudantes só
+poderão ser examinados mediante avaliação apropriada.
+No âmbito da sustentabilidade, informações ambientais sistematizadas poderiam subsidiar
+discussões sobre o uso dos espaços, a iluminação, a ventilação e a climatização. Essa
+perspectiva aproxima o projeto da educação para o desenvolvimento sustentável (UNESCO,
+2020). Entretanto, não se pode inferir redução do consumo energético, melhoria do conforto
+
+ou impacto no desempenho acadêmico sem dados e procedimentos específicos para avaliar
+esses efeitos.
+
+4.4​Limitações e possibilidades de investigação futura
+A principal limitação deste trabalho é sua natureza exclusivamente teórica. Não há
+evidências empíricas sobre a viabilidade operacional, a qualidade dos dados, a usabilidade
+do sistema ou a utilidade de seus indicadores. A revisão narrativa também não permite
+afirmar a originalidade absoluta da solução. Uma futura implementação deverá definir
+instrumentos e procedimentos de coleta, verificar referências normativas, desenvolver o
+protótipo e estabelecer critérios de avaliação. A possibilidade de replicação em outras
+unidades constitui uma perspectiva a investigar, não um resultado demonstrado.
+
+5​CONSIDERAÇÕES FINAIS ​
+
+A fundamentação teórica do EFG SmartLab articula desenvolvimento web, ciência de dados,
+monitoramento ambiental, sustentabilidade e educação tecnológica. O estudo apresenta uma
+proposta conceitual de organização de informações sobre os espaços escolares, baseada
+inicialmente em registros manuais e em uma arquitetura passível de evolução para
+integração com dispositivos IoT.
+A literatura discutida indica a relevância da qualidade das condições ambientais e da
+organização de dados para subsidiar análises e decisões, bem como o potencial pedagógico
+de projetos que envolvem estudantes na resolução de problemas reais. A contribuição deste
+artigo consiste em estabelecer fundamentos para a futura construção da plataforma e
+delimitar as possibilidades de sua aplicação no contexto das Escolas do Futuro de Goiás.
+Por se tratar de uma etapa exclusivamente teórica, não se apresentam resultados de
+implementação, coleta ou validação. As contribuições ambientais, tecnológicas e formativas
+são possibilidades fundamentadas na literatura, cuja efetividade deverá ser investigada
+posteriormente. A construção e avaliação de um protótipo, a definição de um protocolo de
+monitoramento e a eventual integração de sensores constituem os desdobramentos previstos
+para o projeto.
+
+REFERÊNCIAS ​
+
+ABNT – ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR ISO/CIE
+8995-1: iluminação de ambientes de trabalho: parte 1: interior. Rio de Janeiro: ABNT, 2013.
+ABNT – ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 17037:
+qualidade do ar interior em ambientes não residenciais climatizados artificialmente: padrões
+referenciais. Rio de Janeiro: ABNT, 2023.
+BARROS, N. et al. SchoolAIR: a citizen science IoT framework using low-cost sensing for
+indoor air quality management. Sensors, Basel, v. 24, n. 1, art. 148, 2023. DOI: https://
+doi.org/10.3390/s24010148.
+BENITA, F. et al. A smart learning ecosystem design for delivering Data-driven Thinking in
+STEM education. Smart Learning Environments, [s. l.], v. 8, art. 11, 2021. DOI: https://
+doi.org/10.1186/ s40561-021-00153-y.
+
+BRINK, H. W. et al. Classrooms' indoor environmental conditions affecting the academic
+achievement of students and teachers in higher education: a systematic literature review.
+Indoor Air, [s. l.], v. 31, n. 2, p. 405-425, 2021. DOI: https://doi.org/10.1111/ina.12745.
+CANHA, N. et al. Monitoring indoor air quality in classrooms using low-cost sensors: does
+the perception of teachers match reality? Atmosphere, Basel, v. 15, n. 12, art. 1450, 2024.
+DOI: https://doi.org/10.3390/ atmos15121450.
+FIELDING, R. T. Architectural styles and the design of network-based software
+architectures. 2000. Tese (Doutorado em Information and Computer Science) – University
+of California, Irvine, 2000.
+FRANCESCHINI, P. B.; LIGUORI, I. N.; NEVES, L. O. Condições de conforto térmico e
+QAI em salas de aula naturalmente ventiladas durante a pandemia de Covid-19. Ambiente
+Construído, Porto Alegre, v. 22, n. 4, p. 217-231, 2022. DOI: https://doi.org/10.1590/
+s1678-86212022000400637.
+HERNANDEZ, W.; CAÑAS, N. Sensing classroom temperature, relative humidity,
+illuminance, CO2, and noise: an integral solution based on an IoT device for dense
+deployments. Sensors, Basel, v. 24, n. 16, art. 5129, 2024. DOI: https://doi.org/10.3390/
+s24165129.
+HUANG, R. et al. Global understanding of smart education in the context of digital
+transformation. Open Praxis, [s. l.], v. 16, n. 4, p. 663-676, 2024. DOI: https://doi.org/
+10.55982/openpraxis.16.4.761.
+KASSAB, M.; DeFRANCO, J.; LAPLANTE, P. A systematic literature review on Internet
+of things in education: benefits and challenges. Journal of Computer Assisted Learning,
+[s. l.], v. 36, n. 2, p. 115-127, 2020. DOI: https://doi.org/10.1111/jcal.12383.
+KOKOTSAKI, D.; MENZIES, V.; WIGGINS, A. Project-based learning: a review of the
+literature. Improving Schools, [s. l.], v. 19, n. 3, p. 267-277, 2016. DOI: https://doi.org/
+10.1177/1365480216659733.
+KUSMIN, M.; SAAR, M.; LAANPERE, M. Smart schoolhouse: designing IoT study kits for
+projectbased learning in STEM subjects. In: IEEE GLOBAL ENGINEERING
+EDUCATION CONFERENCE (EDUCON), 2018, Santa Cruz de Tenerife. Proceedings
+[...]. [S. l.]: IEEE, 2018. p. 1514-1517. DOI: https://doi.org/10.1109/
+EDUCON.2018.8363412.
+LALA, B.; HAGISHIMA, A. A review of thermal comfort in primary schools and future
+challenges in machine learning based prediction for children. Buildings, Basel, v. 12, n. 11,
+art. 2007, 2022. DOI: https://doi.org/10.3390/buildings12112007.
+MANDINACH, E. B.; SCHILDKAMP, K. Misconceptions about data-based decision
+making in education: an exploration of the literature. Studies in Educational Evaluation,
+[s. l.], v. 69, art. 100842, 2021. DOI: https://doi.org/10.1016/j.stueduc.2020.100842.
+ONU – ORGANIZAÇÃO DAS NAÇÕES UNIDAS. Transformando nosso mundo: a
+Agenda 2030 para o Desenvolvimento Sustentável. Nova York: ONU, 2015. Disponível em:
+https://brasil.un.org/pt-br/ 91863-agenda-2030-para-o-desenvolvimento-sustent%C3%A1vel.
+Acesso em: [INSERIR DATA].
+QURESHI, K. N. et al. Internet of Things for education: a smart and secure system for
+schools monitoring and alerting. Computers & Electrical Engineering, [s. l.], v. 93, art.
+107275, 2021. DOI: https://doi.org/ 10.1016/j.compeleceng.2021.107275.
+RIES, E. The lean startup: how today's entrepreneurs use continuous innovation to create
+radically successful businesses. New York: Crown Business, 2011.
+
+RUKHIRAN, M.; PHAOKLA, N.; NETINANT, P. Adoption of environmental information
+chatbot services based on the Internet of Educational Things in smart schools: structural
+equation modeling approach. Sustainability, Basel, v. 14, n. 23, art. 15621, 2022. DOI:
+https://doi.org/10.3390/su142315621.
+SARIKAYA, A. et al. What do we talk about when we talk about dashboards? IEEE
+Transactions on Visualization and Computer Graphics, [s. l.], v. 25, n. 1, p. 682-692,
+2019. DOI: https://doi.org/ 10.1109/TVCG.2018.2864903.
+SOMMERVILLE, I. Engenharia de software. 10. ed. São Paulo: Pearson Education do
+Brasil, 2018.
+TAGLIABUE, L. C. et al. Data driven indoor air quality prediction in educational facilities
+based on IoT network. Energy and Buildings, [s. l.], v. 236, art. 110782, 2021. DOI: https://
+doi.org/10.1016/ j.enbuild.2021.110782.
+UNESCO. Education for sustainable development: a roadmap. Paris: UNESCO, 2020.
+DOI: https:// doi.org/10.54675/YFRE1448.
+UNESCO. Global education monitoring report 2023: technology in education: a tool on
+whose terms? Paris: UNESCO, 2023. DOI: https://doi.org/10.54676/UZQV8501.
+UNESCO IITE – UNESCO INSTITUTE FOR INFORMATION TECHNOLOGIES IN
+EDUCATION.
+Global understanding of smart education in the context of digital transformation. [S.
+l.]: UNESCO IITE, 2024. Disponível em: https://iite.unesco.org/publications/global-
+understanding-of-smart-educationin-the-context-of-digital-transformation/. Acesso em:
+[INSERIR DATA].
+WANG, R. Y.; STRONG, D. M. Beyond accuracy: what data quality means to data
+consumers. Journal of Management Information Systems, [s. l.], v. 12, n. 4, p. 5-33,
+1996. DOI: https://doi.org/ 10.1080/07421222.1996.11518099.
+WARGOCKI, P.; PORRAS-SALAZAR, J. A.; CONTRERAS-ESPINOZA, S. The
+relationship between classroom temperature and children's performance in school. Building
+and Environment, [s. l.], v. 157, p. 197-204, 2019. DOI: https://doi.org/10.1016/
+j.buildenv.2019.04.046.
+ZEESHAN, K.; HÄMÄLÄINEN, T.; NEITTAANMÄKI, P. Internet of Things for
+sustainable smart education: an overview. Sustainability, Basel, v. 14, n. 7, art. 4293, 2022.
+DOI: https://doi.org/10.3390/ su14074293.
+ZHU, Z.-T.; YU, M.-H.; RIEZEBOS, P. A research framework of smart education. Smart
+Learning Environments, [s. l.], v. 3, art. 4, 2016. DOI: https://doi.org/10.1186/
+s40561-016-0026-2.

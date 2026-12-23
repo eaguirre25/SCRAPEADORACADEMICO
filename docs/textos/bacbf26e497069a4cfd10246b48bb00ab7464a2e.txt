@@ -1,0 +1,1194 @@
+Recepção: 09-09-2026
+                                               Aprovação: 15-10-2026
+
+DOI: https://doi.org/10.61616/rvdc.v7i3.1951
+
+   Threat Modeling y pentesting: Seguridad de datos personales en
+             una aplicación web de gestión educativa
+
+Genesis Daniela Solano Ordoñez
+gsolano6@utmachala.edu.ec
+https://orcid.org/0009-0007-4549-5528
+Universidad Técnica de Machala
+Ecuador
+
+Joel Alexander Muñoz Velez
+jmunoz14@utmachala.edu.ec
+https://orcid.org/0009-0001-5013-9196
+Universidad Técnica de Machala
+Ecuador
+
+Nancy Magaly Loja Mora
+nmloja@utmachala.edu.ec
+https://orcid.org/0000-0002-5583-4278
+Universidad Técnica de Machala
+Ecuador
+
+Joffre Jeorwin Cartuche Calva
+jcartuche@utmachala.edu.ec
+https://orcid.org/0000-0002-1633-2291
+Universidad Técnica de Machala
+Ecuador
+
+
+
+
+                                                                       pág. 1833
+
+                                                       RESUMEN
+El estudio tuvo como objetivo desarrollar una propuesta de controles de seguridad basada en
+threat modeling y pentesting para la adecuación de una aplicación web de gestión educativa
+a las disposiciones de seguridad establecidas por la Ley Orgánica de Protección de Datos
+Personales (LOPDP) ante su falta de seguridad por diseño. La metodología integró Microsoft
+Threat Modeling Tool (MTMT) bajo STRIDE para identificar amenazas y CVSS v3.1 para evaluar
+su severidad y priorizarlas. Se ejecutó un pentesting en un entorno aislado para comprobar
+vulnerabilidades y se empleó OWASP ASVS para definir controles. Como resultado, se
+detectaron 162 amenazas, priorizando 14 de ellas. El pentesting confirmó escenarios de
+denegación de servicio y elevación de privilegios, comprometiendo una cuenta privilegiada, y
+descubrió vulnerabilidades a nivel de aplicación web no previstas en el modelado inicial. Con
+base en estos hallazgos, se propusieron controles enfocados en la protección de información
+y recursos del sistema, control de acceso, autenticación y validación de datos. Se concluye que
+la ausencia de seguridad desde el diseño no exime a las instituciones de su responsabilidad
+legal y ética. Definir controles respaldados por este tipo de análisis es una medida para
+adecuarse a las disposiciones de seguridad de la LOPDP.
+
+
+Palabras clave: protección de datos, integridad de la información, aplicación informática
+
+
+
+
+Licencia
+Este trabajo está bajo una licencia Creative Commons Attribution 4.0 International.
+
+
+
+
+                                                                                      pág. 1834
+
+     Threat Modeling and pentesting: Personal data security in an
+             educational management web application
+
+                                                 ABSTRACT
+The study aimed to develop a proposal for security controls based on threat modeling and
+pentesting to adapt an educational management web application to the security provisions
+established by the Organic Law on Personal Data Protection (LOPDP) due to its lack of security
+by design. The methodology integrated Microsoft Threat Modeling Tool (MTMT) under STRIDE
+to identify threats and CVSS v3.1 to assess their severity and prioritize them. Pentesting was
+conducted in an isolated environment to verify vulnerabilities, and OWASP ASVS was used to
+define controls. As a result, 162 threats were detected, with 14 of them prioritized. The
+pentesting confirmed denial-of-service and privilege escalation scenarios, compromising a
+privileged account, and discovered web application-level vulnerabilities not anticipated in the
+initial modeling. Based on these findings, controls focused on the protection of information
+and system resources, access control, authentication, and data validation were proposed. It is
+concluded that the absence of security by design does not exempt institutions from their legal
+and ethical responsibility. Defining controls supported by this type of analysis is a measure to
+comply with the security provisions of the LOPDP.
+
+
+Keywords: data protection, information integrity, computer application
+
+
+
+
+License
+This work is licensed under a Creative Commons Attribution 4.0 International license.
+
+
+
+
+                                                                                        pág. 1835
+
+INTRODUCCIÓN
+
+En la actualidad, el avance tecnológico y el apogeo del Internet hacen posible que se puedan
+
+ofrecer un sinnúmero de servicios por parte de las instituciones (Suárez & Yagual, 2022); en
+
+este contexto, las aplicaciones web se han convertido en una alternativa indispensable en el
+
+manejo de la información dentro de las organizaciones (Veloz Segura & Veloz Segura, 2024).
+
+Sin embargo, este desarrollo ha ocasionado la exposición de organizaciones y usuarios a
+
+violaciones de seguridad que pueden poner en riesgo la confidencialidad, integridad y
+
+reputación de estos (Suárez & Yagual, 2022). A nivel global, Open Web Application Security
+
+Project (OWASP) (2021) indica que una buena parte de las filtraciones de datos actuales
+
+suceden debido a que los sistemas no se desarrollan tomando en cuenta la seguridad por
+
+diseño. En Ecuador, la transformación digital ha promovido el uso de plataformas web para
+
+la gestión educativa (Medina et al., 2025). Pero esta adopción acelerada puede derivar en
+
+implementaciones donde se da prioridad a la funcionalidad sin tomar demasiado en cuenta
+
+la seguridad.
+
+En el sector educativo, la falta de infraestructuras de ciberseguridad maduras convierte a las
+
+instituciones en objetivos altamente atractivos para la suplantación de identidad y el robo de
+
+datos (Pillajo & Avila, 2023). Esta problemática resulta importante considerando que la Ley
+
+Orgánica de Protección de Datos Personales (LOPDP) de Ecuador establece la obligación de
+
+implementar medidas preventivas y correctivas para garantizar la seguridad de los datos, y
+
+toma mayor relevancia considerando que estas instituciones de educación suelen manejar
+
+datos de menores que, según el artículo 25 de la LOPDP, se catalogan como de categoría
+
+especial (Asamblea Nacional, 2021). Ante esta problemática, el presente estudio aborda la
+
+aplicación conjunta de threat modeling y prueba de penetración como estrategia para
+
+identificar, priorizar y definir controles de seguridad para amenazas y vulnerabilidades en una
+
+
+                                                                                     pág. 1836
+
+aplicación web de gestión educativa de una unidad educativa, en función de las disposiciones
+
+de seguridad establecidas por la LOPDP.
+
+Dentro de la Ley Orgánica de Protección de Datos Personales (Asamblea Nacional, 2021), la
+
+seguridad de los datos, sistemas y servicios se establece como un principio y una obligación
+
+de responsabilidad proactiva. Frente al enfoque de seguridad reactivo de la aplicación, cobra
+
+especial relevancia el artículo 39, el cual exige la protección de datos desde el diseño y por
+
+defecto. En este contexto, el artículo 10 señala que los responsables deben implementar
+
+medidas adecuadas ante cualquier riesgo o vulnerabilidad (literal j), aplicando mecanismos
+
+de protección basados en estándares o buenas prácticas (literal k). El artículo 37 indica
+
+medidas específicas que se deben implementar, como la anonimización, el cifrado y acciones
+
+para mantener la confidencialidad, integridad y disponibilidad de los sistemas. Por su parte,
+
+los artículos 40 y 41 establecen que se debe realizar un análisis de riesgos, amenazas y
+
+vulnerabilidades, considerando las categorías y el volumen de datos, para implementar
+
+medidas adecuadas según los resultados. Finalmente, el artículo 47 reafirma las obligaciones
+
+del responsable y encargado del tratamiento para analizar, gestionar y mitigar dichas
+
+amenazas, así como para evaluar constantemente las medidas de seguridad implementadas.
+
+Varios trabajos han abordado la protección de datos personales desde distintas perspectivas.
+
+Ramos Villavicencio et al. (2025) señalaron que, aunque las normativas en América Latina
+
+incorporan principios de protección de datos, persisten brechas en su implementación
+
+efectiva, seguridad y vulnerabilidades técnicas. En este sentido, Castro-Paredes et al. (2025)
+
+aplicaron los principios de protección por diseño y por defecto al incorporar medidas
+
+alineadas con la LOPDP en el desarrollo de una aplicación móvil. Por su parte, Chávez Vega et
+
+al. (2025) examinaron los riesgos en el tratamiento de datos sensibles en el Movimiento de
+
+Mujeres de El Oro (MMO) y propusieron controles de seguridad basándose en la norma ISO
+
+
+                                                                                    pág. 1837
+
+27001:2022 y la LOPDP. Además, Velasco-Urgilés et al. (2025) identificaron deficiencias en
+
+organizaciones privadas, como el incumplimiento de la responsabilidad proactiva establecida
+
+en el artículo 11 de la LOPDP, proponiendo un conjunto de buenas prácticas. En este mismo
+
+contexto, Quijije Menendez & Moreira Sánchez (2025) señalaron que la exposición de datos
+
+y la falta de conocimiento en ciberseguridad son las principales amenazas y desafíos para la
+
+aplicación efectiva de la LOPDP.
+
+Los trabajos revisados muestran que, aunque existen iniciativas para fortalecer la protección
+
+de datos personales, persisten deficiencias que requieren una evaluación sistemática. Ante
+
+esta necesidad, la ciberseguridad se apoya en el threat modeling para anticipar y mitigar
+
+ataques (Hammami, 2024), contribuyendo así a la responsabilidad proactiva. Existen diversas
+
+metodologías con enfoques específicos, entre ellas: STRIDE, que identifica amenazas de
+
+seguridad usando seis categorías y diagramas de flujo de datos (Das Chowdhury et al., 2024);
+
+LINDDUN, con un enfoque orientado específicamente a la privacidad; PASTA, centrada en
+
+alinear los riesgos del negocio con la seguridad técnica (Mauri & Damiani, 2022); y OCTAVE,
+
+orientada a evaluar riesgos organizacionales y operativos.
+
+Diversos estudios evidencian su aplicación en diferentes dominios. Mauri & Damiani (2022)
+
+adaptaron STRIDE para identificar sistemáticamente amenazas en sistemas de Inteligencia
+
+Artificial (STRIDE-AI). Por su parte, Wolf et al. (2021) aplicaron PASTA en el Internet de las
+
+Cosas (IoT) para mitigar vulnerabilidades desde las fases iniciales de desarrollo. De igual
+
+manera, Dinis et al. (2026) utilizaron LINDDUN en una plataforma de salud descentralizada
+
+para fortalecer el diseño seguro y el cumplimiento normativo frente a amenazas relacionadas
+
+con la privacidad.
+
+Estos estudios demuestran que el threat modeling ha sido empleado en distintos contextos,
+
+pero su aplicación bajo las disposiciones de seguridad de la LOPDP no se ha abordado de
+
+
+                                                                                    pág. 1838
+
+forma directa. Además, esta metodología puede complementarse con técnicas de hacking
+
+ético, tal como señalan Jaramillo Barreiro et al. (2025) sobre la relevancia de las auditorías
+
+para identificar vulnerabilidades y conocer las condiciones reales de una aplicación.
+
+En este trabajo, el caso de estudio se desarrolla en una aplicación web de una unidad
+
+educativa que digitalizó sus procesos sin aplicar la seguridad por diseño y por defecto,
+
+operando actualmente bajo un enfoque reactivo donde los fallos técnicos se tratan
+
+únicamente después de manifestarse en el entorno operativo. Considerando que la aplicación
+
+maneja datos personales de estudiantes menores, padres y personal, su protección se
+
+encuentra sujeta a las disposiciones de seguridad de la LOPDP. En el marco de la
+
+responsabilidad proactiva, este trabajo sostiene que no incorporar la seguridad desde el
+
+diseño no elimina la responsabilidad de proteger adecuadamente la información, sino que
+
+requiere aplicar medidas de protección posteriormente para corregir sus deficiencias. Por
+
+ello, el objetivo de esta investigación es desarrollar una propuesta de controles basada en
+
+threat modeling y pruebas de penetración para la adecuación de una aplicación web de
+
+gestión educativa a las disposiciones de seguridad establecidas por la LOPDP ante la ausencia
+
+de seguridad por diseño.
+
+METODOLOGÍA
+
+La investigación se desarrolló con un enfoque mixto, con predominio cualitativo. De diseño
+
+documental, sustentado en las disposiciones de seguridad de la Ley Orgánica de Protección
+
+de Datos Personales (LOPDP) y estándares internacionales de ciberseguridad; un diseño de
+
+campo mediante la evaluación directa de la plataforma web; y un componente experimental
+
+durante la prueba de penetración, al manipular parámetros y condiciones de las solicitudes
+
+bajo condiciones controladas. El estudio fue descriptivo, al caracterizar la arquitectura del
+
+sistema, sus amenazas, vulnerabilidades y nivel de severidad técnica. Por la naturaleza de la
+
+
+                                                                                        pág. 1839
+
+investigación, no resultaron aplicables los conceptos de población y muestra. El objeto de
+
+estudio fue la seguridad de los datos personales en una aplicación web de gestión educativa
+
+que no incorporó principios de seguridad desde su diseño inicial, en relación con las
+
+disposiciones establecidas por la LOPDP. La unidad de análisis es la aplicación web,
+
+considerando sus tecnologías y componentes arquitectónicos. La metodología aplicada se
+
+puede observar en la Figura 1.
+
+Figura 1. Metodología propuesta
+
+
+
+
+Fuente: Los autores.
+
+Etapa 1: Análisis de Arquitectura
+
+Esta etapa permitió mapear el tránsito de los datos. Al analizar la arquitectura y las
+
+funcionalidades de la aplicación, se identificaron los siguientes componentes: tecnologías,
+
+actores externos, almacenes de datos, flujos de información y límites de confianza que
+
+representan superficies de ataque. Con esto, se construyeron los Diagramas de Flujo de Datos
+
+(DFD) de nivel 0 y 1 utilizando Microsoft Threat Modeling Tool (MTMT).
+
+Etapa 2: Identificación de Amenazas
+
+Bajo el concepto de modelos híbridos, que permite aprovechar las fortalezas de distintos
+
+marcos y superar sus limitaciones individuales (Tatam et al., 2021), se complementó con
+
+STRIDE para identificar sistemáticamente amenazas a partir del DFD de nivel 1 (Abbaspour et
+
+al., 2024).
+
+Se configuraron las propiedades técnicas y condiciones de comunicación para cada
+
+componente del diagrama en MTMT. En este contexto, la herramienta evalúa
+
+
+
+                                                                                   pág. 1840
+
+individualmente cada componente (Holik et al., 2023) mediante plantillas con amenazas
+
+predefinidas de manera automática (Da Silva et al., 2023). Como resultado se generó un
+
+catálogo inicial de amenazas bajo las categorías de STRIDE, el cual fue posteriormente
+
+depurado y consolidado de acuerdo con los criterios de evaluación mostrados en la Tabla 1:
+
+Tabla 1. Criterios aplicados para la depuración y consolidación de amenazas
+        Criterio                                      Descripción
+ Amenazas repetidas     Se eliminaron duplicados del mismo proceso, categoría STRIDE y título.
+ Falsos positivos       Se descartaron amenazas no aplicables al contexto de la aplicación.
+ Escenarios similares   Se agruparon amenazas que representaban un mismo escenario de
+                        seguridad, manteniendo el detalle de los elementos afectados.
+Fuente: Los autores.
+
+Etapa 3: Priorización de Amenazas
+
+En base a la información que brinda MTMT para cada amenaza, se evaluó su severidad
+
+mediante CVSS v3.1, analizando exclusivamente las métricas Base, que reflejan las cualidades
+
+esenciales y estructurales de una vulnerabilidad (Yoon et al., 2023). Los parámetros
+
+cualitativos de explotabilidad e impacto se transformaron en valores cuantitativos con las
+
+fórmulas matemáticas detalladas por Nowak et al. (2023) mediante una calculadora CVSS
+
+v3.1, lo que permitió clasificar cada escenario según su puntuación de severidad base (Base
+
+Score), según la Tabla 2.
+
+Tabla 2. Rango de valores para cada nivel de severidad
+       Severidad            Rango (Base Score)
+          Baja                  0,1 - 3,9
+         Media                   4 - 6,9
+          Alta                   7 - 8,9
+         Crítica                  9 - 10
+Fuente: Los autores
+
+Etapa 4: Prueba de Penetración
+
+Para constatar el nivel de seguridad se ejecutó una prueba de penetración de caja gris en un
+
+entorno aislado usando Kali Linux, estructurada en dos fases: reconocimiento, para identificar
+
+la superficie de ataque; y explotación, para tratar de explotar vulnerabilidades en la aplicación
+
+
+
+                                                                                         pág. 1841
+
+en base a los hallazgos de la fase de reconocimiento y las amenazas priorizadas en la etapa
+
+anterior.
+
+Etapa 5: Definición de Controles
+
+Para adecuar la aplicación a las disposiciones de seguridad de datos personales establecidos
+
+por la LOPDP, se propuso una matriz de controles de seguridad en base a OWASP ASVS, el
+
+cual brinda directrices técnicas para fomentar un desarrollo seguro por diseño (Harrison et
+
+al., 2016), asociando cada amenaza y vulnerabilidad a los artículos de la LOPDP relacionados
+
+y requisitos ASVS específicos para fortalecer la seguridad de la aplicación y los datos que
+
+maneja.
+
+RESULTADOS Y DISCUSIÓN
+
+Etapa 1: Análisis de Arquitectura
+
+La Tabla 3 muestra a detalle la infraestructura tecnológica de la aplicación web analizada.
+
+Tabla 3. Tecnologías identificadas del sistema
+      Capa                    Tecnología                           Descripción
+                   Angular 18.2.14               Framework frontend
+                   Font Awesome 6.7.2            Biblioteca de iconos
+                   Font Awesome (Legacy) 4.7.0   Compatibilidad con iconos antiguos
+ Frontend
+                   RxJS 7.8.0                    Programación reactiva y manejo de eventos
+                                                 asíncronos
+                   SweetAlert2 (11.17.2)         Alertas y ventanas modales personalizadas
+                   Node.js 24.11.1               Plataforma backend
+                   Express 4.21.2                Framework para la API REST
+                   pg 8.13.1                     Conector para PostgreSQL
+                   bcryptjs 3.0.2                Hashing de contraseñas
+ Backend           jsonwebtoken 9.0.2            Autenticación basada en JWT
+                   multer 1.4.5-lts.1            Gestión de carga de archivos
+                   cors 2.8.5                    Control de acceso entre dominios
+                   dotenv 16.4.7                 Gestión de variables de entorno
+                   cookie-parser 1.4.7           Procesamiento de cookies HTTP
+                   body-parser 1.20.3            Procesamiento del cuerpo de solicitudes HTTP
+ Base de datos     PostgreSQL 16                 Sistema gestor de base de datos relacional
+ Hosting           Render                        Plataforma de despliegue y alojamiento
+Fuente: Los autores.
+
+
+
+                                                                                        pág. 1842
+
+Adicionalmente, el análisis identificó nueve procesos funcionales principales, seis actores y
+
+un almacén de datos relacional que contiene nueve tablas. A partir de esta arquitectura
+
+lógica, se modelaron los Diagramas de Flujo de Datos (DFD). La Figura 2 ilustra el DFD de Nivel
+
+0.
+
+Figura 2. Diagrama de Flujo de Datos de Nivel 0
+
+
+
+
+Fuente: Los autores.
+
+Este primer diagrama fue esencial para comprender el alcance y principales interacciones de
+
+los actores con el sistema antes de analizar sus procesos internos. A partir de allí, la Figura 3
+
+expone el DFD de Nivel 1, donde se descompusieron los procesos funcionales internos y se
+
+establecieron gráficamente los límites de confianza entre los servicios, los usuarios y la base
+
+de datos.
+
+
+
+
+                                                                                       pág. 1843
+
+Figura 3. Diagrama de Flujo de Datos de Nivel 1
+
+
+
+
+Fuente: Los autores.
+
+Este diagrama permitió detallar como se mueven los datos internamente. La mayoría de estos
+
+pertenecen a estudiantes que, al ser principalmente menores de edad, se catalogan como
+
+especiales según el artículo 25 de la LOPDP (Asamblea Nacional, 2021). También se integraron
+
+al análisis procesos relacionados con datos no personales por su posible relación indirecta con
+
+personas, como ocurre con las notas, cursos o materias; y porque representan activos del
+
+sistema, cuya seguridad también debe ser protegida según lo establecido en el artículo 37,
+
+numeral 2 de la LOPDP (Asamblea Nacional, 2021).
+
+Etapa 2: Identificación de Amenazas
+
+En la comunicación entre la interfaz de usuario (Angular) y el servidor (Node.js), se configuró
+
+un entorno de red Wi-Fi para modelar el sistema frente al escenario más crítico de posible
+
+intercepción de datos. De la misma manera, se estableció el uso de conexiones seguras
+
+(HTTPS), el envío de información en formato JSON y el manejo de credenciales con cookies.
+
+También se consideraron las políticas CORS y la seguridad de los JWT como medidas de
+
+
+
+                                                                                     pág. 1844
+
+protección contra falsificaciones. Por otro lado, en los límites de confianza internos, se
+
+definieron las tablas del almacén de información como relacionales, y se establecieron sus
+
+controles de acceso.
+
+Al ejecutar el motor de análisis de MTMT sobre el diagrama construido y configurado, se
+
+generaron amenazas que luego fueron depuradas y consolidadas (ver Figura 4).
+
+Figura 4. Depuración y consolidación de amenazas
+
+
+
+
+Fuente: Los autores.
+
+La herramienta permitió automatizar gran parte del proceso, pero por su funcionamiento, que
+
+analiza cada uno de sus componentes arquitectónicos de forma individual (Holik et al., 2023)
+
+y basándose en amenazas predefinidas (Da Silva et al., 2023), además del alcance y contexto
+
+que tiene el identificar amenazas en base a un diagrama de flujo de datos, fue necesario
+
+revisar de forma manual el catálogo inicial, lo que lo redujo en un 64,945%. De manera similar,
+
+Abdul Rahim et al. (2023), en su trabajo obtuvieron 220 amenazas con MTMT, pero se
+
+centraron sus esfuerzos en 20, representando un 90,909% de reducción. Esto evidencia que
+
+la automatización facilita la identificación inicial, pero no sustituye el criterio de los
+
+investigadores.
+
+
+Etapa 3: Priorización de Amenazas
+
+La Figura 5 presenta la distribución de las amenazas según su nivel de severidad detallando la
+
+cantidad y el porcentaje correspondiente a cada categoría.
+
+
+
+
+                                                                                     pág. 1845
+
+Figura 5. Distribución de amenazas por nivel de severidad.
+
+
+
+
+Fuente: Los autores.
+
+Se priorizaron las 9 amenazas de severidad crítica y 5 amenazas de severidad alta para su
+
+análisis en las siguientes etapas (ver Tabla 4). Estas últimas fueron incluidas debido a la
+
+relevancia de los escenarios que representaban y los procesos que involucraban, sumado a
+
+que su impacto compromete directamente la confidencialidad, integridad y disponibilidad de
+
+la información, cuya protección debe garantizarse conforme a lo establecido por la LOPDP.
+
+Tabla 4. Amenazas priorizadas y su puntuación
+                              Categoría                                         Base      Nivel
+ Código          Proceso                               Descripción
+                               STRIDE                                           Score   severidad
+                                             El consumo excesivo de
+            Administración
+                               Denial Of     recursos podría afectar la
+ AAP-01     de archivos                                                          7,5      Alta
+                                Service      disponibilidad de archivos
+            públicos
+                                             públicos.
+                                             El proceso podría suplantar al
+            Administración     Elevation
+  AC-01                                      Rector        para     escalar      8,8      Alta
+            de credenciales   Of Privilege
+                                             privilegios.
+                                             Un atacante podría suplantar
+            Administración
+  AC-02                        Spoofing      "persona" para desviar la           7,4      Alta
+            de credenciales
+                                             escritura de datos.
+                                             Un atacante podría suplantar
+            Administración
+  AC-03                        Spoofing      usuarios privilegiados para         8,8      Alta
+            de credenciales
+                                             desviar solicitudes.
+            Administración                   Posible inserción de código
+  AC-04                       Tampering                                          9,8     Crítica
+            de credenciales                  malicioso en la base de datos.
+                                             El consumo excesivo de recursos
+                               Denial of
+ AUT-01     Autenticación                    podría afectar la disponibilidad    7,5      Alta
+                                Service
+                                             de Autenticación o persona.
+
+
+
+                                                                                         pág. 1846
+
+                                             Un usuario no autenticado
+                               Elevation
+ AUT-02     Autenticación                    podría     ejecutar   código     9,8   Crítica
+                              Of Privilege
+                                             remotamente en el proceso.
+                                             Un atacante podría manipular
+                               Elevation     datos de entrada para alterar
+ AUT-03     Autenticación                                                     9,8   Crítica
+                              Of Privilege   el flujo de ejecución del
+                                             sistema.
+                                             Un usuario no autenticado
+                               Elevation
+ AUT-04     Autenticación                    podría obtener privilegios       9,8   Crítica
+                              Of Privilege
+                                             dentro del sistema.
+                                             Posible inserción de código
+ AUT-05     Autenticación     Tampering                                       9,8   Crítica
+                                             malicioso en la base de datos.
+                                             Un atacante podría manipular
+            Fichas             Elevation
+  FE-01                                      datos de entrada para alterar    9,8   Crítica
+            estudiantiles     Of Privilege
+                                             el flujo de ejecución.
+            Fichas                           Posible inserción de código
+  FE-02                       Tampering                                       9,8   Crítica
+            estudiantiles                    malicioso en la base de datos.
+            Gestión de                       El "Rector" podría ejecutar
+  GCM-                         Elevation
+            cursos y                         código remotamente en el         9,1   Crítica
+   01                         Of Privilege
+            materias                         proceso.
+            Gestión de
+  GCM-                                       Suplantación del Rector para
+            cursos y           Spoofing                                       9,1   Crítica
+   02                                        desviar el envío de datos.
+            materias
+Fuente: Los autores.
+
+La priorización de amenazas fue necesaria porque la cantidad de amenazas identificadas con
+
+STRIDE puede ser muy alta, dificultando su análisis o directamente volviéndose inmanejable
+
+(Flå et al., 2025); y para centrar la atención en aquellos escenarios que representan mayor
+
+relevancia. En este caso, incluso después de llevar a cabo el proceso de depuración y
+
+consolidación, aún se tenía un catálogo amplio de amenazas que era complicado de manejar,
+
+por lo que puntuar la severidad de cada amenaza con CVSS v3.1 permitió establecer un
+
+criterio para su selección.
+
+Etapa 4: Prueba de Penetración
+
+Durante la fase de reconocimiento se utilizaron herramientas para analizar las
+
+configuraciones de seguridad de la aplicación. La Tabla 5 muestra los hallazgos de esta fase:
+
+
+
+                                                                                    pág. 1847
+
+Tabla 5. Hallazgos obtenidos durante la fase de reconocimiento
+  Elemento analizado                 Herramientas                            Hallazgos
+ Escaneo del servidor      Nikto                            Las solicitudes automatizadas fueron
+                                                            bloqueadas por Cloudflare.
+ Configuración SSL/TLS     sslscan                          Se verificó el uso de protocolos y suites
+                                                            SSL/TLS actualizados.
+ Cabeceras de              curl y Burp Suite                Se identificó HSTS y X-Content-Type-
+ seguridad                                                  Options; no se encontraron CSP ni X-
+                                                            Frame-Options.
+ Gestión de sesión         Herramienta de desarrollador     Las cookies de sesión JWT utilizan los
+                           del navegador y Burp Suite       atributos HttpOnly, Secure y
+                                                            SameSite=Lax.
+ Vulnerabilidades y        Matriz de tecnologías (Tabla     No se encontraron vulnerabilidades
+ Exposiciones              3) y búsqueda manual             conocidas o aplicables.
+ Comunes
+Fuente: Los autores.
+
+Los resultados de la fase de explotación se presentan a continuación en la Tabla 6:
+
+Tabla 6. Resumen de resultados de la fase de explotación.
+  Aspecto evaluado                       Resultado                             Observaciones
+ DoS, fuerza bruta y     Ausencia de restricciones de intentos,      Se relaciona con las amenazas
+ rate limiting           facilitando ataques DoS y fuerza bruta.     con código AAP-01 y AUT-01.
+ Integridad del          La firma fue validada correctamente por     Se relaciona con la amenaza con
+ token JWT               el servidor.                                código AUT-03.
+ Referencias             Presencia de IDOR que permitió el           No se relaciona con ninguna
+ Directas a Objetos      acceso a información de otras personas.     amenaza mapeada
+ Inseguras (IDOR)                                                    anteriormente.
+ Administración de       Se encontró una forma de escalamiento       Se relaciona con las amenazas
+ credenciales            de privilegios vertical y robo de cuentas   AC-01, AC-02, AC-03
+                         mediante función de modificar
+                         contraseña.
+ Inyecciones SQL         Protección confirmada mediante la           Se relaciona con las amenazas
+ (SQLi)                  estructura de consultas.                    con código AC-04, AUT-05 y FE-
+                                                                     02.
+ Clickjacking            La aplicación se puede embeber en           No se relaciona con ninguna
+                         sitios de terceros, lo que la hace          amenaza mapeada
+                         vulnerable a captura de clicks.             anteriormente.
+Fuente: Los autores.
+
+El hecho de que ciertos aspectos no pudieran ser explotados (como la inyección SQL o la
+
+manipulación del JWT) no le resta valor al modelo teórico ni concluye que han sido mitigados.
+
+Hay que considerar que MTMT analiza el diseño del sistema basándose en amenazas
+
+predefinidas (Da Silva et al., 2023), por lo que pasa por alto las defensas que ya están
+
+programadas en el código. Al analizar aspectos de DoS, fuerza bruta y rate limiting, se
+
+
+                                                                                              pág. 1848
+
+evidenciaron vulnerabilidades que exponen a la institución educativa a la no disponibilidad
+
+de sus servicios que se debe tratar según el artículo 37, numeral 2) de la LOPDP (Asamblea
+
+Nacional, 2021). Por otra parte, el hecho de haber podido tomar control de una cuenta de
+
+Rector con solo alterar un identificador, revela una falla de autorización a nivel de lógica de
+
+negocio que el diagrama de flujo no anticipó . Una situación similar reportan Jaramillo
+
+Barreiro et al. (2025) quienes en una auditoría con OWASP detectaron fallas de configuración
+
+y autenticación. De igual forma, las vulnerabilidades identificadas no asociadas a amenazas
+
+demuestran que el modelado por sí solo tiene límites para detectar errores muy específicos
+
+en los permisos y la configuración web, evidenciando la importancia de integrar la prueba de
+
+penetración, ya que el haber podido manipular identificadores para visualizar información
+
+como los datos personales, cartilla de notas y años lectivos evidencia una deficiencia en los
+
+mecanismos de autorización y un riesgo para la confidencialidad de los datos personales,
+
+adquiriendo mayor relevancia tomando en consideración el artículo 67, numeral 2) de la
+
+LOPDP, y demuestra la importancia de tomar medidas proactivas según el artículo 39 sobre
+
+la protección de datos por diseño y por defecto (Asamblea Nacional, 2021; Castro-Paredes et
+
+al., 2025).
+
+Etapa 5: Definición de Controles
+
+La Tabla 7 detalla controles propuestos para la seguridad de los datos y de la aplicación.
+
+
+
+
+                                                                                     pág. 1849
+
+Tabla 7. Definición de controles propuestos en base a OWASP ASVS
+                                           OWASP
+ Cód.    Cat.      Artículos LOPDP                                Controles propuestos
+                                           ASVS 5.0
+                                            V5.2.1,   - Limitar el tamaño de los PDF y validar su
+                                            V5.2.2,   extensión y contenido.
+ AAP-           Art. 10(j), Art. 37(2),
+          D                                 V15.1.3   - Implementar lazy loading y timeouts para
+  01                  Art. 41(4)
+                                              y       optimizar la carga y evitar el agotamiento de
+                                            V15.2.2   recursos.
+                  Art. 10(g y j), Art.                - Exigir un segundo factor y controles de
+                                           V7.5.3 &
+ AC-01    E       37(2), Art. 39, Art.                identidad para operaciones sensibles e
+                                            V8.4.2
+                  41(4) y Art. 47(9)                  interfaces administrativas.
+                                                      - Autenticar conexiones a la base de datos
+                Art. 10(g), Art. 37(2)
+ AC-02    S                                V13.2.1    mediante cuentas de servicio, tokens
+                     y Art. 41(4)
+                                                      temporales o certificados.
+                                                      - Implementar autenticación multifactor (MFA)
+                  Art. 10(g y j), Art.                para roles privilegiados.
+                                            V6.3.3,
+                  37(2), Art. 39, Art.                -     Exigir   verificación    adicional     para
+ AC-03    S                                V7.5.3 &
+                  41(4) y Art. 47(9)                  modificaciones críticas.
+                                            V8.4.2
+                                                      - Incorporar controles de identidad en
+                                                      interfaces administrativas.
+                                                      - Validar y sanitizar las entradas del backend
+                 Art. 10(j), Art. 39 y     V1.3.3 &   antes de procesarlas.
+ AC-04    T
+                      Art. 47(9)           V13.2.2    - Configurar PostgreSQL con una cuenta de
+                                                      mínimo privilegio y permisos limitados.
+                                                      - Implementar anti-automatización, rate
+                                           V2.4.1,    limiting y respuestas adaptativas ante intentos
+                Art. 10(j), Art. 37(2),
+ AUT-                                      V6.1.1,    fallidos.
+          D           Art. 41(4)
+  01                                       V6.3.1 y   - Establecer timeouts cortos en el inicio de
+                                           V13.1.3    sesión para liberar recursos ante solicitudes
+                                                      lentas o inactivas.
+                                                      - Prevenir la deserialización insegura y la
+                                           V1.5.2,
+                 Art. 10(g, h y j), Art.              contaminación de prototipos.
+ AUT-                                      V15.2.1
+          E       37(2), Art. 39, Art.                - Monitorear vulnerabilidades en las
+  02                                         &
+                   41(4), Art. 47(9)                  dependencias.
+                                           V15.2.5
+                                                      - Aplicar aislamiento y mínimo privilegio.
+                Art. 10(j), Art. 37(2),
+ AUT-                                                 - Limitar y validar las estructuras de datos
+          E     Art. 39 y Art. 47(9)        V1.5.2
+  03                                                  recibidas para prevenir ataques.
+                                                      - Implementar limitación de intentos y
+                  Art. 10(g y j), Art.
+ AUT-                                      V6.1.1 &   bloqueos temporales.
+          E       37(2), Art. 39, Art.
+  04                                        V6.3.3    - Exigir autenticación multifactor (MFA) para
+                  41(4) y Art. 47(9)
+                                                      accesos privilegiados.
+                                                      - Validar y sanitizar los datos recibidos durante
+                                                      la autenticación.
+ AUT-            Art. 10(j), Art. 39 y     V1.3.3 y
+          T                                           - Utilizar una cuenta de base de datos con
+  05                  Art. 47(9)            V2.2.1
+                                                      permisos limitados para proteger la
+                                                      información de los usuarios.
+                 Art. 10(g, h y j), Art.
+                                                      - Aplicar listas blancas en la deserialización de
+ FE-01    E       37(2), Art. 39, Art.      V1.5.2
+                                                      datos para bloquear entradas maliciosas.
+                  41(4) y Art. 47(9)
+
+
+
+                                                                                              pág. 1850
+
+                                                         - Validar los datos recibidos en el backend
+                       Art. 10(j), Art. 39 y
+ FE-02      T                                  V2.2.1    según su tipo, longitud y formato antes de
+                            Art. 47(9)
+                                                         realizar la consulta.
+                    Art. 10(g, h, j), Art.
+ GCM-                                                    - Aplicar aislamiento en el backend para limitar
+            E       37(2), Art. 39, Art.       V15.2.5
+  01                                                     el impacto de ataques en procesos críticos.
+                     41(4) y Art. 47(9)
+                   Art. 10(g, h, j), 37(2),              - Implementar autenticación multifactor (MFA)
+ GCM-
+            S       Art. 39, Art 41(4) y       V6.3.3    para      evitar    suplantaciones      mediante
+  02
+                         Art. 47(9)                      credenciales comprometidas.
+                                                         - Validar la autorización de la sesión del usuario
+                   Art. 10(g), Art. 37(2)
+ PP-01      I                                  V8.2.2    en el backend antes de retornar cualquier
+                        y Art. 41(4)
+                                                         recurso.
+                                                         - Implementar cabecera Content-Security-
+ PP-02      S               Art. 10(j)         V3.4.6
+                                                         Policy con la directiva frame-ancestors 'self'.
+Fuente: Los autores.
+
+Se puede observar que, debido a la naturaleza de la mayoría de las amenazas priorizadas y
+
+vulnerabilidades identificadas, las medidas propuestas se concentraron principalmente en la
+
+protección de: la disponibilidad de los recursos, la gestión de identidades y la validación de
+
+autorizaciones en el servidor.
+
+La definición de controles mediante OWASP ASVS permitió traducir cada amenaza priorizada
+
+y las vulnerabilidades confirmadas en medidas técnicas concretas, en concordancia con lo
+
+establecido en el artículo 41 de la LOPDP (Asamblea Nacional, 2021), que indica la
+
+obligatoriedad del responsable, entre otras cosas, de determinar medidas de seguridad
+
+aplicables acorde a los resultados obtenidos durante el análisis de riesgos, amenazas y
+
+vulnerabilidades que se exigen en el artículo 40 de la misma ley.
+
+Finalmente, teniendo en cuenta el propósito de esta investigación y los resultados obtenidos,
+
+se considera necesario que la institución educativa no se limite a corregir las vulnerabilidades
+
+identificadas durante la evaluación, sino que incorpore la seguridad como parte habitual del
+
+mantenimiento y evolución de la aplicación. En este sentido, se propone adoptar un enfoque
+
+de “Seguridad por Diseño” en las futuras actualizaciones y modificaciones de la plataforma,
+
+de modo que los controles técnicos definidos no permanezcan únicamente como una
+
+
+
+
+                                                                                                 pág. 1851
+
+propuesta de este estudio, sino que puedan incorporarse como requisitos de seguridad y
+
+criterios de aceptación durante la implementación de nuevas funcionalidades.
+
+CONCLUSIONES
+
+El desarrollo de sistemas sin considerar la seguridad desde su diseño es una problemática
+
+frecuente, pero esta omisión inicial no elimina la responsabilidad legal y ética de las
+
+instituciones de proteger la información. A partir de los resultados obtenidos, este trabajo
+
+demuestra la necesidad de definir medidas de protección en aplicaciones web incluso cuando
+
+ya pasaron la etapa de desarrollo. Esta postura se respalda con las deficiencias comprobadas
+
+durante la evaluación práctica, las cuales tienen efectos directos sobre el funcionamiento de
+
+la plataforma. Se confirmó la modificación no autorizada de contraseñas, lo que permitió
+
+elevar privilegios hasta controlar una cuenta administrativa, así como fallos que afectan la
+
+disponibilidad del sistema por el agotamiento de recursos. Adicionalmente, se descubrieron
+
+vulnerabilidades que el modelo teórico no detectó inicialmente por estar asociadas a fallos de
+
+implementación o al comportamiento del navegador, como la manipulación de identificadores
+
+(IDOR) y la posibilidad de embeber la interfaz mediante técnicas de clickjacking.
+
+Este nivel de vulnerabilidad cobra mayor importancia considerando que la aplicación gestiona
+
+datos de niñas, niños y adolescentes, requiriendo un nivel de protección superior al ser
+
+considerados de categoría especial. Las deficiencias halladas reflejan un enfoque de seguridad
+
+reactivo, evidenciando la urgencia de adoptar medidas de protección desde el diseño y por
+
+defecto. Más allá del cumplimiento legal, la propuesta de estos controles técnicos busca
+
+contribuir a la protección efectiva de las personas, reduciendo el riesgo de accesos, usos o
+
+divulgaciones no autorizados que puedan comprometer su seguridad y bienestar,
+
+especialmente en un contexto donde la exposición de información personal puede tener
+
+consecuencias graves para los individuos.
+
+
+                                                                                    pág. 1852
+
+Si bien este estudio abordó la seguridad mediante STRIDE, futuros trabajos podrían ampliar
+
+el análisis con LINDDUN para profundizar en amenazas relacionadas con la privacidad de los
+
+datos. Asimismo, futuras evaluaciones podrían considerar las métricas temporales y
+
+ambientales de CVSS v3.1 para analizar el impacto de los hallazgos en las actividades
+
+administrativas. Finalmente, complementar el análisis técnico con programas de
+
+concientización en ciberseguridad dirigidos a la comunidad educativa permitiría fortalecer las
+
+prácticas de protección y contribuir a un entorno digital más seguro.
+
+REFERENCIAS BIBLIOGRÁFICAS
+
+Abbaspour, S., Imtiaz, S., Dehlaghi-Ghadim, A., Sjödin, M., & Sirjani, M. (2024). Enhancing
+
+       Cybersecurity through Comprehensive Investigation of Data Flow-Based Attack
+
+       Scenarios.     Journal    of      Cybersecurity    and     Privacy,      4(4),     823-852.
+
+       https://doi.org/10.3390/jcp4040039
+
+Abdul Rahim, F., Azfahani Ahmad, N., Magalingam, P., Jamil, N., Che Cob, Z., & Salahudin, L.
+
+       (2023). Cybersecurity Vulnerabilities in Smart Grids with Solar Photovoltaic: A Threat
+
+       Modelling and Risk Assessment Approach. International Journal of Sustainable
+
+       Construction        Engineering        and        Technology,         14(3),       210-220.
+
+       https://doi.org/10.30880/ijscet.2023.14.03.018
+
+Asamblea Nacional. (2021). LEY ORGÁNICA DE PROTECCIÓN DE DATOS PERSONALES. Registro
+
+       Oficial Suplemento 459 de 26-may.-2021. https://n9.cl/9uqbl
+
+Castro-Paredes, J. G., Mendoza-Masache, G. R., Loja-Mora, N. M., & Loján-Alvarado, H. P.
+
+       (2025). Protección de datos por diseño y por defecto. Implicaciones legales en el
+
+       desarrollo     de     software.      Ingenium       et    Potentia,       7(12),     77-96.
+
+       https://doi.org/10.35381/i.p.v7i12.4471
+
+
+
+
+                                                                                          pág. 1853
+
+Chávez Vega, D. D., Burgos Ramírez, K. A., Loja Mora, N. M., & Loján Alvarado, H. P. (2025).
+
+       Gestión de riesgos para el tratamiento de datos personales sensibles en el movimiento
+
+       de mujeres de El Oro. Revista Científica Arbitrada Multidisciplinaria PENTACIENCIAS,
+
+       7(3), 389-406. https://doi.org/10.59169/pentaciencias.v7i3.1505
+
+Da Silva, M., Puys, M., Thevenon, P.-H., Mocanu, S., & Nkawa, N. (2023). Automated ICS
+
+       template for STRIDE Microsoft Threat Modeling Tool. Proceedings of the 18th
+
+       International Conference on Availability, Reliability and Security, ARES ’23, 1-7.
+
+       https://doi.org/10.1145/3600160.3605068
+
+Das Chowdhury, P., Sameen, M., Blessing, J., Boucher, N., Gardiner, J., Burrows, T., Anderson,
+
+       R., & Rashid, A. (2024). Threat models over space and time: A case study of end-to-
+
+       end-encrypted messaging applications. Software: Practice and Experience, 54(12),
+
+       2316-2335. https://doi.org/10.1002/spe.3341
+
+Dinis, D., Oliveira, J., Maximiano, M., Gomes, R., Távora, V., Dias, M., & Bezerra, R. C. (2026).
+
+       LINDDUN based Threat Modeling of a Healthcare Distributed Ledger Platform.
+
+       Procedia Computer Science, CENTERIS - International Conference on ENTERprise
+
+       Information Systems / ProjMAN - International Conference on Project MANagement /
+
+       HCist - International Conference on Health and Social Care Information Systems and
+
+       Technologies, 278, 1366-1373. https://doi.org/10.1016/j.procs.2026.03.121
+
+Flå, L. H., Klemets, J. R. A., & Jaatun, M. G. (2025). Threat Modeling of Smart Grid Control
+
+       Architectures. Electronics, 14(6), 1068. https://doi.org/10.3390/electronics14061068
+
+Hammami, A. (2024). The Art of Threat Modeling. Journal of Computer Sciences and
+
+       Informatics, 1(1), 1. https://doi.org/10.5455/JCSI.20240710052550
+
+Harrison, S., Tzounis, A., Maglaras, L. A., Siewe, F., Smith, R., & Janicke, H. (2016). A Security
+
+       Evaluation Framework for U.K. E-Government Services Agile Software Development.
+
+
+                                                                                        pág. 1854
+
+       International Journal of Network Security & Its Applications, 8(2), 51-69.
+
+       https://doi.org/10.512 1/ijnsa.2016.8204
+
+Holik, F., Yeng, P., & Fauzi, M. A. (2023). A Comparative Assessment of Threat Identification
+
+       Methods in EHR Systems. Proceedings of the 8th International Conference on
+
+       Sustainable    Information    Engineering     and      Technology,   SIET   ’23,    529-537.
+
+       https://doi.org/10.1145/3626641.3627493
+
+Jaramillo Barreiro, J. A., Reyes Sacaquirin, J. C., & Loja Mora, N. M. (2025). Ciberseguridad en
+
+       sitios web: Auditoría de seguridad de una plataforma en línea. Informática y Sistemas,
+
+       9(1), 93-103. https://doi.org/10.33936/isrtic.v9i1.7466
+
+Mauri, L., & Damiani, E. (2022). Modeling Threats to AI-ML Systems Using STRIDE. Sensors,
+
+       22(17), 6662. https://doi.org/10.3390/s22176662
+
+Medina González, I. A., Vinueza Beltran, A. M., Castro Adrian, D. M., & Polanco Quimi, B. H.
+
+       (2025). Transformación Digital en la Educación Ecuatoriana: Impacto de la Tecnología
+
+       Educativa en la Enseñanza y Aprendizaje. Revista Social Fronteriza, 5(1).
+
+       https://doi.org/10.59814/resofro.2025.5(1)565
+
+Nowak, M. R., Walkowski, M., & Sujecki, S. (2023). Support for the Vulnerability Management
+
+       Process Using Conversion CVSS Base Score 2.0 to 3.x. Sensors, 23(4), 1802.
+
+       https://doi.org/10.3390/s23041802
+
+Open Web Application Security Project (OWASP). (2021). A04 Diseño Inseguro—OWASP Top
+
+       10:2021. https://n9.cl/b1k7q
+
+Pillajo, P. A., & Avila, D. (2023). Análisis de ciberseguridad en plataformas e-learning: Revisión
+
+       sistemática      de     la    literatura.    Revista      Perspectivas,     5(1),     19-29.
+
+       https://doi.org/10.47187/perspectivas.5.1.179
+
+
+
+
+                                                                                           pág. 1855
+
+Quijije Menendez, C., & Moreira Sánchez, W. (2025). Seguridad y privacidad de los datos en la
+
+       era de la información en el Ecuador. Innovation & Development in Engineering and
+
+       Applied Science, 7(2), 13-13. https://doi.org/10.53358/ideas.v7i2.1287
+
+Ramos Villavicencio, L. A., Huatuco Cruz, E. S., Vásquez Solis, L. E., & Mandujano Rubín, J. L.
+
+       (2025). Impacto global del Reglamento General de Protección de Datos en la
+
+       protección de datos personales: Impacto global del Reglamento General de Protección
+
+       de Datos en la protección de datos personales. HOLOPRAXIS. Revista de Ciencia,
+
+       Tecnología                 e          Innovación,              9(2),           386-402.
+
+       https://doi.org/10.61154/holopraxis.v9i2.4177
+
+Suárez, I. C., & Yagual, D. Q. (2022). Seguridad informática, metodologías, estándares y marco
+
+       de gestión en un enfoque hacia las aplicaciones web. Revista Científica y Tecnológica
+
+       UPSE, 9(2), 97-108. https://doi.org/10.26423/rctu.v9i2.672
+
+Tatam, M., Shanmugam, B., Azam, S., & Kannoorpatti, K. (2021). A review of threat modelling
+
+       approaches           for        APT-style           attacks.       Heliyon,         7(1).
+
+       https://doi.org/10.1016/j.heliyon.2021.e05969
+
+Velasco-Urgilés, S. G., Proaño-Reyes, G. M., & Castro-Sánchez, F. D. J. (2025). Buenas prácticas
+
+       para la protección de datos personales. Noesis. Revista Electrónica de Investigación,
+
+       7(2), 794-813. https://doi.org/10.35381/noesisin.v7i2.618
+
+Veloz Segura, E. A., & Veloz Segura, V. T. (2024). Vulnerabilidades en aplicaciones web,
+
+       amenazas y ataques: Vulnerabilities in web applications, threats and attacks. Revista
+
+       Científica         Multidisciplinar         G-nerando,            5(1),        384-393.
+
+       https://doi.org/10.60100/rcmg.v5i1.201
+
+
+
+
+                                                                                      pág. 1856
+
+Wolf, A., Simopoulos, D., D’Avino, L., & Schwaiger, P. (2021). The PASTA threat model
+
+       implementation     in    the    IoT    development     life   cycle.   1195-1204.
+
+       https://doi.org/10.18420/inf2020_111
+
+Yoon, S.-S., Kim, D.-Y., Kim, K.-K., & Euom, I.-C. (2023). Vulnerability Exploitation Risk
+
+       Assessment Based on Offensive Security Approach. Applied Sciences, 13(22), 12180.
+
+       https://doi.org/10.3390/app132212180
+
+
+
+
+                                                                                 pág. 1857

@@ -1,0 +1,491 @@
+Journal of Emerging Information Systems and Business Intelligence 7(4) p.786-795 (2026)
+
+            Journal of Emerging Information Systems and Business Intelligence
+                                    ISSN: 2774-3993
+                       Journal homepage: https://ejournal.unesa.ac.id/index.php/JEISBI/
+
+
+
+
+Decision Support System for School Program Proposal Selection Using the
+                             SAW Method
+
+
+                            Andrea Maira Chanaya1, Ardhini Warih Utami2
+                              1,2
+                                Universitas Negeri Surabaya, Surabaya, Indonesia
+                       andreamaira.22018@mhs.unesa.ac.id, ardhiniwarih@unesa.ac.id
+
+
+ABSTRACT
+The selection of school program proposals at SLB-AC Dharma Wanita has traditionally been conducted through
+internal discussions between the principal and teachers, resulting in a decision-making process that is often
+subjective and difficult to measure objectively. This study aims to develop a web-based Decision Support System
+(DSS) for selecting school program proposals using the Simple Additive Weighting (SAW) method. The system
+was developed using the Rapid Application Development (RAD) model and evaluates program proposals based
+on criteria derived from the school's vision, namely independence, skills, and faith and piety. Seven alternative
+school programs were assessed, including computer training, motorcycle washing, souvenir production, culinary
+activities, computer training for visually impaired students, fisheries, and salted egg production. The SAW method
+was applied through weighting, normalization, and ranking processes to determine the most suitable program
+proposal. The results show that the proposed system successfully provides objective and systematic
+recommendations, with Computer Training obtaining the highest preference value of 0.862, followed by
+Motorcycle Washing (0.832) and Salted Egg Production (0.765). System testing using the Black Box Testing
+method indicated that all system functions operated as expected. Therefore, the developed system can support
+school management in selecting program proposals effectively, objectively, and consistently according to the
+school's vision.
+
+Keyword: Decision Support System, Simple Additive Weighting, School Program Selection, Educational
+Information System, Multi-Criteria Decision Making.
+
+ Article Info:                                        Corresponding Author
+ Article history:                                     Andrea Maira Chanaya
+ Received June 25, 2026                               Universitas Negeri Surabaya, Surabaya, Indonesia
+ Revised September 20, 2026                           Andreamaira.22018@mhs.unesa.ac.id
+ Accepted October 29, 2026
+
+1.     INTRODUCTION
+          Special schools require educational programs that support the development of students
+with special needs and align with the school's vision and objectives [1]. Annual school
+programs serve as important guidelines for achieving educational goals and addressing
+students' needs within a specific academic period [2]. Effective school program planning is
+essential to improve educational quality and ensure that school activities are aligned with
+institutional objectives [3]. At SLB-AC Dharma Wanita, teachers may propose school
+programs before each academic year, and the principal determines which proposals will be
+
+ISSN: 2774-3993
+
+
+implemented. However, the current selection process is conducted through discussions and
+deliberations, making it susceptible to subjectivity and inconsistencies. Therefore, a more
+objective approach is needed to support the selection of school program proposals.
+         Decision Support Systems (DSS) can assist decision-makers in solving semi-
+structured problems by utilizing data and analytical models [4]. DSS has been widely applied
+to support decision-making processes by evaluating alternatives based on predefined criteria
+[5]. Previous studies have also shown that DSS can improve the effectiveness and objectivity
+of decision-making processes in various domains [6]. One of the methods commonly used in
+DSS is the Simple Additive Weighting (SAW) method. SAW performs alternative ranking
+through normalization and weighted summation processes, making it suitable for decision-
+making problems involving multiple criteria and alternatives [7]. Due to its simplicity,
+computational efficiency, and ease of implementation, SAW is appropriate for evaluating
+school program proposals based on the criteria derived from the school's vision.
+         Several studies have demonstrated the effectiveness of the SAW method in supporting
+decision-making processes. Previous studies implemented SAW for teacher recruitment in a
+special school environment and reported more objective and transparent selection results [8].
+Other studies have also successfully implemented SAW in decision support systems to evaluate
+and rank alternatives based on multiple criteria [9]. In addition, previous studies have shown
+that the aspects of independence and skills are important indicators in supporting student
+development through school programs [10]. The school's vision also plays an important role in
+guiding educational planning and decision-making processes [11]. Despite its successful
+application in various selection problems, studies focusing on school program proposal
+selection remain limited, particularly in special education institutions.
+         Therefore, this study aims to develop a web-based Decision Support System for school
+program proposal selection using the SAW method at SLB-AC Dharma Wanita. The proposed
+system is expected to support objective, systematic, and transparent decision-making while
+ensuring that selected programs are aligned with the school's vision of Independence, Skills,
+and Faith and Piety.
+
+
+2.   METHODS
+         The system was developed using the Rapid Application Development (RAD) model
+because it enables rapid system development through iterative processes and continuous user
+involvement. The RAD model emphasizes frequent interaction between developers and users,
+allowing system requirements to be identified, evaluated, and refined throughout the
+development process. This approach helps ensure that the developed system meets user needs
+while reducing development time and improving implementation efficiency. Previous studies
+have shown that RAD supports faster system development and facilitates active user
+participation during each stage of development, making it suitable for the development of
+decision support systems [12].
+
+
+
+
+                                                                                          787
+
+ISSN: 2774-3993
+
+
+
+
+                              Figure 1. Research Flow Using the RAD Model
+2.1   Data Collection
+         Data collection was conducted through interviews and observations at SLB-AC
+Dharma Wanita. Interviews were carried out with the school principal and teachers to identify
+problems in the school program proposal selection process, determine evaluation criteria, and
+collect alternative program proposals. The collected data were then analyzed to support the
+development of the Decision Support System.
+
+2.2   Unified Modeling Language (UML)
+         Unified Modeling Language (UML) was used to model the proposed system and
+represent its functional requirements visually. UML diagrams facilitate system analysis and
+design by illustrating user interactions and system workflows. In this study, use case and
+activity diagrams were employed to describe the interaction between users and the Decision
+Support System as well as the workflow of the school program proposal selection process [13].
+
+2.3   Simple Additive Weighting (SAW)
+         The Simple Additive Weighting (SAW) method is a weighted summation technique
+used in decision-making processes involving multiple criteria. The fundamental principle of
+the SAW method is to calculate the weighted sum of the performance ratings of each alternative
+across all evaluation criteria. This method enables decision-makers to rank alternatives
+objectively based on predetermined criteria weights and performance values [7]. The SAW
+method consists of three main stages: determining criteria attributes (benefit or cost),
+normalizing the decision matrix, and calculating preference values for each alternative [14].
+The normalization process is performed using the following equation:
+          𝑟𝑖𝑗 =
+                                                               𝑥𝑖𝑗
+                              if j is a benefit criterion
+                                                             𝑀𝑎𝑥 𝑥𝑖𝑗
+          {
+                                                             𝑀𝑖𝑛 𝑥𝑖𝑗
+                              if j is a cost criterion
+                                                               𝑥𝑖𝑗
+
+                                                                            (1)
+Description:
+𝑟𝑖𝑗               = Normalized value of alternative i on criterion j
+𝑥𝑖𝑗               = Value of alternative i on criterion j
+𝑀𝑎𝑥 𝑥𝑖𝑗           = Maximum value of criterion j
+𝑀𝑖𝑛 𝑥𝑖𝑗           = Minimum value of criterion j
+
+
+
+                                                                                          788
+
+ISSN: 2774-3993
+
+
+The preference value of each alternative is then calculated using the following equation:
+
+                 𝑛
+          𝑉𝑖 = ∑𝑗=1 𝑊𝑗 𝑟𝑖𝑗                                                           (2)
+
+Description:
+𝑉𝑖     = Preference value of alternative i
+𝑊𝑗     = Weight of criterion j
+𝑟𝑖𝑗    = Normalized value of alternative i on criterion j
+
+2.4   Black Box Testing
+         Black Box Testing was employed to evaluate the functionality of the developed
+system by examining whether each feature operated according to the specified requirements
+without considering the internal program code. This testing method focuses on validating
+system inputs, processes, and outputs to ensure that all functions perform as expected [15].
+
+
+3.    RESULTS AND DISCUSSION
+       This section presents the results of the development and implementation of the Decision
+Support System for school program proposal selection at SLB-AC Dharma Wanita. The
+discussion includes system analysis and design, the application of the Simple Additive
+Weighting (SAW) method, system implementation, and functional testing results. The findings
+are presented through tables and figures to provide a comprehensive understanding of the
+proposed system.
+
+ 3.1 System Analysis and Design
+      This section discusses the analysis and design of the proposed Decision Support System.
+ The analysis includes problem identification, system requirements, and user interactions used
+ as the basis for system development.
+ 3.1.1 System Problem Analysis
+     Based on interviews conducted with the principal and teachers of SLB-AC Dharma
+ Wanita, the selection of school program proposals is currently performed through discussions
+ and deliberations. This approach often leads to subjective decisions because there is no
+ standardized evaluation method for assessing each proposed program. Consequently,
+ determining the most appropriate program proposal becomes challenging, particularly when
+ multiple alternatives must be evaluated simultaneously. Therefore, a Decision Support
+ System is required to facilitate a more objective, systematic, and transparent selection process.
+ 3.1.2 System Requirements Analysis
+      Based on the identified problems, the proposed system was designed to support the
+ evaluation and ranking of school program proposals using the Simple Additive Weighting
+ (SAW) method. The system provides several functionalities, including the management of
+ criteria, subcriteria, alternative program proposals, assessment data, and ranking results. The
+ established subcriteria serve as detailed evaluation indicators used to assess each alternative
+ according to the predefined criteria. Furthermore, the system automates the calculation and
+ ranking processes, enabling users to obtain objective and systematic recommendations for the
+ most appropriate school program proposals. Through these functionalities, the system is
+
+
+                                                                                              789
+
+ISSN: 2774-3993
+
+
+ expected to improve the efficiency, accuracy, and transparency of the decision-making
+ process at SLB-AC Dharma Wanita.
+ 3.2 Data Preprocessing
+         This stage involves preparing the data used in the SAW calculation process. The data
+ consist of evaluation criteria, subcriteria, and alternative school program proposals. Each
+ alternative was assessed based on the established subcriteria, and the resulting scores were
+ used as input for the ranking process.
+
+                                           Table 1. Criteria
+                                   Code          Criteria          Weight
+
+                                   C1        Independence            0.5
+                                   C2             Skills             0.3
+                                                 Faith and
+                                   C3                                0.2
+                                                   Piety
+
+
+         Table 1 presents the evaluation criteria used in the school program proposal selection
+ process. The criteria consist of Independence (C1), Skills (C2), and Faith and Piety (C3),
+ which were established based on the school's vision and interviews with the principal of SLB-
+ AC Dharma Wanita. These criteria were used as the basis for evaluating and ranking
+ alternative school programs using the SAW method.
+                                          Table 2. Subcriteria
+                        Criteria           Code                Subcriteria     Weight
+
+                          C1               M1                Self-Confidence    0.1
+
+                          C1               M2                  Discipline       0.1
+
+                          C1               M3                   Initiative      0.1
+
+                          C1               M4                Responsibility     0.2
+
+                          C2                T1                  Accuracy        0.2
+
+                          C2                T2                   Speed          0.1
+
+                          C3                I1                  Honesty         0.1
+
+                                                              Punctuality in
+                          C3                I2                                  0.05
+                                                                Worship
+
+                          C3                I3                  Kindness        0.05
+
+
+         Table 2 presents the subcriteria and their corresponding weights used in the evaluation
+ process. The weights were determined based on the importance of each indicator in
+ supporting the school's vision of Independence, Skills, and Faith and Piety. These weighted
+ subcriteria were used to assess the suitability of each school program proposal before the
+ SAW calculation process was performed.
+
+
+
+
+                                                                                            790
+
+ISSN: 2774-3993
+
+                                    Table 3. Alternative Assessment Data
+                     Alternative                M1       M2     M3 M4 T1       T2    I1   I2   I3
+
+                  Computer Training              4       3      5   5      3     2   5    2    2
+
+               Motorcycle Washing                4       3      4   5      4     2   5    1    1
+
+                  Souvenir Making                4       4      3   3      2     2   4    1    1
+
+                    Culinary Arts                3       4      3   4      3     2   4    1    2
+
+               Computer Training for
+                                                 4       2      3   3      3     2   3    1    1
+             Visually Impaired Students
+
+                      Fisheries                  3       3      2   4      3     2   3    1    1
+
+               Salted Egg Production             4       3      2   3      5     3   4    1    1
+
+
+        Table 3 presents the assessment scores of seven school program proposals based on
+ the established subcriteria. Each alternative was evaluated using a predefined rating scale,
+ and the resulting scores served as the input data for the SAW calculation process. These
+ assessment values were subsequently normalized and processed to determine the preference
+ value and ranking of each alternative.
+
+ 3.3 SAW Calculation and Ranking Results
+       After the assessment data were collected, the SAW method was applied to determine
+ the preference value of each alternative. The calculation process consisted of data
+ normalization and preference value computation based on the established criteria weights.
+ The resulting preference values were then used to rank the proposed school programs.
+       The normalization process was performed using Equation (1). As an example, the
+ normalization value of alternative A1 on subcriterion M1 was calculated as follows:
+                   4−3
+         𝐴1𝑀1 =        =1
+                   4−3
+
+        The same process was applied to all alternatives and subcriteria to obtain the
+normalized decision matrix.
+
+                                    Table 4. Alternative Assessment Data
+
+                      Rank                Alternative               Preference Value
+                        1             Computer Training                  0.862
+
+                        2            Motorcycle Washing                  0.832
+
+                        3            Salted Egg Production               0.765
+
+                        4                Culinary Arts                   0.737
+
+                        5              Souvenir Making                   0.657
+
+                        6                  Fisheries                     0.647
+
+                        7            Computer Training for
+                                                                         0.627
+                                   Visually Impaired Students
+
+
+
+                                                                                                    791
+
+ISSN: 2774-3993
+
+
+        Table 4 presents the ranking results generated by the SAW method. Computer
+ Training achieved the highest preference value of 0.862, indicating that it is the most suitable
+ school program proposal according to the established criteria. Motorcycle Washing ranked
+ second with a value of 0.832, followed by Salted Egg Production with a value of 0.765. These
+ results demonstrate that the SAW method can effectively support objective decision-making
+ in selecting school program proposals.
+
+ 3.4 User Interface and Implementation
+        This section presents the implementation of the proposed Decision Support System,
+ including the login page, dashboard, criteria management, subcriteria management,
+ subcriteria weighting, alternative management, assessment process, and ranking results
+ generated using the SAW method.
+
+
+
+
+                                      Figure 2. Login Page
+       Figure 2 presents the login page, which serves as the entry point for Super Admin,
+ Admin, Principal, and Teacher users to securely access the Decision Support System
+ according to their respective roles and permissions.
+
+
+
+
+                                     Figure 3. Criteria Page
+         Figure 3 shows the criteria management page, where administrators can add, edit, and
+ delete evaluation criteria along with their corresponding weights used in the SAW calculation
+ process.
+
+
+
+
+                                                                                             792
+
+ISSN: 2774-3993
+
+
+
+
+                                     Figure 4. Subriteria Page
+         Figure 4 presents the subcriteria management page, where administrators can manage
+ subcriteria data, including subcriterion codes, names, and attribute types (benefit or cost) used
+ in the school program proposal evaluation process.
+
+
+
+
+                                  Figure 5. Ranking Results Page
+        Figure 5 presents the ranking results page, which displays the final ranking of school
+  program proposals generated using the SAW method. The page provides recommendation
+  results, preference values, and ranking information to support objective decision-making in
+  selecting the most appropriate school program.
+ 3.5 Black Box Testing Result
+        Based on the Black Box Testing results, all tested functionalities operated according
+ to the expected outcomes. The testing covered major system features, including user
+ authentication, criteria and subcriteria management, alternative management, assessment
+ processing, SAW calculations, and ranking result generation. Each test scenario produced
+ valid outputs without any functional errors.
+        The testing results indicate that the developed Decision Support System achieved a
+ 100% success rate, demonstrating that all system components function properly and meet the
+ specified requirements. Therefore, the system is considered reliable and capable of
+ supporting the school program proposal selection process in a systematic, objective, and
+ efficient manner.
+
+
+
+
+                                                                                              793
+
+ISSN: 2774-3993
+
+
+CONCLUSION
+         This study developed a web-based Decision Support System for school program
+proposal selection at SLB-AC Dharma Wanita using the Simple Additive Weighting (SAW)
+method. The system was designed to assist decision-makers in evaluating and ranking school
+program proposals objectively based on established criteria and subcriteria aligned with the
+school's vision of Independence, Skills, and Faith and Piety.
+         The implementation results demonstrate that the SAW method can effectively support
+the selection of school program proposals by generating preference values and rankings for
+each alternative. Based on the calculation results, Computer Skills Training achieved the
+highest preference value of 0.862 and was identified as the most recommended program.
+Furthermore, Black Box Testing showed that all system functionalities operated successfully
+with a 100% success rate. Therefore, the developed system is capable of supporting the school
+program proposal selection process in a systematic, objective, and efficient manner.
+
+
+ACKNOWLEDGEMENTS
+         The authors would like to express their deepest gratitude to Allah SWT for His
+blessings and guidance throughout the completion of this research. The authors also sincerely
+thank their supervisors for their valuable guidance, support, and constructive suggestions
+during the research process. Furthermore, special appreciation is extended to SLB-AC Dharma
+Wanita Sidoarjo for providing the data, cooperation, and assistance necessary for the successful
+completion of this study.
+
+
+REFERENCES
+[1] F. Nasution, L. Y. Anggraini, dan K. Putri, “pengertian Pendidikan, Sistem Pendidikan
+    Sekolah Luar Biasa, dan Jenis-Jenis Sekolah Luar Biasa,” J. Edukasi Nonform., vol. 3,
+    no. 2, hlm. 422–427, 2022.
+[2] Lannuria Lannuria, Junita Karinah, Miftahul Jannah, Nurul Aini, Pahrudin Pahrudin, dan
+    Wismanto Wismanto, “Analisis Penyusunan Program Pembelajaran Tahunan Berdasarkan
+    Tinjauan Distribusi Dan Kompetensi Dasar Penyusunan Prota,” CENDEKIA J. Ilmu Sos.
+    Bhs. Dan Pendidik., vol. 4, no. 2, hlm. 37–45, Apr 2024, doi:
+    10.55606/cendikia.v4i2.2859.
+[3] S. D. Kemalasari, N. A. N. Murniati, dan E. Wuryandini, “Perencanaan Program Sekolah
+    untuk Peningkatan Mutu Pendidikan di SMA Negeri 3 Pekalongan,” J. Manaj. Pendidik.
+    JMP, vol. 13, no. 1, Jul 2024, doi: 10.26877/jmp.v13i1.16223.
+[4] M. Arfan, R. Takdir, R. H. Dai, dan M. R. A. Kaluku, “Sistem Penunjang Keputusan
+    Penentuan Prioritas Pembangunan Desa Dengan Metode AHP-TOPSIS,” 2023.
+[5] M. B. S. Junianto dan H. Basri, “Sistem Pendukung Keputusan Metode Simple Additive
+    Weighting (SAW) Pemilihan Vendor Jasa Boga Terbaik pada Pusat Bisnis Universitas
+    Terbuka,” J. Teknol. Sist. Inf. Dan Apl., vol. 7, no. 4, hlm. 1611–1616, Okt 2024, doi:
+    10.32493/jtsi.v7i4.45152.
+[6] A. Wahid dkk., “Decision Support System of Students Recruitment as Teacher Candidates
+    using Multilevel Multi Attribute Utility Theory (MAUT),” Internet Things Artif. Intell. J.,
+    vol. 2, no. 2, hlm. 60–74, Apr 2022, doi: 10.31763/iota.v2i2.513.
+[7] A. Iskandar, “Sistem Pendukung Keputusan dalam Rekomendasi Penentuan Prioritas
+    Program Pembangunan Daerah menerapkan Simple Additive Weighting,” J. Comput. Syst.
+    Inform. JoSYC, vol. 4, no. 3, hlm. 649–654, Mei 2023, doi: 10.47065/josyc.v4i3.3462.
+
+
+                                                                                            794
+
+ISSN: 2774-3993
+
+
+[8] M. I. Sirvan, S. N. Kapita, dan F. Tempola, “SISTEM PENDUKUNG KEPUTUSAN
+     PENERIMAAN TENAGA PENGAJAR SEKOLAH LUAR BIASA NEGERI LABUHA
+     (SLB) DI KABUPATEN HALMAHERA SELATAN MENGGUNAKAN METODE
+     SIMPLE ADDITIVE WEIGHTING (SAW),” 2022.
+[9] D. Widiyawati, D. Dedih, dan W. Wahyudi, “Implementasi Metode Maut Dan Saw Dalam
+     Pemilihan Tempat Wisata Di Kabupaten Karawang,” J. Interkom J. Publ. Ilm. Bid. Teknol.
+     Inf. Dan Komun., vol. 17, no. 2, hlm. 71–80, Jul 2022, doi: 10.35969/interkom.v17i2.231.
+[10] S. Nurchayati, “MEWUJUDKAN PESERTA DIDIK TERAMPIL DAN MANDIRI
+     MELALUI KEWIRAUSAHAAN DI SEKOLAH SATU ATAP,” . Oktober, vol. 2, no. 4,
+     2022.
+[11] K. Kamaludin, “RELEVANSI VISI DAN MISI DALAM PENYUSUNAN PROGRAM
+     SEKOLAH,” J. MADINASIKA Manaj. Pendidik. Dan Kegur., vol. 6, no. 2, hlm. 283–289,
+     Jul 2025, doi: 10.31949/madinasika.v6i2.15161.
+[12] T. Pricillia dan Zulfachmi, “Perbandingan Metode Pengembangan Perangkat
+     Lunak(Waterfall, Prototype, RAD).” 2021.
+[13] R. Haris Andri dan D. Permana Sitanggang, “Sistem Penunjang Keputusan (SPK)
+     Pemilihan Supplier Terbaik Dengan Metode MOORA,” J. Sains Inform. Terap., vol. 2,
+     no. 3, hlm. 79–84, Okt 2022, doi: 10.62357/jsit.v2i3.181.
+[14] F. Rifai, “Sistem Pendukung Keputusan Evaluasi Kinerja Pegawai Honorer Menggunakan
+     Metode Simple Additive Weighting (SAW) di Pengadilan Negeri Pangkalan Balai,” J.
+     Publ. Tek. Inform., vol. 4, no. 3, hlm. 148–159, Sep 2025, doi: 10.55606/jupti.v4i3.5403.
+[15] S. D. Pratama, L. Lasimin, dan M. N. Dadaprawira, “Pengujian Black Box Testing Pada
+     Aplikasi Edu Digital Berbasis Website Menggunakan Metode Equivalence Dan Boundary
+     Value,” J-SISKO TECH J. Teknol. Sist. Inf. Dan Sist. Komput. TGD, vol. 6, no. 2, hlm.
+     560, Jul 2023, doi: 10.53513/jsk.v6i2.8166.
+
+
+
+
+                                                                                          795

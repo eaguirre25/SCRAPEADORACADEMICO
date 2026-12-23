@@ -1,0 +1,782 @@
+ICT-UNPA-452-2026
+                                                                                   ISSN:1852-4516
+                                                     https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+ Desarrollo de un sistema de gestión de seguridad y salud en una industria
+                                alimentaria
+    Development of an occupational health and safety management system in a food
+                                      industry
+
+  Juan Alberto LOPEZ PALMA, juan.palma@unison.mx; Jaime Alfonso LEÓN DUARTE,
+   jaime.leon@unison.mx; Graciela RODRÍGUEZ VEGA, graciela.rodriguez@unison.mx
+
+         Universidad de Sonora (UNISON), Departamento de Ingeniería Industrial
+        Blvd. Luis Encinas y Rosales S/N, Col. Centro, Hermosillo, Sonora, México.
+
+
+                                          RESUMEN
+
+La industria alimentaria enfrenta riesgos operativos que demandan marcos de prevención
+orientados a promover la seguridad y salud en el trabajo. Este estudio evalúa la efectividad de
+un Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) basado en la norma ISO
+45001:2018 sobre el nivel cumplimiento normativo y el índice de accidentabilidad en una planta
+procesadora de alimentos en Sonora, México. Se aplicó un diseño cuasi-experimental (pre-test
+/ post-test) con seguimiento de siete meses, focalizando la intervención en el área de producción
+tras la identificación de 73 riesgos de nivel alto durante el diagnostico inicial. La recolección
+de datos integró listas de verificación normativa, la matriz de Identificación de Peligros y
+Evaluación de Riesgos (IPER) y las métricas del programa Entornos Laborales Seguros y
+Saludables (ELSSA). Tras implementar el ciclo de mejora continua y jerarquías de control
+operacional, los resultados evidencian un incremento significativo en el cumplimiento
+normativo, avanzando del 36.1% al 81.0%. En consecuencia, el índice de accidentabilidad
+acumulado descendió de 2.95 a 1.73, reducción validada estadísticamente al emplear la prueba
+T de student (p = 0.049). Además, de acuerdo con el tamaño del efecto mediante la D de Cohen,
+se evidenció un impacto de magnitud grande (d = 0.92). Se concluye que la estandarización
+operativa y el liderazgo directivo de los controles preventivos, consolidan una cultura
+preventiva que mitiga eficazmente los riesgos laborales.
+
+Palabras clave: Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST); ISO
+45001:2018; Industria Alimentaria; Cumplimiento Normativo; Índice de Accidentabilidad.
+
+
+                                         ABSTRACT
+
+The food industry faces operational risks that demand prevention frameworks aimed at
+promoting occupational health and safety. This study evaluates the effectiveness of an
+Occupational Health and Safety Management System (OHSMS) based on the ISO 45001:2018
+standard on the level of regulatory compliance and the accident rate in a food processing plant
+in Sonora, Mexico. A quasi-experimental (pre-test / post-test) design was applied with a seven-
+month follow-up, focusing the intervention on the production area following the identification
+of 73 high-level risks during the initial diagnosis. Data collection integrated regulatory
+checklists, the Hazard Identification and Risk Assessment (HIRA) matrix, and metrics from the
+Safe and Healthy Work Environments (ELSSA) program. After implementing the continuous
+improvement cycle and hierarchies of operational control, the results show a significant
+increase in regulatory compliance, advancing from 36.1% to 81.0%. Consequently, the
+
+                                                                                              179
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+cumulative accident rate decreased from 2.95 to 1.73, a reduction statistically validated using
+the Student's t-test (p = 0.049). Furthermore, according to the effect size measured by Cohen's
+d, a large-magnitude impact was evidenced (d = 0.92). It is concluded that operational
+standardization and executive leadership of preventive controls consolidate a preventive culture
+that effectively mitigates occupational risks.
+
+Key words: Occupational Health and Safety Management System (OHSMS) ; ISO 45001:2018
+; Food Industry ; Regulatory Compliance ; Accident Rate.
+
+                                      1. INTRODUCCIÓN
+
+La concepción moderna de la seguridad laboral se entiende como la ausencia de condiciones
+que puedan generar daños físicos, psicológicos o materiales, favoreciendo la protección integral
+del personal (Benedetti, 2020). De igual manera, la salud en el entorno de trabajo abarca un
+bienestar multidimensional que no solo se limita a la ausencia de padecimientos (OMS, 2026).
+Bajo esta perspectiva, la seguridad y salud ocupacional representa un campo multidisciplinario
+que busca minimizar la siniestralidad y las enfermedades laborales mediante la identificación
+de peligros y la implementación de medidas preventivas (Sánchez-Oropeza et al., 2022).
+A nivel global, estimaciones recientes por la Organización Internacional del Trabajo (OIT), que
+promueve regulaciones para asegurar la justicia y protección laboral, señalan que
+aproximadamente 2.93 millones de trabajadores mueren cada año como consecuencia de
+factores relacionados con el trabajo, mientras que 3.95 millones sufren accidentes laborales no
+mortales (OIT, 2024, 2025). En el contexto mexicano, durante el 2023 y 2024 el Instituto
+Mexicano del Seguro Social (IMSS) ha documentado 617,892 accidentes de trabajo y 27,954
+enfermedades laborales, derivando en 42,630 incapacidades permanentes, de las cuales 25,068
+correspondieron a accidentes y 10,100 a enfermedades laborales (IMSS, 2024).
+De acuerdo con el principio de multicausalidad, esta siniestralidad se produce por la interacción
+de factores derivados de un mal funcionamiento dentro del sistema de trabajo (SUSESO, 2019).
+Estas fallas se materializan mediante actos inseguros, que son omisiones en los procesos del
+trabajador, o condiciones inseguras presentes en el entorno (STPS, 2011). Cabe mencionar que,
+en las áreas operativas, esta siniestralidad destaca por la exposición a riesgos ergonómicos,
+físicos y psicosociales que, al gestionarse de manera ineficiente, generan consecuencias
+organizacionales, como la disminución de productividad, repercusiones legales y pérdida de
+reputación (IHasco, 2023; Otero Aparacio et al., 2022; STPS, 2018).
+Esta problemática es especialmente visible en la industria manufacturera que, de acuerdo con
+datos del IMSS, solo en 2023 registró un total de 69,159 accidentes laborales (Enrique Cruz &
+Gómez Bull, 2025). Dentro de este sector destaca la industria alimentaria, dedicada al
+procesamiento de materias primas para la obtención de alimentos de consumo humano
+(Ahumada Morón & Celis Rojas, 2023). Debido a la diversidad de sus procesos tecnológicos,
+como la molienda, la producción cárnica y láctea, conservación de frutas y vegetales, entre
+otras, las empresas de este giro se enfrentan a un catálogo de riesgos laborales que pueden
+comprometer la integridad de sus trabajadores (Torres, 2022).
+Para lograr un control integral de estos riesgos, la tendencia global apunta hacia el estándar
+internacional ISO 45001:2018. Esta norma define al SG-SST como el conjunto de elementos
+interactuantes destinados a establecer políticas y objetivos para prevenir lesiones y el deterioro
+de la salud de los trabajadores, proporcionando lugares de trabajo seguros y saludables (ISO,
+2018). Además, dicho estándar se enfoca en brindar orientación y protección de los trabajadores
+
+                                                                                               180
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+para prevenir lesiones y deterioro a la salud mediante una estructura de alto nivel, conocida
+como High-Level Structure (HLS) (Budiman et al., 2024; Constantine, 2021). No obstante,
+aunque diversas investigaciones muestran una mejora en la cultura preventiva y desempeño
+financiero, e incluso reducen la accidentabilidad a nivel macroeconómico y optimiza el
+cumplimiento normativo, estos suelen centrarse en contextos europeos o asiáticos, evaluando
+los resultados después de la certificación (Cao et al., 2025; Podrecca et al., 2024; Uhrenholdt
+Madsen et al., 2022). Por otro lado, estudios recientes enfocados en su implementación suelen
+abordar las barreras desde perspectivas teóricas o se limitan a sectores de servicios con riesgos
+administrativos (Angulo et al., 2024; Liu et al., 2023). Este escenario expone un notable vacío
+metodológico respecto al diseño transicional del sistema e implementación inicial en plantas
+del sector alimentario en América latina.
+Esta problemática se agudiza en la industria de elaboración y procesamiento de alimentos en el
+estado de Sonora, México, en la cual, durante el primer trimestre del año 2026, concentró una
+fuerza laboral de 54,857 trabajadores (Secretaría de Economía, n.d.). En esta región, la alta
+competitividad del sector alimentario exige a las empresas optimizar sus procesos sin
+desatender los marcos normativos aplicables, como las Normas Oficiales Mexicanas (NOM) de
+seguridad y salud emitidas por la Secretaría del Trabajo y Previsión Social (STPS), ni
+estrategias orientadas a promover la seguridad y salud en el trabajo, como las impulsadas por
+el programa ELSSA del IMSS, enfocada en la prevención de enfermedades crónico-
+degenerativas (IMSS, 2022; STPS, 2012). No obstante, muchas plantas operan con esquemas
+de seguridad informales o fragmentados, donde la falta de diagnóstico y la escasa
+estandarización incrementan la vulnerabilidad del personal operativo.
+Frente a esta situación, la planta procesadora de alimentos donde se desarrolló la presente
+investigación evidenció una alta criticidad operativa, caracterizada por un bajo nivel de
+cumplimiento normativo y la presencia 73 riesgos de nivel alto concentrados en el área de
+producción, justificando la implementación de una intervención inmediata. A partir de este
+contexto, se plantea la siguiente hipótesis de investigación: El desarrollo e implementación de
+un SG-SST basado en la norma ISO 45001:2018 incrementa de manera significativa el nivel de
+cumplimiento normativo y genera una reducción estadísticamente comprobable en el índice de
+accidentabilidad. Para comprobarlo, el objetivo general de este estudio consistió en evaluar la
+efectividad de dicho sistema en una empresa del sector alimentario en Sonora, México,
+mediante un diseño cuasi-experimental con seguimiento de siete meses (febrero a agosto de
+2025 vs. 2026).
+El desarrollo del estudio enriquece el conocimiento científico al documentar el proceso de
+transición hacia la certificación en el contexto latinoamericano. A través de la evaluación
+cuantitativa de los resultados, la estandarización operativa, impulsada por el liderazgo directivo,
+impacta directamente en la mitigación de riesgos, logrando un descenso significativo en el
+índice de accidentabilidad. Esto demuestra que el éxito del sistema radica en la maduración de
+una cultura preventiva participativa y no únicamente en el cumplimiento documental.
+Finalmente, para describir de los hallazgos de esta investigación, el presente documento se
+organizó de la siguiente forma: la sección 2 detalla los materiales y métodos empleados. La
+sección 3 los resultados obtenidos y la discusión. Posteriormente, la sección 4 expone las
+conclusiones derivadas del proyecto y, finalmente, la sección 5 plantea las recomendaciones
+dirigidas a garantizar la mejora continua y sostenibilidad operativa del sistema.
+
+
+
+
+                                                                                               181
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+                               2. MATERIALES Y MÉTODOS
+
+El presente estudio estructuró un diseño cuasi-experimental de tipo antes y después (pre-test /
+post-test). Esta aproximación metodológica se seleccionó para evaluar el impacto cuantitativo
+de la implementación del SG-SST sobre el nivel de cumplimiento normativo y el índice de
+accidentabilidad. Las mediciones se estructuraron mediante la comparación del
+comportamiento operativo a lo largo de un periodo de seguimiento de siete meses (febrero a
+agosto), contrastando la línea base (2025) frente al periodo de intervención (2026).
+La intervención se ejecutó en una planta procesadora de salsas conformada por una plantilla
+total de 289 trabajadores. La distribución sociodemográfica reportó un 68% de personal
+masculino y un 32% femenino, situando el extracto poblacional dominante en el rango de los
+20 a los 30 años, distribuidos tanto en áreas operativas como administrativas. Dentro de las
+instalaciones, la evaluación técnica del SG-SST se focalizaron en el área de producción,
+integrada por 80 trabajadores, debido a que esta concentra el mayor nivel de vulnerabilidad y
+criticidad de los riesgos laborales identificados durante el diagnóstico inicial.
+
+
+2.1 Instrumentos de validación
+Para la evaluación del cumplimiento normativo, se diseñó y aplicó una lista de verificación
+digitalizada que abarca los requisitos de las cláusulas 4 a la 10 de la norma ISO 45001:2018. El
+diseño integra de manera sistemática la identificación numérica del punto e indicador normativo
+correspondiente a cada criterio de evaluación del ciclo de gestión.
+Este instrumento incorpora una escala categórica de cumplimiento con tres niveles de
+valoración: Cumple (C), En proceso (P), No cumple (NC). Dicha marcación permite identificar
+las brechas operativas de la organización. Así mismo, se incluye la designación de un
+responsable para la supervisión de cada requisito y un campo de observaciones para el
+planteamiento técnico de acciones preventivas y correctivas de las brechas detectadas.
+Respecto al cálculo métrico, se estableció que cada indicador evaluado aporta un puntaje global
+del instrumento, obteniendo el valor de cumplimiento entre el total de requisitos cumplidos y
+el total de criterios evaluados. Este procedimiento permitió calcular el porcentaje de
+conformidad general del sistema de gestión.
+Para la identificación y evaluación de las condiciones de trabajo, se utilizó una matriz IPER
+fundamentada en la metodología del Instituto Nacional de Seguridad y Salud en el Trabajo
+(INSST, 1996). El instrumento hace un mapeo operativo mediante el desglose del proceso,
+actividad, tarea y puesto de trabajo, clasificando los peligros en factores mecánicos, físicos,
+químicos, ergonómicos y psicosociales, describiendo el riesgo y sus consecuencias.
+La cuantificación del riesgo se basa en el modelo del INSST, obtenido entre la severidad del
+daño (despreciable, moderado, severo y catastrófico) y la probabilidad de ocurrencia (muy
+improbable, improbable, esporádico y frecuente). El cruce de ambas dimensiones categoriza la
+cantidad del riesgo en cuatro niveles: tolerable, bajo, medio y alto, permitiendo documentar los
+controles existentes y priorizar las acciones preventivas.
+Respecto a la evaluación de la siniestralidad, el cálculo del índice de accidentabilidad se realizó
+en base a los lineamientos técnicos del programa ELSSA (IMSS, 2022). El valor mensual de
+este indicador se determinó aplicando la métrica oficial del programa, mediante la siguiente
+formula:
+                                       Número de accidentes
+           Í𝑛𝑑𝑖𝑐𝑒 𝑑𝑒 𝑖𝑛𝑐𝑖𝑑𝑒𝑛𝑐𝑖𝑎 = (                                 ) × 100
+                                   Número de trabajadores expuestos
+                                                                                               182
+
+                                                                                ICT-UNPA-452-2026
+                                                                                      ISSN:1852-4516
+                                                        https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+
+2.2 Procedimiento de la intervención
+Como se observa en la Figura 1, se diseñó una metodología que considera un proceso iterativo
+adaptado del ciclo de mejora continua PHVA (Planificar-Hacer-Verificar-Actuar) y alineado
+con la estructura de la norma ISO 45001:2018 (ISO, 2018), desglosado en cuatro fases
+principales.
+
+
+
+
+  Figura 1. Metodología propuesta del sistema de gestión de seguridad y salud. Elaboración
+                                           propia.
+Durante la primera fase del ciclo metodológico, se aplicaron los instrumentos de validación
+para establecer la línea base de la planta (pre-test). Se aplicó la lista de verificación para evaluar
+las prácticas operativas frente a las cláusulas 4 a la 10 de la norma ISO 45001:2018.
+Paralelamente, se ejecutó un levantamiento utilizando la matriz IPER para mapear y calcular el
+nivel de riesgo de cada peligro operativo, formalizando de esta manera las brechas críticas y el
+índice de accidentabilidad previo a la intervención.
+A partir de los hallazgos recolectados en el diagnóstico inicial, la segunda fase consistió en el
+diseño del programa de gestión de seguridad y salud, una matriz de control digital para
+estructurar y cuantificar las brechas de cumplimiento, categorizando los hallazgos por indicador
+normativo, estado de conformidad, acciones preventivas y correctivas y responsable de la
+ejecución. Durante esta fase se planificó la creación de información documentada, se
+establecieron estrategias de jerarquía de controles, adecuaciones operativas y cronogramas de
+capacitación para mitigar las vulnerabilidades identificadas.
+La tercera fase comprendió la ejecución del programa, llevada a cabo durante el periodo de la
+intervención (febrero a agosto de 2026). En esta etapa se instauraron los controles propuestos
+mediante la aplicación de los nuevos protocolos operativos e integración de las mejoras de
+seguridad en las tareas del personal. Adicionalmente, se desplegó una estrategia de
+comunicación integral diseñada para difundir las nuevas directrices en los niveles jerárquicos
+de la organización, promoviendo la consulta y participación de los trabajadores.
+La cuarta fase consistió en la medición del impacto de la intervención (post-test) en el centro
+de trabajo. Se procedió a una segunda aplicación de la lista de verificación bajo las mismas
+
+                                                                                                  183
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+condiciones del diagnóstico inicial para cuantificar el avance del cumplimiento normativo. Así
+mismo, se recopilaron las métricas acumuladas del programa ELSSA para determinar el nuevo
+índice de accidentabilidad y evaluar su variación. El análisis comparativo de estos datos
+permitió validar la eficacia de los controles instaurados, establecer la nueva línea base operativa
+de la planta y documentar las áreas de oportunidad para retroalimentar el SG-SST en su próximo
+ciclo.
+El desarrollo de la investigación se apegó a los principios de ética profesional. Previo a la
+implementación, se obtuvo la autorización formal de la gerencia para el acceso a las
+instalaciones y consulta de registros operativos. También se aseguró el anonimato de los
+trabajadores y la confidencialidad de información sensible para no representar ningún riesgo en
+su integridad.
+
+2.3 Análisis de datos
+Para evaluar la efectividad de la intervención, los datos recolectados se sometieron a un análisis
+estadístico inferencial. Dada la naturaleza del diseño cuasi-experimental aplicado en una misma
+unidad, se determinó el uso de la prueba T de Student para muestras emparejadas (González
+Hernández & Opuntia Brava, 2024), con el fin de comparar la variación del cumplimiento
+normativo y el índice de accidentabilidad.
+Se estableció un nivel de significancia p < 0.05 para respaldar la validez estadística de los
+hallazgos. Así mismo, se calcularon los intervalos de confianza (IC) del 95% para dotar mayor
+rigor a la evaluación y medir la magnitud de la reducción de riesgos. Este procedimiento se
+llevó a cabo mediante software de hojas de cálculo.
+Como complemento, se estimó el tamaño del efecto mediante el estadístico d de Cohen. Este
+parámetro midió la magnitud de la diferencia estandarizada entre las medias del periodo basal
+(2025) y periodo posterior a la intervención (2026). La interpretación del resultado se realizó
+conforme a las categorías descritas mostradas en la Tabla 1.
+          Tabla 1. Criterios de interpretación de la magnitud del tamaño del efecto.
+
+                                      Tamaño
+                                                        d
+                                      del efecto
+                                       Pequeño         0.2
+                                      Mediano          0.5
+                                       Grande          0.8
+
+                               Nota. Adaptado de Cohen, (2013).
+
+
+
+
+                                                                                               184
+
+                                                                                  ICT-UNPA-452-2026
+                                                                                        ISSN:1852-4516
+                                                          https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+                                       3. RESULTADOS
+
+La primera etapa de la evaluación consistió en un mapeo integral de los peligros presentes en
+todas las áreas de la planta utilizando la matriz IPER. Los resultados de este levantamiento,
+consolidados en la Tabla 2, evidencian la distribución y el nivel de los riesgos por cada
+departamento. El análisis reveló una marcada concentración de vulnerabilidades en el área de
+producción, donde se identificaron 73 riesgos de nivel “Alto”. Esta cifra representa una
+diferencia significativa respecto a las demás áreas operativas, las cuales registraron valores
+sustancialmente menores en esta categoría de severidad. Estos resultados justificaron la
+decisión de focalizar la implementación de controles operacionales y medidas preventivas en
+el área de producción, orientadas a reducir la exposición de los trabajadores y fortalecer las
+condiciones de seguridad en las actividades de mayor criticidad.
+                                   Tabla 2. Riesgo total por área.
+
+ Nivel de    Almacén
+                           Molino     Premezcla      Pastas      Soplado Producción Sanidad
+  riesgo      de MP
+   Alto          0            0              0            6         10            73            3
+  Medio          39         1194             5           285       149           604           151
+   Bajo         376         2467            41          1283       181          2590          1212
+Tolerable        74          167            30           174        89           352           65
+  Total         489         3828            76          1748       429          3619          1431
+
+
+Al realizar una segmentación técnica de los 73 riesgos críticos detectados en el área de
+producción, como se muestra en la tabla 3, 71 de estos riesgos (97%) corresponden a factores
+mecánicos, mientras que los 2 riesgos restantes (3%) obedecen a factores físicos. Esta
+cuantificación desestima la prevalencia de otros agentes en esta zona y subraya la urgencia de
+atender la seguridad mecánica y física.
+                         Tabla 3. Análisis del nivel de riesgo por peligros.
+
+          Producción                         Nivel de riesgo
+                                                                                   Total
+             Peligros       Alto      Medio        Bajo         Tolerable
+            Mecánicos        71         24         531             159             785
+             Físicos          2        528          61              0              591
+            Químicos          0         0           7               0                  7
+            Eléctricos        0         0           0               0                  0
+          Ergonómicos         0         52         961             193             1206
+          Psicosociales       0         0          1030             0              1030
+               otro           0         0           0               0                  0
+              Total          73        604         2590            352             3619
+
+
+                                                                                                     185
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+Según lo que se aprecia en la Figura 2, los resultados del diagnóstico inicial (pre-test) revelaron
+un nivel de cumplimiento normativo del 36.1% con respecto a los estándares de la norma ISO
+45001:2018. Este valor evidencia brechas las significativas en el SG-SST de la organización,
+particularmente en la estructura sistemática exigida por el estándar internacional.
+
+
+
+
+Figura 2. Cumplimiento general de requisitos de la ISO 45001:2018 (Pre-Test). Elaboración
+                                         propia.
+Tras obtener el nivel de cumplimiento normativo del diagnóstico inicial, se desarrolló el plan
+de intervención para alinear los procesos de la organización con los lineamientos de la norma
+ISO 45001:2018. Según lo representado en Tabla 4, este programa se consolidó mediante una
+matriz que transformó las brechas detectadas en acciones correctivas, asignando recursos y
+responsabilidades para su ejecución.
+               Tabla 4. Matriz consolidada de acciones correctivas del SG-SST.
+
+       Cláusula            Responsables                     Acciones Correctivas
+                                                 Elaboración de Matriz FODA, Matriz de
+                         Gerencia General,
+      4. Contexto                                  Partes Interesadas y Mapa de Procesos
+                          Coord. de SST
+                                                                   unificado.
+                                                      Firma de Política SST, cláusula de
+                         Alta Dirección,
+     5. Liderazgo                                    "Protección al Informante" y firmas
+                        Recursos Humanos
+                                                         operativas en la matriz IPER.
+                                                Matriz IPER ligada a detonantes (cambios,
+                        Jefe de Producción,
+    6. Planificación                              incidentes), calendario de cumplimiento
+                          Coord. de SST
+                                                       normativo y objetivos SMART.
+                                                    Matriz de comunicaciones oficiales y
+                          Coord. de SST,
+       7. Apoyo                                     control estandarizado de documentos
+                          Comunicación
+                                                                  formativos.
+                           Jefaturas de         Implementación de Jerarquía de Controles,
+     8. Operación         Producción y           hojas de seguridad en procesos críticos y
+                          Mantenimiento                formato de Gestión del Cambio.
+                                                 Programa de aseguramiento metrológico,
+                       Coord. de SST, Alta
+     9. Evaluación                              plan de auditorías internas y reunión formal
+                           Dirección
+                                                         de Revisión por la Dirección.
+
+
+                                                                                               186
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+                        Comisión de SST,       Registro histórico de mejoras y campañas
+      10. Mejora
+                         Alta Dirección                 visuales de innovación.
+
+Una vez ejecutada las fases de intervención del programa de gestión en el área de producción,
+la evaluación final (post-test) registró un incremento en el nivel de cumplimiento normativo,
+alcanzando un 81.0% (ver Figura 3).
+
+
+
+
+Figura 3. Cumplimiento general de requisitos de la ISO 45001:2018 (Post-Test). Elaboración
+                                         propia.
+Esta variación positiva representa una mejora de 44.9 puntos porcentuales en la estandarización
+de los procesos internos. La magnitud del incremento mostrado indica una asimilación
+favorable de los requerimientos normativos por parte de la empresa, estableciendo bases sólidas
+para la mitigación de riesgos laborales en el sector intervenido.
+Como reflejo de esta mejora, para evaluar el efecto de la estandarización normativa sobre la
+siniestralidad, se analizó el comportamiento del índice de accidentabilidad. Para ello, como se
+muestra en la Tabla 5, se contrastaron los registros mensuales del programa ELSSA durante el
+periodo de siete meses de seguimiento (febrero a agosto) en su línea base de 2025 frente al
+periodo de intervención en 2026.
+                Tabla 5. Resultados mensuales de la evaluación del SG-SST.
+
+                                           2025             2026
+                              Mes
+                                         (pre-test)      (post-test)
+                            Febrero        0.78             0.35
+                             Marzo         0.00             0.00
+                             Abril         0.79             0.69
+                             Mayo          0.00             0.00
+                             Junio         0.36             0.35
+                              Julio        0.68             0.35
+                             Agosto        0.34             0.00
+
+
+                                                                                               187
+
+                                                                             ICT-UNPA-452-2026
+                                                                                   ISSN:1852-4516
+                                                     https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+                              Total         2.95           1.73
+
+
+Para contrastar la significancia de la disminución observada en la accidentabilidad de la planta,
+se aplicó la prueba estadística T de Student sobre los registros mensuales para muestras
+emparejadas. El análisis estadístico arrojo un valor de p = 0.049 con un intervalo de confianza
+del 95% de [0.0, 0.35]. Este resultado se sitúa por debajo del umbral establecido (p < 0.05), lo
+que permite considerar que la disminución observada en la accidentabilidad presenta una
+diferencia estadísticamente significativa entre ambos periodos. A pesar de que el análisis
+comprendió una ventana de observación temporal de siete meses (n = 7), la diferencia respalda
+la existencia de un cambio favorable asociado al periodo de intervención. Para complementar
+este hallazgo, se evaluó la magnitud de la diferencia estandarizada entre ambos periodos
+mediante el cálculo del tamaño del efecto. La estimación a través de la D de Cohen obtuvo un
+valor de d = 0.92, el cual representa un efecto de magnitud grande.
+En conjunto, estos resultados mostraron de manera cuantitativa que la implementación de los
+controles de seguridad en el área de producción, sumada al incremento del cumplimiento
+general de la norma ISO 45001:2018, generó una reducción tangible y significativa en el índice
+de accidentabilidad a nivel de planta, indicando una mejora en el entorno de trabajo.
+
+3.1 Discusión
+
+La reducción observada en la accidentabilidad de la planta fue resultado directo de una
+transformación de mecanismos operativos internos y su formalización documental. La adopción
+de la norma ISO 45001:2018 impulsó estos cambios estructurales a partir del compromiso del
+liderazgo, permitiendo formalizar políticas de seguridad claras y asignar los recursos necesarios
+para implementar los controles operativos definidos en el diagnostico inicial.
+Esta transición se materializó mediante la implementación de medidas preventivas y protocolos
+de seguridad rigurosos, incluyendo la estandarizaron técnica en el uso de Equipos de Protección
+Personal (EPP) en las zonas de mayor criticidad. Además, el involucramiento sistemático del
+personal actuó como un mecanismo causal para la mitigación de riesgos. A través de la
+ejecución de un plan de capacitación integral, se logró dotar de competencias técnicas
+específicas al personal encargado de realizar las tareas identificadas con un nivel de peligro
+alto.
+Complementariamente, el despliegue de una estrategia de comunicación efectiva promovió
+activamente la consulta y participación de los trabajadores operativos en la identificación
+continua de los peligros en las áreas operativas. Estas prácticas consolidaron un entorno de
+trabajo más adaptable y participativo, asimilando la seguridad como un eje orgánico y colectivo
+dentro de los procesos diarios de manufactura, y no como un lineamiento reactivo impulsado
+por la alta directiva.
+Al contrastar los resultados de la intervención con la literatura internacional, se evidencia de
+manera empírica que la superación de las barreras de la implementación requiere estrategias
+operativas tangibles impulsadas por la gerencia. Investigaciones contemporáneas como la de
+Liu et al., (2023) identificaron, mediante modelos relacionales, que la falta de compromiso
+directo y la escasa participación de los empleados representan los principales obstáculos para
+la efectividad de la norma ISO 45001:2018. Ante esta situación, la intervención implementada
+en este estudio demostró que, al involucrar activamente al personal en la vigilancia de su
+entorno, dichas barreras culturales disminuyen. Este hallazgo respalda la postura de Ton et al.,
+(2024), quienes demostraron mediante análisis cuantitativos que el éxito del sistema depende
+
+                                                                                              188
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+de la capacidad de la alta directiva para transformar la estructura organizativa y asumir un
+liderazgo comprometido mediante un enfoque basado en el ciclo de mejora continua.
+Así mismo, la asimilación de estos estándares presenta dinámicas particulares asociadas a la
+naturaleza de sus operaciones en el sector de alimentos. Un estudio reciente aplicado a la
+industria manufacturera de bebidas demostró que la implementación formal de la norma ISO
+45001:2018 reduce las tasas de incidentes y mejora la eficiencia operativa general mediante
+una percepción de seguridad unida a través de todos los niveles jerárquicos (Nouara Boulfoul,
+2025). Los hallazgos de esta investigación coinciden con esta premisa en el sector alimentario,
+pero además contrastan metodológicamente con otros estudios recientes. Mientras Angulo et
+al., (2024) partieron de un diagnóstico inicial similar, aunque enfocado en riesgos
+administrativos del sector inmobiliario, la presente investigación valida el sistema frente a los
+factores físicos y mecánicos que caracterizan el procesamiento de alimentos. De igual forma, a
+diferencia del enfoque macroeconómico de Cao et al., (2025), quienes correlacionaron la
+siniestralidad con el crecimiento del Producto Interno Bruto (PIB) en industrias pesadas, este
+estudio evaluó el impacto directo en la integridad del trabajador.
+En lo referente al impacto cuantitativo, la disminución del índice de accidentabilidad obtenida
+en este estudio concuerda con las tendencias globales documentadas en recientes revisiones
+sistemáticas. Dichas investigaciones revelan que la aplicación de la norma ISO 45001:2018
+reduce de manera comprobable las tasas de siniestralidad, demostrando que los SG-SST
+desempeñan un papel importante en la construcción de resiliencia organizacional frente a
+cambios operativos y riesgos emergentes (Mena Mejía et al., 2022).
+La magnitud de este impacto ha sido corroborada utilizando enfoques metodológicos
+propuestos por estudios aplicados en pequeñas y medianas empresas latinoamericanas, las
+cuales reportan caídas estadísticamente significativas en la accidentabilidad al adoptar el
+estándar internacional, validadas a través de diseños de evaluación cuasi-experimental y
+pruebas de hipótesis comparativas a corto plazo (Aybar Gonzales & Garcia Calvo, 2023). Estos
+resultados refuerzan la premisa de que la estandarización de la seguridad genera una mitigación
+de riesgos medible, comprobando la fiabilidad de las métricas de control antes y después de la
+intervención normativa.
+No obstante, la evaluación del impacto de la norma ISO 45001:2018 debe ser analizada frente
+a los horizontes temporales de implementación. Análisis comparativos en entornos industriales
+han señalado que, aunque la certificación favorece de manera inmediata el fortalecimiento del
+contexto institucional y el clima de seguridad, las reducciones en los registros de lesiones graves
+pueden no manifestar diferencias estadísticamente significativas en el corto plazo frente a
+centros no certificados (Joo & Baek, 2024). Si bien el presente estudio logró demostrar una
+reducción significativa al ampliar la ventana de observaciones a siete meses, esto indica que la
+consolidación sostenida de los indicadores de accidentabilidad requiere periodos de maduración
+más prolongados. Resulta imperativo que la adopción de los requisitos de la norma se integre
+de manera progresiva y permanente en los procesos organizacionales de la empresa alimentaria.
+Sumado a esto, la sostenibilidad del sistema a largo plazo depende directamente de la
+rigurosidad en los procesos de fiscalización e inspección interna. Un estudio elaborado en un
+sistema de auditoría de seguridad y salud demuestra que la efectividad del control preventivo
+suele verse fuertemente condicionada por la competencia de los auditores internos, quienes
+suelen mostrar mayor dominio en la evaluación de riesgos de seguridad física respecto a los de
+salud ocupacional integral (Inoue et al., 2024). En consecuencia, la continuidad en la mitigación
+de accidentes lograda en el área de producción requiere fortalecer las capacidades de muestreo
+y auditoría sistémica en la planta. Esta maduración aborda de manera objetiva el 19.0% de los
+
+
+                                                                                               189
+
+                                                                             ICT-UNPA-452-2026
+                                                                                   ISSN:1852-4516
+                                                     https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+requisitos normativos que aún restan por cumplir, asegurando una vigilancia integral que
+asegure la protección del entorno de trabajo frente a demandas operativas futuras.
+
+                                    4. CONCLUSIONES
+
+La evidencia empírica obtenida en esta investigación demuestra que el desarrollo y la
+implementación de un SG-SST basado en la norma ISO 45001:2018 generó efectos que van
+más allá del cumplimiento formal de los requisitos normativos en la industria alimentaria. Al
+evaluar la intervención realizada durante siete meses, se comprobó estadísticamente la hipótesis
+central del estudio. La estandarización operativa y el compromiso del liderazgo directivo
+incrementaron el nivel de cumplimiento normativo. Este fortalecimiento estructural generó una
+reducción estadísticamente comprobable en el índice de accidentabilidad de la planta,
+demostrando que la aplicación sistemática de controles preventivos logró mitigar los factores
+de riesgo laborales. Así mismo, el estudio aporta evidencia sobre la dinámica transicional hacia
+la certificación en contextos latinoamericanos, manifestando la importancia de integrar la
+participación de los trabajadores y el liderazgo directivo para mejorar las condiciones de
+seguridad y reducir la exposición a riesgos laborales.
+En cuanto a las limitaciones del estudio, la evaluación temporal del impacto se restringió a una
+ventana de seguimiento de siete meses. Si bien el periodo fue suficiente para validar
+estadísticamente el cambio, para asegurar la sostenibilidad de estos hallazgos y fomentar la
+consolidación del sistema de gestión a largo plazo, es necesario el fortalecimiento de
+mecanismos orientados al seguimiento y evaluación del desempeño. Así mismo, la intervención
+se delimitó intencionalmente al área de producción debido a su alta concentración inicial de
+peligros (73 riesgos de nivel alto), dejando fuera de este primer ciclo la implementación en
+otros departamentos. En este sentido, se establecen áreas de oportunidad para futuras
+investigaciones interesadas, como abordar técnica y operativamente el 19.0% de los requisitos
+normativos que aún se encuentran en fase de desarrollo, evitando posibles retrocesos en los
+avances obtenidos y favoreciendo la continuidad de prácticas preventivas. De igual manera, los
+resultados alcanzados en la contención de riesgos en el área intervenida justifican la necesidad
+de escalar estas acciones al resto de departamentos. La aplicación progresiva de estas medidas
+contribuye a establecer condiciones de seguridad más consistentes en todos los niveles de la
+organización.
+
+                                 5. RECOMENDACIONES
+
+A partir de los hallazgos obtenidos, con el propósito de asegurar la sostenibilidad del proyecto,
+se recomienda dar continuidad al cierre de brechas del 19.0% de los requisitos normativos que
+aún se encuentran en desarrollo. Dado que la intervención se delimitó al área de producción por
+concentrar la mayor cantidad de riesgos críticos en el diagnóstico inicial, se sugiere ampliar el
+alcance del SG-SST hacia los demás departamentos de la organización.
+Se recomienda capacitar a un grupo selecto de colaboradores para fungir como auditores
+internos del sistema, lo cual garantizará la revisión imparcial del cumplimiento de los controles
+operativos y mantendrá vigente la participación de los trabajadores en la vigilancia de su propio
+entorno laboral. Así mismo, se recomienda proyectar la búsqueda de la certificación formal de
+la norma ISO 45001:2018, lo cual reforzaría el compromiso ya demostrado mediante el
+programa ELSSA, además de mejorar la credibilidad y el reconocimiento dentro del sector
+alimentario, al respaldar las prácticas de seguridad y salud ante clientes y dependencias
+gubernamentales.
+
+                                                                                              190
+
+                                                                              ICT-UNPA-452-2026
+                                                                                    ISSN:1852-4516
+                                                      https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+Como parte de las futuras líneas de trabajo, los resultados obtenidos proporcionan una base
+metodológica solida que puede ampliar y fortalecer el modelo de gestión de la organización. Se
+sugiere aprovechar la HLS inherente a la ISO 45001:2018 como elemento para articularla con
+otras normativas aplicables a la industria alimentaria, facilitando la transición hacia un Sistema
+Integrado de Gestión (SIG) que incorpore, además de la seguridad y salud en el trabajo, los
+enfoques de gestión de calidad de la ISO 9001:2015 y la inocuidad de los alimentos
+contemplados en la ISO 22000:2018.
+Finalmente, la nueva línea base representa una oportunidad para fortalecer la gestión de la
+información mediante herramientas de inteligencia de negocios (Business Intelligence). La
+incorporación de modelos analíticos predictivos permitiría procesar registros históricos de
+seguridad para identificar patrones, detectar posibles tendencias y anticipar escenarios de riesgo
+en las líneas de manufactura. De este modo, la gestión preventiva podría evolucionar hacia un
+modelo de prevención anticipatoria, capaz de apoyar la toma de decisiones y fortalecer la
+seguridad laboral en la industria alimentaria latinoamericana.
+
+                                  5. AGRADECIMIENTOS
+
+Quiero expresar mi reconocimiento a la Universidad de Sonora por brindarme el espacio
+institucional, los recursos y la formación académica necesarios para el desarrollo de esta
+investigación. De igual forma, se agradece el importante respaldo otorgado por la Secretaría de
+Ciencia, Humanidades, Tecnología e Innovación (SECIHTI) y el Sistema Nacional de
+Posgrados (SNP), cuyo apoyo fue fundamental para la ejecución de este proyecto y la
+culminación de los estudios de posgrado. Finalmente, extiendo un sincero agradecimiento a mis
+familiares y colegas por su apoyo moral e incondicional a lo largo de todo el proceso.
+
+
+                                      6. REFERENCIAS
+
+AHUMADA MORÓN, I. C., & CELIS ROJAS, A. D. (2023). Importancia de la Sostenibilidad
+   en la industria alimentaria. Universidad Peruana de Ciencias Aplicadas.
+   https://doi.org/10.13140/RG.2.2.22512.23045
+ANGULO, D., MESA, L., PÉREZ, A. L., & SANTIS, A. (2024). Developing an ISO 45001-
+   based OHSMS for a Bogotá, Colombia real estate and property development company.
+   International      Journal     of     Advanced      and    Applied     Sciences,    11(1).
+   https://doi.org/10.21833/ijaas.2024.01.023
+AYBAR GONZALES, L., & GARCIA CALVO, J. E. (2023). Implementación SGSST- ISO
+   45001:2018 para la Reducción de Accidentes en una MyPE del Sector Construcción,
+   Trujillo 2023. Ciencia Latina Revista Científica Multidisciplinar, 7(5).
+   https://doi.org/10.37811/cl_rcm.v7i5.7803
+BENEDETTI, A. (2020). Palabras clave para el estudio de las fronteras. In Palabras clave para
+   el estudio de las fronteras. https://doi.org/10.55778/ts878678467
+BUDIMAN, Y., WIROTOMO, N. B., & PRASETIO, M. W. (2024). Review of ISO
+   45001:2018 Implementation as Prevention Effort from Fire Occurred in PT Pertamina
+   (Persero) Refinery Unit VI Balongan. Jurnal Syntax Admiration, 5(5), 1709–1723.
+   https://doi.org/10.46799/JSA.V5I5.1145
+
+
+
+                                                                                               191
+
+                                                                            ICT-UNPA-452-2026
+                                                                                  ISSN:1852-4516
+                                                    https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+CAO, Z., ZHOU, T., MIAO, S., WANG, L., & WANG, Z. (2025). Exploring the economic
+    occupational health, safety, and fatal accidents in high-risk industries. BMC Public Health,
+    25(1). https://doi.org/10.1186/s12889-025-21583-0
+COHEN, J. (2013). Statistical Power Analysis for the Behavioral Sciences. In Statistical Power
+    Analysis for the Behavioral Sciences. https://doi.org/10.4324/9780203771587
+CONSTANTINE, A. (2021). ISO 45001:2018 GUÍA IMPLEMENTACIÓN DE SEGURIDAD
+    Y SALUD. In nqa (pp. 1–33).
+ENRIQUE CRUZ, J. S., & GÓMEZ BULL, K. G. (2025). Análisis de Accidentes Laborales en
+    el Sector Manufacturero en México en el Periodo 2011-2023 Reportados por el IMSS.
+    Academia Journals 2025, 17.
+GONZÁLEZ HERNÁNDEZ, N., & OPUNTIA BRAVA. (2024). Prueba de hipótesis en
+    R:Prueba t de Student y prueba de Wilcoxon. Opuntia Brava, 16(3).
+IHASCO. (2023). Consequences of poor health and safety in the workplace. IHasco a Citation
+    Company. https://www.ihasco.co.uk/blog/the-impact-of-poor-health-safety-measures-in-
+    the-workplace
+IMSS. (2022). Entornos Laborales Seguros y Saludables. In Instituto Mexicano del Seguro
+    Social (pp. 1–50). Instituto Mexicano del Seguro Social.
+IMSS. (2024). Médicos especialistas en Medicina del Trabajo promueven la salud en los
+    centros de trabajo y mediante la dictaminación permiten que los derechohabientes tengan
+    las prestaciones correspondientes. https://www.imss.gob.mx/prensa/archivo/202410/005
+INOUE, S., KAJIKI, S., SHIMODA, H., FUJITA, A., & MORI, K. (2024). Sampling targets
+    to assess occupational health in occupational health and safety management system audits:
+    a mixed-methods research in Japan. Journal of Occupational Health, 66(1), 50.
+    https://doi.org/10.1093/JOCCUH/UIAE050
+INSST. (1996). Evaluación de Riesgos Laborales. In Instituto Nacional de Seguridad e Higiene
+    en el Trabajo.
+ISO. (2018). International Standard ISO 45001:2018 Occupational health and safety
+    management systems Requirements with guidance for use. In Occupational health and
+    safety management systems (1st ed.). International Organization for Standardization.
+JOO, I., & BAEK, K. (2024). The consequences of ISO 45001: preliminary analysis of cases
+    in        Korea.         Journal         of       Occupational           Health,      66(1).
+    https://doi.org/10.1093/JOCCUH/uiad007
+LIU, X., LIU, Y., LI, H., & WEN, D. (2023). Identification and analysis of barriers to the
+    effectiveness of ISO 45001 certification in Chinese certified organisations: A DEMATEL-
+    ISM       approach.      Journal      of     Cleaner       Production,      383,    135447.
+    https://doi.org/10.1016/J.JCLEPRO.2022.135447
+MENA MEJÍA, S. A., MUYULEMA ALLAICA, J. C., BERMEO GARCÍA, M. V., & REYES
+    SORIANO, F. E. (2022). La norma ISO 45001:2018 y la reducción de accidentabilidad en
+    empresas resilientes. Una revisión sistemática. AlfaPublicaciones, 4(3.1).
+    https://doi.org/10.33262/ap.v4i3.1.247
+NOUARA BOULFOUL. (2025). Assessing the Organizational Impact of ISO 45001
+    Implementation: Occupational Health and Safety Outcomes: A Case Study of NCA
+    Rouiba. Journal of Information Systems Engineering and Management, 10(4).
+    https://doi.org/10.52783/jisem.v10i4.10031
+
+                                                                                             192
+
+                                                                           ICT-UNPA-452-2026
+                                                                                 ISSN:1852-4516
+                                                   https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+OIT. (2024). Seguridad y salud en el trabajo. Organización Internacional Del Trabajo.
+    https://www.ilo.org/es/temas-y-sectores/seguridad-y-salud-en-el-trabajo
+OIT. (2025). Acerca de la OIT. Organización Internacional Del Trabajo.
+    https://www.ilo.org/es/acerca-de-la-oit
+OMS.       (2026).     Constitución.     Organización       Mundial      de      La     Salud.
+    https://www.who.int/es/about/governance/constitution
+OTERO APARACIO, M. J., FIDALGO VEGA, M., PÉREZ BILBAO, J., TERMENÓN
+    CUADRADO, S., URQUIJO RODRÍGUEZ, M., & VEGA MARTÍNEZ, S. (2022).
+    Directrices básicas para la gestión de los riesgos psicosociales. In Instituto Nacional de
+    Seguridad y Salud en el Trabajo (INSST), O.A., M.P. (pp. 1–72). Instituto Nacional de
+    Seguridad y Salud en el Trabajo (INSST), O.A., M.P. http://cpage.mpr.gob.es
+PODRECCA, M., MOLINARO, M., SARTOR, M., & ORZES, G. (2024). The impact of ISO
+    45001 on firms’ performance: An empirical analysis. Corporate Social Responsibility and
+    Environmental Management, 31(5), 4581–4595. https://doi.org/10.1002/CSR.2782
+SÁNCHEZ-OROPEZA, A. W., GONZÁLEZ-HERNÁNDEZ, I. J., GRANILLO-MACIAS, R.,
+    BELTRÁN-RODRÍGUEZ, Z., RAMÍREZ-LÓPEZ, L., & SOTERO-MONTALVO, B.
+    (2022). La seguridad y salud ocupacional a través de los años. Ingenio y Conciencia
+    Boletín Científico de La Escuela Superior Ciudad Sahagún, 9(17).
+    https://doi.org/10.29057/escs.v9i17.7119
+SECRETARÍA DE ECONOMÍA. (n.d.). Trabajadores en la Elaboración y Procesamiento de
+    Alimentos, Bebidas y Productos de Tabaco. Data México. Retrieved July 30, 2026, from
+    https://www.economia.gob.mx/datamexico/es/profile/occupation/trabajadores-en-la-
+    elaboracion-y-procesamiento-de-alimentos-bebidas-y-productos-de-tabaco-751
+STPS. (2011). NORMA Oficial Mexicana NOM-019-STPS-2011, Constitución, integración,
+    organización y funcionamiento de las comisiones de seguridad e higiene. In Secretaría del
+    Trabajo y Previsión Social (Ed.), Diario Oficial de la Federación.
+STPS. (2012). Marco normativo de seguridad y salud en el trabajo. Secretaría de Trabajo y
+    Previsión Social. https://asinom.stps.gob.mx/centro/centromarconormativo.aspx
+STPS. (2018). NORMA Oficial Mexicana NOM-036-1-STPS-2018, Factores de riesgo
+    ergonómico en el Trabajo-Identificación, análisis, prevención y control. Parte 1: Manejo
+    manual de cargas. In Secretaría de Trabajo y Previsión Social (Ed.), Diario Oficial de la
+    Federación.
+SUSESO. (2019). Investigación de accidentes del trabajo a través del método del árbol de
+    causas. Manual de formación para investigadores. In Superintendencia de Seguridad
+    Social (Ed.), Sustainability (Switzerland) (Gobierno de Chile, Number 1). Organización
+    Internacional del Trabajo.
+TON, S.-S., CHIA, T., HUANG, K.-Y., CHANG, C.-M., & TSENG, S.-C. (2024). A Study of
+    Safety Competency for Leadership Change in Companies with ISO 45001 Certification.
+    Open        Journal      of     Safety     Science      and      Technology,       14(03).
+    https://doi.org/10.4236/ojsst.2024.143004
+TORRES, V. M. (2022). “Riesgos y exigencias para la salud de los trabajadores en una
+    empresa de alimentos en Chihuahua, Chihuahua.” Universidad Autónoma de Chihuahua.
+UHRENHOLDT MADSEN, C., VESTER THORSEN, S., HASLE, P., LEONHARDT
+    LAURSEN, L., & DYREBORG, J. (2022). Differences in occupational health and safety
+
+                                                                                            193
+
+                                                                    ICT-UNPA-452-2026
+                                                                          ISSN:1852-4516
+                                            https://doi.org/10.22305/ict-unpa.v18.n3.1360
+
+efforts between adopters and non-adopters of certified occupational health and safety
+management systems. Safety Science, 152. https://doi.org/10.1016/j.ssci.2022.105794
+
+
+
+
+                                                                                     194
