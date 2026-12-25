@@ -1,0 +1,580 @@
+JURNAL MANAJEMEN PENDIDIKAN                                                  p-ISSN : 2548-4826 ; e-ISSN : 2548-4834
+           Homepage : https://ejurnal.stkip-pessel.ac.id/index.php/jmp                           Vol. 11, No. 6, December 2026
+                                                                                                              Page 15410-15420
+           Email : jmp@stkip-pessel.ac.id
+                                                                                                                      © Author
+                                                                                                         Jurnal Manajemen Pendidikan
+
+
+  ANALISIS KEBUTUHAN PENGELOLAAN SARANA SEKOLAH
+  BERBASIS DIGITAL: STUDI KUALITATIF DI SMKN 9 PADANG
+
+                        Ahmad Sabandi1, Hade Afriansyah2, Merika Setiawati3,
+                            Nurmina4, Yuri Christiani5, Ranti Meizatri6
+                                 1,2,3,4,5,6 Universitas Negeri Padang, Indonesia
+
+
+
+                                       Email: risethadeunp@gmail.com
+
+
+                                                   DOI: https://doi.org/10.34125/jmp.v11i6.3944
+Sections Info                        ABSTRACT
+Article history:                     Objective: Digital transformation in educational administration requires an integrated
+Submitted: 12 October 2026           approach to school facilities management to ensure accurate information, efficient
+Final Revised: 30 October 2026       administrative processes, and informed decision-making. This study aims to analyze the
+Accepted: 20 November 2026           needs for digital-based school facilities management at SMKN 9 Padang. Methods:
+Published: 23 December 2026          This study employed a descriptive qualitative approach involving eight informants
+Keywords:                            selected purposively based on their roles in school leadership, facility and asset
+Facilities Management                management, technical units, administration, and teaching. Data were collected
+Digitalization                       through semi-structured interviews covering eleven aspects of facilities management.
+Information Systems                  The data were analyzed through data reduction, coding, categorization, cross-informant
+Educational Administration           data presentation, and thematic analysis. Results: The findings revealed seven major
+Needs Analysis                       themes: data integration, inventory and asset location traceability, facility utilization
+                                     and lending, maintenance documentation, asset lifecycle administration, cross-
+                                     functional digitalization, and strengthening digital competencies. These themes were
+                                     further translated into nine categories of system requirements, covering master data and
+                                     inventory, planning and procurement, placement and distribution, utilization and
+                                     lending, maintenance, transfers and disposal, dashboards and reporting, role-based
+                                     access, and user competency development. Novelty: This study provides an empirical
+                                     foundation for formulating the functional requirements of a web-based school facilities
+                                     management system based on the operational needs and user perspectives of a vocational
+                                     secondary school.
+
+
+                                                ABSTRAK
+Objektif: Transformasi digital dalam administrasi pendidikan menuntut pengelolaan sarana sekolah
+yang terintegrasi untuk menyediakan informasi yang akurat, meningkatkan efisiensi administrasi, dan
+mendukung pengambilan keputusan. Penelitian ini bertujuan menganalisis kebutuhan pengelolaan
+sarana sekolah berbasis digital di SMKN 9 Padang. Metode: Penelitian menggunakan pendekatan
+kualitatif deskriptif dengan melibatkan delapan informan yang dipilih secara purposif berdasarkan
+keterlibatannya dalam kepemimpinan sekolah, pengelolaan sarana dan aset, unit teknis, administrasi,
+serta kegiatan pembelajaran. Data dikumpulkan melalui wawancara semi-terstruktur yang mencakup
+sebelas aspek pengelolaan sarana. Analisis data dilakukan melalui reduksi data, pengkodean,
+kategorisasi, penyajian data lintas informan, dan analisis tematik. Hasil: Penelitian mengidentifikasi
+tujuh tema utama, yaitu integrasi data, ketertelusuran inventaris dan lokasi barang, pemanfaatan dan
+peminjaman sarana, dokumentasi pemeliharaan, administrasi siklus hidup sarana, digitalisasi proses
+lintas peran, dan penguatan kompetensi digital. Ketujuh tema tersebut dirumuskan menjadi sembilan
+kelompok kebutuhan sistem, meliputi data induk dan inventaris, perencanaan dan pengadaan,
+penempatan dan distribusi, pemanfaatan dan peminjaman, pemeliharaan, mutasi dan penghapusan,
+dashboard dan pelaporan, hak akses berbasis peran, serta penguatan kompetensi pengguna. Kebaruan:
+Penelitian ini memberikan landasan empiris dalam merumuskan kebutuhan fungsional sistem
+pengelolaan sarana sekolah berbasis web berdasarkan kondisi operasional dan perspektif pengguna di
+sekolah menengah kejuruan.
+Kata kunci: pengeloaan sarana, digitalisasi, sistem informasi, administrasi pendidikan, analisis
+               kebutuhan
+
+
+                                                                                                                  15410
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+PENDAHULUAN
+      Sarana sekolah merupakan salah satu komponen penting dalam mendukung
+penyelenggaraan pembelajaran dan pencapaian tujuan pendidikan. Pengelolaan sarana tidak
+hanya berkaitan dengan ketersediaan barang, tetapi juga mencakup rangkaian proses yang
+saling berhubungan, mulai dari perencanaan kebutuhan, pengadaan, inventarisasi,
+penempatan, pemanfaatan, pemeliharaan, mutasi, hingga penghapusan. Setiap tahapan
+tersebut membutuhkan informasi yang akurat, mutakhir, dan mudah ditelusuri agar sekolah
+dapat memastikan ketersediaan, kondisi, serta pemanfaatan sarana secara tepat. Bafadal (2014)
+menjelaskan bahwa pengelolaan perlengkapan pendidikan perlu dilaksanakan secara
+terencana dan berkelanjutan, mulai dari pengadaan hingga penghapusan. Sejalan dengan hal
+tersebut, Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 22 Tahun
+2023 memberikan standar sarana dan prasarana sebagai pedoman bagi satuan pendidikan
+dalam memenuhi kebutuhan fasilitas pendidikan.
+      Pengelolaan sarana pada Sekolah Menengah Kejuruan (SMK) memiliki karakteristik
+yang kompleks karena berkaitan dengan beragam jenis fasilitas dan intensitas penggunaannya
+dalam kegiatan pembelajaran teori maupun praktik. Selain ruang kelas dan perlengkapan
+pembelajaran umum, SMK juga mengelola peralatan praktik, bengkel, laboratorium, ruang
+khusus, serta aset yang digunakan oleh berbagai program atau konsentrasi keahlian.
+Keberagaman tersebut menuntut sekolah untuk memiliki informasi yang tertata mengenai
+identitas barang, jumlah, kondisi, lokasi, pengguna, riwayat peminjaman, dan pemeliharaan.
+Ketika informasi tersebut belum terintegrasi atau masih dikelola melalui pencatatan yang
+terpisah, proses pemantauan inventaris, penelusuran lokasi barang, tindak lanjut kerusakan,
+pengendalian pemanfaatan, serta penyusunan laporan berpotensi menjadi kurang efisien.
+Oleh karena itu, pengelolaan sarana membutuhkan dukungan sistem informasi yang mampu
+menghubungkan data dan proses administrasi secara berkelanjutan.
+      Pemanfaatan teknologi digital menjadi salah satu alternatif untuk mendukung
+pengelolaan sarana sekolah yang lebih terstruktur dan mudah ditelusuri. Sistem informasi
+berbasis web dapat membantu penyimpanan, pembaruan, pengolahan, dan penyajian
+informasi sarana dalam satu sistem yang dapat diakses sesuai kebutuhan dan kewenangan
+pengguna. Sejumlah penelitian telah mengembangkan sistem informasi untuk mendukung
+pengelolaan inventaris sekolah. Feriyanto dan Puspitasari (2024), misalnya, membahas
+perancangan sistem informasi monitoring dan pengelolaan inventaris sarana dan prasarana di
+SMK Negeri 1 Gadingrejo. Sabrina et al. (2026) mengembangkan sistem inventaris aset sekolah
+berbasis web yang terintegrasi dengan kode QR. Selain itu, Afriansyah et al. (2025) mengkaji
+pemanfaatan All-in-One Dashboard System (AIODS) dalam mendukung manajemen sekolah
+menengah kejuruan. Penelitian-penelitian tersebut memberikan gambaran mengenai
+pemanfaatan teknologi digital untuk mendukung pencatatan, pemantauan, dan penyajian
+informasi dalam pengelolaan sekolah.
+      Meskipun demikian, penerapan sistem digital tidak cukup hanya berorientasi pada
+pengembangan teknologi atau penyediaan fitur aplikasi. Sistem yang dikembangkan perlu
+didasarkan pada kondisi aktual, alur kerja, permasalahan, kebutuhan informasi, serta
+kemampuan pengguna di lingkungan sekolah. Hal ini penting karena setiap kelompok
+pengguna memiliki tanggung jawab dan kebutuhan informasi yang berbeda. Kepala sekolah
+membutuhkan informasi untuk pengawasan dan pengambilan keputusan, pengelola aset
+memerlukan dukungan untuk pencatatan dan pengendalian inventaris, sedangkan kepala
+bengkel, laboran, tenaga administrasi, dan guru membutuhkan informasi yang berkaitan
+dengan penempatan, penggunaan, peminjaman, serta pemeliharaan sarana. Dengan
+
+                                                                                                      15411
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+demikian, analisis kebutuhan menjadi tahap awal yang penting agar sistem digital yang
+dirancang sesuai dengan proses operasional dan karakteristik pengguna.
+      Analisis kebutuhan dilakukan untuk mengidentifikasi kesenjangan antara proses
+pengelolaan yang berlangsung dengan kondisi yang diharapkan. Melalui analisis tersebut,
+sekolah dapat memperoleh gambaran mengenai tahapan pengelolaan yang membutuhkan
+dukungan digital, kendala yang dihadapi pengguna, jenis informasi yang diperlukan, fungsi
+sistem yang dibutuhkan, serta kompetensi yang perlu ditingkatkan. Penelitian terdahulu yang
+berfokus pada pengembangan sistem inventaris dan pemantauan aset telah memberikan
+kontribusi terhadap digitalisasi pencatatan sarana. Namun, masih diperlukan kajian yang
+secara khusus menggali kebutuhan operasional pengelolaan sarana secara menyeluruh
+berdasarkan perspektif berbagai kelompok pengguna, mulai dari perencanaan dan pengadaan
+hingga pemeliharaan, mutasi, penghapusan, pelaporan, serta penguatan kompetensi
+pengguna. Fokus tersebut penting agar kebutuhan sistem tidak hanya ditentukan berdasarkan
+aspek teknis, tetapi juga berdasarkan praktik pengelolaan sarana di sekolah.
+      Berdasarkan uraian tersebut, penelitian ini dilakukan di SMKN 9 Padang dengan tujuan
+menganalisis kebutuhan pengelolaan sarana sekolah berbasis digital berdasarkan perspektif
+pihak-pihak yang terlibat dalam pengelolaan dan penggunaan sarana. Secara khusus,
+penelitian ini bertujuan untuk mengidentifikasi kondisi dan permasalahan pengelolaan
+sarana, menentukan tahapan pengelolaan yang membutuhkan dukungan digital,
+merumuskan kebutuhan informasi dan fungsi sistem, serta mengidentifikasi kebutuhan
+peningkatan kompetensi pengguna. Kebaruan penelitian ini terletak pada pemetaan
+kebutuhan pengelolaan sarana secara menyeluruh berdasarkan pengalaman dan perspektif
+lintas peran di lingkungan SMK. Hasil penelitian diharapkan dapat menjadi landasan empiris
+dalam merumuskan kebutuhan fungsional sistem informasi pengelolaan sarana sekolah
+berbasis web yang sesuai dengan kebutuhan operasional satuan pendidikan.
+
+METODE PENELITIAN
+Desain Penelitian
+Penelitian ini menggunakan pendekatan kualitatif deskriptif. Pendekatan ini dipilih karena
+penelitian bertujuan memahami kondisi, pengalaman, permasalahan, kebutuhan, dan harapan
+para pemangku kepentingan terhadap pengelolaan sarana sekolah berbasis digital. Penelitian
+tidak diarahkan untuk mengukur tingkat kebutuhan melalui skor kuantitatif, tetapi untuk
+memperoleh gambaran mendalam mengenai proses pengelolaan sarana dan kebutuhan
+dukungan sistem informasi berdasarkan perspektif pihak-pihak yang terlibat.
+Informan Penelitian
+Informan penelitian berjumlah delapan orang yang dipilih secara purposif berdasarkan
+keterlibatan dan tanggung jawabnya dalam pengambilan keputusan, pengelolaan,
+administrasi, pemeliharaan, serta penggunaan sarana sekolah. Informan terdiri atas kepala
+sekolah, wakil kepala sekolah bidang sarana, pengelola aset, kepala bengkel, laboran/teknisi,
+tenaga administrasi/pengelola sarana, dan dua orang guru. Untuk menjaga kerahasiaan
+identitas, setiap informan diberi kode I1 sampai I8. Pemilihan informan tersebut dimaksudkan
+untuk memperoleh informasi dari berbagai sudut pandang sehingga kebutuhan pengelolaan
+sarana dapat dipahami secara lebih menyeluruh.
+
+Instrumen dan Pengumpulan Data
+Instrumen penelitian berupa pedoman wawancara semi-terstruktur yang disusun
+berdasarkan sebelas aspek pengelolaan sarana, yaitu perencanaan kebutuhan, pengadaan,
+
+                                                                                                      15412
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+inventarisasi, penempatan, distribusi, pemanfaatan, pemeliharaan, mutasi, penghapusan,
+kebutuhan digitalisasi, dan peningkatan kompetensi. Setiap aspek dilengkapi pertanyaan
+utama dan pertanyaan pendalaman untuk menggali kondisi aktual, kendala yang dihadapi,
+kebutuhan informasi, serta harapan informan terhadap pengelolaan sarana berbasis digital.
+Data penelitian dikumpulkan melalui wawancara semi-terstruktur dengan delapan informan
+yang telah ditentukan berdasarkan peran dan keterlibatannya dalam pengelolaan maupun
+penggunaan sarana sekolah.
+
+Analisis Data
+Data dianalisis secara kualitatif melalui beberapa tahapan yang dilakukan secara sistematis.
+Pertama, transkrip wawancara dibaca dan ditelaah untuk memahami keseluruhan informasi
+yang disampaikan informan. Kedua, data direduksi dengan memilih bagian-bagian
+wawancara yang relevan dengan fokus penelitian. Ketiga, unit-unit makna diberi kode
+berdasarkan substansi informasi yang ditemukan. Keempat, kode-kode yang memiliki
+kesamaan makna dikelompokkan ke dalam kategori awal berdasarkan sebelas aspek pedoman
+wawancara, dengan tetap memperhatikan kemungkinan munculnya kategori baru dari data.
+Kelima, data disajikan dalam matriks lintas informan untuk mengidentifikasi persamaan,
+perbedaan, dan pola kebutuhan antarpengguna. Terakhir, kategori yang telah terbentuk
+dianalisis dan dikembangkan menjadi tema-tema utama sebagai dasar perumusan kebutuhan
+pengelolaan sarana sekolah berbasis digital.
+
+Keabsahan Data
+Keabsahan data dalam penelitian ini diarahkan pada pemeriksaan konsistensi informasi yang
+diperoleh dari berbagai informan. Perbandingan jawaban antarinforman digunakan untuk
+mengidentifikasi kesesuaian maupun perbedaan informasi mengenai proses dan kebutuhan
+pengelolaan sarana. Selain itu, jejak analisis disusun melalui transkrip wawancara, unit
+makna, kode, kategori, matriks lintas informan, dan tema hasil analisis. Dokumentasi tahapan
+tersebut dimaksudkan untuk menjaga keterlacakan proses analisis dan memperjelas dasar
+penarikan kesimpulan penelitian.
+
+HASIL DAN PEMBAHASAN
+Hasil
+Gambaran Pengelolaan Sarana Sekolah
+     Hasil wawancara menunjukkan bahwa pengelolaan sarana di SMKN 9 Padang
+mencakup berbagai aktivitas, mulai dari perencanaan kebutuhan hingga penghapusan
+barang. Namun, informasi yang diperlukan pada setiap tahapan belum seluruhnya tersaji
+dalam satu alur informasi yang terintegrasi. Pimpinan sekolah membutuhkan informasi
+ringkas mengenai jumlah, kondisi, lokasi, dan kebutuhan sarana sebagai dasar pengambilan
+keputusan. Sementara itu, pengelola membutuhkan data operasional yang lebih terperinci,
+meliputi inventaris, perpindahan, penggunaan, pemeliharaan, dan dokumen administrasi.
+Pada tingkat pengguna, kebutuhan terutama berkaitan dengan kemudahan memperoleh
+informasi mengenai ketersediaan dan kondisi sarana, mengajukan penggunaan atau
+peminjaman, serta melaporkan kerusakan.
+     Perbedaan kebutuhan informasi tersebut menunjukkan bahwa digitalisasi pengelolaan
+sarana perlu memperhatikan keterhubungan data dan pembagian fungsi berdasarkan
+tanggung jawab masing-masing pengguna. Oleh karena itu, sistem yang dibutuhkan tidak
+hanya berfungsi sebagai media pencatatan inventaris, tetapi juga perlu mendukung proses
+administrasi dan pemantauan sarana secara berkelanjutan.
+                                                                                                      15413
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+Tema Hasil Analisis Kebutuhan Pengelolaan Sarana Berbasis Digital
+Analisis data wawancara menghasilkan tujuh tema utama yang menggambarkan kebutuhan
+pengelolaan sarana berbasis digital di SMKN 9 Padang. Ketujuh tema tersebut meliputi
+integrasi data pengelolaan sarana, ketertelusuran inventaris dan lokasi barang, pengelolaan
+pemanfaatan dan peminjaman, dokumentasi pemeliharaan, administrasi siklus hidup sarana,
+digitalisasi lintas peran, serta penguatan kompetensi digital. Rangkuman hasil analisis
+disajikan pada Tabel 1.
+      Tabel 1. Hasil Analisis Kebutuhan Pengelolaan Sarana Berbasis Digital
+                                                    Informan
+        Tema                Temuan Utama                          Kebutuhan Teridentifikasi
+                                                  Pendukung
+                     Aktivitas pengelolaan        I11, I12, I13, Basis data dan alur informasi
+                     mencakup berbagai tahap, I16                yang menghubungkan
+  Integrasi data
+                     tetapi informasi pada                       tahapan pengelolaan sarana
+  pengelolaan
+                     setiap tahap belum
+  sarana
+                     seluruhnya tersaji dalam
+                     satu alur terintegrasi
+                     Pimpinan membutuhkan         II2, II3, II5, Pencatatan identitas, jumlah,
+  Ketertelusuran informasi jumlah, kondisi, II6                  kondisi, lokasi, dan riwayat
+  inventaris dan     dan lokasi; pengelola                       barang yang dapat ditelusuri
+  lokasi barang      memerlukan data
+                     inventaris yang rinci
+                     Pengguna memerlukan          II4, II7, II8  Informasi ketersediaan dan
+  Pengelolaan        kemudahan mengetahui                        kondisi serta pencatatan
+  pemanfaatan        ketersediaan dan kondisi                    pengajuan dan status
+  dan                sarana serta mengajukan                     peminjaman
+  peminjaman         penggunaan atau
+                     peminjaman
+                     Pengelola membutuhkan        II1, II2, II4, Pencatatan laporan
+                     data pemeliharaan;           II5, II7, II8  kerusakan, tindak lanjut, dan
+  Dokumentasi
+                     pengguna perlu                              riwayat pemeliharaan
+  pemeliharaan
+                     menyampaikan laporan
+                     kerusakan
+                     Pengelolaan mencakup         II2, II3, II6  Dokumentasi proses dan
+  Administrasi       tahapan dari perencanaan                    riwayat sarana sejak
+  siklus hidup       sampai penghapusan,                         perencanaan hingga
+  sarana             beserta dokumen                             penghapusan
+                     administrasi terkait
+                     Pimpinan, pengelola, dan     II1-II8        Fungsi dan hak akses yang
+  Digitalisasi       pengguna membutuhkan                        disesuaikan dengan
+  lintas peran       jenis informasi serta fungsi                tanggung jawab masing-
+                     yang berbeda.                               masing peran
+                     Penggunaan sistem            II1-II8        Pelatihan penggunaan
+                     membutuhkan                                 sistem, panduan operasional,
+  Penguatan
+                     kemampuan mengakses,                        dan pendampingan
+  kompetensi
+                     memperbarui, dan                            pengguna
+  digital
+                     memanfaatkan informasi
+                     digital
+                                                                                                      15414
+
+    Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+ 1. Integrasi Data Pengelolaan Sarana
+       Tema pertama menunjukkan kebutuhan terhadap penyatuan data pengelolaan sarana.
+ Dalam simulasi, unsur pimpinan membutuhkan informasi yang dapat diperoleh dengan cepat
+ untuk mendukung perencanaan dan keputusan, sedangkan unsur pengelola menekankan
+ perlunya pembaruan data secara konsisten. Temuan ini mengarah pada kebutuhan basis data
+ terpusat yang dapat menghubungkan informasi antar-tahap pengelolaan.
+       “Kami membutuhkan informasi yang bisa dilihat secara menyeluruh, terutama mengenai jumlah
+       barang, kondisi, dan lokasi sarana. Dengan begitu, kebutuhan yang harus diprioritaskan dapat
+       diketahui dengan lebih mudah.” (I1)
+       “Data barang sebaiknya saling terhubung. Jadi, ketika ingin mengetahui kondisi atau riwayat
+       barang, kami tidak perlu mencari informasi dari beberapa catatan yang berbeda.” (I3)
+ 2. Ketertelusuran Inventaris dan Lokasi Barang
+       Inventarisasi tidak hanya membutuhkan daftar barang, tetapi juga identitas, kondisi,
+ lokasi, penanggung jawab, dan riwayat perubahan. Kebutuhan ini terutama berkaitan dengan
+ banyaknya barang dan kemungkinan perubahan kondisi maupun lokasi. Karena itu, sistem
+ perlu memungkinkan pembaruan dan penelusuran riwayat setiap sarana.
+       “Setiap barang perlu memiliki data yang jelas, mulai dari identitas, jumlah, kondisi, sampai lokasi
+       penempatannya. Kalau barang berpindah tempat, datanya juga perlu diperbarui supaya
+       keberadaan barang tetap bisa diketahui.” (I3)
+3. Pengelolaan Pemanfaatan dan Peminjaman
+       Informan yang dekat dengan penggunaan operasional membutuhkan informasi
+ mengenai apakah sarana tersedia, sedang digunakan, atau tidak dapat digunakan. Pada sisi
+ pengguna, proses peminjaman perlu mudah tetapi tetap tercatat. Hal ini menunjukkan
+ kebutuhan modul pemanfaatan yang menghubungkan informasi ketersediaan, pengajuan
+ peminjaman, persetujuan, dan pengembalian.
+       “Sebelum menggunakan barang, kami perlu mengetahui apakah barangnya tersedia. Akan lebih
+       mudah kalau pengajuan peminjaman dapat dicatat sehingga statusnya bisa diketahui.” (I7)
+ 4. Dokumentasi Pemeliharaan
+       Pemeliharaan menjadi tema penting karena kondisi barang dapat berubah selama
+ digunakan. Simulasi menunjukkan perlunya mekanisme pelaporan kerusakan, pencatatan
+ tindakan perbaikan, jadwal pemeliharaan, dan riwayat kondisi. Informasi tersebut penting
+ untuk mengetahui status sarana sekaligus menjadi dasar menentukan tindakan berikutnya.
+       “Kalau ada barang yang rusak, perlu ada catatan tentang kerusakannya dan apakah sudah
+       ditangani atau belum. Jadi, kondisi barang bisa dipantau dan tidak hanya diketahui secara lisan.”
+       (I5)
+ 5. Administrasi Siklus Hidup Sarana
+       Kebutuhan digital juga mencakup tahapan administratif yang lebih luas, yaitu
+ pengadaan, distribusi, mutasi, dan penghapusan. Dokumen dan perubahan status barang
+ perlu dapat ditelusuri sehingga riwayat sarana tidak terputus ketika barang berpindah lokasi,
+ berubah kondisi, atau tidak lagi digunakan.
+       “Pengelolaan barang itu tidak selesai setelah barang dibeli dan dicatat. Ketika barang dipindahkan,
+       diperbaiki, atau sudah tidak digunakan lagi, perubahan tersebut juga harus memiliki catatan.”
+       (I3)
+ 6. Digitalisasi Lintas Peran
+       Kebutuhan digitalisasi muncul pada seluruh kelompok informan dalam simulasi, tetapi
+ bentuk kebutuhannya berbeda. Pimpinan membutuhkan informasi manajerial, pengelola
+ membutuhkan fungsi administrasi dan pengendalian, teknisi membutuhkan pembaruan
+ kondisi serta pemeliharaan, sedangkan guru membutuhkan akses terhadap informasi dan
+                                                                                                        15415
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+layanan peminjaman. Dengan demikian, sistem perlu menerapkan hak akses berbasis peran.
+     “Pimpinan membutuhkan laporan untuk melihat kondisi sarana, sedangkan pengelola
+     membutuhkan akses untuk memasukkan dan memperbarui data. Pengguna cukup memperoleh
+     akses sesuai kebutuhan penggunaan barang.” (I1)
+7. Penguatan Kompetensi Digital
+     Implementasi sistem digital tidak cukup hanya dengan menyediakan aplikasi. Pengguna
+perlu memiliki kemampuan sesuai tugasnya. Administrator membutuhkan kemampuan
+input, validasi, dan pelaporan; pengelola teknis membutuhkan kemampuan memperbarui
+kondisi dan pemeliharaan; guru membutuhkan kemampuan mengakses informasi,
+mengajukan peminjaman, dan melaporkan masalah; sedangkan pimpinan membutuhkan
+kemampuan memanfaatkan informasi untuk keputusan.
+     “Kalau sistemnya sudah tersedia, pengguna tetap perlu diberikan penjelasan dan pelatihan.
+     Dengan begitu, setiap orang mengetahui cara menggunakan sistem sesuai dengan tugasnya.” (I6)
+
+Rumusan Kebutuhan Sistem Pengelolaan Sarana Berbasis Digital
+     Hasil analisis kebutuhan menunjukkan bahwa sistem pengelolaan sarana berbasis digital
+perlu mendukung keterhubungan informasi dari berbagai tahap pengelolaan. Sistem juga
+perlu memenuhi kebutuhan yang berbeda antara pimpinan, pengelola, tenaga teknis, dan
+pengguna sarana. Rumusan kebutuhan tersebut disajikan pada tabel berikut
+
+       Tabel 2. Rumusan Kebutuhan Sistem Pengelolaan Sarana Berbasis Digital
+  Kelompok Kebutuhan                   Ruang Lingkup                  Pengguna Utama
+  Data induk dan         Identitas barang, kode, kategori, kondisi,  Pengelola
+  inventaris             lokasi, penanggung jawab, dan riwayat.      aset/sarpras
+  Perencanaan dan        Usulan kebutuhan, prioritas, status proses, Pimpinan, Waka
+  pengadaan              penerimaan, dan dokumen terkait.            Sarpras,
+                                                                     administrasi
+  Penempatan dan         Lokasi barang, perpindahan, serah terima,   Pengelola
+  distribusi             dan riwayat distribusi.                     sarpras/aset
+  Pemanfaatan dan        Ketersediaan, pengajuan, persetujuan,       Guru, pengelola
+  peminjaman             penggunaan, pengembalian, dan status        unit
+                         barang.
+  Pemeliharaan           Laporan kerusakan, jadwal, tindakan         Teknisi, laboran,
+                         perbaikan, biaya/riwayat, dan kondisi       pengelola
+                         terkini.
+  Mutasi dan             Perubahan lokasi/status, dokumen mutasi,    Pengelola
+  penghapusan            usulan dan dokumentasi penghapusan.         aset/administrasi
+  Dashboard dan          Ringkasan jumlah, kondisi, lokasi,          Pimpinan dan
+  pelaporan              kebutuhan, serta laporan sesuai             pengelola
+                         kewenangan.
+  Hak akses berbasis     Akses dan kewenangan berbeda untuk          Seluruh pengguna
+  peran                  pimpinan, administrator, pengelola teknis,
+                         dan pengguna.
+  Penguatan kompetensi Pelatihan dan pendampingan penggunaan         Seluruh pengguna
+                         sistem sesuai peran.
+
+     Rumusan tersebut menunjukkan bahwa sistem perlu mengakomodasi proses
+
+                                                                                                      15416
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+pengelolaan sarana secara menyeluruh. Data induk dan inventaris menjadi dasar pencatatan,
+sedangkan fungsi perencanaan, pengadaan, penempatan, dan distribusi membantu
+mendokumentasikan proses serta perpindahan barang. Fungsi pemanfaatan, peminjaman,
+dan pemeliharaan mendukung kegiatan operasional setelah sarana diterima dan digunakan.
+Sistem juga perlu menyediakan pencatatan mutasi dan penghapusan agar perubahan lokasi
+atau status barang terdokumentasi. Informasi yang terkumpul selanjutnya dapat disajikan
+melalui dashboard dan laporan sesuai kewenangan pengguna. Pembagian hak akses perlu
+mengikuti tanggung jawab setiap peran, dan penerapan sistem perlu disertai pelatihan serta
+pendampingan. Rumusan ini dapat menjadi dasar untuk menyusun spesifikasi fungsi sistem
+dan menentukan prioritas pengembangannya.
+
+Pembahasan
+      Hasil penelitian menunjukkan bahwa kebutuhan pengelolaan sarana berbasis digital di
+SMKN 9 Padang mencakup proses yang luas, mulai dari pencatatan inventaris hingga
+penyajian laporan. Sistem yang dibutuhkan tidak hanya berfungsi sebagai daftar barang,
+tetapi juga perlu mendukung perencanaan, pengadaan, penempatan, distribusi, pemanfaatan,
+pemeliharaan, mutasi, dan penghapusan. Cakupan ini sejalan dengan kajian tentang
+manajemen dan perencanaan sarana di lembaga pendidikan (Sinta, 2019; Sesmira et al., 2024;
+Maulida et al., 2025).
+      Data induk dan inventaris menjadi dasar bagi proses pengelolaan lainnya. Identitas,
+kode, kategori, kondisi, lokasi, penanggung jawab, dan riwayat barang perlu dicatat secara
+konsisten. Data ini dapat digunakan untuk mengetahui keberadaan sarana, memperbarui
+informasi setelah terjadi perubahan, serta menyusun laporan. Kebutuhan tersebut sejalan
+dengan pandangan Bafadal (2014) bahwa pengelolaan perlengkapan pendidikan berlangsung
+secara terencana dan berkelanjutan. Dalam konteks penelitian ini, kesinambungan tersebut
+menuntut agar pencatatan barang tetap dapat ditelusuri saat barang digunakan, dipindahkan,
+dipelihara, atau dihapuskan.
+      Perencanaan dan pengadaan memerlukan dukungan informasi yang menghubungkan
+usulan kebutuhan, prioritas, status proses, penerimaan, dan dokumen terkait. Kebutuhan ini
+melibatkan pimpinan, wakil kepala sekolah bidang sarana dan prasarana, serta tenaga
+administrasi. Keterhubungan informasi dapat membantu pihak yang berwenang menelusuri
+pemenuhan kebutuhan hingga sarana diterima dan dicatat. Hal tersebut selaras dengan
+pentingnya pemenuhan sarana dan prasarana berdasarkan kebutuhan satuan pendidikan
+sebagaimana diatur dalam Permendikbudristek Nomor 22 Tahun 2023.
+      Pada tahap pemanfaatan, sistem perlu menyajikan informasi ketersediaan dan kondisi
+barang serta mendukung pencatatan pengajuan, persetujuan, penggunaan, dan
+pengembalian. Kebutuhan ini menghubungkan pengguna sarana dengan pengelola unit,
+sehingga status barang dapat diketahui dan aktivitas peminjaman terdokumentasi. Pada aspek
+pemeliharaan, pencatatan laporan kerusakan, jadwal, tindakan perbaikan, biaya atau riwayat,
+serta kondisi terkini diperlukan untuk mendukung pemantauan dan tindak lanjut. Kedua
+aspek ini memperlihatkan bahwa data inventaris perlu terhubung dengan kegiatan
+penggunaan dan perawatan sarana.
+      Penempatan, distribusi, mutasi, dan penghapusan juga memerlukan pencatatan yang
+berkesinambungan. Informasi lokasi, perpindahan, serah terima, perubahan status, dokumen
+mutasi, dan dokumentasi penghapusan diperlukan agar perubahan terhadap barang dapat
+ditelusuri. Dengan pencatatan tersebut, inventaris dapat menggambarkan riwayat barang,
+bukan hanya kondisinya pada satu waktu. Kebutuhan ini memperkuat fungsi sistem sebagai
+
+                                                                                                      15417
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+sarana dokumentasi administrasi sepanjang siklus pengelolaan sarana.
+      Kebutuhan dashboard dan pelaporan menunjukkan bahwa data operasional perlu
+disajikan sesuai kebutuhan pengguna. Pimpinan memerlukan ringkasan jumlah, kondisi,
+lokasi, dan kebutuhan sarana, sedangkan pengelola memerlukan informasi lebih terperinci
+untuk pencatatan dan tindak lanjut. Penyajian laporan perlu disertai pengaturan hak akses
+berdasarkan peran. Dengan demikian, pimpinan, administrator, pengelola teknis, dan
+pengguna dapat memperoleh fungsi serta informasi yang sesuai dengan tanggung jawabnya.
+      Temuan ini dapat dibandingkan dengan penelitian pengembangan sistem inventaris
+sekolah berbasis web. Annisa et al. (2023) merancang sistem informasi inventaris sarana dan
+prasarana sekolah, Feriyanto dan Puspitasari (2024) membahas pemantauan inventaris di
+SMK, Sidik et al. (2024) mengembangkan sistem inventaris barang di sekolah menengah
+kejuruan, sedangkan Sabrina et al. (2026) mengembangkan sistem inventaris aset sekolah yang
+terintegrasi dengan kode QR. Kajian-kajian tersebut menunjukkan penerapan sistem digital
+dalam pencatatan dan pemantauan inventaris sekolah. Afriansyah et al. (2026)
+mengembangkan dan menguji Expert System Sarana berbasis web dengan melibatkan 14 kepala
+SMK di Kota Padang melalui pendekatan metode campuran. Penelitian tersebut melaporkan
+capaian maksimum pada enam indikator efektivitas sistem, termasuk kegunaan, kinerja
+teknis, keamanan, efektivitas informasi, efisiensi penggunaan, dan kepuasan pengguna. Kajian
+ini relevan karena menempatkan pengelolaan sarana sebagai bagian dari sistem informasi
+manajemen sekolah. Penelitian di SMKN 9 Padang melengkapinya dengan merinci kebutuhan
+operasional sarana, seperti pencatatan inventaris, lokasi dan kondisi barang, peminjaman,
+pemeliharaan, mutasi, penghapusan, serta pelaporan. Kajian Afriansyah et al. (2025) mengenai
+AIODS juga memberikan konteks tentang pemanfaatan dashboard dalam mendukung
+manajemen sekolah kejuruan.
+      Penguatan kompetensi menjadi bagian dari kebutuhan implementasi karena sistem
+digunakan oleh kelompok pengguna dengan tugas yang berbeda. Pelatihan dan
+pendampingan diperlukan agar pengguna memahami cara mengakses, memperbarui, dan
+memanfaatkan informasi sesuai perannya. Oleh karena itu, kebutuhan pengelolaan sarana
+digital mencakup aspek teknis sekaligus kesiapan pengguna dan kejelasan prosedur kerja.
+      Secara keseluruhan, hasil analisis mengarah pada konsepsi pengelolaan sarana berbasis
+web yang mengintegrasikan data, proses, pengguna, dan informasi untuk mendukung
+pengambilan keputusan. Rumusan kebutuhan di SMKN 9 Padang memperluas pembahasan
+penelitian terdahulu dengan memetakan kebutuhan dari perencanaan dan pengadaan hingga
+pemeliharaan, mutasi, penghapusan, pelaporan, serta penguatan kompetensi pengguna. Hasil
+ini dapat menjadi dasar awal untuk menyusun spesifikasi sistem yang sesuai dengan proses
+operasional dan pembagian peran di sekolah.
+
+KESIMPULAN
+     Analisis kebutuhan di SMKN 9 Padang menunjukkan bahwa pengelolaan sarana
+berbasis digital perlu mendukung proses yang saling terhubung, mulai dari pencatatan data
+induk dan inventaris, perencanaan dan pengadaan, penempatan dan distribusi, pemanfaatan
+dan peminjaman, pemeliharaan, hingga mutasi dan penghapusan. Sistem juga perlu
+menyediakan dashboard dan pelaporan, hak akses berbasis peran, serta pelatihan dan
+pendampingan bagi pengguna. Dengan demikian, kebutuhan digitalisasi pengelolaan sarana
+tidak terbatas pada pencatatan barang, tetapi mencakup keterhubungan informasi,
+keterlacakan riwayat sarana, dan kesesuaian fungsi sistem dengan tanggung jawab pengguna.
+Rumusan kebutuhan ini dapat menjadi dasar awal dalam penyusunan spesifikasi sistem
+
+                                                                                                      15418
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+pengelolaan sarana berbasis web.
+
+SARAN
+     Sekolah disarankan menjadikan hasil analisis kebutuhan ini sebagai dasar dalam
+menentukan prioritas pengembangan sistem pengelolaan sarana berbasis digital.
+Pengembangan perlu memperhatikan keterhubungan data, kesesuaian fungsi dengan
+tanggung jawab pengguna, serta penyediaan pelatihan dan pendampingan. Penelitian
+selanjutnya dapat mengembangkan dan menguji sistem berdasarkan sembilan kelompok
+kebutuhan yang telah dirumuskan, serta melibatkan sekolah dengan karakteristik berbeda
+agar diperoleh gambaran kebutuhan yang lebih luas.
+
+ REFERENSI
+Afriansyah, H., Gistituati, N., Irsyad, I., Marsidin, S., Rusdinal, R., Sabandi, A., & Widya, N.
+     (2025). Evaluating the effectiveness of the All-in-One Dashboard System (AIODS) in
+     enhancing vocational high school management. Data and Metadata, 4, Article 1159.
+     https://doi.org/10.56294/dm20251159
+Afriansyah, H, Sabandi, A., Widya, N., Putri, A., Pratiwi, I, A., Aisyah, S,Y., Afrizul, M,R.,
+     Melani, S, P., Pinanda, D., Mardan, S. (2026). Effectiveness of an Expert System for
+     Facilities Management in Vocational High Schools. KOLOKIUM Jurnal Pendidikan Luar
+     Sekolah, 4(1).
+Annisa, R., Rahayuningsih, P. A., & Anna. (2023). Perancangan sistem informasi inventaris
+     sarana dan prasarana sekolah berbasis web. Infotek: Jurnal Informatika dan Teknologi, 6(1),
+     60–70. https://doi.org/10.29408/jit.v6i1.7356
+Bafadal, I. (2014). Manajemen perlengkapan sekolah: Teori dan aplikasinya. Bumi Aksara.
+Feriyanto, D., & Puspitasari, T. (2024). Perancangan sistem informasi monitoring dan
+     pengelolaan inventaris sarana prasarana sekolah SMK N 1 Gadingrejo. JELTec (Journal of
+     Learning Technology), 2(2), 55–64.
+Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia. (2023).
+     Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Nomor 22 Tahun 2023 tentang
+     Standar Sarana dan Prasarana pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan
+     Jenjang Pendidikan Menengah.
+Maulida, F., Sulfiani, S., Az Zahro, F., Syapuan, A., & Jihadilla, N. (2025). Strategi pengelolaan
+     sarana dan prasarana di lembaga pendidikan sekolah dasar. JDMP (Jurnal Dinamika
+     Manajemen Pendidikan), 8(2), 143–155.
+Miles, M. B., Huberman, A. M., & Saldaña, J. (2019). Qualitative data analysis: A methods
+     sourcebook (4th ed.). SAGE.
+Murdiani, D., Oktafiani, R. J., & Anggraini, F. (2023). Sistem informasi inventaris barang
+     berbasis web pada SMA Budi Mulia Utama. Jurnal Visualika, 9(2), 24–36.
+     https://doi.org/10.56459/jv.v9i2.71
+Rizky, D., Karnati, N., & Supadi, S. (2022). Management of educational facilities and
+     infrastructure in Islamic Junior High School. Journal of Education Research and Evaluation,
+     6(1), 26–35. https://doi.org/10.23887/jere.v6i1.37070
+Sabrina, M., Asmara, D., Samala, A. D., & Irfan, D. (2026). Rancang bangun sistem inventaris
+     aset sekolah berbasis web di SMK N 6 Padang terintegrasi QR-code. Pendas: Jurnal Ilmiah
+     Pendidikan Dasar, 11(3), 370–383. https://doi.org/10.23969/jp.v11i03.64038
+Sesmira, M., Marsena, M., Asmendri, A., & Sary, M. (2024). Management of educational
+     facilities and infrastructure planning at SDN 6 Padang Sibusuk. Idaarah: Jurnal Manajemen
+
+                                                                                                      15419
+
+  Analisis Kebutuhan Pengelolaan Sarana Sekolah Berbasis Digital: Studi Kualitatif di SMKN 9 Padang
+
+
+      Pendidikan, 8(2), 275–284.
+Sidik, M. P., Supriatman, A., & Ramadhan, T. I. (2024). Rancang bangun sistem informasi
+      inventaris barang menggunakan metode Agile di Sekolah Menengah Kejuruan Bina
+      Putera Nusantara. Jurnal Informatika dan Teknik Elektro Terapan, 12(3), 1659–1668.
+      https://doi.org/10.23960/jitet.v12i3.4370
+Sinta, I. M. (2019). Manajemen sarana dan prasarana. Jurnal Isema: Islamic Educational
+      Management, 4(1), 77–92.
+
+
+
+                                                    Copyright holder:
+                                                       © Author
+
+                                                  First publication right:
+                                               Jurnal Manajemen Pendidikan
+
+                                               This article is licensed under:
+                                                     CC-BY-SA
+
+
+
+
+                                                                                                      15420

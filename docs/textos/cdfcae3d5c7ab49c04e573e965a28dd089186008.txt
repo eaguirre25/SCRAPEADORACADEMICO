@@ -1,0 +1,875 @@
+Vol. 7, No. 12, December 2026
+                                                                                                  pp. 4249-4266
+                                                                                            E-ISSN:2723 – 6692
+                                                                                             P-ISSN:2723– 6595
+                                                                        https://doi.org/10.59141/jiss.v7i12.2630
+
+   Laboratory Monitoring Information System at SMP Negeri 3 Kalipuro
+                        Using PHP and MySQL
+
+                                                    Mohammad Hisam
+                                          Universitas PGRI Banyuwangi, Indonesia
+                                           Email : mohammadhisam@uniba.ac.id
+
+ Keywords:                                                                      Abstract
+ Information System;                               Laboratory inspections, usage monitoring, scheduling, and reporting
+ Monitoring; Laboratory                            at SMP Negeri 3 Kalipuro were still conducted manually using paper-
+                                                   based records, making documentation susceptible to loss and damage,
+                                                   causing scheduling conflicts, and delaying report submission to school
+                                                   management. This study aimed to design and develop a Laboratory
+                                                   Monitoring Information System at SMP Negeri 3 Kalipuro to facilitate
+                                                   laboratory inspections and management by teachers and laboratory
+                                                   personnel. Data were collected through observations, interviews, and
+                                                   a literature review. The system was developed using the Software
+                                                   Development Life Cycle (SDLC) framework, comprising analysis,
+                                                   design, implementation, testing, deployment, and maintenance. The
+                                                   system was modeled using flowcharts, a context diagram, data flow
+                                                   diagrams (DFDs), a conceptual data model (CDM), and a physical data
+                                                   model (PDM). It was developed using PHP, HTML, and a MySQL
+                                                   database. The analysis identified four business processes: laboratory
+                                                   inspections, usage monitoring, scheduling, and reporting. The first
+                                                   alternative solution, a web-based computerized system, achieved a
+ This is an open access article under the CC BY-
+ SA license.                                       feasibility score of 100, compared with 65 for the second alternative.
+                                                   The resulting web-based system provides user authentication, role-
+ Copyright © 2026 by Mohammad Hisam.               based access control, master data management, transaction forms for
+ Published by
+ Publikasi Indonesia
+                                                   laboratory inspections, usage monitoring, and scheduling, as well as
+                                                   reporting functionalities supported by the db_ta20 database. The
+                                                   system was developed in accordance with existing policies and
+                                                   operational procedures and has the potential to reduce the workload of
+                                                   laboratory personnel, improve reporting efficiency, and minimize
+                                                   administrative errors.
+
+INTRODUCTION
+         SMP Negeri 3 Kalipuro is a public junior high school located in Telemung Village,
+Kalipuro District, Banyuwangi Regency. Its vision and mission emphasize the development of
+students with strong character, academic competence, and moral integrity. Students at SMP
+Negeri 3 Kalipuro are equipped not only with scientific knowledge and technological
+proficiency but also with ethical values. To support these educational objectives, the school
+prioritizes the provision of effective services to all stakeholders involved in its operational and
+educational activities.
+         In school operations, service improvement prioritizes students as the primary
+beneficiaries of educational services. Teachers frequently use laboratories to conduct practical
+learning activities in specific subjects. Consequently, laboratory personnel are responsible for
+
+
+               Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index                         4249
+
+                                         Mohammad Hisam
+
+preparing laboratory facilities to ensure that teaching and practical activities run smoothly
+(Arfah et al., 2026; Putri et al., 2025). The performance of laboratory personnel significantly
+contributes to the effectiveness of practical learning activities. Their responsibilities include
+inspecting computers, desks, LCD projectors, and other laboratory equipment. Failure to
+identify equipment damage and report it to the relevant division head (Kepala Bagian [Kabag])
+may disrupt practical learning activities.
+         Laboratory monitoring is intended to support personnel in conducting equipment
+inspections without relying on paper-based documentation, which is susceptible to loss,
+damage, and excessive accumulation of archived records. These limitations highlight the need
+for a computerized laboratory monitoring information system (Dalimunthe & Sari, 2023;
+Jannah & Apriansyah, 2026; Lisnawati et al., 2023). Paper-based records may be lost or
+damaged due to improper storage, misplacement, or reporting delays. Equipment inspection is
+particularly susceptible to administrative errors because information regarding equipment
+conditions and the number of damaged items is recorded manually. All laboratory activities
+must receive prior authorization from laboratory personnel to ensure accountability for
+equipment usage and potential damage. Following inspections, laboratory personnel report the
+operational readiness of the laboratory based on the percentage of equipment deemed suitable
+for practical learning and other educational activities.
+         Students are responsible for maintaining laboratory equipment used for assignments,
+practical learning, and other activities. However, students and teachers frequently use
+laboratory facilities without obtaining prior authorization from laboratory personnel, creating
+difficulties in determining accountability when equipment damage occurs. Therefore, a
+laboratory usage authorization form issued by laboratory personnel and signed by the relevant
+users is necessary to document the subject or activity conducted in the laboratory. Laboratory
+scheduling at SMP Negeri 3 Kalipuro also remains inadequately organized due to classroom
+shortages. Laboratories intended for practical learning activities are occasionally used as
+regular classrooms, resulting in scheduling conflicts (Alda, 2022; Giawa et al., 2022; Tenario
+et al., 2025). Additional problems arise when teachers use time slots allocated to other teachers
+without notifying the relevant parties or laboratory personnel, thereby disrupting previously
+approved schedules.
+         Rapid advances in digital technology have enabled information systems to be accessed
+conveniently and efficiently through web browsers (Bantun et al., 2024; Firmansyah et al.,
+2021; Maulani et al., 2026). Laboratory personnel face numerous time-consuming
+responsibilities when equipment inspections, usage monitoring, and scheduling are conducted
+manually. When the laboratory head requests relevant information, personnel must search
+through paper-based documents stored in filing cabinets or on the desks of facilities and
+infrastructure staff (Urusan Sarana dan Prasarana [Urs. Sarpras]). Their daily responsibilities
+include maintaining laboratory cleanliness and inspecting equipment for damage, loss, and
+other operational issues. The performance of laboratory personnel at SMP Negeri 3 Kalipuro
+remains suboptimal due to their reliance on paper-based reporting. Therefore, technological
+innovation is necessary to streamline equipment inspections and the preparation of monthly
+laboratory usage reports submitted to the principal. To address these challenges, the researcher
+proposed an application entitled “Laboratory Monitoring Information System at SMP Negeri 3
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index      4250
+
+                                         Mohammad Hisam
+
+
+Kalipuro Using PHP and MySQL,” designed to assist teachers and laboratory personnel in
+conducting laboratory monitoring, inspections, and reporting.
+        Previous studies on school laboratory management information systems have
+demonstrated the benefits of computerization in improving operational efficiency, data
+accuracy, and reporting timeliness (Alfafa et al., 2026; Annafi et al., 2025; Asmoro et al., 2023;
+Fatah & Rizki, 2026; Rachmawati & Nisa, 2022). However, existing systems have primarily
+focused on higher education institutions or large schools with dedicated information technology
+personnel, and some rely on costly proprietary software. A research gap remains in the
+development of simple, web-based laboratory monitoring information systems tailored to the
+organizational needs of public junior high schools with limited resources using open-source
+technologies such as PHP and MySQL.
+        The novelty of this study lies in the development of a web-based laboratory monitoring
+information system specifically tailored to the organizational context and operational
+requirements of SMP Negeri 3 Kalipuro. The proposed system integrates equipment
+inspections, laboratory usage monitoring, scheduling, and reporting within a single platform
+using open-source technologies (Annisa et al., 2023; Feriyanto & Puspitasari, 2024; Ikhwan et
+al., 2025; Lim & Saragih, 2026; Saputra, 2024). This approach offers a potentially cost-effective
+and replicable solution for other schools with similar operational characteristics in Indonesia.
+        The urgency of this study is underscored by the inefficiencies and risks associated with
+paper-based laboratory management at SMP Negeri 3 Kalipuro, including data loss, scheduling
+conflicts, inaccurate documentation, and delayed reporting. The development of an integrated
+information system is necessary to address these challenges, improve administrative efficiency,
+strengthen data management, and enhance the overall quality of laboratory services.
+        Based on these considerations, the identified problems include the absence of a
+systematic laboratory monitoring process, discrepancies between recorded data and actual
+equipment conditions, reliance on paper-based scheduling, inadequate laboratory usage
+management, and inefficient reporting procedures that increase the risk of losing essential
+information. Accordingly, the research problem focuses on how to design and develop a
+laboratory monitoring information system at SMP Negeri 3 Kalipuro using PHP and MySQL
+to assist teachers and laboratory personnel in conducting inspections, monitoring laboratory
+usage, managing schedules, and preparing reports. The scope of this study was limited to the
+laboratory facilities at SMP Negeri 3 Kalipuro. The system was developed using PHP, HTML,
+and a MySQL database, with access restricted to teachers and laboratory personnel.
+        This study aimed to design and develop a laboratory monitoring information system at
+SMP Negeri 3 Kalipuro to facilitate laboratory management and monitoring activities for
+teachers and laboratory personnel. The system is expected to support laboratory personnel in
+conducting equipment inspections, managing laboratory usage, organizing schedules, and
+preparing reports, while assisting facilities and infrastructure staff in communicating laboratory
+monitoring results to the principal. The practical contribution of this study is the provision of a
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index        4251
+
+                                             Mohammad Hisam
+
+potentially cost-effective information system developed using open-source technologies that
+may be adopted by other schools with similar organizational and operational characteristics.
+
+METHOD
+        Data were collected through direct observations, interviews, and a literature review.
+Observations were conducted at the laboratory of SMP Negeri 3 Kalipuro to identify
+operational problems and existing laboratory management procedures. Interviews were
+conducted with teachers and laboratory personnel to obtain information regarding laboratory
+inspections and reporting processes. The literature review involved examining relevant
+scholarly journals, books, and online sources to support the research.
+        The system was developed using the Software Development Life Cycle (SDLC)
+framework. The development stages applied in this study are presented in Table 1.
+                  Table 1. Stages of the Software Development Life Cycle (SDLC)
+        Stage                                               Description
+                          Analysis of the system to be built or developed through interviews,
+ 1. Analyze               observation, and document analysis; after the analysis is completed,
+                          development continues to the design stage.
+                          Design of the system, consisting of database design, software architecture
+ 2. Design                that determines the relationships among the main structural elements of the
+                          program, and interface design using tools such as Power Designer or UML.
+                          Program coding in accordance with the results of the analysis and design,
+ 3. Implementation
+                          using software such as Sublime Text 3.
+                          Testing of whether the program meets the needs of SMP Negeri 3 Kalipuro,
+ 4. Testing
+                          aimed at finding errors and shortcomings such as errors and bugs.
+                          Release of the program after testing, by handing it over to the head of the
+ 5. Deployment            laboratory so that it can be used by every laboratory officer of SMP Negeri 3
+                          Kalipuro.
+                          Maintenance of the program after it has been handed over to users, because
+ 6. Maintenance
+                          problems such as coding errors may arise once the program is running.
+                     Source: Adapted from the SDLC stage figure in the original manuscript.
+
+
+RESULTS AND DISCUSSION
+Overview of the Research Object and the Current System
+        Laboratories are places where students and teachers carry out practicums, teaching and
+learning, meetings, and other activities, and the role of officers is needed to maintain, care for,
+and check the condition of the laboratories assigned to them. The current monitoring system at
+SMP Negeri 3 Kalipuro still uses the old method, in which officers check the laboratory on
+paper; columns may be filled in incorrectly, and the stored data are prone to loss and damage
+because they pile up. When Urs.Sarpras or the principal needs certain laboratory data, they must
+search the stacked sheets in the archive. Before checking, Urs.Sarpras gives the officer a form
+to check the laboratories under SMP Negeri 3 Kalipuro; after checking, the officer reports the
+results to Urs.Sarpras, who then reports them to the head of division so that follow-up such as
+maintenance, renewal, disposal, or procurement of laboratory items can be carried out if needed.
+        The proposed system has the advantage of storing the checking process and archives in
+the program; if there is an error in checking, Urs.Sarpras can edit or delete the data, and the cost
+of printing checking forms is saved. Its weaknesses relate to access, security, and coding errors:
+
+
+              Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index          4252
+
+                                                 Mohammad Hisam
+
+
+if the internet connection is inadequate, the system may not run normally, and input errors may
+still occur because of the program or the officers.
+Business Process Analysis
+         The processes related to the Laboratory Monitoring Information System involve item
+data, teacher data, school data, laboratory data, student data, study program data, and officer
+data, as well as checking, usage, scheduling, and reporting to the parties concerned. In
+laboratory checking, the officer takes the checking form from Urs.Sarpras, visits the laboratory
+to be checked, and produces a report on the laboratory’s condition. In laboratory usage, students
+who wish to hold a practicum or lesson in the laboratory must obtain permission from the officer
+using a usage cover letter provided by the officer, because any damage is fully the officer’s
+responsibility. Scheduling is carried out after a teacher has been assigned a certain subject at a
+time agreed upon by the teacher and the office staff; changes of lesson or practicum hours at
+the same time without notifying the officer cannot be changed in the system. Finally, reporting
+is carried out by the officer at times determined by Urs.Sarpras, whether monthly, quarterly, or
+annually. The functional requirements identified for the checking, usage, and scheduling
+processes are summarized in Table 2, and the analysis of each activity is presented in Table 3.
+                            Table 2. Identification of Functional Requirements
+        Process                          Party                           Functional requirement
+ Laboratory checking           Head of division (kabag)       Provides the laboratory checking form
+                               Urs.Sarpras                    Gives the checking form to the officer
+                                                              Checks the laboratory and reports the
+                               Officer
+                                                              checking results
+ Laboratory usage              Student                        Visits the officer
+                               Officer                        Grants permission to use the laboratory
+                               Urs.Sarpras                    Receives the report from the officer
+ Laboratory scheduling         Teacher                        Determines the day of the laboratory activity
+                               Urs.Sarpras                    Confirms the laboratory condition
+                               Student                        Receives the schedule from the officer
+                                         Source: Research data processing.
+
+                              Table 3. Analysis of Functional Requirements
+                                                                                                Related
+   Activity          Actor               Place           Time           System condition
+                                                                                               document
+                                                                     Urs.Sarpras
+                                                    When instructed
+                 Officer,                                            contacts the officer    Laboratory
+ Checking                           Laboratory      by the head of
+                 Urs.Sarpras                                         and gives the           checking form
+                                                    division
+                                                                     checking form
+                                                    When teachers    The user visits the
+                 Officer,
+ Usage                              Laboratory      or students use  officer to open the     Usage form
+                 student
+                                                    the laboratory   laboratory
+                                                    When a teacher
+                 Teacher,                           has a practicum Students meet the
+ Scheduling                         Laboratory                                               Schedule form
+                 student                            or lesson        teacher in charge
+                                                    schedule
+                                                    After checking   The officer submits
+                                    School
+ Reporting       Officer                            has been carried the report form to      Report form
+                                    office
+                                                    out              Urs.Sarpras
+                                         Source: Research data processing.
+
+
+             Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index               4253
+
+                                            Mohammad Hisam
+
+        The documents related to the current system are the checking form, filled in by the
+officer and submitted to Urs.Sarpras to be reported to the principal; the usage form, filled in by
+students who then see the officer to obtain a signature to use the laboratory; the scheduling
+form, received by students and laboratory officers and produced by the teacher with permission
+from Urs.Sarpras, in which the teacher determines the time and subject; and the report form,
+which contains the results of the officer’s checking, usage, scheduling, and laboratory
+condition, either monthly or annually.
+Non-Functional Requirements and Alternative Solutions
+        Non-functional requirements are supporting devices; in this study, the program was
+tested on the researcher’s own computer or laptop so that maintenance could be carried out if
+problems arose. The non-functional requirements are summarized in Table 4.
+                            Table 4. Non-Functional Requirements
+                                             Provided
+    Component            Specification                         When            Where      Procurement
+                                                by
+ Software:                                                When the
+                       Windows- and                                         Computer or Open-source
+ information                               Principal      system is
+                       Linux-based                                          laptop      download
+ system                                                   ready to run
+                                                          When the
+ Software: web                                                              Computer or Open-source
+                       XAMPP               Principal      system is
+ service                                                                    laptop      download
+                                                          ready to run
+                                                          When the
+ Software:                                 Head of                          Computer or Open-source
+                       MySQL                              system is
+ database                                  division                         laptop      download
+                                                          ready to run
+                                                          When              Head of       Fulfilling
+ Brainware:                                Head of
+                       Researcher                         analyzing the     division’s    final project
+ system analyst                            division
+                                                          system            office        requirements
+                                                          When              Head of       Fulfilling
+ Brainware:
+                       Researcher          Principal      analyzing the     division’s    final project
+ programmer
+                                                          system            office        requirements
+                                                          Since the         Head of
+ Brainware:
+                       Principal           Principal      program is        division’s    Recruitment
+ administrator
+                                                          ready for use     office
+                    Checking, usage,
+ Data, information,
+                    scheduling, and
+ and knowledge
+                    report forms
+                                     Source: Research data processing.
+
+        Two alternative solutions were identified (Table 5). A solution is an offer to build the
+system, in this case the laboratory monitoring information system, and the alternative solutions
+are options for building it so that it meets the needs of SMP Negeri 3 Kalipuro. The feasibility
+of the alternatives was then analyzed (Table 6).
+
+
+
+
+             Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index           4254
+
+                                            Mohammad Hisam
+
+
+                   Table 5. Identification and Analysis of Alternative Solutions
+       Characteristic                       Alternative I                        Alternative II
+ Computerized part of the                                                Checking form, usage form,
+                                Checking, usage, scheduling
+ system                                                                  scheduling form
+                                Reduces the cost of purchasing
+ Benefits                       paper and makes recapitulation time      Makes reporting easier
+                                efficient
+                                AMD Radeon R3 A4-9120 ~2.2
+ Server and workstation         GHz processor, 68 MB VGA, 4 GB
+                                RAM, 23 free hard disk space
+                                OS: Windows; web server: Apache;
+ Required software tools        DBMS: MySQL; compiler: PHP;              OS: Linux; Chrome
+                                web browser: browser
+ Software/application           Browser                                  -
+                                All data are processed online and
+ Data processing method                                                  -
+                                can be accessed from anywhere
+ Output device                  Monitor                                  -
+ Input device                   Keyboard                                 Mouse
+ Data storage device            Hard disk                                SSD
+                                     Source: Research data processing.
+
+                        Table 6. Feasibility Analysis of Alternative Solutions
+    Feasibility criterion        Weight              Alternative 1                  Alternative 2
+ Operational-functional                    Supports all functional
+                                  20%                                        Easier development
+ feasibility                               requirements
+ Political feasibility            20%      Easy management                   No special management
+ Score                                     40                                20
+                                           The technology at SMP Negeri      Personal expertise is
+ Technical feasibility:
+                                  20%      3 Kalipuro is sufficient to       adequate to operate and
+ technology
+                                           implement this application        maintain this system
+ Expertise                                 Expertise in PHP coding           Browser expertise
+ Score                                     40                                30
+                                           The system is open source and
+ Economic feasibility:                     free, so checking, usage, and     Costs arise from secondary
+                                  10%
+ development cost                          scheduling do not incur           needs
+                                           excessive costs
+                                           The predetermined schedule
+ Schedule feasibility             10%      will be adjusted in the system    -
+                                           to be built
+ Score                                     20                                15
+ Total                            100%     100                               65
+                                     Source: Research data processing.
+
+        Based on Table 6, Alternative 1 obtained a total score of 100 compared with 65 for
+Alternative 2, so the first alternative, a system in which checking, usage, and scheduling are
+computerized and all data are processed online, was selected.
+System Design
+        System design is the stage of describing, planning, and creating a scheme or
+arrangement of separate elements into a complete unit, so that the application can be built from
+a clear and complete design. The output design is used to design report patterns as requested by
+the parties who need them: the checking output is the form received from Urs.Sarpras, with
+
+             Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index             4255
+
+                                           Mohammad Hisam
+
+which the officer checks the laboratory in terms of damage, condition, and loss; the usage output
+is the list of laboratories prepared by the officer before students or teachers enter, in which the
+officer confirms the completed usage form; and the scheduling output is the list of teacher
+schedules prepared by the school and approved by the teacher in charge. The input design is
+used to design the interface between users and the computer and consists of the login, item,
+school, laboratory, study program, and user forms. The login form is used to access the program
+according to the user level; the item form is used by officers to record laboratory items, with
+Urs.Sarpras only rechecking them; the school and laboratory forms are master data entered by
+the head of division; the study program form is master data entered by the administrator and
+related to scheduling and usage; and the user form manages users and their access rights.
+         In the process design, the checking process displays an item form containing the item
+code, item name, number of items, year of procurement, laboratory location, checking date,
+condition, and item description or status; the usage process displays a usage form containing
+student, officer, teacher, and laboratory data; and the scheduling process displays a scheduling
+form containing teacher, time, subject, study program, and laboratory data. The application
+architecture, or sitemap, of the system is summarized in Table 7.
+                                 Table 7. Application Architecture
+     User level (after login)                     Menu                               Output
+ Admin                              Master data                          Transaction data
+ Officer                            Checking confirmation                Checking data
+                                    Usage confirmation                   Usage data
+                                    Schedule confirmation                Schedule data
+ Teacher                            Scheduling                           Schedule
+ Student                            Usage                                -
+ Sub-division head (kasubag)        Report confirmation                  Report data
+ Head of division (kabag)           Checking report                      Report recapitulation
+           Source: Converted from the application architecture figure in the original manuscript.
+
+       The context diagram describes the general interaction between the system and its
+external entities, namely the admin, officers, teachers, and students. The data flows of the
+context diagram are summarized in Table 8. The data flow diagram (DFD) level 1 details the
+program flow into three processes: master data (process 1.1), which manages item, school,
+teacher, student, officer, and other master data; transactions (process 1.2), which handle
+checking, usage, and scheduling; and reports (process 1.3), which produce checking, usage, and
+scheduling reports and their recapitulation. DFD level 2 decomposes these processes into data
+storage (CRUD), transactions, and reports.
+
+
+
+
+           Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index               4256
+
+                                          Mohammad Hisam
+
+
+                           Table 8. Data Flows in the Context Diagram
+     External entity                Data flow to the system                 Data flow from the system
+                            School, laboratory, study program,
+ Admin                      item, teacher, item category, subject,     -
+                            period, and officer data
+ Student                    Usage                                      -
+ Teacher                    -                                          Scheduling
+ Laboratory officer         Laboratory checking                        Laboratory usage
+ Laboratory sub-division                                               Scheduling, usage, and
+                            -
+ head                                                                  checking reports
+ Laboratory head of
+                            -                                          Report recapitulation
+ division
+                 Source: Converted from the context diagram in the original manuscript.
+
+       The DFD level 1 of the system is shown in Figure 1.
+
+
+
+
+                                Figure 1. Data Flow Diagram Level 1
+                                 Source: Research data processing (2026).
+
+Database Design
+       The database is the place where data are stored and then processed according to the
+needs of the system. The admin manages the data in the db_ta20 database, which contains the
+tables whose structures are presented in Table 9. In the conceptual data model (CDM), the
+system has 11 related tables whose function is to retrieve and display data as needed, while the
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index              4257
+
+                                           Mohammad Hisam
+
+physical data model (PDM) describes the relationships among entities that are used as data
+storage in the database.
+                         Table 9. Structure of the Database Tables
+         Table                  Field                 Data type         Length             Key
+ Item                  Barang_id                   Integer                11        Primary key
+                       Kd_barang                   Char                    5        Unique
+                       Nama_barang                 Varchar                40
+                       Jml_barang                  Char                    4
+                       Kondisi_barang              Enum                    -
+                       Kondisi_barang              Integer                11
+ Item category         Kategori_id                 Integer                11        Primary key
+                       Kategori_name               Varchar                30
+ Teacher               Guru_id                     Integer                11        Primary key
+                       Guru_name                   Varchar                50
+                       Email_Guru                  Varchar                50        Unique
+                       Nidn                        Char                   25        Unique
+                       Sekolah_id                  Integer                11        Foreign key
+                       Prodi_id                    Integer                11        Foreign key
+                       Matkul_Guru                 Integer                11        Foreign key
+                       Tlp_Guru                    Char                   15
+ Student               Mhs_id                      Integer                11        Primary key
+                       Nama_mhs                    Varchar                50
+                       Npm                         Char                   15        Unique
+                       Prodi_id                    Integer                11        Foreign key
+                       Sekolah_id                  Integer                11        Foreign key
+ Laboratory            Lab_id                      Integer                11        Primary key
+                       Lab_name                    Varchar                30
+                       Lokasi_lab                  Varchar                50
+ Subject               Matkul_id                   Integer                11        Primary key
+                       Matkul_name                 Varchar                50
+ Study program         prodi_id                    Integer                11        Primary key
+                       prodi_name                  Varchar                30
+                       Sekolah_id                  Integer                11        Foreign key
+ School                sekolah_id                  Integer                11        Primary key
+                       sekolah_name                Varchar                30
+ Officer               Petugas_id                  Integer                11        Primary key
+                       Nama_petugas                Varchar                50
+                       Sekolah_id                  Integer                11        Foreign key
+                       Lab_id                      Integer                11        Foreign key
+ User                  Id_user                     Integer                11        Primary key
+                       username                    Varchar                50
+                       User_email                  Varchar                50
+                       Password                    Varchar                30
+                       User_level                  Enum                    -
+ Checking              Pengecekan_id               Integer                11        Primary key
+                       Barang_id                   Integer                11        Foreign key
+                       Lab_id                      Integer                11        Foreign key
+                       Tgl_cek                     Date                    -
+                       Petugas_id                  Integer                11        Foreign key
+                       Sekolah_id                  Integer                11        Foreign key
+                       Status_cek                  Char                   25
+ Usage                 Pengecekan_id               Integer                11        Primary key
+                       Tgl_penggunaan              Date
+
+
+            Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index            4258
+
+                                           Mohammad Hisam
+
+
+       Table                    Field                  Data type          Length           Key
+                       Lab_id                       Integer                 11      Foreign key
+                       Guru_id                      Integer                 11      Foreign key
+                       mhs_id                       Integer                 11      Foreign key
+                       Status_penggunaan            Enum
+                       Ket_penggunaan               Text
+                            Source: Research data processing (database db_ta20).
+
+        The user interface design describes how the application is displayed to users so that it
+is clear which parts need to be displayed. The login interface is the first display leading to the
+main page; it uses a dialog in which users enter their username and password. The user page is
+the main page displayed after login, with menus for the dashboard, item data, item category
+data, school data, study program data, teacher data, student data, user data, and checking, usage,
+and scheduling transactions. The admin main page provides full access rights for managing data
+in the web system.
+System Implementation
+        System construction prepares the services that users need when using the application.
+The system requirements used to implement the Laboratory Monitoring Information System at
+SMP Negeri 3 Kalipuro are presented in Table 10.
+                        Table 10. System Implementation Requirements
+        Component                                          Specification
+                               Laptop with AMD A4-9A Radeon processor @2.2 GHz; 4 GB RAM;
+ Hardware
+                               500 GB HDD; mouse; keyboard
+ Operating system              Windows 10
+ Web server package            XAMPP (xampp-win64 v4.8.5)
+                               Able to operate a computer and at least know applications such as
+ Brainware
+                               Microsoft Excel and Microsoft Word
+                                     Source: Research data processing.
+
+        The system is installed by opening the XAMPP Control Panel and running it, placing
+the “lab_unib” folder in the “htdocs” folder of the XAMPP installation (for example,
+D:xampp/htdocs), and opening a web browser such as Mozilla Firefox Developer. The user
+then types http://localhost/phpmyadmin/ in the address bar to open phpMyAdmin, which is used
+to manage anything related to the MySQL database, such as creating databases, managing
+tables, setting access rights, and importing and exporting databases. A new database named
+“db_ta20” is created with the Create button, the Import menu is opened, the db_ta20.sql file is
+selected from the htdocs folder, and the Send button is clicked until the database has been
+imported.
+        The program segments explain the important parts of the source code. In the login
+segment, the program connects to the database, captures the user’s action, checks whether the
+user is registered in the database and directs registered users to the main menu or returns them
+to the login page, creates a session so that the logged-in user’s data can be displayed according
+to the user level, and displays an alert stating whether login succeeded or failed. The item data
+input segment receives the button condition and uses an SQL command to insert the item data
+into the item table. The teacher data input segment saves the data to the teacher table when the
+request method is processed and otherwise returns to the teacher data page, while the school
+
+
+            Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index            4259
+
+                                         Mohammad Hisam
+
+data input segment uses a query to save data to the school table. The checking segment, used
+by officers to check the condition of laboratory items before reporting to Urs.Sarpras, stores the
+checking data in the database, and the usage segment displays the usage data from the database.
+The program segments for item data input and laboratory checking are presented in Tables 11–
+14.
+                        Table 11. Program Segment for Item Data Input
+  Line                                        Source code
+   1      <?php
+   2      if ($_SERVER['REQUEST_METHOD']=="POST") {
+   3      if (isset($_POST['SaveBrg'])) {
+   4      /*$kd_barang = trim(mysqli_real_escape_string($con,
+   5      $_POST['kd_barang']));*/
+          $sql = $con->query("INSERT INTO tb_barang (kd_barang, nama_barang,jml_barang,
+    6     kondisi_barang,kategori_id) VALUES ('$_POST[kd_barang]', '$_POST[nama_barang]',
+          '$_POST[jml_barang]', '$_POST[kondisi_barang]', '$_POST[kategori_id]'
+     7    )");
+     8    }
+     9    }
+    10    ?>
+                                Source: Program segment of the system.
+
+                      Table 12. Program Segment for Teacher Data Input
+  Line                                        Source code
+   1      <?php
+   2      if ($_SERVER['REQUEST_METHOD']=="POST") {
+   3      if (isset($_POST['SaveGuru'])) {
+          $sql = $con->query("INSERT INTO tb_Guru (Guru_name, email_Guru,nidn,
+    4
+          Matkul_id,prodi_id,sekolah_id,tlp_Guru) VALUES ('$_POST[Guru_name]',
+          '$_POST[email_Guru]', '$_POST[nidn]', '$_POST[matkul_id]', '$_POST[prodi_id]',
+    5
+          '$_POST[sekolah_id]',
+    6     )");
+    7     }
+    8     }
+    9     ?>
+                                Source: Program segment of the system.
+
+                      Table 13. Program Segment for School Data Input
+  Line                                     Source code
+   1      <?php
+   2      if ($_SERVER['REQUEST_METHOD']=="POST") {
+   3      if (isset($_POST['SaveFak'])) {
+          $sql = $con->query("INSERT INTO tb_sekolah (sekolah_name) VALUES
+    4
+          ('$_POST[sekolah_name]')");
+    5     }} ?>
+                                Source: Program segment of the system.
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index       4260
+
+                                         Mohammad Hisam
+
+
+                    Table 14. Program Segment for Laboratory Checking
+  Line                                         Source code
+   1      <?php
+   2      if ($_SERVER['REQUEST_METHOD']=="POST") {
+   3      if (isset($_POST['SaveCek'])) {
+          $sql = $con->query("INSERT INTO tb_pengecekan
+    4     (barang_id,lab_id,sekolah_id,petugas_id,tgl_ce k,status_cek) VALUES
+          ('$_POST[barang_id]',‘$_POST[lab_id]’,
+          ‘$_POST[sekolah_id]’, ‘$_POST[petugas_id]’, ‘$_POST[tgl_cek]’,
+    5
+          ‘$_POST[status_cek]’,
+    6     )");}}?>
+                                Source: Program segment of the system.
+
+System Testing
+        Before running the program, the user types http://localhost/lab_unib and is
+automatically directed to the laboratory monitoring application of SMP Negeri 3 Kalipuro. To
+access the main page, the user must first log in through the login page shown in Figure 2.
+
+
+
+
+                                  Figure 2. System Login Page
+                               Source: Research data processing (2026).
+
+        After logging in, users are directed to the main menu with features according to their
+access rights, which are divided into officers, students, teachers, Urs.Sarpras, the head of
+division, and the admin (Figure 3). Officers are directed to the officer main menu, which
+includes checking and usage (Figure 4). For recording item data, the admin provides an item
+input form, and for recording schools and study programs related to scheduling, the admin
+provides school and study program input forms.
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index   4261
+
+                                         Mohammad Hisam
+
+
+
+
+                                      Figure 3. Main Menu
+                               Source: Research data processing (2026).
+
+
+
+
+                                  Figure 4. Officer Main Menu
+                               Source: Research data processing (2026).
+
+       The item input menu provided by the admin for recording laboratory item data is shown
+in Figure 5.
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index   4262
+
+                                          Mohammad Hisam
+
+
+
+
+                                    Figure 5. Item Input Menu
+                                Source: Research data processing (2026).
+
+        The checking menu displays the laboratory checking data recorded by the officer,
+including the items, their condition, and their state (Figure 6). The usage menu relates to
+students and teachers: if there is a lesson, the student contacts the teacher, the teacher contacts
+the officer, the officer coordinates with the study program secretary, the secretary coordinates
+with the head of the study program, and the head of the study program contacts Urs.Sarpras to
+obtain permission to use the laboratory for lessons or practicums (Figure 7). The scheduling
+menu focuses on teachers, because teachers have the right to teach; once a teacher’s schedule
+and hours have been determined, they cannot be changed unless the teacher has reported to the
+study program secretary to change the teaching or practicum hours (Figure 8).
+
+
+
+
+                               Figure 6. Laboratory Checking Form
+                                Source: Research data processing (2026).
+
+
+
+
+           Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index       4263
+
+                                         Mohammad Hisam
+
+
+
+
+                               Figure 7. Laboratory Usage Form
+                               Source: Research data processing (2026).
+
+
+
+
+                                   Figure 8. Scheduling Form
+                               Source: Research data processing (2026).
+
+        The results show that the computerized system addresses the problems identified at the
+outset: checking, usage, and scheduling data are recorded in the db_ta20 database instead of on
+paper, so they are less prone to loss and damage, and the data can be edited or deleted by
+Urs.Sarpras when errors occur. Access is divided by user level, so each party, from officers to
+the head of division, works only with the menus relevant to its role, and reports on checking,
+usage, and scheduling can be produced from the stored data. However, as noted in the analysis
+of the system’s weaknesses, its operation still depends on an adequate internet connection, and
+input errors by the program or officers may still occur.
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index    4264
+
+                                         Mohammad Hisam
+
+
+CONCLUSION
+        Based on the research and development conducted, the Laboratory Monitoring
+Information System at SMP Negeri 3 Kalipuro was successfully designed and developed using
+PHP, HTML, and MySQL by applying the Software Development Life Cycle (SDLC)
+framework. The system integrates four main business processes—laboratory inspections, usage
+monitoring, scheduling, and reporting—into a single web-based platform with role-based
+access control for administrators, laboratory personnel, teachers, students, subdivision heads,
+and division heads. The feasibility analysis revealed that the first alternative, a web-based
+computerized system, achieved a score of 100, compared with 65 for the second alternative,
+indicating greater overall feasibility based on operational, political, technical, economic, and
+scheduling criteria.
+        The system is expected to reduce the workload of laboratory personnel in conducting
+inspections and reporting laboratory usage, minimize errors associated with paper-based
+documentation, and improve the timeliness and accuracy of laboratory reports submitted to the
+school administration. Future development should expand the system's functionality to
+incorporate inventory management, maintenance scheduling, and integration with the school's
+academic information system. Additionally, user training and system familiarization programs
+should be conducted to facilitate effective adoption and optimal utilization among teachers and
+laboratory personnel.
+
+REFERENCES
+Alda, M. (2022). Aplikasi penjadwalan laboratorium berbasis Android pada SMK Bina Satria.
+      Komputika:          Jurnal         Sistem        Komputer,         11(2),      147–156.
+      https://doi.org/10.34010/komputika.v11i2.6011
+Alfafa, A. M., Setiawan, A. T., & Wirakusuma, K. W. (2026). Implementasi CodeIgniter 4
+      untuk pengelolaan inventaris, peminjaman, dan monitoring mesin berbasis web di
+      Laboratorium Pemesinan Politeknik Industri Logam Morowali. Jurnal Pengelolaan
+      Laboratorium Pendidikan, 8(2), 122–134.
+Annafi, M. A., Yunus, H., Wasilah, & Febriani, O. M. (2025). Implementasi sistem administrasi
+      laboratorium praktik berbasis web dengan integrasi barcode. EXPERT, 15(2).
+      https://doi.org/10.36448/expert.v15i2.4382
+Annisa, R., Rahayuningsih, P. A., & Anna. (2023). Perancangan sistem informasi inventaris
+      sarana dan prasarana sekolah berbasis web. Infotek: Jurnal Informatika dan Teknologi,
+      6(1).
+Arfah, N., Khaldun, I., Saminan, Rusman, Zulfadli, & Zulfira, R. (2026). The performance
+      analysis of SainsLab as an Excel-based science laboratory management application.
+      Jurnal         Penelitian         Pendidikan          IPA,       12(10),       118–127.
+      https://doi.org/10.29303/jppipa.v12i10.14380
+Asmoro, C. P., Susanti, H., & Maemunah, I. (2023). Implementation of laboratory equipment
+      loan system in SiDal (BigData Laboratory System). Edulab: Majalah Ilmiah
+      Laboratorium Pendidikan, 8(2), 210–223. https://doi.org/10.14421/edulab.2023.82.07
+Bantun, S., Sari, I. P., Assagaf, S., & Sari, J. Y. (2024). Implementation of a web-based SPP
+      payment information system at SMA Negeri 1 Watubangga using the waterfall method
+      to enhance efficiency and transparency. Jurnal Teknik Informatika (JUTIF), 5(4), 197–
+      204. https://doi.org/10.52436/1.jutif.2024.5.4.2154
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index     4265
+
+                                         Mohammad Hisam
+
+Dalimunthe, A., & Sari, A. C. (2023). Rancang bangun sistem informasi manajemen
+      pengelolaan laboratorium berbasis web di sekolah menengah kejuruan. Jurnal TIK dalam
+      Pendidikan, 10(2), 118–124.
+Fatah, Z., & Rizki, E. W. (2026). Sistem informasi peminjaman dan pengembalian alat
+      laboratorium komputer berbasis web. JAMASTIKA, 5(1), 327–332.
+Feriyanto, D., & Puspitasari, T. (2024). Perancangan sistem informasi monitoring dan
+      pengelolaan inventaris sarana prasarana sekolah SMK N 1 Gadingrejo. JELTec: Journal
+      of Learning Technology, 2(2).
+Firmansyah, Y., Maulana, R., & Wulandari, C. A. (2021). Sistem informasi monitoring siswa
+      sebagai media pengawasan orang tua berbasis website. Jurnal Informatika Kaputama,
+      5(1), 28–37. https://doi.org/10.59697/jik.v5i1.292
+Giawa, E. S. P., Mary, T., & Samudra, A. A. (2022). Perancangan sistem informasi penjadwalan
+      laboratorium Pendidikan Informatika Universitas PGRI Sumatera Barat. JURTEII:
+      Jurnal Teknologi Informasi, 1(2), 1–6. https://doi.org/10.22202/jurteii.2022.5706
+Ikhwan, A., Sinaga, R. J., Syafitri, P., Hidayat, K., & Albar, M. (2025). Perancangan sistem
+      informasi monitoring ekstrakurikuler berbasis web untuk mengoptimalkan partisipasi
+      siswa. JAMASTIKA, 4(1), 142–149.
+Jannah, R., & Apriansyah, F. (2026). Development of SIKAP LAB: A web-based laboratory
+      equipment categorization and monitoring system at the Integrated Mini-Hospital
+      Laboratory of Poltekkes Kemenkes Banjarmasin. Jurnal Pengembangan Potensi
+      Laboratorium, 5(2), 89–103. https://doi.org/10.25047/plp.v5i2.7470
+Lim, J. B., & Saragih, S. P. (2026). Sistem informasi pengelolaan aset dan pemeliharaan
+      inventaris berbasis web: SDS Dhamma Sasana. Computer Based Information System
+      Journal, 14(1), 45–52.
+Lisnawati, Aini, N., Junirianto, E., & Taruk, M. (2023). Sistem informasi inventaris peralatan
+      laboratorium jaringan komputer Jurusan Teknologi dan Informasi Politeknik Pertanian
+      Negeri Samarinda. JURTI, 7(2), 210–217.
+Maulani, R. N., Baijuri, A., & Santoso, F. (2026). Sistem informasi e-learning berbasis web
+      dengan fitur monitoring multi-peran pada SMP Ibrahimy 2 Sukorejo. Jurnal Sistem dan
+      Teknologi        Informasi        Indonesia      (JUSTINDO),          11(2),      65–75.
+      https://doi.org/10.32528/justindo.v11i2.5566
+Putri, M., Riswandi, & Oktaria, S. D. (2025). Implementation of SLIM KILAB as a
+      transformation of the information service system designed to manage high school
+      laboratories. Innovative Teaching and Learning Journal, 9(2), 362–377.
+      https://doi.org/10.11113/itlj.v9.195
+Rachmawati, W., & Nisa, F. S. (2022). Sistem informasi pengelolaan laboratorium komputer
+      Jurusan Administrasi Niaga Politeknik Negeri Malang. Jurnal Administrasi dan Bisnis,
+      16(1), 60–68.
+Saputra, S. A. (2024). Rancang bangun sistem informasi inventaris pada sekolah berbasis web.
+      Jurnal Ilmu Teknik dan Komputer, 8(1), 46–49. https://doi.org/10.22441/jitkom.v8i1.006
+Tenario, C., Gustientiedina, Oktarina, D., & Marlim, Y. N. (2025). Optimasi pengelolaan
+      jadwal laboratorium komputer menggunakan algoritma greedy berbasis web. Jurnal
+      Mahasiswa Aplikasi Teknologi Komputer dan Informasi, 7(2), 135–140.
+
+
+
+
+          Available online a https://jiss.publikasiindonesia.id/index.php/jiss/index   4266
