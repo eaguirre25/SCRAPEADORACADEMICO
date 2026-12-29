@@ -1,0 +1,976 @@
+Journal of Education, Learning, and Management
+                                           ISSN: 3079-2541 (Online)
+                                           Volume 3 Issue 2, (2026)
+                                           https://doi.org/10.69739/jelm.v3i2.2442
+                                           https://journals.stecab.com/jelm
+
+                                                   Published by
+                                                   Stecab Publishing
+
+
+
+
+Research Article
+
+From Administration to Leadership: Mapping Educational
+Management Research in Elementary Education, 1965-2026
+Stephen V. Naul1, Jannie Fleur V. Oraño1, Lavelle C. Compendio1, Novelyn A. Tuble1, Francis Ann R. Sy1, Liezil H.
+Lucero1 , Adona Gwyneth L. Talabo1, Juanita M. Costillas1
+
+ABSTRACT
+
+      Research on educational management in elementary education now covers more than administrative topics. It includes
+      school leadership, instructional improvement, teacher development, equity, and institutional resilience. This study used
+      bibliometric analysis and science mapping to examine how the field developed, who influenced it, how researchers
+      collaborate, and what new trends are emerging. The analysis looked at 831 Scopus-indexed documents from 295
+      different sources, which were published between 1965 and early 2026. In order to study aspects such as publication
+      growth, citation impact, key contributors, coauthor networks, keyword patterns, thematic development, and trends over
+      time, the following tools were employed: Bibliometrix/Biblioshiny, VOSviewer, RStudio, and biblioMagika. The field has
+      been growing steadily, at an annual rate of 5.03% and with an average of 23.45 citations per document, indicating a
+      consistent expansion and a strong academic impact. The United States was the leading contributor, with Macquarie
+      University being the top institution. P. Hallinger and H. Shaked were the most productive authors, and Educational
+      Management Administration & Leadership was the main source of publications. There were 1,845 authors in total, with
+      an average number of co-authors per document of 2.56, although only 15.64% of the publications involved international
+      collaboration. The analysis identified several central themes: school and instructional leadership, teacher capacity,
+      administration and governance, primary-school contexts, inclusion, collective efficacy, equity, resilience and student
+      achievement. Recently, there has been greater attention given to well-being, mental health, crisis leadership, literacy
+      and new leadership challenges. Elementary education management is a well-established and growing field overall, but
+      there is a need for more international collaboration, comparative studies and integrative reviews. As with all
+      bibliometric studies, the findings are shaped by Scopus coverage and by the cumulative citation advantage of older
+      publications.
+
+
+Keywords: Bibliometric Analysis, Educational Management, Elementary Education, School Leadership
+
+              Submission: September 8, 2026           Acceptance: October 25, 2026             Publication: November 18, 2026
+
+1
+    Southern Leyte State University – Main Campus, Sogod, Southern Leyte, Philippines
+
+Contact: Stephen V. Naul @ snaul@southernleytestateu.edu.ph
+
+
+
+
+Citation Style: Naul, S. V., Oraño, J. F. V., Compendio, L. C., Tuble, N. A., Sy, F. A. R., Lucero, L. H., Talabo, A. G. L., & Costillas, J. M.
+(2026). From Administration to Leadership: Mapping Educational Management Research in Elementary Education, 1965-2026. Journal
+of Education, Learning, and Management, 3(2), 530-545. https://doi.org/10.69739/jelm.v3i2.2442
+
+
+
+
+       Copyright: © 2026 by the authors. Licensed Stecab Publishing. This is an open-access article distributed under the terms and
+                                   conditions of the Creative Commons Attribution (CC BY) license.
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                               Page 530
+
+
+1. INTRODUCTION
+Educational management plays an important role in helping schools, teachers, and students to succeed, particularly in
+the case of elementary education since it lays the foundation for children's later learning. Management doesn't consist
+simply of carrying out day-to-day duties; it means bringing people, policies, resources, and teaching methods together in
+order to establish a school environment that promotes teacher development, fairness, and improved student results.
+
+Investigation in this area has moved from a focus on administrative duties to one on leadership positions. To explain
+this, the initial studies examined the connections between school context, principal leadership, and student achievement
+(Hallinger et al., 1996). Later work also explored how transformational leadership shapes teachers, classroom practices,
+and school reform (Leithwood & Jantzi, 2006). Additionally, collaborative leadership has also been linked to stronger
+school capacity and better student learning (Hallinger & Heck, 2010). Recent models as well show that school leadership
+influences learning through components such as teachers’ working conditions, school structures, family involvement,
+and the emotional and professional strengths of staff (Leithwood et al., 2020). Because of these changes, school leaders
+now do more than supervise. They act as instructional leaders and help their schools grow and improve. Principals are
+expected to set joint goals, support professional learning, and build teachers’ confidence and commitment. Instructional
+leadership can enhance teachers' effectiveness, promote teamwork, and encourage continuous learning, thereby
+resulting in improved teaching and school performance (Hallinger et al., 2018; Hosseingholizadeh et al., 2023). In a
+similar way, collective teacher efficacy and a shared vision help to explain how instructional leadership influences
+teachers' decisions to remain at their schools (Qadach et al., 2020). When these different bodies of research are
+considered together, it becomes clear that leadership has an effect on outcomes mainly by improving the professional
+and organizational conditions, rather than merely through direct administrative control.
+
+School leadership takes place within complex policy, social, and institutional environments. Leaders play a role in
+explaining and putting reforms into practice, in helping teachers to understand new policies, and in influencing the way
+these changes are implemented in the classrooms (Coburn, 2005). Principals also face increasing pressure to make
+education more inclusive and fair. To lead inclusive schools involves altering the school's culture, teaching methods, the
+skills of teachers, and the sharing of resources, particularly for students from marginalized or diverse backgrounds
+(DeMatthews et al., 2021; Theoharis & O’Toole, 2011). These duties clearly indicate that educational management is not
+simply a matter of running the school efficiently, but also involves participation, fairness, and ensuring that all students
+have the opportunity to learn.
+
+In addition, the problems that have recently arisen have imposed new responsibilities on educational leaders. When the
+COVID-19 pandemic occurred, principals were required to make quick adjustments to the changing situation, ensure
+that schools remained open, and provide support to teachers, students, and families in times of uncertainty (Murphy &
+Devine, 2023). There is also growing concern regarding stress, burnout, and the mental health of school leaders,
+indicating the personal and organizational costs involved in meeting these demands (Arnold et al., 2025). Consequently,
+issues such as resilience, well-being, crisis leadership, and adaptive management have become important areas of study
+in the field of educational management. The field now includes a broad range of topics, such as educational
+administration, school management, instructional leadership, distributed leadership, teacher capacity, policy
+implementation, inclusion, school improvement, and student achievement. This diversity makes it hard to determine
+how the field has evolved, which contributors and journals have had the greatest influence, how scholars work together,
+and which topics are gaining in importance.
+
+Bibliometric analysis is useful here in dealing with these problems since it looks at both the measurable performance
+and structure of research; it is able to illustrate trends in the growth of publications, the citation impact, and the
+contributions made by different authors, institutions, countries, and journals. Moreover, science mapping can show
+collaboration networks, the major themes and changes in research focus over time. Unlike narrative reviews, which rely
+on a selective reading of a limited number of studies, and systematic reviews or meta-analyses, which require a
+narrowly defined question and a set of comparable empirical studies, bibliometric analysis can process a large and
+heterogeneous corpus, such as the 831 documents examined here, and can reveal collaboration networks and thematic
+structures that would not be visible in a smaller qualitative synthesis (Donthu et al., 2021; Zupic & Čater, 2015). It
+therefore complements, rather than replaces, qualitative reviews by providing an evidence-based map of how the field is
+organized.
+
+The paper looks at 831 documents that are indexed in Scopus and were published from 1965 to early 2026 in order to
+trace the development of the field. It applies performance analysis, collaboration mapping, keyword analysis, thematic
+mapping, and time-based analysis. The study aims to make clear the field's growth, to identify the main contributors,
+and to spot new areas for future research and practice.
+
+
+
+
+                                   Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                               Page 531
+
+
+1.1. Research Questions
+The study is guided by six research questions concerning publication growth and citation impact, national and
+institutional productivity, leading journals, authors and documents, collaboration patterns, thematic clusters, and
+emerging research fronts. Specifically, the study addresses the following questions:
+
+     • How have the volume, citation impact, and temporal development of scholarly publications on educational
+       management in elementary education changed over time?
+     • Which countries and institutions are the most productive?
+     • Which journals, authors, and documents are the most productive and influential?
+     • What are the collaboration patterns among authors and countries in this field?
+     • What are the main research themes and conceptual clusters?
+     • What are the emerging topics and research fronts over time?
+
+2. LITERATURE REVIEW
+2.1. Prior Bibliometric and Systematic Reviews of Educational Leadership and Management
+Reviews of research have long been used to take stock of the knowledge base in educational leadership and management
+(EDLM). Earlier quantitative syntheses concentrated on the effects of leadership on student outcomes and concluded
+that leadership practices focused on teaching and learning have stronger effects than more general approaches; in a
+meta-analysis of 27 studies, the average effect of instructional leadership on student outcomes was three to four times
+that of transformational leadership (Robinson et al., 2008). More recently, science mapping has been used to document
+the size, growth, and intellectual structure of the field. Hallinger and Kovačević (2019) analyzed more than 22,000
+articles published in Scopus-indexed educational administration journals between 1960 and 2018 and identified a
+paradigm shift from “school administration” to “school leadership,” with leadership for student learning serving as the
+cognitive anchor of the field. Other reviews have mapped specific leadership models and regions. Gümüş et al. (2018)
+found that distributed, instructional, teacher, and transformational leadership were the most frequently studied
+leadership models in educational research between 1980 and 2014, while Hallinger et al. (2020) showed that instructional
+leadership has grown into one of the most influential models guiding research, policy, and practice in school leadership.
+Hallinger (2020) further documented the rapidly growing contribution of scholars from Asia, Africa, and Latin America
+to the EDLM literature.
+
+Although these reviews provide a valuable foundation, they have generally examined the EDLM field as a whole, a
+particular leadership model, or a particular region, and several drew their corpus from a fixed set of core leadership
+journals. To the authors’ knowledge, no previous bibliometric review has focused specifically on educational
+management and leadership research situated in elementary education across Scopus-indexed Social Sciences journals.
+In addition, most of these reviews end in 2018, before the COVID-19 pandemic and the subsequent growth of research
+on crisis leadership and well-being. The present study addresses this gap.
+
+2.2. From Administration to Leadership: Conceptual Debates
+The labels used to describe the field have changed over time. Bush (2008) traced a movement from “educational
+administration” to “educational management” and then to “educational leadership,” and asked whether this change was
+merely semantic or reflected a meaningful shift in how the work of school heads is understood. In this distinction,
+management is associated with maintaining efficient structures, procedures, and resources, whereas leadership is
+associated with influence, values, and vision directed at improvement (Bush, 2008). Bibliometric evidence suggests that
+the shift has been substantive, as research attention moved from administration in the 1960s and 1970s towards
+leadership for learning in more recent decades (Hallinger & Kovačević, 2019). Within this broader shift, instructional
+leadership emerged in the early 1980s from the effective schools research, and transformational leadership later became
+a second dominant model (Hallinger, 2003). These perspectives are increasingly treated as complementary rather than
+competing, and recent work describes integrated models in which instructional leadership is enacted together with
+dimensions drawn from other leadership approaches (Hallinger et al., 2020).
+
+This conceptual evolution informed the construction of the search query used in this study. Terms reflecting the
+administrative and managerial tradition (“educational administration,” “school administration,” “educational
+management,” “school management,” and the decentralization reform of “school-based management”) were combined
+with terms reflecting the later leadership orientation (“instructional leadership” and “school leadership”). Including both
+sets of terms allowed the study to capture the field across its whole historical development rather than only its most
+recent leadership-focused phase, and therefore to trace empirically the shift from administration to leadership that the
+conceptual literature describes.
+
+
+
+
+                                   Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                              Page 532
+
+
+2.3. Rationale for Focusing on Elementary Education
+Elementary education provides the foundation for children’s later learning, and the conditions under which school
+leaders work at this level often differ from those in secondary schools. Elementary schools are frequently smaller and
+organized around self-contained classrooms, which can allow principals to be more directly involved in curriculum,
+instruction, and teacher development. Much of the foundational research on instructional leadership was conducted in
+elementary schools, including the development of the Principal Instructional Management Rating Scale (Hallinger &
+Murphy, 1985) and early studies linking principal leadership to student reading achievement (Hallinger et al., 1996).
+Elementary schools have also been the setting for research on distributed leadership in comprehensive school reform
+(Camburn et al., 2003), on principals’ responses to the COVID-19 pandemic (Murphy & Devine, 2023), and on
+instructional leadership and teacher professional learning in diverse national contexts (Hosseingholizadeh et al., 2023;
+Nguyen et al., 2025). Despite this substantial body of work, elementary education is usually subsumed within general
+reviews of school leadership, so its specific development as a research area remains unclear. Focusing on this level
+therefore allows the study to map a coherent but under-reviewed segment of the educational management literature.
+
+3. METHODOLOGY
+This study adopted a quantitative bibliometric design combining performance analysis and science mapping.
+Performance analysis was used to evaluate the growth, productivity, and citation influence of educational management
+research in elementary education. In contrast, science mapping was used to examine the field’s social, intellectual, and
+conceptual structures. This combined approach clearly addressed the six research questions concerning publication
+growth, leading contributors, influential documents and sources, collaborative trends, major thematic clusters, and
+emerging research fronts.
+
+Bibliographic records were retrieved from the Scopus database. The search was performed across document titles,
+abstracts, and keywords utilizing terms related to educational management and elementary education. The full search
+query was as follows:
+
+    TITLE-ABS-KEY (("educational management" OR "school management" OR "school-based management" OR
+    "educational administration" OR "school administration" OR "instructional leadership" OR "school leadership") AND
+    ("elementary education" OR "primary education" OR "elementary school*" OR "primary school*"))
+    AND (LIMIT-TO (DOCTYPE, "ar") OR LIMIT-TO (DOCTYPE, "re"))
+    AND (LIMIT-TO (SUBJAREA, "SOCI"))
+    AND (LIMIT-TO (LANGUAGE, "English"))
+    AND (LIMIT-TO (SRCTYPE, "j"))
+    AND (LIMIT-TO (PUBSTAGE, "final"))
+
+In this query, the management and leadership terms and the elementary-education terms are each enclosed in their own
+parentheses and joined by AND within the TITLE-ABS-KEY field, so that a record had to contain at least one term from
+each group. The LIMIT-TO filters were applied to the entire result set and not to any individual search term.
+
+The dataset for this study covers literature published from 1965 to early 2026; because the data were retrieved before the
+end of 2026, the figures for that year represent a partial publication year. The search was limited to English-language
+journal articles and reviews in the Social Sciences, published in journals and listed by Scopus as being in the final
+publication stage.
+
+The selection procedure was documented using an adapted PRISMA 2020 flow diagram (Page et al., 2021) using the
+PRISMA flow-diagram feature of Biblioshiny. The first search on the topic brought back 1,603 records. When applying
+the article and review filter, 1,464 records were kept, and 139 records were discarded as they were of other document
+types; when the results were limited to those in the Social Sciences, the number of records was reduced to 1,214, while
+the English language filter kept 1,087 records; when the criterion of using journal sources was applied, the number was
+reduced to 1,083, and after applying the criterion regarding the final publication stage, it became 1,046.
+
+The remaining 1,046 records were then screened for missing abstracts, inconsistent bibliographic information, and
+duplicate entries. Records without abstracts or with inconsistent bibliographic data were excluded, and duplicate records
+were identified and removed so that each document was counted only once, which safeguarded the accuracy and
+integrity of the data. This process excluded an additional 215 records, yielding a final corpus of 831 documents,
+comprising 800 research articles and 31 reviews. All 831 retained records contained abstracts and were therefore
+available for corpus-level examination.
+
+
+
+
+                                  Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                              Page 533
+
+
+
+
+Figure 1. The Bibliometric Process.
+Source: Author's adaptation of the PRISMA framework
+
+Combining performance analysis and science mapping, this study examined how research on educational management
+in elementary education has developed, who and what have shaped the field, how researchers collaborate, and how its
+themes have evolved. The bibliometric analyses were conducted in RStudio using Bibliometrix and its Biblioshiny
+interface (Aria & Cuccurullo, 2017; RStudio Team, 2024), alongside VOSviewer (van Eck & Waltman, 2024). biblioMagika
+was also used as an additional tool to help organize and analyze bibliographic information (Ahmi, 2024). Performance
+analysis first provided an overview of the 831 documents published between 1965 and early 2026. The indicators
+included annual scientific production and growth patterns, average citations per article, document age, number of
+publication sources, references, authors, co-authors per document, single-authored publications, and international co-
+authorship. Descriptive and evaluative measures were then used to identify the field’s most productive and influential
+authors, publication sources, institutions, and countries. The impact of highly cited publications and leading sources was
+assessed using total citations, citations per year, and other available bibliometric indicators.
+
+Science mapping was then utilized to uncover the social, intellectual, and conceptual structures of the field. Its social
+structure was investigated through co-authorship networks among authors, institutions, and countries. A country-
+collaboration world map was also used to illustrate the geographical reach and strength of international research
+partnerships. The intellectual foundations of the field were explored by examining highly cited documents, their
+citations, and influential publications. Furthermore, its conceptual structure was analyzed using the co-occurrence of
+author keywords, while VOSviewer was used to visualize relationships among major concepts and thematic clusters.
+This analysis was supported by a thematic map generated in Biblioshiny, which positioned themes by their centrality
+and density and classified them as motor, basic, niche, emerging, or declining. Finally, trend topics, word-frequency
+growth, and temporal overlay visualization were used to trace changes in the field over time. Together, these analyses
+showed how the research focus changed from traditional administrative and managerial concerns toward school
+leadership, instructional leadership, distributed and joint leadership, school improvement, teacher capacity, and other
+emerging areas that may guide future research.
+
+
+
+
+                                  Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                  Page 534
+
+
+4. RESULTS AND DISCUSSION
+Table 1. Main Characteristics of the Bibliometric Dataset.
+
+ Description                                                         Results
+ Main Information About Data
+ Timespan                                                            1965:2026
+ Sources (Journals, Books, etc)                                      295
+ Documents                                                           831
+ Annual Growth Rate %                                                5.03
+ Document Average Age                                                9.92
+ Average citations per doc                                           23.45
+ References                                                          39088
+ Document Contents
+ Keywords Plus (ID)                                                  509
+ Author's Keywords (DE)                                              2029
+ Authors
+ Authors of single-authored docs                                     190
+ Authors Collaboration
+ Single-authored docs                                                220
+ Co-Authors per Doc                                                  2.56
+ International co-authorships %                                      15.64
+ Document Types
+ article                                                             800
+ review                                                              31
+Source: Scopus data analyzed using Bibliometrix.
+
+Table 1 summarizes the bibliometric profile of the field. The dataset consists of 831 documents published in 295 sources
+from 1965 to early 2026. Publication output has grown steadily, with an annual growth rate of 5.03%. The fact that the
+average document age is 9.92 years shows that the field is based on a considerable amount of existing scholarship while
+at the same time drawing in new research. The academic impact of the field is clear from the average of 23.45 citations
+per document and the 39,088 references cited in the entire corpus, which points to a well-established and closely linked
+body of knowledge. The fact that there are 2,029 author keywords and 509 Keywords Plus terms indicates a high level of
+conceptual variety. This provides a basis for further examination of developing themes such as administration, school
+management, instructional leadership, and school leadership. There is also evidence of collaboration, as there are 1,845
+authors, an average of 2.56 co-authors per document, and 220 single-authored publications. Yet the relatively low rate of
+international co-authorship—at 15.64%—implies that most of the partnerships take place within the same countries or
+institutions. The corpus contains 800 research articles and only 31 reviews, meaning that the field is primarily shaped by
+original empirical and conceptual studies, with fewer efforts directed towards synthesising existing evidence. In
+summary, these findings indicate that the study of educational management in elementary education is a mature area
+that is still growing. Even though the field shows strong scholarly output and visibility in terms of citations, there is still
+a need for more cross-border collaboration and more integrative review studies.
+
+
+
+
+                                    Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                  Page 535
+
+
+
+
+Figure 2. Annual Scientific Production and Citation Performance.
+Source: Generated using biblioMagika (Ahmi, 2024).
+Note. The green bars represent the number of publications produced each year, measured on the left axis, while the orange
+line shows the total citations received by documents published in each year, measured on the right axis. Citation counts are
+cumulative as of the date of data retrieval. The value for 2026 represents a partial publication year.
+
+Figure 2 shows that the field developed slowly during its early decades before entering a period of sustained growth.
+Annual production remained limited and irregular from 1965 through the 1990s but
+
+started to increase in a more consistent manner during the 2000s; in the 2010s, the rate of growth picked up even more.
+In 2020, the number of publications reached 52; research activity stayed high from 2021 through to 2024, with annual
+output ranging from 45 to 47 publications, indicating that the field had become an active and established area of
+scholarship. Output subsequently declined to 26 publications in 2025 and to 6 in 2026, although the most recent figure
+should be interpreted with caution because 2026 was still incomplete when the data were retrieved.
+
+Citation performance followed a more uneven pattern than publication output. Documents published in 2010 received
+the highest number of citations at 1,819, with another peak of 1,221 citations in 2020. This indicates that scholarly
+influence was concentrated in specific publication years rather than increasing steadily with research output. The
+declining citation totals in recent years should not necessarily be interpreted as a weakening of research influence, since
+newer publications have had less time to circulate and accumulate citations. Overall, the figure reflects the field’s
+transition from a small and sporadic body of literature to a mature and productive research domain, while also showing
+that its citation impact has been shaped by particularly influential studies published in specific years.
+
+
+
+
+                                    Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                   Page 536
+
+
+
+
+Figure 3. Geographical Distribution and Top 10 Leading Institutional Contributors.
+Source: Scopus data analyzed using Bibliometrix.
+Note. Panel (a) presents the geographical distribution of scientific production by country, with darker shades indicating
+higher publication output. Panel (b) ranks the ten most productive institutional affiliations according to their number of
+published articles
+
+Figure 3 shows that research productivity was geographically widespread but remained unevenly distributed across
+countries and institutions. As shown in Panel (a), the United States ranked first with 265 publications, producing more
+than twice the output of the United Kingdom (117) and nearly three times as many as Australia (95). These countries
+were followed by South Africa (74), Spain (60), Israel (57), China (50), Malaysia (46), Indonesia (43), and Ireland (38).
+Although contributions came from several regions, the findings reveal a clear concentration of research in the United
+States and other countries with established educational research systems. The inclusion of South Africa, China,
+Malaysia, and Indonesia among the leading contributors nevertheless shows that educational management in
+elementary education has also gained considerable scholarly attention outside North America and Europe.
+
+On the other hand, panel (b) presents a more balanced institutional distribution. Macquarie University emerged as the
+most productive affiliation with 13 articles, followed by The Education University of Hong Kong with 12 and Hemdat
+College of Education with 11. The University of South Africa and the University of Johannesburg each published ten
+articles, the University of Melbourne nine, while the University of the Free State, the University of Canterbury, and the
+University of California each had eight, and Bar-Ilan University seven as well. The fact that so many prominent
+institutions from Australia, South Africa, and Israel are represented matches the strong performance of these countries
+at the national level. However, the relatively small difference between the highest- and lowest-ranked institutions
+suggests that institutional productivity is broadly distributed rather than concentrated in a single research center. This is
+especially evident in the United States and the United Kingdom, where the dominance of any one institution did not
+match high national publication totals. Overall, the findings show that a wide institutional base supports national
+research leadership, although stronger partnerships among leading institutions across countries could further broaden
+the field’s international reach.
+
+
+
+
+                                    Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                                                       Page 537
+
+
+
+
+Figure 4. Top 10 Most Productive Authors and Publication Sources.
+Source: Scopus data analyzed using Bibliometrix.
+Note. Panel (a) ranks the ten most productive authors, while Panel (b) presents the ten leading publication sources.
+Productivity is measured by the number of articles contributed to the dataset and does not necessarily represent citation
+impact.
+
+Figure 4 identifies the authors and journals that contributed most frequently to the field. As shown in Panel (a), P.
+Hallinger was the most productive author with 13 articles, closely followed by H. Shaked with 12. R. H. Heck ranked
+third with eight articles, followed by C. Schechter with seven. J. Weinstein, J. P. Spillane, A. Somech, and J. De Nobile
+each wrote six articles, while A. Walker and N. Hickey produced five each. Even though Hallinger and Shaked had the
+highest number of publications, the relatively small range of 5 to 13 articles among the top authors indicates that
+knowledge creation was spread out across several scholars rather than being concentrated in one individual.
+
+Panel (b) also shows a greater concentration of publications in journals that focus specifically on educational
+administration and leadership. Educational Management Administration & Leadership came in first with 52 articles,
+followed by Educational Administration Quarterly with 45, the Journal of Educational Administration with 41, and the
+International Journal of Educational Management with 37. Together, these four journals (Educational Management
+Administration & Leadership, Educational Administration Quarterly, Journal of Educational Administration, and
+International Journal of Educational Management) published 175 articles, or approximately 21.06% of the 831 documents
+in the dataset. School Leadership & Management and the International Journal of Leadership in Education each
+contributed 24 articles, while the remaining leading sources published between 12 and 16 articles. The prominence of
+journals explicitly focused on administration, management, policy, and leadership confirms that these areas form the
+field’s principal scholarly foundation. At the same time, the distribution of publications across several outlets indicates
+that the literature is not limited to a single journal. Overall, the results present a recognizable group of highly productive
+scholars and core publication sources that have consistently supported the development and dissemination of research
+in this field.
+
+Table 2. Top 15 Most Globally Cited Documents.
+No.     Author(s)                      Title                                                    Source Title               TC    C/Y     DOI
+                                       Transformational school leadership for large-scale
+        Leithwood K.; Jantzi D.                                                                 School Effectiveness and
+1                                      reform: Effects on students, teachers, and their                                    515   24.52   10.1080/09243450600565829
+        (2006)                                                                                  School Improvement
+                                       classroom practices
+                                       Shaping teacher sensemaking: School leaders and the
+2       Coburn C.E. (2005)                                                                      Educational Policy         506   23.00   10.1177/0895904805276143
+                                       enactment of reading policy
+                                       Collaborative leadership and school improvement:
+        Hallinger P.; Heck R.H.                                                                 School Leadership and
+3                                      Understanding the impact on school capacity and                                     464   27.29   10.1080/13632431003663214
+        (2010)                                                                                  Management
+                                       student learning
+        Thoonen E.E.J.; Sleegers       How to improve teaching practices: The role of teacher
+                                                                                                Educational
+4       P.J.C.; Oort F.J.; Peetsma     motivation, organizational factors, and leadership                                  432   27.00   10.1177/0013161X11400185
+                                                                                                Administration Quarterly
+        T.T.D.; Geijsel F.P. (2011)    practices
+        Hallinger P.; Bickman L.;      School context, principal leadership, and student        Elementary School
+5                                                                                                                          303   9.77    10.1086/461843
+        Davis K. (1996)                reading achievement                                      Journal
+                                       Occupying the principal position: Examining
+        Moolenaar N.M.; Daly                                                                    Educational
+6                                      relationships between transformational leadership,                                  275   16.18   10.1177/0013161X10378689
+        A.J.; Sleegers P.J.C. (2010)                                                            Administration Quarterly
+                                       social network position, and schools' innovative climate
+
+
+
+
+                                                 Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                                                  Page 538
+
+
+No.     Author(s)                  Title                                                    Source Title               TC    C/Y     DOI
+                                   Improving Learning in Primary Schools of Developing
+                                                                                            Review of Educational
+7       McEwan P.J. (2015)         Countries: A Meta-Analysis of Randomized                                            268   22.33   10.3102/0034654314553127
+                                                                                            Research
+                                   Experiments
+        Keshavarz Mohammadi        Schools as social complex adaptive systems: A new way
+                                                                                          Social Science and                         10.1016/
+8       N.; Nutbeam D.; Rowling    to understand the challenges of introducing the health                              264   15.53
+                                                                                          Medicine                                   j.socscimed.2010.01.034
+        L.; Khavarpour F. (2010)   promoting schools concept
+        Leithwood K.; Sun J.;      How School Leadership Influences Student Learning: A Educational
+9                                                                                                                      256   36.57   10.1177/0013161X19878772
+        Schumacker R. (2020)       Test of “The Four Paths Model”                       Administration Quarterly
+                                   Instructional leadership in schools: Reflections and     School Leadership and
+10      Southworth G. (2002)                                                                                           236   9.44    10.1080/13632430220143042
+                                   empirical evidence                                       Management
+                                   Distributed leadership in schools: The case of
+        Camburn E.; Rowan B.;                                                               Educational Evaluation
+11                                 elementary schools adopting comprehensive school                                    224   9.33    10.3102/01623737025004347
+        Taylor J.E. (2003)                                                                  and Policy Analysis
+                                   reform models
+        Youngs P.; King M.B.       Principal leadership for professional development to     Educational
+12                                                                                                                     214   8.56    10.1177/0013161X02239642
+        (2002)                     build school capacity                                    Administration Quarterly
+                                   Principal-teacher interactions: How affective            Educational
+13      Price H.E. (2012)                                                                                              211   14.07   10.1177/0013161X11417126
+                                   relationships shape principal and teacher attitudes      Administration Quarterly
+        Heck R.H.; Hallinger P.    Modeling the longitudinal effects of school leadership   Journal of Educational
+14                                                                                                                     204   15.69   10.1108/JEA-08-2013-0097
+        (2014)                     on teaching and learning                                 Administration
+        Leithwood K.; Jantzi D.    Transformational School Leadership Effects: A            School Effectiveness and
+15                                                                                                                     195   6.96    10.1076/sesi.10.4.451.3495
+        (1999)                     Replication                                              School Improvement
+
+Note. TC = total citations; C/Y = average citations per year. Documents are ranked according to their total citation counts as
+of the date of data retrieval.
+
+Table 2 presents the 15 most-cited publications in education-related management research on elementary education.
+Leithwood and Jantzi’s (2006) study of transformational school leadership ranked first with 515 citations and an average
+of 24.52 citations per year. It was closely followed by Coburn’s (2005) examination of school leaders and teacher
+sensemaking in the implementation of reading policy, which received 506 citations and 23.00 citations per year.
+Hallinger and Heck’s (2010) study of collaborative leadership and school improvement ranked third with 464 citations
+but recorded a higher annual citation rate of 27.29. Thoonen et al. (2011) had 432 citations and an average of 27.00
+citations per year, while Hallinger et al. (1996) completed the top five with 303 citations.
+
+Comparing total and annual citation rates gives a clearer picture of scholarly influence. Although Leithwood et al. (2020)
+ranked ninth by total citations, their study of the Four Paths Model attained the highest annual citation rate, at 36.57
+citations per year, indicating rapid acknowledgment within the field. Other publications with strong annual citation
+performance included Hallinger and Heck (2010), Thoonen et al. (2011), Leithwood and Jantzi (2006), Coburn (2005), and
+McEwan (2015). In contrast, several older studies accumulated substantial total citations but recorded lower annual rates
+because their influence developed over a longer period. This difference demonstrates the value of examining both
+indicators: total citations identify the field’s established foundations, whereas citations per year highlight newer studies
+gaining influence more quickly.
+
+These citation patterns should be interpreted in light of a well-known limitation of bibliometric methods. Citation
+counts accumulate over time, so older documents have a structural advantage over more recent ones, which have had
+less time to be read and cited (Zupic & Čater, 2015). Consequently, the lower citation totals of documents published after
+2020 (Figure 2) reflect their shorter citation window rather than declining influence or lower quality. Citation counts
+also show how often a work is referenced, not necessarily its methodological quality or its practical value for schools.
+For these reasons, this study reports both total citations and citations per year, and the influence of recent studies
+should be reassessed once they have had sufficient time to circulate.
+
+Thematically, the most cited publications show that school leadership has been the principal intellectual foundation of
+the field. The leading studies examined transformational, collaborative, instructional, distributed, and principal
+leadership, as well as their relationships with school capacity, teacher practice, organizational climate, policy
+implementation, and student learning. Other highly cited works expanded the discussion to professional development,
+teacher motivation, social networks, school health systems, and learning improvement in developing countries. Notably,
+Educational Administration Quarterly published five of the 15 documents, reinforcing its central role in disseminating
+influential research. Overall, the citation trends show that the field has developed from examining leadership styles and
+school context toward more complex explanations of how leadership interacts with teachers, organizational conditions,
+policy, and student outcomes.
+
+
+
+
+                                             Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                  Page 539
+
+
+
+
+Figure 5. Author Co-authorship Network.
+Source: Scopus data analyzed using Bibliometrix.
+Note. Each node represents an author, and larger nodes indicate greater prominence based on the selected network-weighting
+measure. Connecting lines represent co-authorship relationships, with thicker lines indicating stronger or more frequent
+collaboration. Authors shown in the same color belong to the same collaboration cluster. Only authors meeting the analysis
+threshold are included, and cluster colors do not indicate research quality or thematic importance.
+
+Figure 5 reveals a fragmented author collaboration structure composed of several disconnected or weakly connected
+research groups. P. Hallinger occupies the most prominent position in the network and serves as the central author in
+the largest red cluster, with collaborative links to R. H. Heck, J. Liu, A. Walker, H. Qian, R. Hosseingholizadeh, and other
+scholars. This central position is consistent with Hallinger’s ranking as the most productive author in Figure 4. Another
+prominent collaboration group is the blue cluster centered on H. Shaked and C. Schechter, who are closely connected
+and collaborate with several other authors. Their visible positions likewise correspond with their high publication
+productivity.
+
+The remaining components consist mainly of small and closely connected research teams. These include the
+partnerships of K. Leithwood and D. Jantzi, O. Eyal and I. Berkovich, and H.-V. T. Dinh and X. V. Ha, as well as compact
+groups involving J. P. Spillane, L. Jita, and K. A. Frank; J. Weinstein, G. Muñoz, and M. Sembler; and P. Mannix
+McNamara, N. Hickey, and A. Flaherty. Although these groups demonstrate established collaborative relationships, few
+authors appear to connect one cluster with another.
+
+The network therefore suggests that knowledge production is largely organized around recurring partnerships and
+small research teams rather than a broadly integrated scholarly community. This pattern supports the relatively low
+international co-authorship rate reported in Table 1. Greater collaboration across these clusters could strengthen the
+exchange of theoretical perspectives, methodological approaches, and regional experiences within the field.
+
+
+
+
+Figure 6. Country Co-authorship Network and Global Collaboration Patterns.
+Source: Scopus data analyzed using Bibliometrix and VOSviewer.
+Note. Panel (a) presents the country co-authorship network generated in VOSviewer. Larger nodes indicate countries with
+greater prominence in the network, while thicker connecting lines represent stronger collaborative relationships. Countries
+with the same color belong to the same collaboration cluster. Panel (b) shows the geographical distribution of research
+productivity and international collaboration. Darker red shading indicates greater publication output, while blue lines
+represent cross-country research partnerships. Cluster colors identify collaboration communities and do not necessarily
+correspond to geographical regions.
+
+
+
+                                    Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                Page 540
+
+
+International research collaboration (Figure 6) extends across several regions but remains centered on a small number of
+highly connected countries. In Panel (a), the United States occupies the largest and most central position, with links to
+countries across Europe, Asia, Africa, and the Asia-Pacific region. The United Kingdom and Australia also serve as
+important hubs for collaboration, connecting with countries such as the United States, South Africa, New Zealand,
+Japan, and several European and Asian partners. South Africa holds a prominent position in the network and serves as
+an important link between African research and broader international collaborations. Several European countries,
+including Spain, the Netherlands, Belgium, Ireland, Norway, Cyprus, and Finland, form a closely connected group. Other
+smaller clusters represent recurring partnerships involving countries such as Israel, India, Canada, Hong Kong,
+Thailand, Ethiopia, and Brazil.
+
+The global map in Panel (b) confirms that research productivity, along with collaboration, is concentrated in North
+America, Western Europe, Australia, China, South Africa, and parts of Southeast Asia. The international links
+demonstrate that the field has developed a global presence, with research partnerships crossing geographic boundaries.
+Yet, these connections seem to rely heavily on major hubs, particularly the United States, the United Kingdom, and
+Australia, while many other countries are on the periphery or completely missing from the network.
+
+The accompanying indicators give more insight into this pattern. The dataset includes 220 single-authored documents
+and an average of 2.56 co-authors per document, which shows that collaboration among researchers is common. Still,
+only 15.64% of the publications involved international co-authorship, meaning that most collaborative work took place
+within the same country or institution. Thus, the field is geographically diverse but not yet deeply internationally
+integrated. Expanding partnerships among less-connected countries, particularly through cross-regional and
+South–South collaboration, could reduce reliance on a few established research hubs and bring a wider range of
+educational systems and local experiences into the literature.
+
+
+
+
+Figure 7. Traceable Themes From the Keyword Co-occurrence Network.
+Source: Scopus data analyzed using VOSviewer.
+Note. Each node represents a keyword, with larger nodes indicating more frequent occurrence. Connecting lines show
+keyword co-occurrence, while thicker lines indicate stronger relationships. Colors represent clusters of closely related
+keywords. The dotted boundaries and external theme labels are interpretive annotations based on the dominant keywords
+within each cluster.
+
+Thematic clusters (Figure 7) reveal five closely connected themes that define the conceptual structure of the field.
+Cluster 1 (red), School Leadership, Instructional Leadership, and Teacher Professional Capacity, forms the largest and
+most central part of the network. The dominant keywords in this cluster include school leadership, instructional
+leadership, primary schools, principal leadership, teacher development, teacher learning, teacher commitment, and self-
+efficacy. The prominence and centrality of these terms confirm that leadership practices and their influence on teachers
+remain the primary focus within the field. Connections with inclusion, equity, school effectiveness, and teacher efficacy
+further indicate that leadership is increasingly examined in relation to broader organizational and instructional
+outcomes.
+
+
+
+                                   Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                     Page 541
+
+
+Cluster 2 (green), Educational Administration, Policy, and Governance in Primary Education, is organized around the
+major keyword primary education and includes educational administration, accountability, education policy,
+decentralization, curriculum, literacy, local participation, training, and educational development. This cluster reflects the
+system-level dimension of the field, in which school management is examined through governance structures,
+institutional accountability, policy implementation, and educational development. The close connection with the
+leadership cluster indicates that broader administrative and policy conditions influence leadership practices.
+
+Cluster 3 (blue), Primary School Contexts, Inclusion, and Learner Wellbeing, centers on primary schools, teachers,
+students, children, and human development. Related keywords such as special education, inclusion, mental health,
+wellbeing, school health services, and qualitative research indicate increasing attention to the experiences and needs of
+learners within diverse primary school settings. This cluster expands educational management research beyond
+organizational performance by emphasizing inclusion, learner welfare, health, and equitable participation.
+
+Cluster 4 (purple), Equity, Resilience, and Emerging School Leadership Challenges, is smaller and more specialized, with
+keywords including COVID-19, resilience, equity, school principals, and urban education. Its peripheral position within the
+network suggests an emerging research area. However, its connections to school leadership and primary education
+demonstrate the field’s response to recent disruptions and social challenges. The inclusion of COVID-19 and resilience
+highlights a growing interest in how school leaders address crises, uncertainty, and educational inequality.
+
+Cluster 5 (yellow), Teacher Leadership, Collective Efficacy, and Student Achievement, connects themes related to
+education, students, teaching, academic performance, school effectiveness, and sustainable quality. Its central position
+among the leadership, primary school, and educational administration clusters suggests that it serves as a conceptual
+bridge linking organizational leadership to classroom practice and learner outcomes. Overall, the network shows that
+the field has moved beyond traditional administrative concerns toward a more integrated understanding of leadership,
+governance, teacher capacity, inclusion, resilience, and student achievement.
+
+
+
+
+Figure 8. Thematic Map.
+Source: Scopus data analyzed using Bibliometrix.
+Note. Themes are positioned according to centrality and density. Centrality, shown on the horizontal axis, measures a
+theme’s relevance and connection to the broader field, while density, shown on the vertical axis, reflects its level of internal
+development. Motor themes are highly central and well developed; basic themes are central but less developed; niche themes
+are specialized and internally developed but less connected to the field; and themes in the lower-left quadrant may be either
+emerging or declining. Bubble size represents the relative weight of each thematic cluster.
+
+The conceptual structure (Figure 8) of this field is primarily organized around broad basic themes and several specialized
+research areas. The cluster containing school leaders, leadership, and instructional leadership is positioned farthest to
+the right in the basic-themes quadrant. Its high centrality confirms that leadership is fundamental to the field and
+closely connected with other research areas. However, its relatively low density suggests that the internal relationships
+among these topics remain underdeveloped or are spread across different theoretical and empirical approaches. The
+cluster that includes primary education, educational administration, and management is also in the basic-themes
+quadrant, although it's closer to the central dividing lines. This position shows that it is both relevant and moderately
+developed, but still needs stronger conceptual integration.
+
+
+
+
+                                     Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                  Page 542
+
+
+The upper-left niche-themes quadrant includes primary/elementary education, classroom practice, and continuing
+professional development. These themes have high density but lower centrality, meaning they are well developed within
+their specific areas but only weakly connected to the field's broader intellectual framework. Likewise, the cluster
+consisting of primary school, schools, and elementary school has high density and is near the centrality threshold. This
+suggests a mature thematic area that has the potential to become more influential if it is more closely integrated with
+leadership, policy, and management research.
+
+The lower-left quadrant contains principal instructional leadership, collective teacher efficacy, and self-efficacy. Their
+low centrality and density indicate that they are either newly developing topics or areas that have received decreasing
+scholarly attention. The thematic map alone cannot determine which of these two trajectories applies; temporal
+analyses are needed to establish whether these themes are emerging or declining. Nevertheless, their connection to
+teacher capacity and instructional improvement makes them promising areas for further research.
+
+No major cluster appears firmly within the motor-themes quadrant. This indicates that the field currently lacks a theme
+that is both highly developed and strongly connected to the wider research structure. Overall, the map confirms that
+leadership and educational administration provide the field’s conceptual foundation. In contrast, professional
+development, classroom practice, teacher efficacy, and instructional leadership offer opportunities for deeper theoretical
+development and stronger integration with the core literature.
+
+
+
+
+Figure 9. Evolution of Trend Topics.
+Source: Scopus data analyzed using Bibliometrix.
+Note. The horizontal position of each term shows its temporal prominence, while the connecting line represents the period
+during which it appeared in the literature. Larger bubbles indicate higher term frequency. Recent topics should be interpreted
+with caution because they have had less time to accumulate publications.
+
+Figure 9 shows a gradual shift in research priorities from geographically specific and system-level concerns toward
+school leadership, professional capacity, and learner wellbeing. During the earliest period, approximately 2006 to 2013,
+the literature was associated with geographical terms such as Eurasia, Asia, Israel, Sub-Saharan Africa, and Australia, as
+well as topics including decentralization, basic education, science, school health services, social justice, and educational
+administration. This pattern indicates that early studies often focused on educational management within specific
+national or regional systems, emphasizing access, governance, and basic educational provision.
+
+From 2014 to 2018, research shifted toward organizational processes and policy implementation. Key topics during this
+period included education policy, school improvement, school effectiveness, implementation, management, equity,
+leadership, and teachers. These topics reflect growing interest in how administrative policies are implemented at the
+school level and how leadership and management contribute to institutional improvement. The emergence of equity as a
+topic also indicates increased concern with fairness and access within educational systems.
+
+Between 2019 and 2022, the field focused more on school-level leadership and instructional practice. Prominent topics
+included principal, principals, primary schools, school management, primary school, primary education, student,
+instructional leadership, and school leadership. The prominence of primary education, primary school, and school
+leadership shows these topics attracted substantial scholarly attention. This stage marks a shift from broad
+administrative structures to the roles of school leaders, teachers, and professional learning in improving educational
+practice and student outcomes.
+
+The most recent period, from 2023 to 2025, introduced topics such as mental health, COVID-19, school principals,
+literacy, educational leadership, wellbeing, and secondary education. These topics suggest the field is expanding beyond
+traditional management concerns to examine how school leaders respond to crises, support mental health and well-
+
+
+                                    Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                               Page 543
+
+
+being, address learning needs, and manage evolving educational environments. Overall, the trend analysis shows a clear
+progression from regional and administrative concerns toward leadership-centered, instructional, and learner-
+responsive research. Emerging attention to well-being, mental health, literacy, and crisis-responsive leadership provides
+important directions for future studies.
+
+5. CONCLUSION
+After intensive analysis, this study shows that educational management research in elementary education has evolved
+from a small, sporadic body of scholarship into a mature, steadily expanding field. The 831 documents published across
+295 sources from 1965 to early 2026 recorded an annual growth rate of 5.03% and an average of 23.45 citations per
+document. Publication output sped up after 2000, reaching a peak of 52 documents in 2020, even though the citation
+impact was still mostly concentrated among certain groups of publications. The United States, the United Kingdom, and
+Australia were the main drivers of research productivity, while contributions from institutions were more spread out.
+However, the fragmented author network and international co-authorship rate of only 15.64% indicate that scholarly
+growth has progressed faster than international integration. The field therefore has a strong global presence but
+continues to rely on a limited number of national and collaborative hubs.
+
+Across the 831 documents analyzed, the findings reinforce that school and instructional leadership constitute the field’s
+intellectual core, as supported by research on educational administration, policy, governance, teacher capacity, inclusion,
+equity, resilience, and student outcomes. The evidence suggests that leadership generally influences learning indirectly
+by shaping school capacity, instructional climate, teacher efficacy, shared vision, commitment, and professional learning.
+The literature has also broadened to include inclusive and socially just leadership, crisis-responsive school management,
+and the mental health and well-being of school leaders. Nevertheless, the lack of a clearly established motor theme and
+the separation of several conceptual and collaboration clusters show that the field remains insufficiently integrated.
+
+This study has several limitations. First, it relied on a single database, Scopus, which may underrepresent research
+published in regional journals and in languages other than English (Mongeon & Paul-Hus, 2016). Restricting the corpus
+to English-language journal articles and reviews in the Social Sciences also excluded books, conference papers, and
+studies classified under other subject areas. Second, citation counts favour older publications and may not reflect the
+quality of recent work. Third, the 2026 data cover only part of the year, so the most recent publication and citation
+figures are provisional. Finally, keyword-based retrieval and mapping depend on the terms chosen by authors and
+indexers, so relevant studies that use different terminology may not have been captured. Future bibliometric studies
+could combine Scopus with Web of Science or regional databases and complement science mapping with qualitative
+content analysis.
+
+Future research should strengthen cross-national and South–South partnerships, examine underrepresented educational
+contexts, and use comparative, longitudinal, and multilevel approaches to clarify how leadership affects teachers,
+schools, and learners. More integrative reviews are also needed, given that only 31 of the 831 documents were review
+articles. Overall, the field’s next stage should connect its established leadership and administrative foundations with
+emerging concerns related to teacher efficacy, inclusion, resilience, wellbeing, and equitable school improvement.
+
+REFERENCES
+Ahmi, A. (2024). biblioMagika. Retrieved March 8, 2026, from https://bibliomagika.com
+
+Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. Journal of
+     Informetrics, 11(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007
+
+Arnold, B., Rahimi, M., & Riley, P. (2025). The mental health of leaders in Australian government schools: Stress and
+    burnout over a decade (2011-2020). Educational Management Administration & Leadership, 53(6), 1502-1520. https://
+    doi.org/10.1177/17411432231209713
+
+Bush, T. (2008). From management to leadership: Semantic or meaningful change? Educational Management
+    Administration & Leadership, 36(2), 271–288. https://doi.org/10.1177/1741143207087777
+
+Camburn, E., Rowan, B., & Taylor, J. E. (2003). Distributed leadership in schools: The case of elementary schools
+   adopting comprehensive school reform models. Educational Evaluation and Policy Analysis, 25(4), 347-373. https://
+   doi.org/10.3102/01623737025004347
+
+Coburn, C. E. (2005). Shaping teacher sensemaking: School leaders and the enactment of reading policy. Educational
+    Policy, 19(3), 476-509. https://doi.org/10.1177/0895904805276143
+
+DeMatthews, D. E., Serafini, A., & Watson, T. N. (2021). Leading inclusive schools: Principal perceptions, practices, and
+   challenges to meaningful change. Educational Administration Quarterly, 57(1), 3-48. https://doi.org/
+   10.1177/0013161X20913897
+
+
+
+                                   Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                Page 544
+
+
+Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An
+    overview and guidelines. Journal of Business Research, 133, 285–296. https://doi.org/10.1016/j.jbusres.2021.04.070
+
+Gümüş, S., Bellibaş, M. Ş., Esen, M., & Gümüş, E. (2018). A systematic review of studies on leadership models in
+   educational research from 1980 to 2014. Educational Management Administration & Leadership, 46(1), 25–48. https://
+   doi.org/10.1177/1741143216659296
+
+Hallinger, P., & Murphy, J. (1985). Assessing the instructional management behavior of principals. The Elementary School
+     Journal, 86(2), 217–247. https://doi.org/10.1086/461445
+
+Hallinger, P., Bickman, L., & Davis, K. (1996). School context, principal leadership, and student reading achievement. The
+     Elementary School Journal, 96(5), 527-549. https://doi.org/10.1086/461843
+
+Hallinger, P. (2003). Leading educational change: Reflections on the practice of instructional and transformational
+     leadership. Cambridge Journal of Education, 33(3), 329–352. https://doi.org/10.1080/0305764032000122005
+
+Hallinger, P., & Heck, R. H. (2010). Collaborative leadership and school improvement: Understanding the impact on
+     school capacity and student learning. School Leadership & Management, 30(2), 95–110. https://doi.org/
+     10.1080/13632431003663214
+
+Hallinger, P., Hosseingholizadeh, R., Hashemi, N., & Kouhsari, M. (2018). Do beliefs make a difference? Exploring how
+     principal self-efficacy and instructional leadership impact teacher efficacy and commitment in Iran. Educational
+     Management Administration & Leadership, 46(5), 800–819. https://doi.org/10.1177/1741143217700283
+
+Hallinger, P., & Kovačević, J. (2019). A bibliometric review of research on educational administration: Science mapping
+     the literature, 1960 to 2018. Review of Educational Research, 89(3), 335–369. https://doi.org/
+     10.3102/0034654319830380
+
+Hallinger, P. (2020). Science mapping the knowledge base on educational leadership and management from the emerging
+     regions of Asia, Africa and Latin America, 1965–2018. Educational Management Administration & Leadership, 48(2),
+     209–230. https://doi.org/10.1177/1741143218822772
+
+Hallinger, P., Gümüş, S., & Bellibaş, M. Ş. (2020). ‘Are principals instructional leaders yet?’ A science map of the
+     knowledge base on instructional leadership, 1940–2018. Scientometrics, 122(3), 1629–1650. https://doi.org/10.1007/
+     s11192-020-03360-5
+
+Heck, R. H., & Hallinger, P. (2014). Modeling the longitudinal effects of school leadership on teaching and learning.
+    Journal of Educational Administration, 52(5), 653-681. https://doi.org/10.1108/JEA-08-2013-0097
+
+Hosseingholizadeh, R., Amrahi, A., & El-Farr, H. (2023). Instructional leadership and teachers’ collective efficacy,
+    commitment, and professional learning in primary schools: A mediation model. Professional Development in
+    Education, 49(3), 518-535. https://doi.org/10.1080/19415257.2020.1850510
+
+Keshavarz Mohammadi, N., Nutbeam, D., Rowling, L., & Khavarpour, F. (2010). Schools as social complex adaptive
+    systems: A new way to understand the challenges of introducing the health promoting schools concept. Social
+    Science & Medicine, 70(10), 1467-1474. https://doi.org/10.1016/j.socscimed.2010.01.034
+
+Leithwood, K., & Jantzi, D. (1999). Transformational school leadership effects: A replication. School Effectiveness and
+     School Improvement, 10(4), 451-479. https://doi.org/10.1076/sesi.10.4.451.3495
+
+Leithwood, K., & Jantzi, D. (2006). Transformational school leadership for large-scale reform: Effects on students,
+     teachers, and their classroom practices. School Effectiveness and School Improvement, 17(2), 201-227. https://doi.org/
+     10.1080/09243450600565829
+
+Leithwood, K., Sun, J., & Schumacker, R. (2020). How school leadership influences student learning: A test of “The Four
+     Paths Model.” Educational Administration Quarterly, 56(4), 570-599. https://doi.org/10.1177/0013161X19878772
+
+McEwan, P. J. (2015). Improving learning in primary schools of developing countries: A meta-analysis of randomized
+   experiments. Review of Educational Research, 85(3), 353-394. https://doi.org/10.3102/0034654314553127
+
+Mongeon, P., & Paul-Hus, A. (2016). The journal coverage of Web of Science and Scopus: A comparative analysis.
+   Scientometrics, 106(1), 213–228. https://doi.org/10.1007/s11192-015-1765-5
+
+Moolenaar, N. M., Daly, A. J., & Sleegers, P. J. C. (2010). Occupying the principal position: Examining relationships
+    between transformational leadership, social network position, and schools’ innovative climate. Educational
+    Administration Quarterly, 46(5), 623-670. https://doi.org/10.1177/0013161X10378689
+
+
+
+                                   Stecab Publishing • https://journals.stecab.com/jelm
+
+Journal of Education, Learning, and Management, 3(2), 530-545, 2026                                                     Page 545
+
+
+Murphy, G., & Devine, D. (2023). Sensemaking in and for times of crisis and change: Irish primary school principals and
+   the COVID-19 pandemic. School Leadership & Management, 43(2), 125-144. https://doi.org/
+   10.1080/13632434.2022.2164267
+
+Nguyen, H. T., Vu, N.-T. T., Ha, X. V., Dinh, H.-V. T., Truong, T. D., & Reynolds, B. L. (2025). Principal instructional
+    leadership and its influence on teachers’ professional development at Vietnamese primary schools. Education 3–13,
+    53(3), 408-416. https://doi.org/10.1080/03004279.2023.2195409
+
+Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl,
+    E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W.,
+    Mayo-Wilson, E., McDonald, S.,... Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for
+    reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71
+
+Price, H. E. (2012). Principal–teacher interactions: How affective relationships shape principal and teacher attitudes.
+     Educational Administration Quarterly, 48(1), 39-85. https://doi.org/10.1177/0013161X11417126
+
+Qadach, M., Schechter, C., & Da’as, R. (2020). Instructional leadership and teachers’ intent to leave: The mediating role of
+    collective teacher efficacy and shared vision. Educational Management Administration & Leadership, 48(4), 617-634.
+    https://doi.org/10.1177/1741143219836683
+
+Robinson, V. M. J., Lloyd, C. A., & Rowe, K. J. (2008). The impact of leadership on student outcomes: An analysis of the
+    differential effects of leadership types. Educational Administration Quarterly, 44(5), 635–674. https://doi.org/
+    10.1177/0013161X08321509
+
+RStudio Team. (2024). RStudio: Integrated development environment for R (Open-source edition, AGPL v3) [Computer
+    software]. Posit Software, PBC.
+
+Southworth, G. (2002). Instructional leadership in schools: Reflections and empirical evidence. School Leadership &
+    Management, 22(1), 73–91. https://doi.org/10.1080/13632430220143042
+
+Theoharis, G., & O’Toole, J. (2011). Leading inclusive ELL: Social justice leadership for English language learners.
+    Educational Administration Quarterly, 47(4), 646-688. https://doi.org/10.1177/0013161X11401616
+
+Thoonen, E. E. J., Sleegers, P. J. C., Oort, F. J., Peetsma, T. T. D., & Geijsel, F. P. (2011). How to improve teaching practices:
+    The role of teacher motivation, organizational factors, and leadership practices. Educational Administration
+    Quarterly, 47(3), 496-536. https://doi.org/10.1177/0013161X11400185
+
+van Eck, N. J., & Waltman, L. (2024). VOSviewer [Computer software]. Centre for Science and Technology Studies, Leiden
+    University.
+
+Youngs, P., & King, M. B. (2002). Principal leadership for professional development to build school capacity. Educational
+    Administration Quarterly, 38(5), 643-670. https://doi.org/10.1177/0013161X02239642
+
+Zupic, I., & Čater, T. (2015). Bibliometric methods in management and organization. Organizational Research Methods,
+    18(3), 429–472. https://doi.org/10.1177/1094428114562629
+
+
+
+
+                                     Stecab Publishing • https://journals.stecab.com/jelm

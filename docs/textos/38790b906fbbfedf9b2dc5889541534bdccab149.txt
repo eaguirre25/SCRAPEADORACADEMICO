@@ -1,0 +1,317 @@
+Chenab Campus Hub: An Educator-Led, AI-Assisted Academic
+  Management Dashboard in a Pakistani School — A Practitioner Case
+                              Study
+                                       Humaira Tabassum
+Headmistress and Head of Computer Department & IT Labs, Chenab College, Chiniot, Punjab, Pakistan
+      Email: humairatabassum448@gmail.com | ORCID: https://orcid.org/0009-0007-0532-9621
+                                     Preprint — not peer reviewed
+
+
+
+Abstract
+School administrators in Pakistan routinely manage timetables, teacher substitutions and student
+assessment records through paper registers and disconnected spreadsheets, which consumes
+leadership time and produces avoidable errors. This paper reports a practitioner case study of
+Chenab Campus Hub, an academic management dashboard designed and built by a school
+headmistress with the assistance of a generative AI tool (Claude, Anthropic) for the Grade 1–8
+section of Chenab College, Chiniot, serving approximately 1,800 students, about 80 teachers and
+45 sections. The system was developed in roughly seven weeks (late August to mid-October
+2026) and consolidates teacher and student profiles, teacher and class timetables, automatic
+substitution, weekly, monthly and terminal assessment records, attendance percentages and rule-
+based identification of weak students. Teachers access the system through individual logins,
+while the author acts as administrator. The most visible outcome reported by the administrator is
+in daily substitution: the time to arrange a substitute fell from about ten minutes to a few seconds,
+and timetable clashes caused by manual assignment no longer occur. Student information that
+was previously scattered across the ERP, manual records and separate Excel sheets is now
+available on a single profile view, supporting parent meetings and remedial planning. The case
+suggests that generative AI can enable educators without professional software teams to build
+context-specific management tools. Limitations include a single site, a short period of use and
+reliance on self-reported measures. Implications for school leadership, data privacy and future
+evaluation are discussed.
+Keywords: school management information system; generative AI; educational leadership;
+teacher substitution; timetabling; early warning; Pakistan; case study
+
+
+1. Introduction
+Running a school involves a large volume of routine administrative work. Each morning, absent
+teachers must be covered; timetables must be kept free of clashes; and assessment data must be
+collected from many teachers and turned into information that leaders, teachers and parents can
+use. In many Pakistani private schools these tasks are still carried out with paper registers,
+handwritten substitution sheets and separate Excel files maintained by individual teachers.
+
+Commercial school ERP systems exist, but they are usually designed for fees, admissions and
+parent communication, and they do not always match the specific timetabling rules and academic
+policies of an individual institution.
+Recent generative AI tools have made it possible for people without formal software engineering
+training to create working software by describing what they need in ordinary language (Kasneci
+et al., 2023). This raises a practical question for school leadership: can an educator, working
+within normal school duties, use such tools to build an information system that fits her own
+institution and measurably reduces administrative burden?
+This paper addresses that question through a case study of Chenab Campus Hub, a dashboard
+designed and built by the author, who is the headmistress and head of the computer department at
+Chenab College, Chiniot. The paper has three aims: (1) to describe the design and functions of
+the system; (2) to report the changes observed in substitution management, timetabling and use of
+assessment data; and (3) to reflect on what an educator-led, AI-assisted approach offers and
+where its limits lie.
+
+
+2. Background and Related Work
+
+2.1 Information systems in schools
+Schools have adopted digital systems for administration more quickly than for teaching and
+learning, yet the value of these systems depends on whether they fit everyday organisational
+practice (Selwyn, 2011). In Pakistan, studies of school management information systems point to
+benefits in record keeping and decision making, alongside barriers of cost, training and
+infrastructure (Shah, 2014). Many systems are purchased as fixed packages, so schools adapt
+their practices to the software rather than the reverse.
+
+2.2 Success and acceptance of information systems
+The DeLone and McLean (2003) model explains information-system success through system
+quality, information quality and service quality, which together shape use, user satisfaction and
+net benefits. Acceptance research adds that people use a system when they find it useful and easy
+to use (Davis, 1989), and that performance expectancy, effort expectancy, social influence and
+facilitating conditions predict adoption (Venkatesh et al., 2003). These frameworks are used in
+this paper to organise the observations, not to test hypotheses.
+
+2.3 Design science and practitioner-built systems
+Design science research treats the creation and evaluation of a useful artefact as a legitimate form
+of inquiry (Hevner et al., 2004). Action design research extends this by placing the artefact inside
+the organisation where it is built and used, with practitioners shaping it through repeated cycles
+of building, use and reflection (Sein et al., 2011). The present case fits this pattern: the designer is
+also the main user and the person responsible for the problems the system addresses.
+
+2.4 Generative AI as a development aid
+Large language models can generate and explain code, which lowers the technical barrier to
+building software, but they also raise concerns about accuracy, over-reliance and responsible use
+(Kasneci et al., 2023). Little published work describes school leaders themselves using these
+tools to build administrative systems, particularly in South Asian schools. This case study
+contributes one documented example.
+
+
+3. Methodology
+The study uses a single-site, descriptive case study design (Yin, 2018) framed by design science
+principles (Hevner et al., 2004). The case is the Grade 1–8 section of Chenab College, Chiniot,
+Punjab. The author is both the developer and the principal administrator of the system; the
+account is therefore a practitioner case study written from an insider position.
+Evidence comes from three sources: (a) the system itself, including its modules, rules and
+outputs; (b) the author’s records and recollection of administrative procedures before and after
+the system was introduced; and (c) informal feedback from teachers and school leadership. The
+before-and-after figures reported are the administrator’s own estimates, not timed measurements,
+and are presented as such. No identifiable student or teacher data are reported in this paper.
+Permission to report this case was obtained from the Principal of Chenab College.
+
+
+4. Context
+Table 1. Case context
+Item                                             Detail
+Institution                                      Chenab College, Chiniot, Punjab, Pakistan (Grade 1–
+                                                 8 section)
+Students                                         Approximately 1,800
+Teachers                                         Approximately 80 (IT staff not included)
+Sections                                         45
+Existing systems                                 School ERP (parent communication and records),
+                                                 paper registers, separate Excel sheets
+Developer and administrator                      The author (Headmistress; Head of Computer
+                                                 Department & IT Labs)
+Development period                               Late August to mid-October 2026 (about seven
+                                                 weeks)
+
+
+
+Before the system, a substitute for an absent teacher was found by checking the timetable register
+by hand, writing the arrangement out and then preparing a clean copy for display. Between zero
+
+and three teachers are absent on a typical day. Assessment marks were held in the ERP, in
+manual records and in separate Excel sheets prepared by individual teachers, so a complete
+picture of a single student’s performance was difficult to assemble.
+
+
+5. System Design and Development
+
+5.1 Development process
+The author designed the system and built it through an iterative conversation with a generative AI
+assistant (Claude, Anthropic), supplemented by her own work and by information found through
+Google search. She defined each requirement — such as the rules for a valid substitute or the
+threshold for a weak student — described it to the AI tool, tested the result with real school
+timetables and records, and refined it until it behaved correctly. The AI tool produced and revised
+much of the underlying code; the requirements, school rules, data, testing and design decisions
+were the author’s. The system works with the school’s existing PDF and Excel files. During
+design, the author aligned it with the college’s own ERP software through a cloud connection so
+that student and staff data could be drawn from the ERP rather than re-entered. It is a browser-
+based dashboard that is kept mainly in the author’s Claude Projects workspace, with a copy in her
+Google account, and can be opened from either location. Every print or report is generated as a
+PDF and saved automatically inside the system, where it remains available both offline and
+online.
+
+5.2 Users and access
+Every teacher has an individual login. The author holds the administrator role with full access to
+all modules and data. Using the dashboard requires no programming knowledge: users choose a
+module, type or select a name in the search bar, and the relevant information appears.
+
+5.3 Modules
+Table 2. Main modules of Chenab Campus Hub
+Module                                           Function
+Search                                           Find any student or teacher by typing and selecting a
+                                                 name
+Student Profile                                  Subject-wise and all-subject records, monthly and
+                                                 terminal results, attendance percentage and areas of
+                                                 improvement for one student
+Teacher Card                                     Timetable of an individual teacher
+Class Timetable                                  Timetable of any class or section
+Substitution                                     Enter the absent teacher; the system lists, period by
+                                                 period, the teachers who are free; the administrator
+                                                 selects one, and the system generates a PDF and an
+                                                 image marked “Ready for WhatsApp” for sharing in
+
+                                                    staff groups
+Assessment records                                  Weekly, monthly and yearly (terminal) assessments
+                                                    for each student
+Weak-student analysis                               Automatic identification of students below the
+                                                    school’s thresholds, at student, section and class
+                                                    level
+Examination Desk                                    Complete examination records for the current
+                                                    session, from its start to date
+Print formats                                       Format A and Format B outputs for display and
+                                                    printing
+
+
+
+5.4 Substitution logic
+The substitution module checks the teacher and class timetables to find, for each period of the
+absent teacher, the teachers who have no class in that period. Because only free teachers are
+offered, a teacher can no longer be assigned to a period in which he or she is already teaching.
+The administrator makes the final choice. The system then produces the arrangement as a PDF
+and an image labelled “Ready for WhatsApp”, which the administrator downloads and posts in
+the staff WhatsApp groups.
+
+5.5 Weak-student rule
+The school’s academic policy is built into the system. A student is flagged as weak when the
+score is below 50% in a major subject (Urdu, English, Mathematics, Science). The same rule
+applies to minor subjects, which are checked on demand: the administrator enters a subject or a
+student and the system generates the analysis on the spot. Lists can be produced for one student, a
+section or a whole class, so that teachers and leaders can plan remedial work and prepare for
+parent meetings.
+
+
+6. Results
+Table 3. Administrative tasks before and after Chenab Campus Hub (administrator’s estimates)
+Task                              Before                               After
+Arranging a substitute            About 10 minutes; manual             A few seconds (about 2 seconds)
+                                  checking, writing and re-copying     from the substitution module
+Substitution clashes              Occurred; teachers were              Not observed since adoption,
+                                  sometimes assigned when already      because only free teachers are
+                                  teaching or given too many           listed
+                                  periods
+Single student’s overall record   Scattered across ERP, manual         One click on the Student Profile
+                                  records and Excel sheets; slow
+
+                                 and difficult to assemble
+Identifying weak students        Manual comparison across sheets    Automatic, at student, section and
+                                                                    class level
+Collecting assessment data       Administrator followed up with     Records held centrally in the
+                                 each teacher                       system
+Timetables                       Paper registers                    Teacher Card and Class Timetable
+                                                                    on demand, printable in two
+                                                                    formats
+Examination records              Spread across files and teachers   Whole-session record in the
+                                                                    Examination Desk; every printout
+                                                                    auto-saved as PDF
+
+
+
+6.1 Time and accuracy in substitution
+The clearest change is in daily substitution. The administrator reports that a task which took
+about ten minutes, and which often caused pressure at the start of the school day, now takes a few
+seconds. Equally important is accuracy: complaints from teachers about being placed in a period
+in which they already had a class have stopped, because the system only offers free teachers.
+
+6.2 Access to student information
+A student’s subject-wise marks, monthly and terminal results, attendance percentage and
+improvement are now visible on one screen. The author reports that this has made conversations
+with parents easier, since the information no longer has to be gathered from several sources
+before a meeting.
+
+6.3 Workload and leadership time
+Beyond the measured tasks, the author describes a reduction in stress and in time spent chasing
+teachers for data. Routine tasks that previously needed searching, writing and checking are now
+single-click operations, freeing time for instructional leadership.
+The system has also been recognised by the school leadership. After its introduction, the
+Principal of the college gathered the whole staff and publicly appreciated the work, describing it
+as “wonderful work”. This institutional endorsement supports continued use of the system by
+teachers.
+
+
+7. Discussion
+Read through the DeLone and McLean (2003) model, the case shows system quality (reliable
+clash-free substitution), information quality (complete, current student profiles) and clear net
+benefits (time saved, fewer errors). In acceptance terms, the system has high perceived usefulness
+and ease of use (Davis, 1989): teachers use it through a simple search-and-click interface, and its
+
+rules reflect the school’s own policies, which strengthens performance expectancy (Venkatesh et
+al., 2003).
+The case also illustrates a practitioner route to design science (Hevner et al., 2004; Sein et al.,
+2011). Because the designer was also the person who carried the administrative burden,
+requirements were precise and testing happened in daily use. Generative AI removed much of the
+programming barrier, but it did not remove the need for domain knowledge: knowing which
+teachers count as free, what makes a student weak and which outputs parents need came from the
+educator, not from the tool.
+For schools in Pakistan with limited budgets, this suggests a low-cost path to systems that fit
+local practice. It also places new responsibilities on school leaders: verifying the correctness of
+AI-generated software, protecting student and staff data, and ensuring that the system can be
+maintained if its creator moves on.
+
+
+8. Limitations
+This is a single-site case written by the system’s developer, so findings may be influenced by the
+author’s position and are not generalisable. The before-and-after figures are estimates rather than
+timed measurements, and the period of use is short (from mid-October 2026). No formal survey
+of teachers was carried out. Questions of data security, backup and long-term maintenance have
+not yet been evaluated independently.
+
+
+9. Conclusion and Future Work
+Chenab Campus Hub shows that a school leader, using generative AI as a development aid, can
+build in a few weeks an integrated dashboard that serves about 1,800 students and 80 teachers,
+reduces the time needed for daily substitution from minutes to seconds, removes substitution
+clashes and brings scattered assessment data into a single student view. Future work will include
+a structured survey of teachers on usability and usefulness, timed measurements of administrative
+tasks over a full academic year, a review of data-protection practices, and extension of the system
+to other sections of the college.
+
+
+Declaration on the Use of Generative AI
+The author used Claude (Anthropic), a generative AI assistant, to help write and revise the
+software code of Chenab Campus Hub based on her own requirements, data and testing; the
+remaining work was done by the author herself, with general reference to Google search. Claude
+was also used to help draft and structure the text of this manuscript from information supplied by
+the author. The author reviewed and edited the content and takes full responsibility for it.
+
+Conflict of Interest
+The author is employed by Chenab College, the institution in which the system was developed
+and used. No funding was received for this work.
+
+
+Data Availability
+Student and teacher records used by the system are confidential and are not shared. Anonymised
+screenshots of the interface are available from the author on request.
+
+
+References
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of
+     information technology. MIS Quarterly, 13(3), 319–340.
+DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information
+    systems success: A ten-year update. Journal of Management Information Systems, 19(4), 9–
+    30.
+Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems
+    research. MIS Quarterly, 28(1), 75–105.
+Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., et al. (2023).
+     ChatGPT for good? On opportunities and challenges of large language models for
+     education. Learning and Individual Differences, 103, 102274.
+Sein, M. K., Henfridsson, O., Purao, S., Rossi, M., & Lindgren, R. (2011). Action design
+      research. MIS Quarterly, 35(1), 37–56.
+Selwyn, N. (2011). Schools and schooling in the digital age: A critical analysis. Routledge.
+Shah, M. (2014). Impact of management information systems (MIS) on school administration:
+     What the literature says. Procedia – Social and Behavioral Sciences, 116, 2799–2804.
+Venkatesh, V., Morris, M. G., Davis, G. B., & Davis, F. D. (2003). User acceptance of
+    information technology: Toward a unified view. MIS Quarterly, 27(3), 425–478.
+Yin, R. K. (2018). Case study research and applications: Design and methods (6th ed.). SAGE.

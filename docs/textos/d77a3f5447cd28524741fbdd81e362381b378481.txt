@@ -1,0 +1,555 @@
+e-ISSN: 3050-5909
+                          Contemporary Research Analysis                                                       p-ISSN: 3050-5895
+                                     Journal
+                                        Volume 03 Issue 10 October 2026
+   Open Access
+                                  CrossRef DOI: 10.55677/CRAJ/05-2026-Vol03I10                                      Page no: 649-658
+
+
+Potential Contribution of Generative Artificial Intelligence to School
+Calendar Planning by Secondary School Principals
+Kamonji Kapenda Grevisse¹, Mulwani Makelele Basile²
+¹Department of Educational Sciences, University of Likasi, Likasi, Democratic Republic of the Congo
+²Department of Psychology, University of Lubumbashi, Lubumbashi, Democratic Republic of the Congo
+
+ABSTRACT: School calendar planning is a constraint-intensive management task involving national regulations, instructional-
+time requirements, teacher and room availability, assessment periods, extracurricular activities, meetings, holidays, local
+disruptions, and equity considerations. This structured integrative review examines the potential contribution of generative artificial
+intelligence (GenAI) to this task, with particular attention to secondary-school principals. Eight search strands covering GenAI and
+school leadership, educational administration, timetabling optimization, decision support, resource allocation, administrative
+workload, and resource-constrained settings were used to build an analytical corpus of 85 publications from an initial pool of 160
+records. Evidence was coded by type, educational context, planning function, expected or observed benefit, risk, and proximity to
+annual or term-level school calendar planning. The review reveals a marked asymmetry: educational timetabling optimization is
+technically mature, whereas direct evidence on GenAI-assisted annual school calendar planning remains scarce. Recent K–12
+leadership studies nevertheless support the plausibility of gains in document preparation, information synthesis, communication,
+scenario generation, and delegation of routine administrative tasks. The evidence also indicates that large language models should
+not be used as autonomous constraint solvers because they may omit rules, hallucinate availabilities, or produce superficially
+coherent but infeasible schedules. We therefore propose a hybrid GenAI-Assisted School Calendar Planning model (GASCP),
+combining conversational GenAI for constraint elicitation and explanation, a formal optimization engine for feasibility and trade-
+off management, and accountable human validation. The model generates testable hypotheses concerning planning time, feasibility,
+pedagogical quality, equity, robustness, acceptability, traceability, and principals’ cognitive workload. The central conclusion is that
+GenAI is most defensible as an interface for responsible planning rather than as an autonomous decision-maker.
+
+KEYWORDS: generative artificial intelligence, school calendar, school principal, secondary education, timetabling, decision
+support.
+Cite the Article: Grevisse, K.K., Basile, M.M. (2026). Potential Contribution of Generative Artificial Intelligence to School Calendar
+Planning by Secondary School Principals. Contemporary Research Analysis Journal, 3(10), 649-658. https://doi.org/10.55677/CRAJ/05-2026-
+Vol03I10
+
+License: This is an open-access article under the CC BY 4.0 license: https://creativecommons.org/licenses/by/4.0/
+Publication Date: October 08, 2026
+*Corresponding Author: Kamonji Kapenda Grevisse
+
+I. INTRODUCTION
+The organization of school time is one of the most visible and sensitive responsibilities of secondary-school leadership. A poorly
+designed calendar can create overlapping activities, insufficient instructional periods, clusters of examinations, underused facilities,
+uneven teacher workload, poorly synchronized meetings, and repeated mid-year adjustments. Conversely, a coherent calendar
+provides the temporal architecture within which curriculum requirements, staff availability, assessment, remediation, professional
+development, and school-community activities are coordinated. Research on school-leader workload also shows that time poverty
+and administrative intensification are persistent management concerns. 20
+A distinction is essential between the school calendar and the weekly timetable. The school calendar operates at macro and meso
+levels: the opening and closing of the school year, terms or semesters, instructional weeks, holidays, examination windows, staff
+meetings, cultural and sporting activities, remediation periods, professional-development days, and contingency periods. Weekly
+timetabling, by contrast, assigns lessons, teachers, classes, and rooms to specific time slots. The two are connected but not
+interchangeable. The scientific literature is mature on school timetabling and constraint optimization, 54,74,16 whereas the use of
+GenAI for annual or term-level calendar planning is still poorly documented.
+Available on: https://crajour.org/                                                                                   Page 649 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+The emergence of large language models changes the nature of computer assistance. Traditional optimization tools require
+constraints to be formalized in advance, while GenAI can receive requirements in natural language, ask clarifying questions,
+reformulate rules, generate scenarios, explain rejected options, and rapidly draft communications. This creates a plausible new role
+for GenAI as a cognitive interface between school leaders and rigorous optimization engines. Recent work on AI-supported school
+leadership reports growing use for communication, document preparation, information synthesis, program planning, and other
+administrative tasks.11,38,27,71
+At the same time, several decades of operational-research scholarship show that complex allocations of teachers, classes, rooms,
+and periods can be modeled with integer programming, constraint programming, local search, metaheuristics, and hyper-
+heuristics.5,72,74,16 The scientific issue is therefore not whether machines can contribute to planning, but how the conversational
+flexibility of GenAI can be combined with computational mechanisms that guarantee feasibility while preserving human
+accountability.
+This question is especially relevant in secondary schools operating under resource constraints, late teacher appointments, variable
+infrastructure, centralized examinations, intermittent connectivity, or disruptions that reduce available teaching days. In such
+environments, the value of an intelligent system lies not only in generating a calendar quickly, but also in making constraints visible,
+simulating the consequences of changes, proposing contingency options, and supporting transparent trade-offs. Human–AI
+leadership frameworks consistently caution that strategic, relational, ethical, and value-laden judgments remain the responsibility
+of educational leaders.79,21,6,43
+Research question and objectives
+The central question is: To what extent can generative artificial intelligence contribute reliably, responsibly, and operationally to
+school calendar planning by secondary-school principals? The review pursues five objectives: (1) map direct and indirect evidence;
+(2) identify planning functions for which GenAI offers a plausible advantage; (3) specify the risks that prevent autonomous
+delegation of the decision; (4) propose a hybrid conceptual model; and (5) formulate indicators and hypotheses for empirical
+validation in secondary schools.
+School-time planning as a socio-technical problem
+Timetabling research conceptualizes planning as a multi-constraint, multi-objective combinatorial problem. Hard constraints are
+non-negotiable requirements such as mandated teaching days, teacher unavailability, room capacity, minimum instructional hours,
+or forbidden examination overlaps. Soft constraints represent preferences or quality objectives such as reducing idle time, balancing
+assessments, protecting professional-development days, or limiting fragmentation. Explicit formalization of both types of
+constraints is central to useful solutions.5,72,85
+Annual calendar planning adds objectives that cannot be reduced to mathematical feasibility. A calendar can be computationally
+feasible yet pedagogically poor. Assessment spacing, learning rhythms, remediation periods, fatigue, local holidays, transport,
+climatic conditions, and community activities require contextual interpretation. For this reason, human–AI decision frameworks
+emphasize complementarity between analytical efficiency and human judgment grounded in values, equity, and relationships. 80,21
+GenAI adds an interaction layer that classical solvers lack. It can transform an instruction such as 'avoid mathematics and physics
+examinations in the same week for final-year students' into an explicit rule, ask whether the requirement is absolute or preferential,
+and explain trade-offs among feasible options. However, a language model is not inherently a constraint solver. It can generate a
+calendar that looks coherent while containing hidden conflicts, omitted rules, invented availabilities, or silently altered assumptions.
+Research on LLMs in education repeatedly identifies risks of inaccuracy, bias, and over-trust.36,77 The most defensible role is
+therefore assistance with elicitation, explanation, and scenario generation, coupled with a deterministic or optimization engine and
+human validation.
+
+II. METHOD
+Review design and sampling logic
+A structured integrative review was chosen rather than a narrowly defined effectiveness review because the research question lies
+at the intersection of GenAI, school leadership, educational administration, decision support, and operations research. Restricting
+the search to the exact phrase “generative AI school calendar planning” would have produced an artificial impression of no evidence.
+The integrative design therefore distinguished three levels of evidence: direct or very close evidence, related transferable evidence,
+and contextual or structuring publications.
+Eight search strands were explored: (a) GenAI and school leadership/management; (b) AI and school timetabling; (c) educational
+administration, planning, and decision support; (d) AI adoption by principals; (e) timetable and examination optimization; (f)
+resource allocation and educational governance; (g) administrative workload and time savings; and (h) African or resource-
+constrained settings. The initial screening covered 160 records, yielding 130 unique items after deduplication. Titles, authors,
+publication years, journals, and available DOIs were then checked against traceable bibliographic or publisher records. A targeted
+
+
+Available on: https://crajour.org/                                                                                 Page 650 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+update conducted on 29 September 2026 incorporated the most recent K–12 leadership evidence while keeping the analytical corpus
+fixed at 85 publications.
+Eligibility and prioritization
+• Included: empirical articles, structured reviews, and conceptual frameworks on AI/GenAI in school leadership, educational
+    administration, data-informed decision-making, planning, and timetabling; optimization studies with mechanisms transferable
+    to secondary-school planning; mainly 2019–2026 publications, with older foundational timetabling studies retained where
+    necessary.
+• Excluded: commercial pages, promotional material, tutorials without a scientific protocol, publications focused exclusively on
+    student learning with no administrative or planning relevance, and records with insufficiently traceable metadata.
+• Prioritized: K–12/secondary settings, real school data, PRISMA/scoping reviews, studies involving school leaders, and work
+    explicitly addressing constraints, resources, time, or administrative decision-making.
+Coding and synthesis
+Each publication was coded across seven dimensions: publication year, evidence type, educational level/context, planning stage,
+AI/GenAI function, observed or expected benefit, risk/limitation, and proximity to annual or term-level school calendar planning.
+Because outcomes and designs were highly heterogeneous, no pooled effect size was calculated. The analysis combines descriptive
+frequencies with thematic synthesis of recurrent mechanisms. Importantly, evidence from weekly timetabling was treated as a
+technical basis for transfer, not as direct proof that GenAI improves annual calendar planning.
+
+
+
+
+                       Figure 1: Distribution of the 85-publication analytical corpus by main strand.
+
+
+
+
+                   Figure 2: Proximity of the evidence to annual or term-level school calendar planning.
+
+
+Available on: https://crajour.org/                                                                           Page 651 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+III. RESULTS
+1. A mature optimization literature but little direct GenAI evidence
+The first result is a pronounced asymmetry. Automated timetabling is technically mature: the field formalizes constraints, maintains
+international benchmarks, and compares families of algorithms. 54,74,16 In contrast, GenAI and school leadership constitute a recent
+literature still dominated by adoption surveys, reviews, qualitative studies, and conceptual frameworks. The 2026 update narrows
+this gap only slightly: recent studies document GenAI use among educational leaders and K–12 principals, but none directly tests
+the production of a better annual or term calendar with GenAI.
+The two evidence streams nevertheless converge in a meaningful way. Operations research shows that authentic school-planning
+problems can be decomposed into constraints, objectives, allocations, and scenarios and solved efficiently,74,72,85 while leadership
+research indicates that GenAI is entering management routines for documentation, communication, synthesis, and planning-related
+tasks.11,27,71
+2. Constraint elicitation and formalization
+Planning often fails before optimization begins because rules are implicit, contradictory, or dispersed across official circulars,
+institutional routines, staff preferences, and local constraints. GenAI can act as a structured interviewing assistant: it can ask which
+days are unavailable, what contingency margin is required, which activities must precede others, which periods are reserved for
+assessment, and which teachers have specific constraints. It can then produce a constraint matrix for principal validation. In this
+role, GenAI reduces the cognitive cost of formalization without assuming decision authority.
+Timetabling studies consistently show that solution quality depends on the quality of the constraint model. Models that include
+availability, preferences, compactness, and synchronization are more useful than models limited to avoiding overlaps. 72,85 GenAI's
+distinctive contribution may therefore be less about 'solving' the schedule than about helping leaders construct a better problem for
+the solver to solve.
+3. Scenario generation and understandable trade-offs
+Calendar decisions rarely have a single acceptable solution. Several scenarios may satisfy hard constraints while distributing
+holidays, examination weeks, professional-development days, remediation periods, and school events differently. Optimization
+methods can produce Pareto-efficient or near-optimal solutions; GenAI can translate those differences into managerial language.
+For example, it can explain that one scenario reduces examination conflicts but compresses departmental meetings, while another
+protects remediation time at the cost of a smaller contingency reserve. Such explanations can make team deliberation more
+transparent.
+This addresses a recurrent problem in AI-assisted decision-making: analytical speed is insufficient if leaders do not understand the
+assumptions, reasons, and consequences behind recommendations. Transparency, traceability, and contestability are therefore
+functional requirements rather than merely ethical add-ons.80,21
+
+
+4. Rapid replanning after disruptions
+A school calendar is not static. Strikes, power outages, severe weather, site closures, delayed staff appointments, unexpected official
+activities, or changes in examination dates may require replanning. Local-search, metaheuristic, and decomposition approaches
+show that a feasible plan can be adjusted without rebuilding the entire schedule. In a hybrid architecture, a principal could describe
+a disruption in natural language—such as “three instructional days were lost in the second term; preserve the final examination
+window”—and receive several verified recovery strategies with explicit trade-offs.
+5. Reduction of peripheral administrative workload
+A substantial share of calendar work occurs around the schedule itself: meeting invitations, circulars, summary tables, versions for
+teachers and parents, explanations of changes, minutes, and briefing documents. Recent evidence among educational leaders
+suggests that GenAI can save time in document preparation and communication and can support delegation of lower-level
+administrative tasks.27,71 For calendar planning, these peripheral savings may be as important as optimization, provided that
+regulatory and contextual verification remains human.
+6. Equity and calendar quality under explicit conditions
+Optimization can incorporate equity objectives such as distributing undesirable periods, limiting excessively long days, balancing
+examination load, protecting preparation time, distributing invigilation duties, and reducing idle time. However, equity depends on
+the objective function and available data. A system can optimize what is measured while neglecting underrepresented interests.
+Participation by teachers, students, and parent representatives in defining criteria is therefore advisable.
+Proposed conceptual model: GenAI-Assisted School Calendar Planning (GASCP)
+Based on the convergence of the reviewed evidence, we propose the GenAI-Assisted School Calendar Planning model (GASCP).
+Its originality lies in functional separation among natural-language understanding, mathematical optimization, and accountable
+human judgment. The model comprises six components connected through a feedback loop: (1) data and constraints; (2)
+Available on: https://crajour.org/                                                                                 Page 652 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+conversational GenAI; (3) an optimization engine; (4) human validation and governance; (5) calendar production and
+communication; and (6) evaluation and feedback.
+
+
+          1. Data &                      2. Conversational                      3. Solver                    4.Human validation
+          constraints                         GenAI                     Test feasibility, optimize          Pedagogical arbitration,
+       Official calendar,                 Clarify, structure,                   scenarios                    equity, responsibility
+    resources, rules, needs               explain priorities
+
+
+
+
+               5. Calendar & communication                               6. EVALUATION & FEEDBACK
+                Validated version, publication,                         Incidents, changes, returns, continuous
+                         information                                                 improvement
+
+
+
+
+           Principle: GenAl proposes and explains, the solver verifies; the principal arbitrates and remains accountable.
+                               Figure 3: Proposed GASCP model derived from the literature synthesis.
+
+Operational components of GASCP
+• Data and constraints: official calendar, instructional-time requirements, examination windows, holidays, teacher and room
+   availability, institutional events, local constraints, and—where legally appropriate—historical disruption data. Sensitive data
+   should not be uploaded to unauthorized GenAI services.
+• Conversational GenAI: elicits ambiguous constraints, requests confirmation, structures rules, proposes priorities, and explains
+   alternatives. It does not certify feasibility.
+• Optimization engine: applies constraint programming, integer programming, or metaheuristics to satisfy hard constraints and
+   optimize soft objectives. This layer provides calculable guarantees that text generation alone cannot provide.
+• Human validation and governance: the principal, preferably supported by a small planning committee, assesses scenarios
+   against regulation, pedagogy, equity, social context, and information that may be absent from the system. Major changes to
+   constraints must remain traceable.
+• Production and communication: once validated, the calendar is converted into stakeholder-specific versions and accompanied
+   by a contingency plan.
+• Evaluation and feedback: implementation data—conflicts, changes, overloads, delays, absenteeism, and disruptions—feed the
+   next planning cycle.
+Implementation challenges and risks
+The main technical risk is hallucination or omission: a generated calendar may appear plausible while violating a rule, inventing an
+availability, or overlooking a conflict. LLM scholarship documents these reliability limitations. 36,77 A professional system should
+therefore prevent publication until machine-verifiable constraints have been checked and a responsible human has confirmed the
+result.
+A second challenge is data quality. AI cannot compensate for incomplete or outdated staff assignments, room capacities, transport
+information, or official dates. Data maturity is a prerequisite for useful optimization. Third, calendars may contain personal or
+sensitive information, requiring data minimization, approved tools, access controls, and—where possible—anonymization or
+pseudonymization. Fourth, bias can be embedded in objective functions: a solution may be efficient on average yet systematically
+disadvantage a group. Equity criteria must therefore be explicit, measurable, and contestable.
+A fifth challenge is dependency and possible erosion of planning competence. Human-in-the-loop leadership frameworks argue that
+AI should augment rather than replace leaders' understanding and responsibility. 6,79,21 Finally, in resource-constrained settings,
+intermittent internet, electricity, limited information systems, and uneven AI literacy may favor lightweight hybrid architectures,
+local solvers, and offline continuity procedures over cloud-dependent automation.
+Recent school-leadership research further indicates that access to the tool alone is insufficient; organizational support, policy clarity,
+digital/AI literacy, and innovation culture shape responsible adoption. 27,43,11
+
+
+Available on: https://crajour.org/                                                                                   Page 653 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+Evaluation indicators and testable hypotheses
+Empirical validation of GASCP should go beyond principals’ satisfaction. A credible comparative protocol should measure at least:
+planning efficiency (time and iterations); feasibility (hard-constraint violations and conflicts); pedagogical quality (assessment
+distribution, instructional continuity, remediation margins); equity (distribution of workload and undesirable periods); robustness
+(ability to absorb disruptions); acceptability (perceived transparency, fairness, and usefulness); traceability (proportion of major
+decisions linked to an identifiable constraint); and calibrated trust/cognitive workload (ability to understand, challenge, and correct
+AI suggestions).
+• H1: Hybrid GenAI + solver assistance reduces planning time relative to usual practice without increasing hard-constraint
+     violations.
+• H2: Hybrid assistance increases the diversity of scenarios considered and improves the quality of decision justifications.
+• H3: Effects on calendar quality are mediated by input-data quality and the principal’s AI literacy.
+• H4: Team-based validation increases stakeholder acceptability and perceived fairness.
+• H5: GenAI used alone produces lower feasibility than a GenAI + solver + human-validation architecture.
+• H6: In infrastructure-constrained settings, usefulness depends more on interface simplicity, local/offline capability, and prior
+     data digitization than on the raw power of the language model.
+
+IV. DISCUSSION
+The principal contribution of this review is to shift the question from “Can GenAI make the school calendar?” to “Which planning
+functions should be assigned to which component of a socio-technical system?” The evidence suggests that GenAI is strongest at
+manipulating language and semi-structured knowledge, while operations-research methods are strongest at verifiable constraint
+satisfaction. Recent K–12 leadership studies reinforce this functional division: GenAI is associated with administrative efficiency,
+synthesis, communication, and delegation of routine work, while contextual expertise, relationships, strategic judgment, and
+accountability remain human responsibilities.
+This interpretation is consistent with human–AI symbiosis models in educational leadership.6,79,21 AI can process many conditions
+and alternatives rapidly, but the principal must define purposes, protect equity, contextualize rules, and assume responsibility for
+consequences. GenAI can make decisions more informed; it cannot turn value-laden educational choices into purely technical
+problems.
+The word “potential” must therefore be retained in the article title and conclusions. The strongest evidence demonstrates the
+effectiveness of optimization algorithms for timetabling and documents increasing AI/GenAI adoption in administrative and
+leadership work. The September 2026 update strengthens both observations without closing the decisive gap: no experimental or
+quasi-experimental study identified in the corpus directly establishes that a principal produces a better annual or term school calendar
+with GenAI. This gap is precisely the empirical justification for GASCP and its validation agenda.
+The review has three main strengths. First, it does not confuse direct evidence with extrapolation: timetabling research is used as a
+technical foundation, not as proof of GenAI effectiveness. Second, it integrates school-leadership scholarship with operations
+research, two domains that rarely communicate. Third, it produces a testable model with measurable outcomes. The review also has
+limitations. The literature is changing rapidly; several 2025–2026 publications are online-first or appear in emerging outlets. The
+review was not preregistered as a systematic review with independent double screening and coding. Older technical studies were
+retained because they remain foundational to timetabling optimization. Finally, the September 2026 update was targeted rather than
+a complete rerun of every bibliographic database.
+Practical implications for secondary-school principals
+In the short term, the safest use of GenAI is as a planning-preparation assistant: inventory constraints, convert notes into rule tables,
+flag potentially inconsistent dates, propose alternative term structures, draft communications, and generate verification checklists.
+Final decisions and conflict validation should remain outside the language model. In the medium term, school-management systems
+could connect a conversational module to a solver so that principals express goals in natural language, the system converts them
+into parameters, optimization is executed, residual conflicts are displayed, and scenario differences are explained. In the longer
+term, planning could become adaptive, using recurrent disruption data to estimate risk periods and propose safety margins, but such
+development requires governance, auditing, and continuous evaluation of organizational effects and bias.
+
+V. CONCLUSION
+Generative artificial intelligence has credible potential to improve school calendar planning, but the evidence remains predominantly
+indirect. The strongest bodies of evidence concern, on one hand, algorithmic optimization of timetables and resources and, on the
+other, the growing use of AI/GenAI in school administration and leadership. Recent studies suggest that educational leaders can
+gain efficiency in document preparation, synthesis, communication, and delegation of routine tasks while confirming that strategic,
+relational, and ethical functions require human control. The proposed GASCP model therefore reframes GenAI from an autonomous
+
+Available on: https://crajour.org/                                                                                  Page 654 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+schedule generator into an interface for responsible planning. Its core architecture combines conversational GenAI, formal constraint
+optimization, and accountable human validation. The next scientific step is to implement and test the model on real secondary-
+school calendars, measuring planning time, feasibility, pedagogical quality, equity, robustness, acceptability, traceability, and
+principals’ capacity to maintain calibrated, autonomous judgment.
+
+VI. ACKNOWLEDGMENTS
+The authors acknowledge the scholarly contributions of the researchers whose work formed the evidence base for this integrative
+review. No individual who does not meet authorship criteria is presented as an author.
+
+VII. DISCLOSURE
+Funding: This research received no specific grant from any public, commercial, or not-for-profit funding agency and was conducted
+without external financial support. Conflicts of interest: The authors declare no conflict of interest that could have influenced the
+conduct, analysis, interpretation, or presentation of this review.
+
+REFERENCES
+  1. Abdipoor, S., Yaakob, R., Goh, S. L., & Abdullah, S. (2023). Meta-heuristic approaches for the University Course
+      Timetabling Problem. Intelligent Systems with Applications, 19, 200253. https://doi.org/10.1016/j.iswa.2023.200253
+  2. Adams, D., & Thompson, P. (2025). Transforming school leadership with artificial intelligence: Applications, implications,
+      and future directions. Leadership and Policy in Schools, 24(1), 77–89. https://doi.org/10.1080/15700763.2024.2411295
+  3. Adediran, I. A., Ottan, O. J., Omuya, S. O., Adediran, B. O., & Ogunsola, J. A. (2026). Awareness and utilisation of artificial
+      intelligence tools for effective administration in public secondary schools in North-Central Nigeria. Journal of Issues and
+      Practice in Education.
+  4. Ahmed, L. N., Özcan, E., & Kheiri, A. (2015). Solving high school timetabling problems worldwide using selection hyper-
+      heuristics. Expert Systems with Applications, 42(13), 5463–5471. https://doi.org/10.1016/j.eswa.2015.02.059
+  5. Al-Yakoob, S. M., & Sherali, H. D. (2015). Mathematical models and algorithms for a high school timetabling problem.
+      Computers & Operations Research, 61, 56–68. https://doi.org/10.1016/j.cor.2015.02.011
+  6. Arar, K., Tlili, A., & Salha, S. (2024). Human-machine symbiosis in educational leadership in the era of artificial intelligence
+      (AI): Where are we heading? Educational Management Administration & Leadership.
+      https://doi.org/10.1177/17411432241292295
+  7. Arar, K., Tlili, A., Schunka, L., Salha, S., & Saiti, A. (2025). Reimagining educational leadership and management through
+      artificial intelligence: An integrative systematic review. Leadership and Policy in Schools, 24(1), 4–26.
+      https://doi.org/10.1080/15700763.2025.2451982
+  8. Babaei, H., Karimpour, J., & Hadidi, A. (2015). A survey of approaches for university course timetabling problem.
+      Computers & Industrial Engineering, 86, 43–59. https://doi.org/10.1016/j.cie.2014.11.010
+  9. Badoni, R., et al. (2014). A graph edge colouring approach for school timetabling problems. International Journal of
+      Mathematics in Operational Research, 6, 123–144. https://doi.org/10.1504/IJMOR.2014.057853
+  10. Bashab, A., Ibrahim, A. O., Hashem, I. A. T., Aggarwal, K., Mukhlif, F., Ghaleb, F. A., & Abdelmaboud, A. (2023).
+      Optimization techniques in university timetabling problem: Constraints, methodologies, benchmarks, and open issues.
+      Computers, Materials & Continua, 74(3), 6461–6484.
+  11. Berkovich, I. (2025). The rise of AI-assisted instructional leadership: Empirical survey of generative AI integration in school
+      leadership and management work. Frontiers in Education, 10, 1643023. https://doi.org/10.3389/feduc.2025.1643023
+  12. Berkovich, I. (2026). Innovation culture in schools, school leaders’ openness to experience, and the integration of generative
+      AI in school leadership work: A UTAUT based model. Journal of Research on Technology in Education.
+      https://doi.org/10.1177/13654802261434283
+  13. Berkovich, I., & Eyal, O. (2025). Support for generative artificial intelligence as a predictor of middle leaders’ generative
+      artificial intelligence self-efficacy, valuing, and integration in school leadership work. Educational Management
+      Administration & Leadership. Advance online publication. https://doi.org/10.1177/17411432251361251
+  14. Berkovich, I., & Hassan, T. (2024). Principals’ digital instructional leadership during the pandemic: Impact on teachers’
+      intrinsic motivation and students’ learning. Educational Management Administration & Leadership, 52(4), 934–954.
+      https://doi.org/10.1177/17411432221113411
+  15. Brito, S. S., et al. (2012). A SA-VNS approach for the high school timetabling problem. Electronic Notes in Discrete
+      Mathematics, 39, 169–176. https://doi.org/10.1016/j.endm.2012.10.023
+  16. Ceschia, S., Di Gaspero, L., & Schaerf, A. (2023). Educational timetabling: Problems, benchmarks, and state-of-the-art
+      results. European Journal of Operational Research, 308(1), 1–18. https://doi.org/10.1016/j.ejor.2022.07.011
+  17. Chen, L., Chen, P., & Lin, Z. (2020). Artificial intelligence in education: A review. IEEE Access, 8, 75264–75278.
+
+Available on: https://crajour.org/                                                                               Page 655 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+       https://doi.org/10.1109/ACCESS.2020.2988510
+   18. Chen, M. C., Goh, S. L., Sabar, N. R., & Kendall, G. (2021). A survey of university course timetabling problem:
+       Perspectives, trends and opportunities. IEEE Access, 9, 106515–106529.
+   19. Chiu, T. K. F., Xia, Q., Zhou, X., Chai, C. S., & Cheng, M. (2023). Systematic literature review on opportunities, challenges,
+       and future research recommendations of artificial intelligence in education. Computers and Education: Artificial
+       Intelligence, 4, 100118. https://doi.org/10.1016/j.caeai.2022.100118
+   20. Creagh, S., Thompson, G., Mockler, N., Stacey, M., & Hogan, A. (2023). Workload, work intensification and time poverty
+       for teachers and school leaders: A systematic research synthesis. Educational Review.
+       https://doi.org/10.1080/00131911.2023.2196607
+   21. Dai, R., Thomas, M. K. E., & Rawolle, S. (2025). The roles of AI and educational leaders in AI-assisted administrative
+       decision-making: A proposed framework for symbiotic collaboration. The Australian Educational Researcher, 52, 1471–
+       1487. https://doi.org/10.1007/s13384-024-00771-8
+   22. Datnow, A., Lockton, M., & Weddle, H. (2021). Capacity building to bridge data use and instructional improvement through
+       evidence on student thinking. Studies in Educational Evaluation, 69, 100869. https://doi.org/10.1016/j.stueduc.2020.100869
+   23. Demirović, E., & Musliu, N. (2017). MaxSAT-based large neighborhood search for high school timetabling. Computers &
+       Operations Research, 78, 172–180. https://doi.org/10.1016/j.cor.2016.08.004
+   24. Dorneles, Á. P., de Araújo, O. C. B., & Buriol, L. S. (2014). A fix-and-optimize heuristic for the high school timetabling
+       problem. Computers & Operations Research, 52, 29–38. https://doi.org/10.1016/j.cor.2014.06.023
+   25. Dorneles, Á. P., de Araújo, O. C. B., & Buriol, L. S. (2017). A column generation approach to high school timetabling
+       modeled as a multicommodity flow problem. European Journal of Operational Research, 256(3), 685–695.
+       https://doi.org/10.1016/j.ejor.2016.07.002
+   26. Esmaeilbeigi, R., Mak-Hau, V., Yearwood, J., & Nguyen, V. (2022). The multiphase course timetabling problem. European
+       Journal of Operational Research, 299(3), 1098–1119. https://doi.org/10.1016/j.ejor.2021.10.014
+   27. Flogie, A., Hari, D., Skrbinjek, V., & Brejc, M. (2026). Use and aspects of generative artificial intelligence in the educational
+       system among leadership personnel. Education and Information Technologies. Advance online publication.
+       https://doi.org/10.1007/s10639-026-13986-2
+   28. Fonseca, G. H. G., & Santos, H. G. (2014). Variable neighborhood search based algorithms for high school timetabling.
+       Computers & Operations Research, 52, 203–208. https://doi.org/10.1016/j.cor.2013.11.012
+   29. Fonseca, G. H. G., Santos, H. G., & Carrano, E. G. (2016). Integrating matheuristics and metaheuristics for timetabling.
+       Computers & Operations Research, 74, 108–117. https://doi.org/10.1016/j.cor.2016.04.016
+   30. Fonseca, G. H. G., Santos, H. G., & Carrano, E. G. (2016). Late acceptance hill-climbing for high school timetabling. Journal
+       of Scheduling, 19(4), 453–465. https://doi.org/10.1007/s10951-015-0458-5
+   31. Fonseca, G. H. G., Santos, H. G., Carrano, E. G., & Stidsen, T. J. R. (2017). Integer programming techniques for educational
+       timetabling. European Journal of Operational Research, 262(1), 28–39. https://doi.org/10.1016/j.ejor.2017.03.020
+   32. Ghamrawi, N., Shal, T., & Ghamrawi, N. A. R. (2025). Effective school leadership enactment of GAI: A 5C’s framework
+       for integration. Frontiers in Education, 10, 1561414. https://doi.org/10.3389/feduc.2025.1561414
+   33. Goh, S. L., et al. (2019). Simulated annealing with improved reheating and learning for the post enrolment course timetabling
+       problem. Journal of the Operational Research Society, 70, 873–888. https://doi.org/10.1080/01605682.2018.1468862
+   34. Idu, A. D. (2025). Utilization and challenges of artificial intelligence in secondary school administration in Bayelsa State,
+       Nigeria. Journal article deposited in Zenodo. https://zenodo.org/records/17114355
+   35. Karakose, T., & Tülübaş, T. (2024). School leadership and management in the age of artificial intelligence (AI): Recent
+       developments and future prospects. Educational Process: International Journal, 13(1), 7–14.
+       https://doi.org/10.22521/edupij.2024.131.1
+   36. Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., et al. (2023). ChatGPT for good? On
+       opportunities and challenges of large language models for education. Learning and Individual Differences, 103, 102274.
+       https://doi.org/10.1016/j.lindif.2023.102274
+   37. Katsaragakis, I., et al. (2015). A comparative study of modern heuristics on the school timetabling problem. Algorithms, 8,
+       723–742. https://doi.org/10.3390/a8030723
+   38. Kaufman, J. H., Woo, A., Eagan, J., Lee, S., & Kassan, E. B. (2025). Uneven adoption of artificial intelligence tools among
+       U.S. teachers and principals in the 2023–2024 school year (RR-A134-25). RAND Corporation.
+   39. Kesim, E., Atmaca, T., & Turan, S. (2025). Reshaping school cultures: AI’s influence on organizational dynamics and
+       leadership behaviors. Leadership and Policy in Schools, 24(1), 117–136.
+   40. Kheiri, A., & Keedwell, E. (2017). A hidden Markov model approach to the problem of heuristic selection in hyper-heuristics
+       with a case study in high school timetabling problems. Evolutionary Computation, 25(3), 473–501.
+       https://doi.org/10.1162/evco_a_00186
+
+Available on: https://crajour.org/                                                                                 Page 656 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+   41. Kheiri, A., Özcan, E., & Parkes, A. J. (2016). A stochastic local search algorithm with adaptive acceptance for high-school
+       timetabling. Annals of Operations Research, 239, 135–151. https://doi.org/10.1007/s10479-014-1660-0
+   42. Kristiansen, S., & Stidsen, T. R. (2015). Integer programming for the generalized high school timetabling problem. Journal
+       of Scheduling, 18, 377–392. https://doi.org/10.1007/s10951-014-0405-x
+   43. Kumar, R., & Sarkar, S. (2026). Artificial intelligence in secondary schools: Implications for administrators across four
+       leadership dimensions. Artificial Intelligence in Education, 2(3), 33–49. https://doi.org/10.1108/AIIE-08-2025-0238
+   44. Leite, N., et al. (2019). A fast simulated annealing algorithm for the examination timetabling problem. Expert Systems with
+       Applications, 122, 137–151. https://doi.org/10.1016/j.eswa.2018.12.048
+   45. Lewis, R. (2008). A survey of metaheuristic-based techniques for university timetabling problems. OR Spectrum, 30, 167–
+       190. https://doi.org/10.1007/s00291-007-0097-0
+   46. Lispou, E., Keravnos, N., & Eteokleous, N. (2026). Artificial intelligence in school leadership: A structured literature review
+       of organisational benefits and ethical challenges. Artificial Intelligence in Education, 2(3), 85–100.
+       https://doi.org/10.1108/AIIE-08-2025-0240
+   47. Lo, C. K. (2023). What is the impact of ChatGPT on education? A rapid review of the literature. Education Sciences, 13(4),
+       410. https://doi.org/10.3390/educsci13040410
+   48. Mallik, S., & Gangopadhyay, A. (2023). Proactive and reactive engagement of artificial intelligence methods for education:
+       A review. Frontiers in Artificial Intelligence, 6, 1151391. https://doi.org/10.3389/frai.2023.1151391
+   49. Mbonu, V. C., Okonkwo, E. C., & Obasi, H. O. (2026). Application of artificial intelligence powered tools for principals’
+       management of secondary schools in Anambra State. Faculty of Education Journals, Nnamdi Azikiwe University.
+   50. Mifsud, D., Campbell, P., & Niesche, R. (2026). School leadership and artificial intelligence: A framework for critical and
+       reflexive engagement and enactment. Educational Management Administration & Leadership. Advance online publication.
+       https://doi.org/10.1177/08920206261475462
+   51. Mifsud, D., Campbell, P., & Niesche, R. (2026). The impact of AI on school leadership practices and policy enactment: A
+       scoping literature review. Leadership and Policy in Schools. Advance online publication.
+       https://doi.org/10.1080/15700763.2026.2679510
+   52. Muklason, A., Pratama, E. J., & Premananda, I. G. A. (2024). Generic university examination timetabling system with
+       steepest-ascent hill climbing hyper-heuristic algorithm. Procedia Computer Science, 234, 584–591.
+       https://doi.org/10.1016/j.procs.2024.03.043
+   53. Okeke, N. L., Chime, G. O., Chukwu, N. W., & Nnonyelu, O. G. (2025). Artificial intelligence and school principals’
+       management efficiency in public secondary schools in Awka South Local Government Area, Anambra State. UNIZIK
+       Journal of Educational Laws and Leadership Studies, 2(1).
+   54. Pillay, N. (2014). A survey of school timetabling research. Annals of Operations Research, 218, 261–293.
+       https://doi.org/10.1007/s10479-013-1321-8
+   55. Post, G., et al. (2016). The third international timetabling competition. Annals of Operations Research, 239, 69–75.
+       https://doi.org/10.1007/s10479-013-1340-5
+   56. Post, G., Kingston, J. H., Ahmadi, S., Daskalaki, S., Gogos, C., Kyngas, J., Nurmi, C., Musliu, N., Pillay, N., Santos, H., &
+       Schaerf, A. (2014). XHSTT: An XML archive for high school timetabling problems in different countries. Annals of
+       Operations Research, 218, 295–301. https://doi.org/10.1007/s10479-011-1012-2
+   57. Prasad, A., & Sahu, M. (2025). The integration of artificial intelligence in principal leadership: A systematic literature review
+       of trends, tools, and impacts. International Journal of Engineering Technologies and Management Research, 12(6).
+       https://doi.org/10.29121/ijetmr.v12.i6.2025.1622
+   58. Qu, R., Burke, E. K., McCollum, B., Merlot, L. T. G., & Lee, S. Y. (2009). A survey of search methodologies and automated
+       system development for examination timetabling. Journal of Scheduling, 12, 55–89.
+       https://doi.org/10.1007/s10951-008-0077-5
+   59. Raghavjee, R., & Pillay, N. (2015). A genetic algorithm selection perturbative hyper-heuristic for solving the school
+       timetabling problem. ORiON, 31(1), 39–60. https://doi.org/10.5784/31-1-158
+   60. Richardson, J. W., Vedder, B. C., Roberts, A. B., & McLeod, S. (2025). What’s the chatter about AI and school leaders?
+       Leadership and Policy in Schools, 24(1), 103–116.
+   61. Sabar, N. R., et al. (2013). Grammatical evolution hyper-heuristic for combinatorial optimization problems. IEEE
+       Transactions on Evolutionary Computation, 17, 840–861. https://doi.org/10.1109/TEVC.2013.2281527
+   62. Saviniec, L., Santos, M. O., & Costa, A. M. (2017). Effective local search algorithms for high school timetabling problems.
+       Applied Soft Computing, 60, 363–373. https://doi.org/10.1016/j.asoc.2017.06.047
+   63. Saviniec, L., Santos, M. O., & Costa, A. M. (2018). Parallel local search algorithms for high school timetabling problems.
+       European Journal of Operational Research, 265(1), 81–98. https://doi.org/10.1016/j.ejor.2017.07.029
+
+
+Available on: https://crajour.org/                                                                                 Page 657 of 658
+
+Potential Contribution of Generative Artificial Intelligence to School Calendar Planning by Secondary School Principals
+   64. Saviniec, L., Santos, M. O., Costa, A. M., & dos Santos, L. M. R. (2020). Pattern-based models and a cooperative parallel
+       metaheuristic for high school timetabling problems. European Journal of Operational Research, 280(3), 1064–1081.
+       https://doi.org/10.1016/j.ejor.2019.08.001
+   65. Schaerf, A. (1999). A survey of automated timetabling. Artificial Intelligence Review, 13, 87–127.
+       https://doi.org/10.1023/A:1006576209967
+   66. Schildkamp, K. (2019). Data-based decision-making for school improvement: Research insights and gaps. Educational
+       Research, 61(3), 257–273. https://doi.org/10.1080/00131881.2019.1625716
+   67. Skedsmo, G., & Huber, S. G. (2022). Data-driven approaches to education governance and their implications. Educational
+       Assessment, Evaluation and Accountability, 34, 1–4. https://doi.org/10.1007/s11092-022-09383-1
+   68. Skoullis, V. I., Tassopoulos, I. X., & Beligiannis, G. N. (2017). Solving the high school timetabling problem using a hybrid
+       cat swarm optimization based algorithm. Applied Soft Computing, 52, 277–289. https://doi.org/10.1016/j.asoc.2016.10.038
+   69. Solano Cutillas, P., Pérez-Perales, D., & Alemany Díaz, M. M. E. (2021). A mathematical programming tool for an efficient
+       decision-making on teaching assignment under non-regular time schedules. Operational Research, 23, 2899–2942.
+       https://doi.org/10.1007/s12351-021-00638-1
+   70. Sposato, M. (2025). Artificial intelligence in educational leadership: A comprehensive taxonomy and future directions.
+       International Journal of Educational Technology in Higher Education, 22, 20. https://doi.org/10.1186/s41239-025-00517-1
+   71. Sterrett, W. L., Richardson, J. W., & Frey, M. A. (2026). Perceptions of how AI has changed teaching, learning, and leading
+       in K–12 schools: Insights from award-winning principals. Frontiers in Education, 11, 1854863.
+       https://doi.org/10.3389/feduc.2026.1854863
+   72. Sun, Z., & Wu, Q. (2023). Two-phase tabu search algorithm for solving Chinese high school timetabling problems under
+       the new college entrance examination reform. Data Science and Management, 6(1), 55–63.
+        https://doi.org/10.1016/j.dsm.2023.02.001
+   73. Sørensen, M., & Dahms, F. H. W. (2014). A two-stage decomposition of high school timetabling applied to cases in
+       Denmark. Computers & Operations Research, 43, 36–49. https://doi.org/10.1016/j.cor.2013.08.025
+   74. Tan, J. S., Goh, S. L., Kendall, G., & Sabar, N. R. (2021). A survey of the state-of-the-art of optimisation methodologies in
+       school timetabling problems. Expert Systems with Applications, 165, 113943. https://doi.org/10.1016/j.eswa.2020.113943
+   75. Tassopoulos, I. X., & Beligiannis, G. N. (2012). A hybrid particle swarm optimization based algorithm for high school
+       timetabling problems. Applied Soft Computing, 12(11), 3472–3489. https://doi.org/10.1016/j.asoc.2012.05.029
+   76. Tassopoulos, I. X., & Beligiannis, G. N. (2012). Solving effectively the school timetabling problem using particle swarm
+       optimization. Expert Systems with Applications, 39(5), 6029–6040. https://doi.org/10.1016/j.eswa.2011.12.013
+   77. Tlili, A., Shehata, B., Adarkwah, M. A., Bozkurt, A., Hickey, D. T., Huang, R., & Agyemang, B. (2023). What if the devil
+       is my guardian angel: ChatGPT as a case study of using chatbots in education. Smart Learning Environments, 10, 15.
+       https://doi.org/10.1186/s40561-023-00237-x
+   78. Tyson, M. M., & Sauers, N. J. (2021). School leaders’ adoption and implementation of artificial intelligence. Journal of
+       Educational Administration, 59(3), 271–285. https://doi.org/10.1108/JEA-10-2020-0221
+   79. Wang, Y. (2021). Artificial intelligence in educational leadership: A symbiotic role of human-artificial intelligence decision-
+       making. Journal of Educational Administration, 59(3), 256–270. https://doi.org/10.1108/JEA-10-2020-0216
+   80. Wang, Y. (2021). When artificial intelligence meets educational leaders’ data-informed decision-making: A cautionary tale.
+       Studies in Educational Evaluation, 69, 100872. https://doi.org/10.1016/j.stueduc.2020.100872
+   81. Woumans, G., et al. (2016). A column generation approach for solving the examination-timetabling problem. European
+       Journal of Operational Research, 253, 178–194. https://doi.org/10.1016/j.ejor.2016.01.046
+   82. Zawacki-Richter, O., Marín, V. I., Bond, M., & Gouverneur, F. (2019). Systematic review of research on artificial
+       intelligence applications in higher education—where are the educators? International Journal of Educational Technology in
+       Higher Education, 16, 39. https://doi.org/10.1186/s41239-019-0171-0
+   83. Zeng, M., Cheah, K. S. L., & Abdullah, Z. (2025). The influence of school principals’ digital leadership on teachers’
+       competency in integrating artificial intelligence: A systematic thematic review. Frontiers in Education, 10, 1655967.
+       https://doi.org/10.3389/feduc.2025.1655967
+   84. Zhang, D., Liu, Y., M’Hallah, R., & Leung, S. C. H. (2010). A simulated annealing with a new neighborhood structure
+       based algorithm for high school timetabling problems. European Journal of Operational Research, 203(3), 550–558.
+       https://doi.org/10.1016/j.ejor.2009.09.014
+   85. Zhu, K., Li, L. D., & Li, M. (2022). School timetabling optimisation using artificial bee colony algorithm based on a virtual
+       searching space method. Mathematics, 10(1), 73. https://doi.org/10.3390/math10010073
+
+
+
+
+Available on: https://crajour.org/                                                                                Page 658 of 658

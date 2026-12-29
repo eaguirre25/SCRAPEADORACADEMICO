@@ -1,0 +1,524 @@
+Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 699
+
+
+
+
+     Perancangan Sistem Informasi Penerimaan Santri Baru pada
+                   Pesantren Maskanul Huffadz
+
+                         Rizky Fauzi1, Rian Mohamad Said2, Nur Aisyah3
+       Fakultas Ilmu Komputer,Program Studi Sistem Informasi, Universitas Pamulang ,Kota
+                               Tangerang Selatan, Indonesia1,2,3
+                  Sur-el: dosen02810@unpam.ac.id1, dosen03170@unpam.ac.id2,
+                                 aisyahsyahkey1904@gmail.com3
+
+                  Penulis Korespondensi: Rizky Fauzi, dosen02810@unpam.ac.id
+      Abstrak: Proses Penerimaan Santri Baru (PSB) di Pesantren Maskanul Huffadz sebelumnya masih
+      menggunakan beberapa media yang terpisah, seperti Google Form, Google Spreadsheet, Google Drive,
+      WhatsApp, dan dokumen fisik. Kondisi tersebut menyebabkan pengelolaan data belum terpusat sehingga
+      berpotensi menimbulkan kesulitan dalam pencarian data, verifikasi berkas, pemantauan proses seleksi, serta
+      penyusunan laporan. Project Work ini bertujuan merancang dan mengembangkan Sistem PSB Berbasis
+      Web Maskanul Huffadz Admission (MASHAD) sebagai solusi untuk mengintegrasikan seluruh proses
+      penerimaan santri baru dalam satu sistem. Pengembangan sistem menggunakan metode Agile yang meliputi
+      tahapan perencanaan, perancangan, implementasi, pengujian, deployment, dan evaluasi. Sistem
+      dikembangkan menggunakan framework Laravel dengan basis data terpusat serta menerapkan pembagian
+      hak akses bagi Admin, Panitia, Ustadz, dan Calon Santri. Fitur utama sistem mencakup registrasi akun,
+      pendaftaran, pengelolaan biodata dan dokumen, pembayaran melalui payment gateway Xendit,
+      penjadwalan dan penilaian wawancara, penentuan kelulusan, pengumuman hasil seleksi, daftar ulang,
+      monitoring keuangan, serta penyusunan laporan. Pengujian sistem dilakukan menggunakan metode Black
+      Box Testing untuk memastikan fungsi-fungsi utama berjalan sesuai kebutuhan. Hasil pengembangan
+      menunjukkan bahwa MASHAD mampu mengintegrasikan proses penerimaan santri baru secara lebih
+      terstruktur, efektif, efisien, dan terpusat. Sistem ini diharapkan dapat meningkatkan kualitas pelayanan
+      administrasi serta mempermudah pihak pesantren dan calon santri dalam melaksanakan seluruh tahapan
+      Penerimaan Santri Baru.
+
+      Kata Kunci: Penerimaan Santri Baru, Sistem Informasi, Website, Laravel, Agile, MASHAD.
+
+     Abstract. The New Student Admissions Process (PSB) at Pesantren Maskanul Huffadz previously utilized
+     separate media platforms, including Google Forms, Google Spreadsheets, Google Drive, WhatsApp, and
+     physical documents. This setup resulted in fragmented data management, creating potential difficulties in
+     searching for data, verifying documents, monitoring the selection process, and compiling reports. This
+     Project Work aims to design and develop the Web-Based PSB System called Maskanul Huffadz Admission
+     (MASHAD) as a solution to integrate all new student admission processes into a single unified system.
+     System development followed the Agile methodology, comprising the stages of planning, design,
+     implementation, testing, deployment, and evaluation. The system was developed using the Laravel
+     framework with a centralized database and implemented role-based access control for Admins, Committees,
+     Ustadz (instructors), and Prospective Students. Key features of the system include account registration,
+
+          Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 700
+
+      application submission, bio-data and document management, payment integration via the Xendit payment
+      gateway, interview scheduling and evaluation, admission determination, selection result announcements, re-
+      registration, financial monitoring, and report generation. System testing was conducted using the Black Box
+      Testing method to ensure that all core functions operate according to requirements. The development results
+      indicate that MASHAD effectively integrates the new student admission process in a more structured,
+      effective, efficient, and centralized manner. This system is expected to improve the quality of administrative
+      services and simplify every stage of the New Student Admission process for both the Islamic boarding school
+      management and prospective students.
+
+      Keywords: New Student Admissions, Information System, Website, Laravel, Agile, MASHAD.
+
+
+
+                                             1. PENDAHULUAN
+
+     Sistem informasi adalah sekumpulan elemen yang saling terkoneksi yang dirancang untuk
+mengumpulkan, menyimpan, mengelola, dan mengirim informasi yang mendukung pengambilan keputusan
+dalam suatu organisasi [1]. Perkembangan teknologi informasi yang berlangsung semakin pesat telah
+memberikan dampak yang signifikan terhadap berbagai bidang kehidupan, termasuk bidang pendidikan.
+Penerapan teknologi informasi dapat membantu lembaga pendidikan dalam melaksanakan berbagai
+kegiatan administrasi secara lebih efektif, terorganisir, dan mudah dikelola. Salah satu bentuk penerapan
+teknologi tersebut adalah penggunaan sistem informasi berbasis web. Melalui sistem berbasis web, proses
+pengelolaan data dan penyampaian informasi dapat dilakukan secara lebih terstruktur sehingga kegiatan
+yang sebelumnya masih dilakukan secara manual dapat dikelola dengan lebih baik.
+     Sistem informasi sering digunakan di berbagai bidang, mulai dari bisnis hingga pemerintahan, layanan
+kesehatan, dan pendidikan, mendukung beragam aktivitas dan proses dalam lingkungan modern yang terus
+berubah [2]. Dalam lingkungan pendidikan berbasis pesantren, salah satu kegiatan administrasi yang
+memerlukan pengelolaan secara optimal adalah proses Penerimaan Santri Baru (PSB). Penerimaan Santri
+Baru merupakan serangkaian kegiatan yang dilaksanakan untuk menerima calon santri maupun santriwati
+baru. Tahapan dalam proses tersebut meliputi pendaftaran, pengisian identitas calon santri, pengumpulan
+dokumen persyaratan, pemeriksaan dan verifikasi data, pelaksanaan seleksi, pengumuman hasil penerimaan,
+hingga pelaksanaan daftar ulang. Banyaknya tahapan yang harus dilalui menyebabkan proses PSB
+membutuhkan sistem pengelolaan data yang baik agar seluruh informasi mengenai calon santri dapat
+disimpan, diproses, dan diakses dengan lebih mudah.
+     Pesantren Maskanul Huffadz merupakan salah satu lembaga pendidikan yang memiliki fokus pada
+pendidikan keagamaan serta pembinaan dalam menghafal Al-Qur’an. Dalam pelaksanaan Penerimaan
+Santri Baru, pengelolaan data dan kegiatan administrasi di Pesantren Maskanul Huffadz masih
+memanfaatkan beberapa media yang berbeda, seperti Google Form, Microsoft Excel, serta dokumen dalam
+bentuk fisik. Penggunaan beberapa media tersebut menyebabkan data penerimaan santri belum terintegrasi
+dalam satu sistem. Kondisi tersebut berpotensi menimbulkan beberapa permasalahan, seperti kesalahan
+pencatatan data, keterlambatan proses pemeriksaan dan verifikasi dokumen, kesulitan dalam memantau
+
+
+
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 701
+
+
+perkembangan status pendaftaran calon santri, serta membutuhkan waktu yang lebih lama dalam pencarian
+data maupun penyusunan laporan penerimaan.
+      Berdasarkan permasalahan tersebut, diperlukan perancangan suatu sistem informasi berbasis web
+yang mampu mengintegrasikan seluruh proses Penerimaan Santri Baru ke dalam satu sistem. Sistem yang
+dirancang diharapkan dapat membantu panitia dalam melakukan pengelolaan data calon santri, pemeriksaan
+dan verifikasi data maupun dokumen, pengelolaan proses seleksi, serta penyampaian informasi kepada calon
+santri secara lebih mudah. Selain memberikan manfaat bagi pihak pengelola, sistem tersebut juga
+diharapkan mampu memberikan kemudahan bagi calon santri dalam melakukan pendaftaran serta
+memperoleh informasi mengenai tahapan dan perkembangan proses penerimaan.
+      Sebagai upaya untuk memberikan solusi terhadap permasalahan tersebut, dilakukan perancangan
+Sistem Penerimaan Santri Baru berbasis web dengan nama Maskanul Huffadz Admission (MASHAD).
+MASHAD merupakan rancangan sistem informasi berbasis web yang dikembangkan untuk mendukung
+pelaksanaan proses penerimaan santri baru di Pesantren Maskanul Huffadz. Istilah MASHAD merupakan
+singkatan dari Maskanul Huffadz Admission yang digunakan sebagai identitas sistem sekaligus
+menggambarkan fungsi utamanya dalam mendukung proses admission atau penerimaan calon santri dan
+santriwati di Pesantren Maskanul Huffadz.
+      Perancangan sistem MASHAD mencakup berbagai tahapan utama dalam pelaksanaan Penerimaan
+Santri Baru, mulai dari registrasi akun, pengisian formulir pendaftaran, pengunggahan dokumen
+persyaratan, proses verifikasi data dan berkas, pelaksanaan seleksi, penyampaian hasil seleksi, hingga proses
+daftar ulang. Sistem ini juga dirancang dengan pembagian hak akses berdasarkan jenis pengguna, yaitu
+Admin, Panitia, Ustadz, Kepala Sekolah, dan Calon Santri. Setiap pengguna memiliki fungsi, kewenangan,
+serta akses yang berbeda sesuai dengan perannya masing-masing dalam pelaksanaan proses penerimaan.
+Pembagian hak akses tersebut bertujuan agar proses pengelolaan data dan alur kerja setiap pengguna dapat
+diatur dan digambarkan secara lebih sistematis.
+      Dalam proses perancangannya, sistem MASHAD menggunakan metode Agile. Metode Agile dipilih
+karena memungkinkan proses perancangan sistem dilakukan secara bertahap dan fleksibel dengan tetap
+mempertimbangkan kebutuhan pengguna. Melalui pendekatan tersebut, kebutuhan sistem dapat dianalisis,
+dievaluasi, serta disesuaikan selama proses pengembangan berlangsung sehingga rancangan sistem yang
+dihasilkan dapat menggambarkan kebutuhan nyata dalam pelaksanaan Penerimaan Santri Baru di Pesantren
+Maskanul Huffadz.
+      Dengan adanya perancangan Sistem PSB berbasis web Maskanul Huffadz Admission (MASHAD),
+diharapkan dapat dihasilkan suatu gambaran sistem yang mampu menjadi solusi terhadap berbagai kendala
+dalam pelaksanaan Penerimaan Santri Baru di Pesantren Maskanul Huffadz. Perancangan sistem ini
+diharapkan dapat mengurangi ketergantungan terhadap proses administrasi secara manual, mempermudah
+pengelolaan dan pencarian data calon santri, mendukung proses verifikasi dan pemantauan status
+pendaftaran, serta meningkatkan kemudahan dalam penyampaian informasi kepada calon santri. Dengan
+demikian, perancangan MASHAD diharapkan dapat menjadi dasar dalam pengembangan sistem
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 702
+
+
+Penerimaan Santri Baru yang lebih terintegrasi, sistematis, dan sesuai dengan kebutuhan Pesantren
+Maskanul Huffadz.
+       Beberapa penelitian terdahulu yang sejenis dengan penelitian ini dijadikan sebagai referensi dalam
+mengidentifikasi gap atau kesenjangan penelitian. Penelitian-penelitian tersebut adalah sebagai berikut.
+Penelitian dari Mardiawati, Safrizal dan Adawiyah Rabiah dengan judul “ Sistem Informasi Pendaftaran
+Siswa Baru (PSB) Berbasis Web Pada SMKN 2 Kolaka” tahun 2022. Penyebaran informasi Pendaftaran
+Siswa Baru (PSB) yang masih menggunakan cara manual terbukti kurang efektif. Seperti temuan di SMK
+Negeri 2 Kolaka, informasi pendaftaran hanya diedarkan melalui brosur buatan OSIS dan obrolan
+antarindividu. Hal ini menyebabkan terhambatnya akses masyarakat luas untuk mendapatkan informasi
+pendaftaran sekolah tersebut [3].
+       Penelitian oleh Anton Yudahana, Imam Riadi, dan Ade Elvina (2023) yang diterbitkan dalam Jurnal
+Teknologi dan Sistem Informasi Univrab dengan judul “Perancangan Sistem Informasi Pendaftaran Peserta
+Didik Baru (PPDB) Berbasis Web Menggunakan Metode Rapid Application Development (RAD)”.
+Pendaftaran siswa di RA Plus Rabbani yang sebelumnya kurang efisien karena mengandalkan pencatatan
+manual via Microsoft Excel kini telah bertransformasi. Melalui pendekatan metode RAD, sebuah sistem
+PPDB baru telah dirancang secara matang memanfaatkan Flowchart, DFD, dan ERD. Sistem ini membawa
+kemudahan karena calon siswa kini bisa mendaftar, melampirkan dokumen, dan memantau pengumuman
+secara online. Tak hanya itu, admin pun dapat mengelola data pendaftar beserta informasi sekolah dengan
+lebih terstruktur. Didukung oleh tampilan visual yang menarik dan alur yang mudah dipahami, sistem PPDB
+ini sangat nyaman diakses oleh berbagai kalangan pengguna [4].
+      Penelitian oleh Rizky Fauzi, Eka Setiawan dan Subarkah Abdullah (2026) yang diterbitkan dalam
+Bulletin of Information dengan judul ”Rancang Bangun Sistem Informasi Pendaftaran Siswa Baru Berbasis
+Web”. Proses pendaftaran siswa baru (PPDB) di MTs Wali Songo Asy-Syirbany yang awalnya dilakukan
+secara manual rentan terhadap risiko kesalahan pencatatan dan inefisiensi waktu. Untuk mengatasi kendala
+tersebut, penelitian ini mengembangkan sistem informasi pendaftaran berbasis web menggunakan metode
+prototipe guna mendigitalkan seluruh proses administrasi. Melalui sistem ini, calon siswa dapat mendaftar
+dan mengunggah berkas secara daring, sementara pihak sekolah dimudahkan dalam memverifikasi dan
+mengelola data pendaftar. Kehadiran inovasi teknologi ini terbukti efektif dalam mengotomatisasi alur
+pendaftaran, sehingga pelayanan sekolah menjadi lebih praktis, akurat, dan aman [5].
+      Penelitian dilakukan oleh Desak Made Dwi Utami Putra, Gede Surya Mahendra, Ely Mulyadi dengan
+judul “Sistem Informasi Penerimaan Siswa Baru pada SMP Negeri 3 Cibal berbasis web” pada tahun 2022.
+Proses pendaftaran siswa baru saat ini menghadapi dua kendala utama. Pertama, tingginya jumlah pendaftar
+yang mencapai 50 hingga 100 orang per hari memaksa calon siswa dan orang tuanya mengantre panjang
+untuk mengambil formulir fisik. Keterbatasan waktu pelayanan kerap mengharuskan mereka datang
+kembali keesokan harinya. Hal ini tentu sangat tidak efisien dan menyita waktu, khususnya bagi para orang
+tua yang sibuk bekerja. Kedua, pengolahan data masih dilakukan secara manual oleh panitia. Metode ini
+
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 703
+
+
+membuat proses administrasi berjalan lambat, memicu penumpukan dokumen, dan menghabiskan ruang
+penyimpanan. Akibatnya, arsip rentan hilang dan proses pencarian data kembali menjadi sangat lambat [6].
+
+
+                               2.    METODOLOGI PENELITIAN
+2.1   Analisa Kebutuhan
+      Analisis kebutuhan merupakan tahap awal yang dilakukan untuk mengidentifikasi serta memahami
+kebutuhan pengguna terhadap sistem yang akan dibangun [7]. Analisis kebutuhan sistem pada Sistem
+Penerimaan Santri Baru (PSB) Berbasis Web Maskanul Huffadz Admission (MASHAD) dilakukan untuk
+memetakan kebutuhan pengguna dan fungsi sistem sebagai acuan pengembangan. Saat ini, pelaksanaan PSB
+masih mengandalkan platform yang terpisah, seperti Google Form, Spreadsheet, dan WhatsApp. Akibatnya,
+data pendaftaran dan administrasi menjadi tidak terpusat, yang berdampak pada lambatnya proses pencarian,
+pemeriksaan, pemantauan, dan rekapitulasi.
+      Untuk mengatasi kendala tersebut, diperlukan sebuah platform web terintegrasi yang mencakup
+seluruh tahapan PSB. Sistem ini dirancang untuk memfasilitasi pembuatan akun, pengisian formulir, unggah
+dokumen, pembayaran, verifikasi, penjadwalan wawancara, penilaian, hingga pengumuman kelulusan dan
+daftar ulang. Melalui integrasi dalam satu basis data tunggal, pengelolaan informasi calon santri akan
+menjadi lebih terstruktur sekaligus meminimalkan risiko kesalahan dan duplikasi data.
+2.2   Analisa Kebutuhan Fungsional
+      Analisa kebutuhan fungsional adalah kebutuhan yang berkaitan langsung dengan fitur atau layanan
+yang harus ada dalam sistem[8]. Dari sisi Calon Santri, sistem dibutuhkan untuk memberikan kemudahan
+dalam mengikuti seluruh tahapan penerimaan secara mandiri. Calon santri membutuhkan fasilitas untuk
+melakukan registrasi akun dan login, memilih program pendidikan, mengisi formulir pendaftaran,
+melengkapi biodata, serta melakukan pembayaran biaya pendaftaran. Selain itu, calon santri juga
+membutuhkan akses terhadap informasi mengenai status pendaftaran, jadwal wawancara, hasil seleksi, serta
+fasilitas daftar ulang apabila dinyatakan lulus. Dengan kebutuhan tersebut, calon santri dapat memperoleh
+informasi mengenai perkembangan proses penerimaan melalui satu sistem tanpa harus bergantung pada
+penyampaian informasi melalui media yang berbeda.
+      Dari sisi Admin, sistem dibutuhkan untuk mendukung pengelolaan data utama dan pengaturan sistem.
+Admin memerlukan fasilitas untuk mengelola data pengguna, mengatur hak akses sesuai dengan peran
+masing-masing pengguna, mengelola program pendidikan, mengatur informasi yang berkaitan dengan
+pelaksanaan Penerimaan Santri Baru, mengelola aspek penilaian, serta mengelola data santri. Admin juga
+membutuhkan fasilitas monitoring untuk memastikan seluruh data dan proses yang terdapat dalam sistem
+dapat dikelola secara terstruktur dan sesuai dengan kebutuhan operasional.
+      Dari sisi Panitia, sistem dibutuhkan untuk membantu proses administrasi dan seleksi calon santri.
+Panitia membutuhkan akses untuk melihat data pendaftar, memeriksa data calon santri, melakukan
+verifikasi, memberikan jadwal wawancara, memantau proses wawancara, serta menentukan keputusan
+kelulusan berdasarkan hasil seleksi yang telah dilakukan. Selain itu, Panitia membutuhkan fasilitas
+          Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 704
+
+
+monitoring keuangan serta fitur untuk melakukan rekapitulasi dan ekspor data santri ke dalam format
+dokumen yang diperlukan. Kebutuhan tersebut bertujuan agar kegiatan administrasi dan pemantauan proses
+penerimaan dapat dilakukan dalam satu sistem sehingga proses kerja menjadi lebih terorganisir.
+      Dari sisi Ustadz, sistem dibutuhkan untuk mendukung proses penilaian calon santri pada tahap
+wawancara atau seleksi. Ustadz membutuhkan fasilitas untuk melihat jadwal dan data calon santri yang akan
+diwawancarai, menginput nilai berdasarkan aspek penilaian yang telah ditentukan, menyimpan hasil
+penilaian, serta melihat kembali hasil wawancara yang telah dilakukan. Sistem juga perlu mengatur agar
+nilai hanya dapat diubah sebelum Panitia menetapkan keputusan kelulusan. Setelah keputusan kelulusan
+ditetapkan, hasil penilaian perlu dikunci sehingga konsistensi dan integritas data hasil seleksi tetap terjaga.
+      Selain pengguna yang terlibat secara langsung dalam proses administrasi dan seleksi, Kepala Sekolah
+membutuhkan sistem sebagai sarana monitoring. Kebutuhan Kepala Sekolah terutama berkaitan dengan
+akses terhadap informasi penerimaan dan keuangan, seperti melihat data pembayaran calon santri, status
+pembayaran, jumlah pembayaran yang telah diterima, rekapitulasi keuangan, serta perkembangan
+pembayaran selama proses Penerimaan Santri Baru. Dengan adanya fasilitas tersebut, Kepala Sekolah dapat
+memperoleh informasi yang diperlukan sebagai bahan pemantauan dan evaluasi tanpa harus melakukan
+pengolahan data secara terpisah.
+2.3   Analisa Kebutuhan Non-Fungsional
+      Kebutuhan non-fungsional merupakan kebutuhan yang tidak berkaitan secara langsung dengan proses
+atau fitur utama sistem, tetapi berkaitan dengan kualitas, keamanan, kemudahan penggunaan, serta
+kemampuan sistem dalam mendukung proses Penerimaan Santri Baru. Analisa kebutuhan non-fungsional
+pada Sistem PSB Berbasis Web Maskanul Huffadz Admission (MASHAD) dilakukan agar sistem yang
+dikembangkan tidak hanya dapat menjalankan fungsi yang telah ditentukan, tetapi juga mampu memberikan
+layanan yang aman, mudah digunakan, stabil, serta dapat dikembangkan sesuai dengan kebutuhan Pesantren
+Maskanul Huffadz. Adapun kebutuhan non-fungsional yang akan dipenuhi sebagai berikut: Keamanan
+(Security), Aksesibilitas (Accessibility), Kinerja Sistem (Performance), Kemudahan Penggunaan
+(Usability), Keandalan Sistem (Reliability) dan Skalabilitas (Scalability) [9].
+2.4   Perancangan ERD (Entity Relationship Diagram)
+      Entity Relationship Diagram (ERD) merupakan salah satu bentuk pemodelan informasi dalam basis
+data yang digunakan untuk menggambarkan struktur serta keterkaitan antar data di dalam suatu sistem. ERD
+berperan penting dalam membantu proses pengelolaan data agar tersusun secara sistematis, sehingga sistem
+dapat berjalan dengan lebih efektif dan efisien. Pada sistem yang dikembangkan, terdapat sejumlah entitas
+yang saling berhubungan, mulai dari pengelolaan data pengguna hingga menghasilkan keluaran sebagai
+hasil akhir dari proses sistem. Sistem tersebut melibatkan dua jenis pengguna, yaitu calon siswa dan
+administrator, yang masing-masing memiliki fungsi, peran, serta hak akses yang berbeda sesuai dengan
+kebutuhan sistem [10].
+
+
+
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 705
+
+
+
+
+                                          Gambar 1. Perancangan ERD
+2.5   Perancangan Use Case Diagram
+      Use Case Diagram adalah salah satu diagram dalam UML yang berfungsi untuk memvisualisasikan
+hubungan dan interaksi antara pengguna dengan sistem berdasarkan fungsi yang tersedia [11]. Berikut ini
+adalah gambar perancangan Use Case Diagram.
+
+
+
+
+                                    Gambar 2. Perancangan Use Case Diagram
+
+
+                               3.     HASIL DAN PEMBAHASAN
+3.1   Hasil
+      Berdasarkan hasil pelaksanaan Project Work, Sistem Penerimaan Santri Baru (PSB) berbasis web
+Maskanul Huffadz Admission (MASHAD) telah berhasil dirancang dan dikembangkan untuk mendukung
+
+          Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 706
+
+
+proses penerimaan santri baru di Pesantren Maskanul Huffadz secara lebih terintegrasi. Sistem ini mampu
+mengakomodasi proses mulai dari registrasi akun, pengisian formulir pendaftaran, pengunggahan data dan
+dokumen, pembayaran biaya pendaftaran melalui integrasi payment gateway Xendit, verifikasi data,
+penjadwalan wawancara, proses penilaian oleh Ustadz, penentuan kelulusan oleh Panitia, pengumuman
+hasil seleksi, hingga proses daftar ulang. Sistem juga menerapkan pembagian hak akses berdasarkan peran
+pengguna, yaitu Admin, Panitia, Ustadz, Calon Santri, dan Kepala Sekolah, sehingga setiap pengguna dapat
+mengakses fitur sesuai dengan tugas dan kewenangannya. Pengembangan sistem menggunakan framework
+Laravel dengan basis data terpusat serta menerapkan metode Agile dalam proses pengembangannya.
+Berdasarkan implementasi dan pengujian yang dilakukan, sistem dapat membantu mengurangi penggunaan
+berbagai media yang sebelumnya terpisah, seperti Google Form, Google Spreadsheet, Google Drive, dan
+WhatsApp, sehingga proses pengelolaan data penerimaan santri menjadi lebih terstruktur, mudah dipantau,
+serta mendukung proses administrasi yang lebih efektif dan efisien.
+3.2   Pembahasan
+      Berdasarkan hasil analisis, perancangan, dan implementasi yang telah dilakukan, Sistem Penerimaan
+Santri Baru (PSB) berbasis web Maskanul Huffadz Admission (MASHAD) dikembangkan sebagai solusi
+terhadap permasalahan pengelolaan penerimaan santri baru di Pesantren Maskanul Huffadz. Sebelum sistem
+ini dikembangkan, proses penerimaan santri masih menggunakan beberapa media yang terpisah, seperti
+Google Form, Google Spreadsheet, Google Drive, WhatsApp, serta dokumen pendukung lainnya. Kondisi
+tersebut menyebabkan data calon santri tersebar pada beberapa media sehingga proses pencarian,
+pemeriksaan, verifikasi, pemantauan, dan rekapitulasi data membutuhkan waktu yang lebih lama serta
+memiliki kemungkinan terjadinya kesalahan dalam pengelolaan data.
+      Pengembangan MASHAD memberikan perubahan pada proses tersebut dengan mengintegrasikan
+tahapan Penerimaan Santri Baru ke dalam satu sistem berbasis web. Proses yang dimulai dari registrasi
+akun, pemilihan program, pengisian formulir pendaftaran, pembayaran, penjadwalan wawancara, proses
+penilaian, penentuan kelulusan, pengumuman hasil, hingga daftar ulang dapat dikelola melalui sistem yang
+saling terhubung. Dengan konsep tersebut, data yang dihasilkan pada satu tahapan dapat digunakan pada
+tahapan berikutnya tanpa harus melakukan pencatatan kembali menggunakan media yang berbeda. Hal ini
+dapat membantu mengurangi duplikasi data sekaligus membuat proses administrasi penerimaan santri
+menjadi lebih terstruktur.
+      Dari sisi pengguna, sistem menerapkan pembagian hak akses berdasarkan tugas dan tanggung jawab
+masing-masing pengguna. Calon santri memperoleh akses terhadap fungsi yang berkaitan dengan proses
+pendaftaran, mulai dari registrasi hingga daftar ulang. Admin memiliki akses dalam mengelola pengguna,
+program, data santri, serta pengaturan sistem. Panitia memiliki fungsi yang berkaitan dengan pengelolaan
+data pendaftar, penjadwalan dan monitoring wawancara, penentuan hasil penerimaan, serta monitoring data
+administrasi. Sementara itu, Ustadz memiliki akses terhadap proses wawancara dan penilaian calon santri.
+Selain itu, kebutuhan sistem juga mencakup akses Kepala Sekolah untuk melakukan monitoring terhadap
+
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 707
+
+
+data santri dan informasi keuangan. Pembagian hak akses tersebut mendukung keamanan dan keteraturan
+proses karena setiap pengguna hanya menjalankan fungsi yang sesuai dengan kewenangannya.
+      Pada proses pendaftaran, calon santri dapat memilih program yang tersedia dan mengisi data yang
+dibutuhkan melalui formulir yang telah disediakan. Data yang telah diisi kemudian disimpan ke dalam basis
+data dan menjadi bagian dari data pendaftaran calon santri. Salah satu pengembangan yang memberikan
+nilai tambah pada sistem adalah integrasi dengan payment gateway Xendit. Setelah calon santri
+menyelesaikan formulir pendaftaran, sistem dapat mengarahkan pengguna ke proses pembayaran. Ketika
+transaksi berhasil dilakukan, notifikasi pembayaran dapat diterima oleh sistem sehingga status pembayaran
+pada basis data dapat diperbarui. Mekanisme tersebut membantu proses pencatatan pembayaran menjadi
+lebih terintegrasi dibandingkan apabila panitia harus melakukan pemeriksaan transaksi dan pencatatan
+secara terpisah.
+      Pada tahap seleksi, sistem mendukung proses penjadwalan dan penilaian wawancara. Panitia dapat
+memberikan jadwal wawancara kepada calon santri yang telah memenuhi tahapan yang ditentukan serta
+menentukan Ustadz yang bertugas melakukan wawancara. Selanjutnya, Ustadz dapat mengakses peserta
+yang telah dijadwalkan dan memberikan nilai berdasarkan aspek penilaian yang tersedia pada sistem. Nilai
+tersebut tersimpan pada basis data dan dapat digunakan sebagai bagian dari pertimbangan dalam
+menentukan hasil seleksi calon santri. Sistem juga menerapkan pembatasan terhadap perubahan nilai setelah
+keputusan kelulusan ditetapkan. Mekanisme tersebut penting untuk menjaga konsistensi data hasil seleksi
+sehingga data yang telah digunakan sebagai dasar keputusan tidak dapat diubah secara bebas.
+     Dari aspek perancangan basis data, penggunaan ERD, transformasi ERD ke LRS, LRS, dan class
+diagram membantu menggambarkan keterkaitan data yang digunakan dalam sistem. Data pengguna,
+program, pendaftaran, pembayaran, jadwal wawancara, hasil wawancara, dan keputusan kelulusan saling
+berhubungan sehingga dapat mendukung alur proses PSB secara terintegrasi. Struktur tersebut juga
+mendukung penyimpanan data yang lebih terorganisir dan mempermudah proses pengambilan data ketika
+dibutuhkan oleh masing-masing pengguna. Sementara itu, use case diagram, activity diagram, dan sequence
+diagram digunakan untuk menggambarkan fungsi sistem, aktivitas setiap pengguna, serta proses pertukaran
+data antara antarmuka, controller, model, dan basis data. Dengan demikian, rancangan UML yang dibuat
+menjadi acuan dalam menerjemahkan kebutuhan pengguna ke dalam proses pengembangan aplikasi.
+     Metode Agile yang digunakan dalam pengembangan MASHAD mendukung proses pengembangan
+secara bertahap. Tahapan dimulai dari perencanaan dan identifikasi kebutuhan pengguna, dilanjutkan
+dengan perancangan, implementasi, pengujian, deployment, dan evaluasi. Pendekatan tersebut memberikan
+kesempatan kepada tim untuk melakukan penyesuaian apabila ditemukan kebutuhan baru atau terdapat
+fungsi yang belum sesuai selama proses pengembangan. Penggunaan metode ini sesuai dengan karakteristik
+project karena kebutuhan sistem berasal dari proses operasional PSB yang melibatkan beberapa jenis
+pengguna dengan kebutuhan dan kewenangan yang berbeda [12].
+      Dalam proses implementasi dan deployment ditemukan beberapa kendala teknis, seperti kegagalan
+koneksi database, tampilan atau aset aplikasi yang tidak berjalan dengan baik, munculnya 419 Page Expired
+
+           Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 708
+
+
+pada formulir, serta berkas foto yang tidak dapat diakses karena masalah jalur penyimpanan. Kendala
+tersebut ditangani melalui penyesuaian konfigurasi database pada berkas .env, proses instalasi dan kompilasi
+aset, penerapan token CSRF pada formulir, serta pembuatan symbolic link pada direktori penyimpanan.
+Penanganan tersebut menunjukkan bahwa implementasi aplikasi berbasis web tidak hanya berfokus pada
+pembuatan fungsi, tetapi juga memerlukan konfigurasi lingkungan server, keamanan formulir, pengelolaan
+berkas, dan penyesuaian aplikasi ketika dipindahkan dari lingkungan pengembangan ke server produksi
+[13].
+        Secara keseluruhan, pengembangan MASHAD menunjukkan bahwa penerapan sistem informasi
+berbasis web dapat digunakan untuk menyatukan tahapan Penerimaan Santri Baru yang sebelumnya
+dikelola menggunakan beberapa media secara terpisah. Sistem memberikan dukungan terhadap proses
+administrasi, pengelolaan data, pembayaran, seleksi, monitoring, serta penyampaian informasi kepada calon
+santri. Integrasi tersebut membuat aliran data antarproses menjadi lebih terarah dan memberikan kemudahan
+bagi pihak pesantren dalam melakukan pengelolaan data penerimaan. Bagi calon santri, sistem memberikan
+kemudahan dalam mengikuti dan memantau tahapan penerimaan melalui satu platform.
+        Dengan demikian, MASHAD dapat menjadi solusi untuk mendukung proses Penerimaan Santri Baru
+di Pesantren Maskanul Huffadz agar lebih terstruktur dan terintegrasi. Meskipun demikian, sistem masih
+dapat dikembangkan lebih lanjut sesuai dengan kebutuhan operasional di masa mendatang. Evaluasi dan
+pengujian secara berkala tetap diperlukan untuk memastikan fungsi sistem dapat berjalan dengan baik ketika
+digunakan oleh lebih banyak pengguna serta untuk meningkatkan aspek keamanan, keandalan, kemudahan
+penggunaan, dan kemampuan sistem dalam menyesuaikan perkembangan proses Penerimaan Santri Baru.
+
+
+                                         4.     KESIMPULAN
+        Berdasarkan hasil analisis kebutuhan, perancangan, implementasi, dan pengujian, Sistem Informasi
+Penerimaan Santri Baru (PSB) berbasis web di Pesantren Maskanul Huffadz telah berhasil dikembangkan
+sesuai dengan kebutuhan proses penerimaan santri baru. Sistem ini mampu mengintegrasikan berbagai
+tahapan penerimaan yang sebelumnya menggunakan media terpisah menjadi satu platform terpusat, mulai
+dari registrasi, pengisian formulir, pengunggahan dan verifikasi dokumen, penjadwalan wawancara,
+penilaian, pengumuman hasil seleksi, pembayaran, hingga daftar ulang. Penerapan metode Agile,
+pembagian hak akses berdasarkan peran pengguna, serta penggunaan basis data terpusat turut mendukung
+proses pengelolaan data agar lebih sistematis, aman, efektif, dan efisien.
+        Secara keseluruhan, sistem yang dikembangkan dapat membantu meningkatkan kualitas pelayanan
+administrasi di Pesantren Maskanul Huffadz melalui kemudahan akses informasi, peningkatan keakuratan
+data, pemantauan proses penerimaan, serta penyediaan informasi yang mendukung pengambilan keputusan.
+Selain menyelesaikan permasalahan pada proses penerimaan santri sebelumnya, sistem ini juga dapat
+menjadi dasar pengembangan layanan digital pesantren yang dapat terus disesuaikan dengan kebutuhan di
+masa mendatang.
+
+
+            Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 709
+
+
+           Berdasarkan hasil perancangan, implementasi, dan pengujian Sistem Penerimaan Santri Baru
+berbasis web Maskanul Huffadz Admission (MASHAD), terdapat beberapa saran yang dapat dijadikan
+sebagai bahan pengembangan sistem pada masa mendatang.
+      a. Sistem perlu dilakukan pemeliharaan dan evaluasi secara berkala untuk memastikan seluruh fitur
+            tetap berjalan dengan baik serta dapat menyesuaikan dengan perubahan kebutuhan proses
+            Penerimaan Santri Baru di Pesantren Maskanul Huffadz.
+      b. Dari sisi keamanan, diperlukan peningkatan perlindungan terhadap data pengguna melalui
+            pengelolaan hak akses, pembaruan sistem, serta pencadangan data secara berkala untuk mengurangi
+            risiko kehilangan maupun penyalahgunaan data. Integrasi payment gateway Xendit yang pada tahap
+            pengembangan masih menggunakan mode pengujian atau sandbox juga dapat dikembangkan ke
+            lingkungan produksi setelah seluruh konfigurasi, keamanan, dan proses transaksi dipastikan
+            berjalan dengan baik.
+      c. Pengujian tambahan seperti pengujian performa, keamanan, serta pengujian penerimaan pengguna
+            (User Acceptance Testing) agar kualitas sistem dapat dievaluasi dari sisi pengguna secara langsung.
+      d. Sistem juga dapat dikembangkan dengan menambahkan fitur pendukung seperti notifikasi otomatis
+            mengenai status pendaftaran, pembayaran, jadwal wawancara, dan pengumuman kelulusan
+            sehingga calon santri dapat memperoleh informasi secara lebih cepat.
+      e. Fitur laporan dan monitoring dapat terus dikembangkan agar pihak pesantren dapat memperoleh
+            informasi penerimaan santri secara lebih lengkap sebagai bahan evaluasi dan pengambilan
+            keputusan.
+      f.    Pengembangan dan pemeliharaan yang berkelanjutan, MASHAD diharapkan dapat digunakan
+            secara optimal serta mampu mengikuti kebutuhan administrasi Penerimaan Santri Baru di Pesantren
+            Maskanul Huffadz pada masa mendatang.
+
+
+                                      5.     UCAPAN TERIMA KASIH
+           Kami mengucapkan terima kasih kepada semua pihak yang telah membantu pada penelitian ini.
+           a. Universitas Pamulang secar khusus pada Program Studi Sistem Informasi yang telah
+               memfasilitasi segala kebutuhan penelitian.
+           b. Pesantren Maskanul Huffadz yang berkenan bekerja sama dalam penelitian.
+           c. Tim dosen atas nama Rizky Fauzi yang telah membimbing dan mengarahkan tim pelaksana
+               penelitian.
+           d. Tim peneliti yang sama-sama berjuang menyelesaikan penelitian ini, atas nama Nur Aisyah,
+               Rayhan Fauzan, Steven Kurniwan.
+
+
+DAFTAR RUJUKAN
+[1]        M. A. Rojabi, Pengantar Sistem Informasi. Afdan Rojabi Publisher, 2025.
+
+
+               Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah
+
+ Jurnal Ilmiah BETRIK, Vol.17 No.02, P-ISSN:2339-1871, E-ISSN 2715-
+                                              7 3 6 9 , A g u s t u s 2 0 2 6 | 710
+
+
+[2]    I. G. I. Sudipa et al., Penerapan Sistem Informasi di Berbagai Bidang. PT. Sonpedia Publishing
+       Indonesia, 2023.
+[3]    M. Mardiawati, S. Safrizal, and R. Adawiyah, “Sistem Informasi Pendaftaran Siswa Baru (PSB)
+       Berbasis Web Pada SMKN 2 Kolaka,” Jurnal Nasional Teknologi dan Sistem Informasi, vol. 8, no.
+       1, pp. 25–33, 2022.
+[4]    A. Yudahana, I. Riadi, and A. Elvina, “Perancangan Sistem Informasi Pendaftaran Peserta Didik
+       Baru (Ppdb) Berbasis Web Menggunakan Metode Rapid Apllication Development (Rad),” Rabit:
+       Jurnal Teknologi dan Sistem Informasi Univrab, vol. 8, no. 1, pp. 47–58, 2023.
+[5]    R. Fauzi, I. Setiawan, and S. Abdullah, “Rancang Bangun Sistem Informasi Pendaftaran Siswa Baru
+       Berbasis Web,” Bulletin of Information System Research, vol. 4, no. 2, pp. 60–67, 2026.
+[6]    D. M. D. U. Putra, G. S. Mahendra, and E. Mulyadi, “Sistem informasi penerimaan siswa baru pada
+       SMP Negeri 3 Cibal berbasis web,” INSERT: Information System and Emerging Technology
+       Journal, vol. 3, no. 1, pp. 42–52, 2022.
+[7]    M. T. Renny Puspita Sari, F. Febriyanto, and M. Kom, Rekayasa Perangkat Lunak-Pendekatan
+       Sistematis untuk Pengembangan Aplikasi. Detak Pustaka, 2025.
+[8]    I. Zufria, “Analisis dan Perancangan sistem informasi,” 2026, FAKULTAS KOMPUTER.
+[9]    N. Y. Arifin et al., Analisa Perancangan Sistem Informasi. Cendikia Mulia Mandiri, 2022.
+[10]   E. F. Harahap, S. Adisuwiryo, and R. Fitriana, Analisis dan perancangan sistem informasi. wawasan
+       Ilmu, 2022.
+[11]   R. Subariah, “Emi Sita Eriana, 2021,“,” PRAKTIKUM ANALISA & PERANCANGAN (UML).
+[12]   S. Maesaroh et al., Rekayasa Perangkat Lunak. Sada Kurnia Pustaka, 2024.
+[13]   S. Mallu et al., “Rekayasa Perangkat Lunak,” Penerbit Mifandi Mandiri Digital, vol. 1, no. 01, 2024.
+
+
+
+
+          Received: 15-07-2026 | Accepted: 12-08-2026 | Published Online: 31-08-2026
+All author: Rizky Fauzi, Rian Mohamad Said, Nur Aisyah

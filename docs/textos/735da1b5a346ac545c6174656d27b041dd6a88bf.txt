@@ -1,0 +1,473 @@
+Design and Development of an Integrated Web-Based Accounting
+Information System for School Committee Fund Management: Enhancing
+Budgetary Control, Financial Transparency, and Accountability at MA Al-
+                          Fadilah, Indonesia
+                                         Yulia Citra
+          Computerized Accounting Study Program, Politeknik Piksi Ganesha, Indonesia
+                            Email: yurayuliacitra401@gmail.com
+
+ABSTRACT
+        Financial administration in small educational institutions requires reliable transaction
+records and timely budget monitoring. At MA Al-Fadilah Bungbulang, Garut, Indonesia,
+committee funds were managed using physical cashbooks and spreadsheets, creating risks of
+transcription errors, inconsistent formulas and delayed detection of budget overruns. This
+applied study employed a descriptive qualitative approach involving observation, document
+review and interviews with the treasurer and school principal. A web-based accounting
+information system (SIA-KOMITE) was developed using the Waterfall lifecycle, PHP/Laravel,
+MySQL and Bootstrap. The artifact integrates cash receipts, disbursements, double-entry
+posting, perpetual ledger balances and budget ceiling validation. Six reported black-box
+scenarios passed, covering receipt processing, incomplete input rejection, budget limit
+enforcement, cash balance calculation, budget utilization calculation and PDF export. The
+original interface illustrates a closing cash balance of IDR 10,490,000 and reported average
+budget utilization of 6.79%; the provenance and period of these displayed values require
+confirmation. The contribution is a context-specific integration of cash accounting and
+preventive budget controls rather than evidence of measured operational improvement. Further
+evaluation should examine reconciliation accuracy, concurrent transactions, access control, user
+acceptance and longitudinal reporting performance.
+Keywords: accounting information systems; school committee funds; double-entry
+bookkeeping; budgetary control; financial accountability.
+INTRODUCTION
+        Educational institutions must account for resources entrusted to them by families and
+other stakeholders. For a rural madrasah, the administrative challenge is not simply producing
+a report but maintaining a traceable relationship between each receipt, authorized expenditure
+and remaining budget. Physical cashbooks and independently maintained spreadsheets can be
+useful at low transaction volumes, yet fragmented records make reconciliation and consistent
+application of accounting rules difficult. Megawaty et al. (2021) and Setiawansyah et al. (2021)
+address technology-supported school committee administration in Indonesia, providing a
+relevant context for the present study.
+       The case institution, MA Al-Fadilah Bungbulang Garut, reportedly relies on manual
+cashbooks and spreadsheets. The original investigation identifies nominal entry errors, formula
+displacement, outstanding contributions and delayed monthly reports. These observations
+motivate an integrated system but do not establish their frequency or financial magnitude. A
+preventive budget check is especially important because a retrospective report can identify an
+                                                                                           1283
+
+overrun only after resources have been committed or spent.
+       Accounting information systems combine people, procedures, data, software and
+controls to support decision-making (Romney & Steinbart, 2021). An integrated database can
+reduce redundant entry by deriving accounting reports from a common transaction record.
+However, automation also concentrates risk: an incorrect posting rule may systematically
+reproduce errors. The design therefore needs explicit accounting invariants, authorization
+boundaries and independent reconciliation.
+        The research gap concerns the integration of receipt administration with balanced
+accounting entries and category-specific expenditure limits in a small educational institution.
+Prior local work addresses committee payment and financial management (Agusta et al., 2025;
+Johar Nur Iin et al., 2024). The contribution here is the documented combination of these
+functions in one artifact, not a claim that no comparable system exists. Three research questions
+guide the study: what weaknesses characterize existing committee fund administration; how
+can a web-based artifact integrate cash accounting and budget control; and what functionality
+is supported by the reported black-box evaluation? The scope excludes government school
+operational assistance funds, payroll and payment gateways.
+LITERATURE REVIEW AND CONCEPTUAL FRAMEWORK
+        Double-entry bookkeeping provides a structural check through equal debits and credits.
+Nevertheless, a balanced journal can contain a wrong account, duplicate transaction or
+unauthorized payment. Accounting accuracy therefore requires both arithmetic consistency and
+correspondence with underlying evidence. Cash-basis accounting records receipts and
+payments when cash moves; it does not by itself represent outstanding receivables, accrued
+obligations or the complete financial position of an institution.
+        The COSO (2013) framework distinguishes control environment, risk assessment,
+control activities, information and communication, and monitoring. In the committee context,
+preventive controls include mandatory fields, authorization and budget limits; detective
+controls include bank reconciliation, exception reports and independent review. A software
+feature is not equivalent to an effective control unless its operation is evidenced and
+responsibilities are assigned.
+        DeLone and McLean (2003) distinguish system quality, information quality, service
+quality, use, satisfaction and net benefits. The present functional tests provide limited evidence
+about selected system behaviors. They cannot establish satisfaction or net benefits. Davis
+(1989) provides a complementary framework for evaluating perceived usefulness and ease of
+use in subsequent adoption research. ISO/IEC 25010:2023 identifies quality characteristics that
+extend beyond functional suitability, including security and reliability.
+        Design science research emphasizes the development and evaluation of artifacts
+addressing organizational problems (Hevner et al., 2004; Peffers et al., 2007). This perspective
+helps interpret SIA-KOMITE as a practical artifact. The original development process remains
+Waterfall; design science is used here as an interpretive lens rather than a retrospectively
+claimed research procedure.
+
+
+                                                                                            1284
+
+Table 1. Conceptual framework and evidence boundaries
+ Construct                      Operational indicator           Available evidence
+ Accounting integrity           Balanced journal and cash       Reported functional tests
+                                equation
+ Budget control                 Reject expenditure exceeding    One reported test
+                                available allocation
+ Information quality            Consistent ledger and report    Screenshots and reported tests
+                                totals
+ User acceptance                Usefulness and ease of use      Not measured
+ Operational benefit            Error rate and reporting time   Not measured
+
+RESEARCH METHODOLOGY
+        The original applied study uses descriptive qualitative inquiry at MA Al-Fadilah.
+Observation of financial administration, review of cashbooks and physical receipts, and
+interviews with the treasurer and principal informed requirements. The manuscript does not
+specify dates, interview duration, participant count beyond these roles, sampling procedures or
+ethics approval. Consequently, the analysis is limited to the documented case rather than a
+representative assessment of rural schools. A structured qualitative audit trail, including
+interview coding and triangulation, would strengthen future reporting (Miles et al., 2014).
+       The development lifecycle comprises requirements analysis, system design,
+implementation, testing and maintenance. The sequential model offers a clear mapping between
+requirements and deliverables, although changes discovered during implementation should be
+documented and revisited rather than treated as prohibited (Sommerville, 2016). The
+implementation uses PHP with Laravel, MySQL and Bootstrap. The original manuscript reports
+role-based authentication and a database backup interface. Source code, deployment
+configuration and independent test logs are not available for verification in this analysis.
+        The accounting evaluation uses three equations. Total journal debits must equal total
+credits. Closing cash equals opening cash plus receipts minus disbursements. Budget utilization
+for category i equals actual expenditure divided by approved allocation multiplied by 100. A
+zero allocation requires an explicit exception rule rather than division by zero. The remaining
+budget is the approved allocation less posted expenditure and, where applicable, outstanding
+commitments. The original system reports cash expenditure control; commitment accounting is
+a proposed extension.
+Table 2. Waterfall development and verification
+ Stage                          Reported deliverable            Verification boundary
+ Requirements                   Cash and budget requirements    No interview transcripts
+ Design                         UML and relational model        Original architecture figure
+ Implementation                 Web interfaces and reports      Screenshots
+ Testing                        Six black-box scenarios         Summary results only
+ Maintenance                    Backup and restore interface    No recovery drill evidence
+
+
+                                                                                               1285
+
+RESULTS: REQUIREMENTS AND SYSTEM DESIGN
+       Three core requirements emerged: balanced automatic posting, budget ceiling validation
+and timely accounting reports. These requirements link the transaction lifecycle to financial
+accountability. The proposed architecture separates data maintenance, transaction processing
+and reporting, with three roles: administrator, treasurer and principal. Role separation should
+be enforced on the server rather than only by hiding menu items. The original architecture is
+reproduced in Figure 1.
+
+
+
+
+                       Figure 1. Original SIA-KOMITE architecture model.
+Table 3. Risk-to-control mapping
+ Observed risk                  System response                    Residual risk
+ Transcription error            Required fields and structured     Incorrect but valid amounts
+                                forms
+ Formula displacement           Central posting and report logic   Defective shared formula
+ Delayed budget overrun         Category ceiling validation        Concurrent requests or
+ detection                                                         unrecorded commitments
+ Fragmented evidence            Receipt identifiers and            Missing supporting documents
+                                common database
+ Delayed reporting              Reports derived from posted        Unreconciled or incomplete
+                                transactions                       entries
+
+IMPLEMENTATION: AUTHENTICATION AND MASTER DATA
+        The login and dashboard interfaces provide role-based access and summary indicators
+for cash balance, receipts, current-month expenditure and budget utilization. These indicators
+are useful only when their reporting period and data filters are clearly defined. The dashboard
+should distinguish a posted balance from a reconciled bank or physical cash balance.
+Authentication alone does not establish authorization; direct requests to protected endpoints
+
+                                                                                                 1286
+
+must also be checked.
+
+
+
+
+                               Figure 2. Original login interface.
+
+
+
+
+                         Figure 3. Original cash monitoring dashboard.
+        Master data comprise student records and class-based contribution tariffs, a chart of
+seven accounts, and four expenditure budget categories. A controlled master-data change
+process should preserve historical tariffs and account mappings so that a change does not
+retroactively alter prior reports. The screenshots below reproduce the original design; they are
+not independently verified production records.
+
+
+
+                                                                                          1287
+
+Figure 4. Original student and contribution tariff master data.
+
+
+
+
+            Figure 5. Original chart of accounts.
+
+
+
+
+                                                                  1288
+
+                         Figure 6. Original budget allocation master data.
+
+TRANSACTION PROCESSING AND ACCOUNTING LOGIC
+        The receipt module distinguishes student contributions from voluntary donations. Both
+generate a debit to committee cash and a credit to the relevant income account under the original
+cash-basis design. Sequential receipt identifiers follow the reported KM-YYYYMM-XXXX
+pattern. Unique numbering helps traceability but cannot alone prevent fictitious transactions or
+backdating. Supporting evidence, controlled period closure and independent review remain
+necessary.
+       Disbursements require selection of a budget category and are rejected when the
+requested amount exceeds the remaining allocation. The check should occur in the same
+database transaction as the posting to avoid two simultaneous requests consuming the same
+remaining budget. In addition to budget availability, the system should verify available cash
+and authorization. These latter controls are recommendations, not demonstrated test outcomes.
+
+
+
+
+                                                                                           1289
+
+Figure 7. Original student contribution receipt form.
+
+
+
+
+Figure 8. Original voluntary donation receipt form.
+
+
+
+
+                                                        1290
+
+                           Figure 9. Original cash disbursement form.
+Table 4. Illustrative posting rules (not observed transactions)
+ Event                   Debit                   Credit                  IDR
+ Contribution received   Committee cash          Contribution income     1,500,000
+ Donation received       Committee cash          Donation income         500,000
+ Approved expense        Expense account         Committee cash          600,000
+ paid
+ Total postings                                                          2,600,000 each side
+        With an assumed zero opening cash balance, the illustrative transactions in Table 4
+produce closing cash of IDR 1,400,000. They are constructed solely to demonstrate the
+accounting equations and are not records of MA Al-Fadilah. If the donation carries restrictions
+or creates an obligation, the accounting classification must be assessed against the applicable
+reporting framework and donor terms.
+FINANCIAL REPORTING AND BUDGET MONITORING
+        The original general journal and cash ledger interfaces demonstrate the intended linkage
+between transaction entry and reporting. The general journal provides a chronological view of
+postings, while the ledger accumulates cash movements. A complete audit should trace selected
+entries from original receipts to the journal, ledger and reports, and back from reported totals
+to supporting evidence.
+       The source reports a displayed closing cash balance of IDR 10,490,000 and average
+budget utilization of 6.79%. The underlying transaction population, reporting period and
+weighting method are not established. These values should be interpreted as displayed system
+outputs rather than independently verified institutional financial results. A simple average of
+category utilization can differ from total expenditure divided by total approved budget when
+category allocations differ.
+
+
+                                                                                           1291
+
+Figure 10. Original general journal report.
+
+
+
+
+Figure 11. Original perpetual cash ledger.
+
+
+
+
+                                              1292
+
+  Figure 12. Original cash position report.
+
+
+
+
+Figure 13. Original budget realization report.
+
+
+
+
+                                                 1293
+
+Table 5. Illustrative budget control sensitivity
+ Approved budget         Prior spending (IDR)    Requested payment         Expected budget
+ (IDR)                                           (IDR)                     decision
+ 2,000,000               600,000                 1,000,000                 Allow, subject to other
+                                                                           controls
+ 2,000,000               600,000                 1,400,000                 Allow at exact limit
+ 2,000,000               600,000                 1,500,000                 Reject: exceeds limit
+                                                                           by 100,000
+       Table 5 demonstrates boundary conditions that should be tested explicitly. It does not
+describe additional completed tests. A budget limit is a maximum authorization, not a target
+that must be exhausted. Low utilization can reflect timing, delayed activities or an
+overestimated allocation; it is not necessarily evidence of efficiency.
+
+
+
+
+                   Figure 14. Illustrative cash movement derived from Table 4.
+
+FUNCTIONAL TESTING
+        The original black-box evaluation reports six successful scenarios. Black-box testing
+evaluates observable input-output behavior against specified expectations; it does not establish
+that all possible execution paths are correct (ISO/IEC/IEEE, 2021). Table 6 preserves the
+original test outcomes in English. The reported pass proportion is six divided by six, or 100%,
+and refers only to the listed scenarios.
+Table 6. Original black-box testing results
+ No.                     Scenario                Expected outcome          Reported status
+ 1                       Complete contribution   Save data, increase       Valid
+                         receipt                 cash and create journal
+ 2                       Incomplete or empty     Block execution and       Valid
+                         form                    show notification
+ 3                       Disbursement exceeds    Reject and display        Valid
+                         budget                  limit warning
+
+
+                                                                                              1294
+
+ No.                      Scenario                 Expected outcome         Reported status
+ 4                        Perpetual closing cash   Match cash balance       Valid
+                          calculation              equation
+ 5                        Budget realization       Match utilization        Valid
+                          percentage               equation
+ 6                        Periodic PDF export      Provide complete         Valid
+                                                   updated report
+
+
+
+
+                           Figure 15. Reported functional test outcomes.
+         The test summary supports preliminary functional feasibility. No repeated execution
+records, actual input values, screenshots of rejected requests or independent assessor details
+accompany the summary. The pass rate cannot be interpreted as a population estimate of
+reliability, nor as proof that all security vulnerabilities and accounting errors have been
+eliminated.
+Table 7. Recommended additional verification (not executed)
+ Test                                              Expected behavior
+ Duplicate submission                              One posting only
+ Concurrent budget requests                        Combined spending cannot exceed limit
+ Unauthorized direct request                       Access denied server-side
+ Zero budget                                       No undefined utilization calculation
+ Reversal                                          Linked correcting journal preserves history
+ Restore drill                                     Recover consistent database and reconcile totals
+ Period closure                                    Reject unauthorized historical changes
+
+MAINTENANCE AND INFORMATION SECURITY
+        The backup and restore interface in the original study allows administrators to download
+SQL dumps. A backup capability is valuable, but recovery must be demonstrated through
+controlled restoration. Backups should be encrypted, access restricted, retention defined and
+recovery periodically tested. A database dump can expose student identifiers and financial
+records, so download permissions and secure storage are essential. ISO/IEC 27001:2022
+provides a broader information security management perspective, while Indonesia’s Law No.
+27 of 2022 establishes personal data protection obligations.
+
+                                                                                               1295
+
+                    Figure 16. Original database backup and restore interface.
+
+DISCUSSION
+        The main contribution of SIA-KOMITE is the integration of transaction capture,
+double-entry accounting and budget monitoring within a single web application. The original
+case illustrates how a small educational institution can move beyond disconnected spreadsheets
+without requiring a full enterprise resource planning system. This is consistent with the
+emphasis on integrated information in accounting information systems literature and with local
+committee finance digitization studies (Megawaty et al., 2021; Setiawansyah et al., 2021).
+        From an internal control perspective, automated posting and budget validation address
+specific control activities, but they do not replace governance. The treasurer should prepare
+transactions, an authorized reviewer should approve relevant disbursements, and a person
+independent of preparation should reconcile cash where staffing permits. In small institutions
+where segregation is difficult, documented supervisory review can provide a compensating
+control. The original study identifies multi-level approval as future work, so it should not be
+described as implemented.
+       Cash-basis reporting is pragmatic for daily administration but does not establish
+compliance with the full financial reporting requirements applicable to a nonprofit entity. ISAK
+35, now numbered ISAK 335 in Indonesian standards, concerns presentation of nonprofit-
+oriented financial statements. The applicable framework and entity status must be established
+before asserting compliance. Outstanding contributions, assets, liabilities and restricted
+resources require separate consideration. A cash position report should not be mislabeled as a
+complete statement of financial position.
+        The reported six successful tests provide a useful starting point for evaluating functional
+suitability. In the DeLone and McLean model, however, net benefits require evidence of actual
+use and organizational outcomes. A subsequent pilot should collect baseline and follow-up
+measures using comparable transaction volumes, reporting tasks and staff roles. A reduction in
+reporting time should be calculated from recorded durations rather than inferred from
+                                                                                             1296
+
+automation. Similarly, error rates require a defined denominator and an independently checked
+reference record.
+        The artifact may be transferable to other small schools with similar fund structures, but
+local contribution rules, governance arrangements, account classifications and privacy
+obligations must be adapted. The system should not be used to justify compulsory contributions
+or expenditure policies without reviewing applicable regulations and institutional authority. The
+software supports administration; it does not determine the legitimacy of a funding
+arrangement.
+Table 8. Proposed operational evaluation indicators
+ Indicator                       Measurement                     Evidence required
+ Posting error rate              Incorrect postings / checked    Independent reconciliation
+                                 postings                        sample
+ Reporting duration              Minutes per comparable          Timestamped baseline and pilot
+                                 reporting task                  logs
+ Budget exceptions               Rejected and overridden         Exception logs
+                                 requests
+ User acceptance                 Perceived usefulness and ease   Validated questionnaire
+                                 of use
+ Recovery capability             Successful restoration and      Documented recovery drill
+                                 recovery time
+
+LIMITATIONS AND FUTURE RESEARCH
+        The original study is a single institutional case. The interview records, raw financial
+data, detailed test scripts, fieldwork period and ethics documentation are not available. The
+reported cash balance and budget utilization cannot be independently reconciled. The
+screenshots establish the presence of interfaces but not sustained deployment or effective use.
+The evaluation is restricted to six reported black-box scenarios; performance, concurrency,
+security and user acceptance remain untested in the supplied evidence.
+        Future research should extend the artifact to controlled approval workflows, receivable
+tracking where appropriate, asset administration and documented reconciliation. A prospective
+pilot should measure operational outcomes and user acceptance using a predefined protocol.
+Privacy-preserving data collection and institutional permission should be documented before
+publication of participant or student-level records.
+CONCLUSION
+        SIA-KOMITE was developed as a web-based accounting information system
+integrating committee receipts, disbursements, balanced journal posting, perpetual cash ledgers
+and budget realization reporting. Six reported functional scenarios were valid. The findings
+support preliminary functional feasibility of the artifact within the documented case, but do not
+establish measured reductions in human error, reporting duration or financial losses. The
+integration of preventive budget checks with accounting records offers a practical foundation
+for improved accountability, subject to independent reconciliation, appropriate authorization,
+secure maintenance and further operational evaluation.
+                                                                                            1297
+
+ACKNOWLEDGMENTS
+       The author acknowledges MA Al-Fadilah Bungbulang Garut for the institutional
+context and Politeknik Piksi Ganesha for academic support.
+REFERENCES
+Agusta, D. R., Mary, T., & Nurdin, B. (2025). Perancangan sistem informasi pembayaran sumbangan
+        komite SMK Negeri 1 Batusangkar berbasis web. Jurnal Sistem Informasi Triguna Dharma,
+        4(6), 1419–1427. https://doi.org/10.53513/jursi.v4i6.12151
+Committee of Sponsoring Organizations of the Treadway Commission. (2013). Internal control—
+      Integrated framework. COSO.
+Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information
+        technology. MIS Quarterly, 13(3), 319–340. https://doi.org/10.2307/249008
+DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information systems
+      success: A ten-year update. Journal of Management Information Systems, 19(4), 9–30.
+      https://doi.org/10.1080/07421222.2003.11045748
+Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research.
+       MIS Quarterly, 28(1), 75–105. https://doi.org/10.2307/25148625
+Ikatan Akuntan Indonesia. (2019). ISAK 35: Penyajian laporan keuangan entitas berorientasi nonlaba.
+        IAI.
+International Organization for Standardization. (2023). ISO/IEC 25010:2023: Systems and software
+         engineering—Systems and software Quality Requirements and Evaluation (SQuaRE)—Product
+         quality model.
+International Organization for Standardization. (2022). ISO/IEC 27001:2022: Information security
+         management systems—Requirements.
+ISO/IEC/IEEE. (2021). ISO/IEC/IEEE 29119-2:2021: Software and systems engineering—Software
+       testing—Part 2: Test processes.
+Johar Nur Iin, Sutoyo, N., & S, Y. F. (2024). Sistem informasi pembayaran iuran komite sekolah pada
+       SMA Negeri 1 Kodeoha. Journal of Information Systems Management and Digital Business,
+       1(2), 165–175. https://doi.org/10.59407/jismdb.v1i2.388
+Megawaty, D. A., Setiawansyah, S., Alita, D., & Dewi, P. S. (2021). Teknologi dalam pengelolaan
+      administrasi keuangan komite sekolah untuk meningkatkan transparansi keuangan. Riau Journal
+      of Empowerment, 4(2), 95–104. https://doi.org/10.31258/raje.4.2.95-104
+Miles, M. B., Huberman, A. M., & Saldaña, J. (2014). Qualitative data analysis: A methods sourcebook
+        (3rd ed.). SAGE.
+Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research
+        methodology for information systems research. Journal of Management Information Systems,
+        24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302
+Republic of Indonesia. (2022). Law No. 27 of 2022 concerning personal data protection.
+Romney, M. B., & Steinbart, P. J. (2021). Accounting information systems (15th ed.). Pearson.
+Setiawansyah, S., Sulistiani, H., Sulistiyawati, A., & Hajizah, A. (2021). Perancangan sistem
+       pengelolaan keuangan komite menggunakan web engineering. Komputika, 10(2), 163–171.
+       https://doi.org/10.34010/komputika.v10i2.4329p
+                                                                                                  1298

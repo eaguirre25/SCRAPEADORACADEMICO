@@ -1,0 +1,809 @@
+Eficiência educacional e uso de dados no Nordeste
+    brasileiro: um ensaio fundamentado a partir da
+                 Economia da Educação
+Educational efficiency and data use in the Brazilian Northeast: a grounded essay
+                        from the Economics of Education
+
+                                    JADSON ALVES
+Administrador, especialista em gestão pública municipal, jornalismo político e assessoria de
+                comunicação parlamentar. Petrolina, Pernambuco, Brasil.
+                             Petrolina (PE), dezembro de 2026.
+
+
+   Resumo: Este ensaio discute como a Economia da Educação pode contribuir para
+   compreender e melhorar a eficiência dos sistemas educacionais do Nordeste
+   brasileiro, sem reduzir a educação a um cálculo de custos nem tratar indicadores
+   como verdades autoevidentes. Parte-se de uma distinção central: eficiência não é
+   sinônimo de gastar pouco, mas de converter recursos — financeiros, humanos,
+   materiais e de tempo — em aprendizagens, trajetórias escolares completas e
+   equidade, dados os contextos em que escolas e redes operam. O texto revisa
+   fundamentos da área, da teoria do capital humano às evidências sobre a importância
+   das habilidades cognitivas e da qualidade da aprendizagem; apresenta a Análise
+   Envoltória de Dados (DEA) como técnica de fronteira para comparar unidades
+   educacionais, com seus modelos clássicos, pressupostos, extensões e limites; e
+   mapeia as principais fontes brasileiras de dados educacionais — Censo Escolar e
+   Sistema de Avaliação da Educação Básica (Saeb) e Índice de Desenvolvimento da
+   Educação Básica (Ideb), do Instituto Nacional de Estudos e Pesquisas Educacionais
+   Anísio Teixeira (Inep), e Sistema de Informações sobre Orçamentos Públicos em
+   Educação (SIOPE), mantido pelo Fundo Nacional de Desenvolvimento da Educação
+   (FNDE) —, discutindo o que cada uma permite e o que não permite afirmar. Em
+   seguida, propõe um desenho de estudo factível para redes municipais nordestinas,
+   com escolha cuidadosa de insumos, produtos e variáveis de contexto, tratamento de
+   heterogeneidade, análise em dois estágios e leitura qualitativa complementar,
+   articulando-o à experiência prática de gestão e coordenação educacional apoiada em
+   sistemas de informação. O ensaio não apresenta resultados empíricos novos nem
+   afirma achados que o autor não obteve; seu propósito é oferecer um roteiro
+   fundamentado, replicável e honesto quanto aos limites, para gestores, pesquisadores
+   e formuladores interessados em usar dados para decidir melhor na educação
+   nordestina.
+
+   Palavras-chave: Economia da Educação; eficiência educacional; Análise Envoltória
+   de Dados; Nordeste brasileiro; Ideb; SIOPE; Censo Escolar.
+
+   Abstract: This essay discusses how the Economics of Education can contribute to
+   understanding and improving the efficiency of educational systems in the Brazilian
+   Northeast, without reducing education to a cost calculation or treating indicators as
+   self-evident truths. It starts from a central distinction: efficiency is not synonymous
+   with spending little, but with converting resources — financial, human, material and
+
+
+                                             1
+
+   time — into learning, complete school trajectories and equity, given the contexts in
+   which schools and networks operate. The text reviews foundations of the field, from
+   human capital theory to evidence on the importance of cognitive skills and learning
+   quality; presents Data Envelopment Analysis (DEA) as a frontier technique for
+   comparing educational units, with its classic models, assumptions, extensions and
+   limits; and maps the main Brazilian sources of educational data — the School Census
+   and the Basic Education Assessment System (Saeb) and the Basic Education
+   Development Index (Ideb), from the National Institute for Educational Studies and
+   Research Anísio Teixeira (Inep), and the Information System on Public Education
+   Budgets (SIOPE), maintained by the National Fund for Education Development
+   (FNDE) — discussing what each source does and does not allow one to claim. It then
+   proposes a feasible study design for Northeastern municipal networks, with careful
+   choice of inputs, outputs and contextual variables, treatment of heterogeneity,
+   two-stage analysis and complementary qualitative reading, articulating it with
+   practical experience in educational management and coordination supported by
+   information systems. The essay presents no new empirical results and claims no
+   findings the author did not obtain; its purpose is to offer a grounded, replicable
+   roadmap, honest about its limits, for managers, researchers and policymakers
+   interested in using data to decide better in Northeastern education.
+
+   Keywords: Economics of Education; educational efficiency; Data Envelopment
+   Analysis; Brazilian Northeast; Ideb; SIOPE; School Census.
+
+   Licença: © 2026 JADSON ALVES. Esta obra está licenciada sob a Licença Creative
+   Commons Atribuição 4.0 Internacional (CC BY 4.0). Você pode compartilhar e adaptar
+   o material para qualquer finalidade, inclusive comercial, desde que atribua o crédito
+   apropriado a JADSON ALVES, forneça um link para a licença e indique se foram
+   feitas             alterações.             Texto              da             licença:
+   https://creativecommons.org/licenses/by/4.0/deed.pt-br
+
+
+
+1 Introdução
+Falar de eficiência na educação pública brasileira costuma provocar duas reações
+opostas. De um lado, o entusiasmo gerencial que imagina a escola como uma
+empresa e o aluno como produto, e que enxerga em cada indicador uma ordem de
+comando. De outro, a desconfiança de educadores que, com razão histórica, temem
+que a linguagem da eficiência seja apenas um pretexto para cortar recursos de
+quem já tem pouco. Este ensaio procura um caminho entre esses dois extremos, a
+partir da Economia da Educação: a eficiência, bem entendida, não pergunta como
+gastar menos a qualquer custo, mas como converter os recursos disponíveis —
+sempre escassos diante das necessidades — em mais e melhor aprendizagem, em
+trajetórias escolares completas e em maior equidade, reconhecendo os contextos
+desiguais em que escolas e redes trabalham.
+       O Nordeste brasileiro é um território particularmente exigente para essa
+discussão. Região de grande diversidade interna — capitais metropolitanas, cidades
+médias do interior, semiárido, zona da mata, sertão —, o Nordeste concentra
+desafios históricos de escolarização e, ao mesmo tempo, experiências reconhecidas
+de melhoria educacional em redes estaduais e municipais. Sem apresentar números
+que este ensaio não coletou, é possível afirmar, com base na literatura e nos
+
+
+                                            2
+
+sistemas oficiais de avaliação, que persistem na região desigualdades importantes
+de aprendizagem e de fluxo escolar entre redes, entre municípios e dentro de um
+mesmo município, e que essas desigualdades convivem com restrições fiscais
+severas de muitos entes municipais. É exatamente nessa combinação — necessidade
+alta, recurso escasso, heterogeneidade grande — que pensar eficiência com rigor se
+torna uma obrigação ética, e não um luxo tecnocrático: cada real mal alocado em
+uma rede pobre é uma oportunidade de aprendizagem subtraída de quem menos
+pode perdê-la.
+       O autor escreve a partir de uma posição específica, que deve ser declarada.
+Administrador, especialista em gestão pública municipal, jornalismo político e
+assessoria de comunicação parlamentar, em Petrolina, Pernambuco, e com
+experiência em gestão e coordenação educacional em instituição de ensino técnico,
+com responsabilidade por rotinas pedagógicas — incluindo acompanhamento de
+notas e de atividades educacionais — e financeiras, apoiadas em sistema integrado
+de gestão (SAP Business One). Essa trajetória combina a sala de coordenação, onde a
+evasão de um aluno aparece primeiro como faltas e notas em queda, e o gabinete
+parlamentar, onde o orçamento da educação aparece como rubricas, transferências
+e prestações de contas. É dessa dupla experiência que nasce a convicção que orienta
+o ensaio: dados educacionais só melhoram a educação quando são compreendidos
+por quem decide, articulados a perguntas bem formuladas e devolvidos às escolas
+como instrumento de trabalho, e não como instrumento de punição.
+       Três compromissos delimitam o texto. Primeiro, ele é um ensaio e uma
+proposta fundamentada: não apresenta resultados de pesquisa empírica própria,
+não estima eficiências de redes ou escolas e não afirma achados que o autor não
+obteve. Segundo, as fontes de dados discutidas são as oficiais e conhecidas — Censo
+Escolar, Saeb e Ideb, do Inep, e SIOPE, do FNDE —, descritas em suas finalidades e
+limites, sem que se inventem valores ou rankings. Terceiro, a técnica de fronteira
+apresentada, a Análise Envoltória de Dados (Data Envelopment Analysis, DEA), é
+tratada com seus pressupostos e fragilidades, e não como oráculo. O objetivo é
+oferecer a gestores municipais, pesquisadores em formação e formuladores um
+roteiro de leitura e de desenho de estudo que possa ser replicado, criticado e
+adaptado.
+       O ensaio está organizado da seguinte forma. A seção 2 revisa fundamentos da
+Economia da Educação relevantes para a noção de eficiência. A seção 3 apresenta a
+DEA, seus modelos clássicos e seus limites na educação. A seção 4 mapeia as fontes
+brasileiras de dados e o que cada uma permite afirmar. A seção 5 discute as
+especificidades do contexto nordestino e municipal. A seção 6 propõe um desenho
+de estudo factível, passo a passo. A seção 7 articula dados e gestão, da coordenação
+escolar à secretaria municipal, incluindo o papel de sistemas de informação. A seção
+8 examina riscos de uso indevido dos indicadores. A seção 9 conclui.
+
+
+
+
+                                         3
+
+2 Fundamentos: por que a aprendizagem importa e o que significa
+eficiência
+
+2.1 Capital humano, habilidades e qualidade da educação
+A Economia da Educação consolidou-se a partir da teoria do capital humano. Schultz
+(1961) argumentou que investimentos em educação e saúde elevam a capacidade
+produtiva das pessoas e devem ser tratados como investimento, e não apenas como
+consumo. Becker (1964) formalizou a análise dos retornos da escolarização e da
+formação ao longo da vida, e Mincer (1974) relacionou escolaridade, experiência e
+rendimentos em um modelo que se tornou referência para estimar retornos
+privados da educação. Revisões posteriores, como a de Psacharopoulos e Patrinos
+(2018), confirmam, em muitos países, retornos positivos e relevantes de anos
+adicionais de escolaridade, ainda que heterogêneos entre contextos, níveis de
+ensino e grupos sociais.
+       A literatura mais recente, contudo, deslocou o foco da quantidade de
+escolarização para a qualidade da aprendizagem. Hanushek e Woessmann (2008),
+em revisão influente, mostram que as habilidades cognitivas medidas em avaliações
+de aprendizagem se associam de forma robusta ao crescimento econômico de longo
+prazo, mais do que os simples anos de estudo; em trabalho posterior, os mesmos
+autores estimam ganhos expressivos associados à garantia de habilidades básicas
+universais (Hanushek; Woessmann, 2015). O Relatório de Desenvolvimento Mundial
+de 2018, do Banco Mundial, sintetizou essa virada ao cunhar a preocupação com a
+crise de aprendizagem: estar na escola não é o mesmo que aprender (World Bank,
+2018). Kremer, Brannen e Glennerster (2013) e Pritchett (2013), por caminhos
+distintos, reforçam que expandir matrículas sem assegurar aprendizagem produz
+sistemas que escolarizam sem educar. Para o Nordeste, a implicação é direta: uma
+rede pode ampliar acesso e, ainda assim, falhar em sua missão se os alunos
+concluem etapas sem dominar leitura, escrita e matemática elementares.
+       Glewwe e Muralidharan (2016), ao revisarem evidências de intervenções
+educacionais em países em desenvolvimento, mostram um quadro misto: nem todo
+insumo adicional produz aprendizagem, e o efeito depende de desenho,
+implementação e contexto. Essa evidência é o fundamento empírico da pergunta
+pela eficiência: se recursos adicionais nem sempre se convertem em aprendizagem,
+é preciso compreender onde, como e para quem a conversão acontece — e onde ela
+se perde.
+
+2.2 Eficiência, eficácia, efetividade e equidade
+Quatro conceitos precisam ser distinguidos. Eficácia é alcançar o objetivo declarado:
+por exemplo, elevar a proficiência média dos alunos. Eficiência é alcançar
+resultados com uso proporcional de recursos, comparando o que se obtém com o
+que seria possível obter com os mesmos insumos, ou o que se gasta com o mínimo
+necessário para um dado resultado. Efetividade diz respeito ao impacto mais amplo
+e duradouro sobre a vida dos estudantes e da sociedade. Equidade, por fim,
+pergunta pela distribuição: resultados médios bons podem coexistir com exclusão
+de grupos específicos — alunos do campo, estudantes com deficiência, crianças de
+famílias de baixa renda, escolas de bairros periféricos.
+       Na tradição da análise de eficiência produtiva, Farrell (1957) propôs medir a
+eficiência de uma unidade comparando-a com a melhor prática observada — a
+
+
+                                          4
+
+fronteira —, distinguindo eficiência técnica (produzir o máximo com os insumos
+dados) e eficiência alocativa (combinar insumos nas proporções adequadas dados os
+preços). Coelli et al. (2005) oferecem a apresentação sistemática dessa tradição.
+Transposta para a educação, a ideia de fronteira tem um atrativo evidente: em vez
+de julgar uma rede municipal por um padrão abstrato e distante, compara-se o que
+ela alcança, com os recursos e o contexto que tem, com o que redes semelhantes
+alcançam. Mas a transposição exige cuidado: escolas não escolhem seus alunos
+como empresas escolhem insumos, seus produtos são múltiplos e parcialmente
+imensuráveis, e parte decisiva do processo — o trabalho pedagógico cotidiano —
+não aparece em planilhas. Eficiência educacional, portanto, deve ser tratada como
+conceito relativo, parcial e dependente das variáveis escolhidas, nunca como
+medida total do valor de uma escola.
+       Levin e McEwan (2001), ao tratarem da análise de custo-efetividade em
+educação, insistem em um ponto frequentemente esquecido: comparar alternativas
+exige explicitar custos completos — incluindo tempo de professores, gestão e
+famílias — e resultados comparáveis. Sem esse cuidado, a intervenção
+aparentemente barata pode ser apenas a que transfere custos para quem não
+aparece na contabilidade.
+
+2.3 O marco institucional brasileiro
+No Brasil, a educação é direito social e dever do Estado e da família, nos termos dos
+artigos 205 a 214 da Constituição Federal de 1988. O artigo 212 vincula percentuais
+mínimos da receita de impostos à manutenção e desenvolvimento do ensino,
+incluindo o mínimo de vinte e cinco por cento para estados, Distrito Federal e
+municípios. A Lei nº 9.394, de 20 de dezembro de 1996, a Lei de Diretrizes e Bases da
+Educação Nacional (LDB), organiza os níveis e modalidades e distribui
+responsabilidades entre os entes federativos, cabendo aos municípios,
+prioritariamente, a educação infantil e o ensino fundamental. O Fundo de
+Manutenção e Desenvolvimento da Educação Básica e de Valorização dos
+Profissionais da Educação (Fundeb), tornado permanente pela Emenda
+Constitucional nº 108, de 2020, e regulamentado pela Lei nº 14.113, de 25 de
+dezembro de 2020, redistribui recursos entre redes e complementa o financiamento
+de entes com menor capacidade, buscando reduzir desigualdades. O Plano Nacional
+de Educação, aprovado pela Lei nº 13.005, de 25 de junho de 2014, estabeleceu metas
+decenais de acesso, qualidade, equidade e financiamento.
+       Esse marco importa para a discussão de eficiência por três razões. Primeiro,
+porque grande parte do gasto educacional municipal é vinculado e normatizado, o
+que limita a margem de manobra do gestor e torna ainda mais relevante alocar bem
+a margem existente. Segundo, porque o financiamento por aluno, via Fundeb,
+conecta diretamente matrícula, Censo Escolar e receita da rede: dados educacionais,
+no Brasil, são também dados financeiros. Terceiro, porque a responsabilidade
+municipal pela educação infantil e pelo ensino fundamental coloca o prefeito, a
+secretaria municipal de educação e a câmara de vereadores no centro das decisões
+que afetam a base da trajetória escolar — exatamente onde a aprendizagem inicial
+decide muito do futuro, como sugere a literatura sobre habilidades fundamentais.
+
+
+
+
+                                          5
+
+3 Análise Envoltória de Dados: fronteira, modelos e limites
+
+3.1 A ideia de fronteira e os modelos clássicos
+A Análise Envoltória de Dados, conhecida pela sigla em inglês DEA, foi proposta por
+Charnes, Cooper e Rhodes (1978) como técnica não paramétrica para avaliar a
+eficiência relativa de unidades tomadoras de decisão — escolas, redes, hospitais,
+agências — que convertem múltiplos insumos em múltiplos produtos. Em vez de
+impor uma forma funcional prévia para a relação entre insumos e produtos, a DEA
+constrói, a partir das unidades observadas, uma fronteira de melhores práticas: as
+unidades sobre a fronteira são consideradas eficientes em relação ao conjunto
+analisado, e as demais recebem um escore que expressa sua distância até essa
+fronteira. Para cada unidade ineficiente, o método identifica ainda unidades de
+referência — pares eficientes com combinação semelhante de insumos e produtos
+— e metas de melhoria, isto é, quanto seria preciso reduzir insumos ou expandir
+produtos para alcançar a fronteira, mantidas as demais condições.
+       O modelo original de Charnes, Cooper e Rhodes, conhecido como CCR,
+pressupõe retornos constantes de escala: dobrar os insumos permitiria, em tese,
+dobrar os produtos. Banker, Charnes e Cooper (1984) relaxaram esse pressuposto no
+modelo BCC, que admite retornos variáveis de escala e, assim, distingue a
+ineficiência técnica pura da ineficiência de escala — distinção importante em
+educação, pois redes e escolas de tamanhos muito diferentes não operam sob as
+mesmas condições. Os modelos podem ser orientados a insumos (quanto reduzir
+recursos mantendo os produtos), orientados a produtos (quanto expandir resultados
+mantendo os recursos) ou não orientados. Em educação pública, a orientação a
+produtos costuma ser mais defensável do ponto de vista ético e político: a pergunta
+raramente é como cortar o orçamento da escola, e sim quanto mais aprendizagem e
+fluxo adequado seria possível alcançar com os recursos já disponíveis. Thanassoulis
+(2001) apresenta a teoria e as aplicações da DEA de forma acessível, e Emrouznejad
+e Yang (2018) documentam a expansão da literatura nas primeiras quatro décadas
+do método.
+       Aplicações à educação são numerosas. Worthington (2001) revisou técnicas
+de fronteira aplicadas à mensuração de eficiência educacional, e Johnes (2006)
+examinou o uso da DEA no ensino superior, discutindo escolhas de variáveis e
+interpretação. Embora grande parte dessa literatura trate de universidades e
+escolas de países desenvolvidos, a lógica é transferível para redes municipais, desde
+que as variáveis sejam escolhidas com conhecimento do contexto e que os
+resultados sejam lidos como diagnóstico relativo, e não como sentença.
+
+
+
+
+                                          6
+
+3.2 Escolhas que decidem o resultado
+Em DEA, como em qualquer método, as conclusões dependem de escolhas
+anteriores à estimação. Quatro são decisivas. A primeira é a definição das unidades
+comparáveis: comparar escolas de uma mesma rede, redes municipais de um
+mesmo estado ou municípios de uma mesma região produz fronteiras distintas e
+responde a perguntas distintas. Misturar unidades muito heterogêneas — por
+exemplo, redes metropolitanas e redes rurais de pequeno porte, sem tratamento do
+contexto — pode transformar diferença de circunstância em aparente ineficiência.
+A segunda escolha é a dos insumos: gasto por aluno, professores por aluno,
+proporção de docentes com formação adequada, infraestrutura, tempo de instrução.
+Insumos monetários e físicos contam histórias diferentes; o gasto por aluno, em
+particular, reflete preços e salários locais, além de decisões de alocação. A terceira é
+a dos produtos: proficiência em língua portuguesa e matemática, taxas de
+aprovação e de conclusão, redução da distorção idade-série, permanência. Produtos
+apenas de fluxo, sem aprendizagem, premiam a aprovação vazia; produtos apenas
+de proficiência média podem premiar a exclusão dos alunos com mais dificuldade.
+A quarta escolha é o tratamento do contexto socioeconômico dos estudantes, que a
+escola não controla, mas que influencia fortemente os resultados. Ignorá-lo pune
+quem atende os mais pobres; controlá-lo de forma mecânica pode, inversamente,
+naturalizar expectativas baixas para esses mesmos alunos. Não há solução técnica
+que dispense juízo fundamentado e transparente sobre essas escolhas.
+       Há também limites estatísticos conhecidos. A DEA é sensível a valores
+extremos e a erros de medida: uma unidade com dado incorreto pode deformar a
+fronteira e afetar todos os escores. O método tende a classificar muitas unidades
+como eficientes quando o número de variáveis é grande em relação ao número de
+unidades, o que exige parcimônia na seleção de insumos e produtos. E, em sua
+forma clássica, a DEA é determinística: toda distância até a fronteira é tratada como
+ineficiência, sem separar ruído estatístico. Extensões procuram enfrentar esses
+problemas — modelos com folgas, supereficiência, fronteiras parciais, bootstrap e
+abordagens em dois estágios, nas quais os escores de eficiência são relacionados a
+variáveis de contexto em uma segunda etapa. Simar e Wilson (2007) discutem com
+rigor os problemas de inferência nesse procedimento em dois estágios e propõem
+procedimentos mais adequados; Fried et al. (2002) propõem incorporar efeitos
+ambientais e ruído ao próprio modelo. Para um estudo municipal bem desenhado, a
+lição prática é dupla: usar a DEA como instrumento de triagem e de aprendizado
+entre pares, e nunca como único fundamento para premiar, punir ou fechar escolas.
+
+3.3 O que a DEA pode e o que ela não pode dizer a um gestor nordestino
+Bem utilizada, a DEA oferece ao gestor três coisas valiosas. Primeiro, um mapa de
+pares: quais redes ou escolas, com recursos e contextos semelhantes, alcançam
+resultados melhores — e que, portanto, merecem ser visitadas e estudadas
+qualitativamente. Segundo, uma quantificação da margem de melhoria potencial,
+que ajuda a dimensionar metas realistas e a distinguir o que é problema de recurso
+do que é problema de gestão e de prática pedagógica. Terceiro, um instrumento de
+conversa fundamentada sobre alocação: onde um recurso adicional tende a render
+mais, e onde o gargalo não é financeiro.
+      O que a DEA não oferece é igualmente importante. Ela não explica por que
+uma unidade é eficiente; não mede dimensões da educação que não viraram
+variável — formação cidadã, bem-estar, cultura, inclusão em sentido amplo; não
+
+
+                                           7
+
+substitui a observação da sala de aula e da gestão escolar; e não autoriza, sozinha,
+conclusões causais sobre o efeito de uma política. Eficiência relativa é um convite à
+investigação, não o seu ponto final.
+
+4 As fontes brasileiras de dados: o que cada uma permite afirmar
+O Brasil dispõe de um sistema de informações educacionais relativamente robusto,
+construído ao longo de décadas. Conhecer suas peças — e seus limites — é
+pré-condição para qualquer estudo sério de eficiência. O Quadro 1 resume as quatro
+fontes centrais para este ensaio.
+
+       Quadro 1 — Fontes oficiais brasileiras para estudos de eficiência educacional
+
+       Fonte                     Órgão                       O que registra         Uso em estudo
+                                                                                     de eficiência
+
+Censo Escolar       Inep                               Matrículas, turmas,          Insumos físicos,
+                                                       docentes, infraestrutura e   contexto
+                                                       fluxo, por escola e rede     escolar,
+                                                                                    denominadores
+
+Saeb                Inep                               Proficiências amostrais e    Produtos de
+                                                       censitárias em língua        aprendizagem e
+                                                       portuguesa e matemática e    variáveis de
+                                                       questionários contextuais    contexto
+
+Ideb                Inep                               Combinação de                Produto
+                                                       proficiência média           sintético de
+                                                       padronizada e taxa de        qualidade e
+                                                       aprovação, em escala de      fluxo, com
+                                                       zero a dez                   cautelas
+
+Fundeb e SIOPE      FNDE                               Receitas, despesas e         Insumos
+                                                       aplicação de recursos da     financeiros e
+                                                       educação declaradas pelos    conformidade
+                                                       entes                        do gasto
+
+Elaboração do autor, a partir da documentação institucional do Inep e do FNDE.
+
+4.1 Censo Escolar
+O Censo Escolar, coordenado pelo Inep e realizado anualmente com a colaboração
+das secretarias estaduais e municipais, é o levantamento estatístico mais abrangente
+da educação básica brasileira. Ele registra, escola a escola, matrículas por etapa e
+modalidade, turmas, docentes e sua formação, infraestrutura e equipamentos, além
+de informações de movimento e rendimento que alimentam os indicadores de fluxo.
+Para estudos de eficiência, o Censo fornece a espinha dorsal: define as unidades, os
+denominadores (alunos, turmas, professores) e boa parte dos insumos físicos e das
+variáveis de contexto escolar.
+       Seus limites também devem ser conhecidos. Trata-se de dado declaratório,
+preenchido pelas escolas e redes, sujeito a erros e, ocasionalmente, a incentivos de
+superestimação de matrículas, dado o vínculo entre matrícula e financiamento via
+Fundeb. Variáveis de infraestrutura registram existência, e não qualidade ou uso
+efetivo: ter biblioteca ou laboratório no cadastro não garante que funcionem ou
+sejam usados pedagogicamente. E o Censo, por si só, não mede aprendizagem.
+
+
+
+
+                                                 8
+
+4.2 Saeb e Ideb
+O Sistema de Avaliação da Educação Básica (Saeb), conduzido pelo Inep, avalia
+periodicamente a proficiência de estudantes em língua portuguesa e matemática,
+em etapas selecionadas da educação básica, combinando aplicações amostrais e
+censitárias conforme a etapa e a rede, acompanhadas de questionários contextuais
+respondidos por alunos, professores e gestores. É a principal fonte nacional de
+medida comparável de aprendizagem e, para estudos de eficiência, a fonte natural
+de produtos educacionais — desde que se respeitem seu desenho, sua periodicidade
+e os cuidados de comparabilidade entre edições.
+       O Índice de Desenvolvimento da Educação Básica (Ideb), criado no âmbito do
+Inep e apresentado por Fernandes (2007), combina, em uma escala de zero a dez, a
+proficiência média padronizada dos alunos nas avaliações do Saeb e a taxa média de
+aprovação na etapa correspondente, sendo divulgado a cada dois anos para escolas,
+redes, municípios, estados e país. Sua virtude histórica foi tornar visível, em um
+número comunicável, a articulação entre aprender e progredir: não basta aprovar
+sem aprender, nem reter para elevar a média dos que permanecem. Suas limitações
+decorrem da mesma síntese: um único número esconde distribuições, pode ser
+afetado por estratégias de gestão do fluxo e da participação nas avaliações, e não
+deve ser lido como medida completa da qualidade. Em estudos de eficiência, usar o
+Ideb como produto único é cômodo, mas empobrecedor; preferível é trabalhar
+separadamente com proficiência e fluxo, e usar o Ideb como referência de
+comunicação e de conferência.
+
+4.3 SIOPE e o financiamento
+O Sistema de Informações sobre Orçamentos Públicos em Educação (SIOPE),
+mantido pelo FNDE, recolhe dos entes federativos declarações periódicas sobre
+receitas e despesas com educação, permitindo acompanhar a aplicação dos
+percentuais constitucionais e dos recursos do Fundeb e construir séries de gasto
+educacional por ente. Para estudos de eficiência, o SIOPE é a fonte dos insumos
+financeiros: gasto total e por aluno, composição da despesa, peso da remuneração
+de profissionais da educação.
+       Também aqui há limites. Os dados são declarados pelos próprios entes, com
+heterogeneidade de classificação contábil e de tempestividade; o gasto registrado é o
+gasto orçamentário executado, que pode não coincidir com o recurso efetivamente
+convertido em serviço na escola em um dado ano; e valores monetários exigem
+deflacionamento e atenção a diferenças de custo entre regiões e portes de rede.
+Comparar gasto por aluno entre municípios sem considerar escala, dispersão
+territorial, transporte escolar e composição de etapas atendidas é um caminho
+rápido para conclusões injustas — especialmente no Nordeste, onde redes com
+escolas rurais dispersas enfrentam custos estruturalmente maiores por aluno.
+
+
+
+
+                                          9
+
+4.4 A arte de combinar fontes sem violentá-las
+Combinar Censo, Saeb/Ideb e SIOPE é o movimento natural de um estudo de
+eficiência municipal: insumos financeiros e físicos de um lado, aprendizagem e
+fluxo do outro, contexto ao redor. Mas a combinação exige harmonização cuidadosa
+de unidades (escola, rede, município), de anos de referência — avaliações bienais,
+censo anual, declarações orçamentárias periódicas — e de populações atendidas.
+Exige, ainda, transparência sobre dados faltantes: escolas sem Ideb divulgado, por
+participação insuficiente na avaliação, não são escolas sem qualidade; são escolas
+sobre as quais aquela fonte não pode falar, e tratá-las como zero ou excluí-las sem
+análise pode enviesar todo o estudo. A regra de ouro é simples de enunciar e
+trabalhosa de cumprir: cada número usado deve poder ser rastreado até sua fonte,
+seu ano, sua unidade e sua definição.
+
+5 Especificidades do Nordeste e do município
+Pensar eficiência educacional no Nordeste exige recusar duas simplificações: tratar
+a região como bloco homogêneo e tratar o município como miniatura do país. O
+Nordeste reúne redes estaduais e municipais de portes muito distintos, capitais com
+sistemas complexos e municípios pequenos em que a secretaria de educação é uma
+equipe reduzida que acumula funções pedagógicas, administrativas e financeiras.
+Reúne, também, territórios de semiárido com dispersão populacional e transporte
+escolar extenso, áreas metropolitanas com violência urbana afetando a frequência,
+e zonas de agricultura irrigada — como o Vale do São Francisco, onde se situa
+Petrolina — com dinâmicas próprias de trabalho, migração e demanda por
+educação técnica e profissional.
+       Três implicações decorrem dessa heterogeneidade. A primeira é que
+comparações de eficiência devem privilegiar pares verdadeiramente comparáveis:
+municípios de porte, região e estrutura semelhantes, ou escolas dentro de uma
+mesma rede. Uma fronteira construída com unidades muito díspares tende a
+premiar circunstâncias favoráveis e a punir contextos difíceis, produzindo um
+ranking de vantagens, não de gestão. A segunda é que variáveis de contexto não são
+detalhe estatístico, mas parte da pergunta: nível socioeconômico dos alunos,
+proporção de estudantes do campo, distâncias e transporte, disponibilidade de
+docentes em áreas específicas e infraestrutura herdada condicionam o que é
+razoável esperar de cada rede em um dado período. A terceira é que a capacidade
+estatal municipal varia enormemente: há secretarias com equipes técnicas capazes
+de planejar, executar e avaliar, e há secretarias em que o mesmo servidor cuida da
+merenda, do transporte e da prestação de contas. Estudos e políticas de eficiência
+que ignoram essa variação recomendam, com frequência, o impossível — e depois
+culpam o gestor por não realizá-lo.
+       Há, ainda, uma dimensão federativa. O município nordestino de baixa receita
+própria depende fortemente de transferências, em especial do Fundeb e de
+programas federais de alimentação, transporte e material escolar. Sua eficiência,
+portanto, não é apenas interna: depende da regularidade e da adequação dessas
+transferências, da cooperação com o estado — que opera parte do ensino
+fundamental e o ensino médio — e da capacidade de planejar em um ambiente de
+receitas nem sempre previsíveis. Avaliar o município como se fosse uma ilha
+autônoma é um erro de desenho que a literatura de federalismo educacional ajuda a
+evitar, mesmo quando não é aqui aprofundada.
+
+
+                                        10
+
+       Por fim, é preciso registrar que o Nordeste também é lugar de inovação
+educacional documentada em redes estaduais e municipais, frequentemente
+associada a continuidade de políticas, foco em alfabetização na idade certa,
+formação de professores, gestão por resultados com apoio pedagógico e uso
+sistemático de avaliações. Este ensaio não elege casos nem atribui méritos
+específicos, por não ser esse o seu objeto e por não dispor de avaliação própria;
+registra apenas que qualquer estudo de eficiência na região deve estar preparado
+para aprender com pares eficientes reais, e não apenas para apontar ineficiências. A
+fronteira, afinal, é feita de práticas concretas de gente concreta.
+
+6 Proposta de desenho de estudo para redes municipais nordestinas
+Esta seção apresenta, como proposta fundamentada, um desenho de estudo de
+eficiência educacional factível para o contexto municipal nordestino. Ele não foi
+executado pelo autor e não produz, aqui, nenhum resultado; seu valor está em
+poder ser adotado, adaptado e criticado por gestores e pesquisadores.
+
+6.1 Pergunta, unidades e período
+O estudo deve começar por uma pergunta delimitada. Um exemplo: entre os
+municípios de uma mesma microrregião ou de um mesmo estado, com porte
+populacional semelhante, quais redes municipais de ensino fundamental convertem
+recursos financeiros e humanos em aprendizagem e fluxo adequado com maior
+eficiência relativa, e o que as distingue? As unidades de análise seriam, nesse
+exemplo, as redes municipais; em variante intra-rede, as unidades seriam as escolas
+de um único município. Recomenda-se trabalhar com mais de um ano — idealmente
+um painel de edições sucessivas do Saeb/Ideb, com Censo e SIOPE dos anos
+correspondentes — para distinguir desempenho persistente de oscilação passageira
+e para suavizar efeitos de anos atípicos.
+
+6.2 Insumos, produtos e contexto
+Como insumos, propõem-se: gasto educacional por aluno do ensino fundamental, a
+partir do SIOPE, deflacionado e com atenção à composição da despesa; razão
+aluno-professor ou professores por aluno, a partir do Censo Escolar; e um indicador
+parcimonioso de infraestrutura ou de formação docente, também do Censo,
+escolhido pela relevância teórica e pela qualidade do dado, e não pela
+disponibilidade mecânica. Como produtos, propõem-se: proficiência média em
+língua portuguesa e em matemática nas etapas avaliadas pelo Saeb, tratadas
+separadamente; e um indicador de fluxo, como a taxa de aprovação ou o inverso da
+distorção idade-série, de modo a não premiar retenção nem aprovação vazia. O Ideb
+pode ser reportado como síntese de comunicação, sem substituir os componentes.
+Como variáveis de contexto, para a segunda etapa e para a leitura qualitativa,
+propõem-se: nível socioeconômico dos estudantes, quando disponível nos
+questionários contextuais e nas divulgações do Inep; proporção de matrículas
+rurais; porte da rede; e indicadores municipais de desenvolvimento e de capacidade
+fiscal, de fontes oficiais.
+       A parcimônia é uma virtude metodológica: cada variável adicional consome
+graus de liberdade e pode inflar artificialmente o número de unidades eficientes.
+Melhor um modelo enxuto, teoricamente justificado e submetido a análises de
+sensibilidade — com e sem determinada variável, com orientações distintas, com
+
+
+                                         11
+
+modelos CCR e BCC — do que um modelo maximalista cuja fronteira ninguém
+consegue explicar a um secretário municipal.
+
+6.3 Estimação, segunda etapa e validação
+Na estimação, recomenda-se o modelo BCC orientado a produtos como especificação
+principal, por admitir retornos variáveis de escala e por formular a pergunta em
+termos de expansão de aprendizagem e fluxo com os recursos dados; o modelo CCR
+pode ser reportado para decompor ineficiência técnica e de escala. Devem ser
+examinados valores extremos e possíveis erros de dado antes da estimação, com
+registro transparente de exclusões e tratamentos. Os pares de referência de cada
+rede devem ser identificados nominalmente no relatório interno, pois é deles que
+virá o aprendizado prático.
+       Na segunda etapa, os escores de eficiência podem ser relacionados às
+variáveis de contexto, com os cuidados de inferência discutidos por Simar e Wilson
+(2007), evitando regressões ingênuas sobre escores limitados e correlacionados.
+Alternativamente, variáveis de contexto podem ser incorporadas por estratificação
+— fronteiras separadas para grupos comparáveis — ou por leitura qualitativa
+estruturada. Em qualquer caso, a mensagem a comunicar não é um ranking seco,
+mas uma decomposição honesta: quanto da distância até a fronteira parece
+associada a contexto, quanto a escala e quanto permanece como margem potencial
+de gestão e prática pedagógica.
+       A validação qualitativa é parte do desenho, e não enfeite final. Redes
+identificadas como eficientes e redes com grande margem potencial devem ser
+visitadas ou ouvidas: como organizam formação de professores, acompanhamento
+pedagógico, uso de avaliações, gestão do transporte e da merenda, relação com as
+escolas? Sem essa etapa, o estudo corre o risco de recomendar a imitação de um
+número, e não de uma prática. Com ela, a DEA cumpre sua melhor função: indicar
+onde olhar.
+
+6.4 Produtos do estudo e devolutiva
+Um estudo assim deve entregar, além do relatório técnico, materiais de devolutiva
+em linguagem acessível para secretarias e escolas: fichas por rede com seus
+insumos, produtos, pares de referência e metas potenciais; mapas e gráficos
+simples; e uma sessão de discussão com gestores antes de qualquer divulgação
+ampla. Rankings públicos sem contexto e sem devolutiva tendem a produzir defesa
+e descrédito, não melhoria. Se o objetivo é eficiência a serviço da aprendizagem, a
+comunicação dos resultados é parte do método.
+
+
+
+
+                                        12
+
+7 Dados e gestão: da coordenação escolar à secretaria municipal
+A discussão de eficiência em nível de rede pode parecer distante da escola. A
+experiência de coordenação educacional sugere o contrário: é na escola que os
+dados viram decisão — ou viram papel. Em uma instituição de ensino técnico,
+acompanhar notas, frequência e situação financeira dos estudantes em um sistema
+integrado permite enxergar, em tempo útil, o aluno que começa a faltar, a turma
+cuja média desaba em uma disciplina, o curso com evasão crescente. O sistema,
+contudo, não decide: quem decide é a coordenação que interpreta o alerta, conversa
+com professores e estudantes e distingue o problema pedagógico do problema
+financeiro, o caso individual do padrão coletivo. Tecnologia de gestão educacional,
+seja um sistema integrado completo, seja uma ferramenta simples e aberta, só
+produz valor quando articulada a rotinas de acompanhamento e a responsáveis
+nomeados por agir sobre a informação.
+       Essa lição escala para a secretaria municipal. Redes que usam bem os dados
+costumam compartilhar rotinas simples e constantes: calendário de leitura dos
+resultados do Saeb e do Ideb com as escolas, sem caça a culpados; acompanhamento
+bimestral de frequência e de rendimento interno, para agir antes que a reprovação
+se consuma; atenção à alfabetização nos anos iniciais, com avaliação formativa
+frequente; formação de professores conectada às dificuldades reais observadas nas
+salas; e gestão administrativa que garante o básico — professor em sala, material,
+merenda, transporte — sem o qual nenhuma pedagogia se sustenta. Nenhuma
+dessas rotinas exige sofisticação estatística; todas exigem disciplina, continuidade e
+liderança pedagógica. A DEA e os indicadores oficiais entram como instrumentos de
+planejamento e de aprendizado entre pares, não como substitutos dessa rotina.
+       Há também uma agenda de integração de dados em nível municipal que
+merece ser nomeada. Informações educacionais, de assistência social, de saúde e de
+transporte dizem respeito, muitas vezes, às mesmas crianças e famílias. Sem violar a
+proteção de dados pessoais assegurada pela Lei Geral de Proteção de Dados Pessoais
+(Lei nº 13.709, de 2018), municípios podem e devem articular, em nível agregado e
+para fins de política pública, o que sabem sobre frequência escolar, vulnerabilidade
+social e acesso a serviços. A eficiência, aqui, é também intersetorial: a criança que
+falta porque não há transporte, porque cuida de irmãos ou porque está doente não
+será alcançada por uma intervenção exclusivamente pedagógica.
+       Por fim, a formação de gestores e técnicos municipais para o uso de dados é
+um investimento de eficiência em si. Saber ler uma proficiência média sem
+confundi-la com percentual de acertos, entender o que o Ideb combina, distinguir
+gasto orçamentário de recurso em sala de aula, formular uma pergunta respondível
+com os dados disponíveis — essas competências, difundidas nas secretarias e nas
+câmaras municipais que fiscalizam o orçamento da educação, valem mais do que
+qualquer painel sofisticado que ninguém sabe interpretar. É também por isso que
+ferramentas abertas, documentação em português e linguagem simples, temas caros
+ao autor em seus projetos de software para a gestão pública, têm lugar em uma
+agenda de eficiência educacional: dado que não é compreendido não é usado, e
+dado não usado é custo sem benefício.
+
+
+
+
+                                          13
+
+8 Riscos de uso indevido e salvaguardas
+Todo instrumento de medida pode ser usado contra a sua finalidade. Na educação,
+os riscos são conhecidos. O primeiro é o estreitamento curricular: quando apenas
+língua portuguesa e matemática contam para o indicador, outras dimensões —
+ciências, artes, educação física, formação cidadã — tendem a ser comprimidas. O
+segundo é a manipulação do fluxo e da participação: aprovar para elevar o índice,
+ou desestimular a presença de alunos com baixo desempenho no dia da avaliação. O
+terceiro é a punição de quem atende os mais vulneráveis, quando comparações
+ignoram contexto e transformam desigualdade social em suposta incompetência
+escolar. O quarto é o uso de rankings para fechar escolas, cortar recursos ou
+constranger comunidades, sem investigação das causas e sem plano de melhoria. O
+quinto é a ilusão de precisão: escores de eficiência com duas casas decimais podem
+parecer exatos, quando dependem de escolhas de variáveis, de dados declaratórios e
+de um conjunto específico de pares.
+       As salvaguardas correspondentes devem ser desenhadas antes, e não
+improvisadas depois do escândalo. Entre elas: usar múltiplos indicadores e nunca
+um número único para decisões de alto impacto; comparar pares semelhantes e
+explicitar o contexto; acompanhar distribuições, e não apenas médias, com atenção
+a grupos historicamente excluídos; auditar dados declaratórios e participação nas
+avaliações; garantir devolutiva e direito de resposta às escolas e redes avaliadas;
+vincular qualquer consequência a apoio e plano de melhoria, com prazo e
+acompanhamento; e revisar periodicamente se o sistema de indicadores continua
+servindo à aprendizagem ou apenas a si mesmo. A literatura sobre avaliação
+educacional e sobre ética de algoritmos converge nesse ponto: medir é um ato de
+poder, e quem mede deve prestar contas de como mede e do que faz com a medida.
+       Registre-se, ainda, uma salvaguarda de natureza intelectual, que este ensaio
+procurou praticar: não afirmar o que não se mediu. Em um campo em que rankings
+e percentuais circulam com facilidade nas redes sociais e nos discursos, a disciplina
+de distinguir fonte, ano, unidade e definição — e de declarar quando um estudo é
+proposta, e não resultado — é uma forma de respeito ao leitor, ao gestor e,
+sobretudo, às escolas e aos estudantes sobre quem se fala.
+
+9 Conclusão
+Este ensaio defendeu que a Economia da Educação oferece ao Nordeste brasileiro
+um repertório útil para pensar eficiência sem reducionismo: fundamentos sobre
+capital humano e, sobretudo, sobre qualidade da aprendizagem; uma técnica de
+fronteira, a Análise Envoltória de Dados, capaz de comparar redes e escolas com
+seus pares e de quantificar margens potenciais de melhoria, desde que respeitados
+seus pressupostos e limites; e um conjunto de fontes oficiais — Censo Escolar, Saeb,
+Ideb e SIOPE — que, combinadas com cuidado, permitem formular perguntas
+respondíveis sobre recursos, aprendizagem, fluxo e contexto.
+       A proposta de desenho apresentada — pergunta delimitada, unidades
+comparáveis, insumos e produtos parcimoniosos e teoricamente justificados,
+modelo com retornos variáveis orientado a produtos, segunda etapa atenta ao
+contexto, validação qualitativa junto aos pares e devolutiva em linguagem acessível
+— pretende ser um ponto de partida replicável para municípios e pesquisadores da
+região. Ela não substitui a rotina pedagógica e administrativa bem feita, nem a
+
+
+
+                                         14
+
+formação de gestores para o uso de dados, nem a escuta das escolas; pretende, ao
+contrário, colocar a estatística a serviço dessas coisas.
+      Se há uma frase que resume o argumento, é esta: eficiência educacional é o
+nome que damos ao esforço de fazer cada recurso público render o máximo de
+aprendizagem e de trajetória completa para cada criança, especialmente para as
+que têm menos. No Nordeste, onde necessidade e escassez se encontram, esse
+esforço não é opcional nem meramente técnico. É uma decisão ética que se executa
+com método, com dados honestos e com a humildade de aprender com quem, em
+condições semelhantes, já consegue fazer mais pelos seus estudantes.
+
+Referências
+BANKER, Rajiv D.; CHARNES, Abraham; COOPER, William W. Some models for
+estimating technical and scale inefficiencies in data envelopment analysis. Management
+Science, v. 30, n. 9, p. 1078–1092, 1984.
+BECKER, Gary S. Human capital: a theoretical and empirical analysis, with special
+reference to education. New York: Columbia University Press, 1964.
+BRASIL. Constituição da República Federativa do Brasil de 1988. Brasília, DF:
+Presidência da República, 1988.
+BRASIL. Emenda Constitucional nº 108, de 26 de agosto de 2020. Altera a Constituição
+Federal para dispor sobre o Fundo de Manutenção e Desenvolvimento da Educação
+Básica e de Valorização dos Profissionais da Educação (Fundeb). Diário Oficial da União,
+Brasília, DF, 2020.
+BRASIL. Lei nº 9.394, de 20 de dezembro de 1996. Estabelece as diretrizes e bases da
+educação nacional. Diário Oficial da União, Brasília, DF, 1996.
+BRASIL. Lei nº 13.005, de 25 de junho de 2014. Aprova o Plano Nacional de Educação
+(PNE). Diário Oficial da União, Brasília, DF, 2014.
+BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais
+(LGPD). Diário Oficial da União, Brasília, DF, 2018.
+BRASIL. Lei nº 14.113, de 25 de dezembro de 2020. Regulamenta o Fundo de Manutenção
+e Desenvolvimento da Educação Básica e de Valorização dos Profissionais da Educação
+(Fundeb). Diário Oficial da União, Brasília, DF, 2020.
+CHARNES, Abraham; COOPER, William W.; RHODES, Edwardo. Measuring the efficiency
+of decision making units. European Journal of Operational Research, v. 2, n. 6, p.
+429–444, 1978.
+COELLI, Timothy J. et al. An introduction to efficiency and productivity analysis. 2. ed.
+New York: Springer, 2005.
+EMROUZNEJAD, Ali; YANG, Guo-liang. A survey and analysis of the first 40 years of
+scholarly literature in DEA: 1978–2016. Socio-Economic Planning Sciences, v. 61, p. 4–8,
+2018.
+FARRELL, Michael James. The measurement of productive efficiency. Journal of the
+Royal Statistical Society. Series A (General), v. 120, n. 3, p. 253–281, 1957.
+
+
+
+
+                                           15
+
+FERNANDES, Reynaldo. Índice de Desenvolvimento da Educação Básica (Ideb). Brasília,
+DF: Inep, 2007. (Texto para Discussão, 26).
+FNDE. Fundo Nacional de Desenvolvimento da Educação. Sistema de Informações sobre
+Orçamentos Públicos em Educação (SIOPE). Brasília, DF: FNDE, s.d. Disponível em:
+fnde.gov.br.
+FRIED, Harold O. et al. Accounting for environmental effects and statistical noise in data
+envelopment analysis. Journal of Productivity Analysis, v. 17, p. 157–174, 2002.
+GLEWWE, Paul; MURALIDHARAN, Karthik. Improving education outcomes in
+developing countries: evidence, knowledge gaps, and policy implications. In:
+HANUSHEK, Eric A.; MACHIN, Stephen; WOESSMANN, Ludger (ed.). Handbook of the
+economics of education. Amsterdam: Elsevier, 2016. v. 5, p. 653–743.
+HANUSHEK, Eric A.; WOESSMANN, Ludger. The role of cognitive skills in economic
+development. Journal of Economic Literature, v. 46, n. 3, p. 607–668, 2008.
+HANUSHEK, Eric A.; WOESSMANN, Ludger. Universal basic skills: what countries stand
+to gain. Paris: OECD Publishing, 2015.
+INEP. Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira. Censo
+Escolar da Educação Básica. Brasília, DF: Inep, s.d. Disponível em: gov.br/inep.
+INEP. Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira. Sistema de
+Avaliação da Educação Básica (Saeb) e Índice de Desenvolvimento da Educação Básica
+(Ideb). Brasília, DF: Inep, s.d. Disponível em: gov.br/inep.
+JOHNES, Jill. Data envelopment analysis and its application to the measurement of
+efficiency in higher education. Economics of Education Review, v. 25, n. 3, p. 273–288,
+2006.
+KREMER, Michael; BRANNEN, Conner; GLENNERSTER, Rachel. The challenge of
+education and learning in the developing world. Science, v. 340, n. 6130, p. 297–300,
+2013.
+LEVIN, Henry M.; McEWAN, Patrick J. Cost-effectiveness analysis: methods and
+applications. 2. ed. Thousand Oaks: Sage, 2001.
+MINCER, Jacob. Schooling, experience, and earnings. New York: Columbia University
+Press, 1974.
+PRITCHETT, Lant. The rebirth of education: schooling ain't learning. Washington, DC:
+Center for Global Development, 2013.
+PSACHAROPOULOS, George; PATRINOS, Harry Anthony. Returns to investment in
+education: a decennial review of the global literature. Education Economics, v. 26, n. 5,
+p. 445–458, 2018.
+SCHULTZ, Theodore W. Investment in human capital. The American Economic Review,
+v. 51, n. 1, p. 1–17, 1961.
+SIMAR, Léopold; WILSON, Paul W. Estimation and inference in two-stage,
+semi-parametric models of production processes. Journal of Econometrics, v. 136, n. 1, p.
+31–64, 2007.
+
+
+
+
+                                           16
+
+THANASSOULIS, Emmanuel. Introduction to the theory and application of data
+envelopment analysis: a foundation text with integrated software. Boston: Kluwer
+Academic, 2001.
+WORLD BANK. World Development Report 2018: learning to realize education's
+promise. Washington, DC: World Bank, 2018.
+WORTHINGTON, Andrew C. An empirical survey of frontier efficiency measurement
+techniques in education. Education Economics, v. 9, n. 3, p. 245–268, 2001.
+
+
+
+
+                                       17

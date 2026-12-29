@@ -1,0 +1,831 @@
+E-ISSN : 2655-8238
+                      Jurnal Teknologi Dan Sistem Informasi Bisnis
+                      Vol. 9 No. 1 Januari 2027 Hal.142-153                                                 P-ISSN : 2964-2132
+                      https://jurnalunidha.id/index.php/jteksis
+
+    Perancangan Dan Implementasi Sistem Absensi Guru Berbasis QR
+     Code Terintegrasi Dengan Google Spreadsheet Di SDK Paupire
+                          Ervan Ikhsan Sutan Mahendraa, Anastasia Mudeb, Melky Radjac
+                  a
+                      Sistem Informasi, Fakultas Sains dan Teknologi, Universitas Flores,, ervanmahendra86@gmail.com
+                       b
+                         Sistem Informasi, Fakultas Sains dan Teknologi, Universitas Flores, anastasiamude@gmail.com
+                          c
+                            Sistem Informasi, Fakultas Sains dan Teknologi, Universitas Flores, melkyradja@gmail.com
+
+                                    Submitted: 08-10-2026 Reviewed: 11-10-2026 Accepted: 13-10-2026
+                                                  https://doi.org/10.47233/jteksis.v9i1.373
+
+Abstract
+Teacher attendance administration at SDK Paupire still relies on a manual paper-based attendance book, which has
+fundamental weaknesses including the risk of data manipulation (proxy signing), inaccurate time recording, a monthly
+recapitulation process that takes 2–3 working days, and a lack of real-time attendance monitoring transparency for school
+management. This study aims to design, build, and implement a digital attendance system based on QR Code integrated
+with Google Spreadsheet, and to measure the accuracy and efficiency of the system compared to the manual method. The
+system development method employed is the Waterfall model, consisting of requirements analysis, system design (Unified
+Modeling Language), implementation, testing, and maintenance. The system utilizes QR Code as a unique user identifier,
+with Google Apps Script acting as the bridge between the front-end and the back-end (Google Spreadsheet). This research
+adopts a Research and Development (R&D) approach with descriptive quantitative analysis techniques. Testing is
+conducted through Black Box Testing, User Acceptance Testing (UAT), and a comparative test of time efficiency between
+the manual and digital systems. The research population comprises all teaching and educational staff at SDK Paupire,
+totaling 17 people, all of whom are selected as samples through saturated sampling technique. The results indicate that the
+developed system successfully reduced attendance recapitulation time from 2–3 working days to mere minutes, and
+decreased attendance time per teacher from 1–2 minutes to less than 5 seconds. The system provides a real-time
+dashboard accessible to the school principal for monitoring teacher discipline anytime and anywhere. Based on UAT, the
+system received positive feedback with a high level of usability. The implementation of this system proved effective in
+supporting school administration digitization, enhancing data accuracy, and fostering a more transparent and
+accountable attendance management system at SDK Paupire.
+Keywords: Attendance System, QR Code, Google Spreadsheet, Waterfall, School Digitalization.
+
+Abstrak
+Administrasi kehadiran guru di SDK Paupire masih menggunakan metode manual berbasis buku hadir, yang memiliki
+kelemahan mendasar berupa risiko manipulasi data (titip tanda tangan), ketidakakuratan pencatatan waktu, proses
+rekapitulasi bulanan yang memakan waktu 2–3 hari kerja, serta minimnya transparansi pemantauan kehadiran secara real-
+time oleh pihak manajemen sekolah. Penelitian ini bertujuan untuk merancang, membangun, dan mengimplementasikan
+sistem absensi digital berbasis QR Code yang terintegrasi dengan Google Spreadsheet, serta mengukur tingkat akurasi dan
+efisiensi sistem dibandingkan metode manual. Metode pengembangan sistem yang digunakan adalah model Waterfall yang
+terdiri dari analisis kebutuhan, perancangan sistem (Unified Modeling Language), implementasi, pengujian, dan
+pemeliharaan. Sistem memanfaatkan QR Code sebagai identitas unik pengguna, dengan Google Apps Script sebagai
+penghubung antara front-end dan back-end (Google Spreadsheet). Penelitian ini menggunakan pendekatan Research and
+Development (R&D) dengan teknik analisis deskriptif kuantitatif. Pengujian dilakukan melalui Black Box Testing, User
+Acceptance Testing (UAT), dan uji komparatif efisiensi waktu antara sistem manual dan sistem digital. Populasi penelitian
+adalah seluruh tenaga pendidik dan kependidikan di SDK Paupire sebanyak 17 orang, yang seluruhnya dijadikan sampel
+melalui teknik sampling jenuh. Hasil penelitian menunjukkan bahwa sistem yang dikembangkan berhasil memangkas
+waktu rekapitulasi kehadiran dari 2–3 hari kerja menjadi hitungan menit, serta mengurangi waktu absensi per guru dari 1–
+2 menit menjadi kurang dari 5 detik. Sistem menyediakan dasbor real-time yang dapat diakses kepala sekolah untuk
+memantau kedisiplinan guru kapan saja dan di mana saja. Berdasarkan UAT, sistem memperoleh respons positif dengan
+tingkat usability yang tinggi. Implementasi sistem ini terbukti efektif mendukung digitalisasi administrasi, meningkatkan
+akurasi pendataan, serta mewujudkan manajemen kehadiran yang lebih transparan dan akuntabel di SDK Paupire.
+Kata Kunci: Sistem Absensi, QR Code, Google Spreadsheet, Waterfall, Digitalisasi Sekolah.
+
+
+This work is licensed under Creative Commons Attribution License 4.0 CC-BY International license
+
+
+PENDAHULUAN                                                               modernisasi adalah sistem absensi guru sebagai
+     Perkembangan teknologi informasi dan                                 tenaga pendidik yang berperan utama dalam proses
+komunikasi telah membawa perubahan signifikan                             pembelajaran [1].
+dalam dunia pendidikan. Pemanfaatan teknologi                                 Absensi guru adalah indikator utama
+digital kini menjadi kebutuhan untuk meningkatkan                         kedisiplinan dan tanggung jawab pendidik yang
+efektivitas, efisiensi, dan akurasi administrasi                          berdampak langsung pada kualitas pembelajaran.
+sekolah. Salah satu aspek vital yang memerlukan                           Namun, banyak sekolah termasuk SDK Paupire
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                         142
+
+                                                                                                E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                         P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+masih mengandalkan sistem manual, seperti tanda                    penelitian terbaru yang mengintegrasikan QR Code
+tangan di buku hadir. Sistem ini memiliki                          dengan Google Spreadsheet—seperti yang
+kelemahan mendasar: rentan terhadap manipulasi                     dilaporkan dalam studi tahun 2025—telah
+data, tidak efisien, memakan waktu dalam                           memvalidasi kelayakan teknis integrasi tersebut,
+rekapitulasi, serta berisiko terjadi kesalahan                     namun diterapkan pada konteks sekolah dengan
+pencatatan (human error) [2]. Berdasarkan                          skala dan karakteristik yang berbeda [7]. Dengan
+observasi awal yang dilakukan pada tanggal 13 Juli                 demikian, belum ditemukan penelitian yang secara
+2026 di SDK Paupire, ditemukan data empiris                        spesifik merancang, mengimplementasikan, dan
+sebagai berikut: (1) proses absensi manual                         mengukur efektivitas sistem absensi QR Code
+memakan waktu sekitar 1–2 menit per guru                           terintegrasi Google Spreadsheet pada konteks
+sehingga menimbulkan antrean menjelang pukul                       sekolah dasar dengan keterbatasan sumber daya
+07.30 WITA; (2) operator tata usaha membutuhkan                    seperti SDK Paupire.
+waktu 2–3 hari kerja di akhir bulan hanya untuk                         Kebaruan (novelty) penelitian ini terletak pada
+merekapitulasi kehadiran; (3) terdapat indikasi titip              tiga aspek. Pertama, konteks penerapan yang
+tanda tangan antar rekan kerja; dan (4) buku hadir                 spesifik: sekolah dasar swasta dengan 14 tenaga
+fisik rentan rusak, terselip, atau dimanipulasi. Data              pendidik dan 3 tenaga kependidikan di daerah
+ini menunjukkan bahwa permasalahan absensi                         dengan      keterbatasan    infrastruktur.    Kedua,
+manual bukan sekadar asumsi teoretis, melainkan                    mekanisme validasi waktu berbasis batas deadline
+permasalahan empiris yang terukur dan                              yang dikonfigurasi pada sistem, sehingga data
+terdokumentasi.                                                    kehadiran terekam secara objektif tanpa celah
+     SDK Paupire, yang berdiri sejak 1963 di                       manipulasi. Ketiga, pengukuran efektivitas yang
+Kabupaten Ende, Nusa Tenggara Timur, saat ini                      komparatif dan terkuantifikasi antara sistem
+menaungi 139 siswa dengan 14 tenaga pendidik                       manual dan sistem digital, bukan sekadar deskripsi
+dan 3 tenaga kependidikan. Meskipun sekolah                        fungsionalitas sistem. Pendekatan ini menawarkan
+berkomitmen menerapkan kurikulum nasional serta                    solusi yang efektif, efisien, dan aplikatif bagi
+menanamkan nilai karakter dan kedisiplinan,                        sekolah dengan keterbatasan sumber daya.
+keterbatasan sarana dan prasarana menjadi                               Aspek keamanan identitas pengguna dan
+tantangan       tersendiri     dalam      manajemen                pencegahan manipulasi absensi menjadi perhatian
+administrasi. Mengingat jumlah guru yang ada,                      utama dalam perancangan sistem ini. QR Code
+penggunaan sistem absensi manual saat ini kurang                   statis yang dicetak dan dipindai berulang kali
+optimal untuk mendukung transparansi dan                           memiliki kelemahan mendasar: kode dapat dipindai
+efisiensi data kehadiran.                                          atau dibagikan kepada pihak lain tanpa mekanisme
+     Di sisi lain, perkembangan teknologi                          autentikasi tambahan [8]. Oleh karena itu, sistem
+menawarkan solusi digital yang lebih praktis,                      yang dirancang dalam penelitian ini menerapkan
+seperti fingerprint, RFID, dan QR Code (Quick                      validasi waktu kedatangan terhadap parameter
+Response Code). Dibandingkan fingerprint dan                       batas waktu (deadline) yang telah dikonfigurasi,
+RFID yang membutuhkan perangkat khusus                             serta memanfaatkan perangkat seluler milik
+dengan biaya pengadaan serta perawatan yang                        masing-masing guru (Bring Your Own Device)
+relatif tinggi, QR Code jauh lebih ekonomis dan                    sebagai instrumen pemindaian mandiri. Kombinasi
+mudah diimplementasikan. Integrasi QR Code                         ini meminimalisir celah titip absen karena setiap
+dengan platform cloud seperti Google Spreadsheet                   pemindaian terekam secara real-time beserta
+memungkinkan data kehadiran tersimpan secara                       stempel waktu yang tidak dapat dimanipulasi oleh
+otomatis, terakses real-time, serta memudahkan                     pengguna. Meskipun demikian, penelitian ini
+proses monitoring dan evaluasi oleh pihak sekolah.                 mengakui bahwa mekanisme keamanan yang
+     Penelitian terdahulu menunjukkan adanya                       diterapkan masih pada level dasar dan membuka
+celah pengembangan (gap research) yang dapat                       ruang pengembangan lebih lanjut, misalnya melalui
+dipetakan sebagai berikut. Pertama, penelitian                     token sensitif waktu atau verifikasi lokasi.
+berbasis fingerprint dan RFID terkendala biaya                          Berdasarkan permasalahan dan kesenjangan
+pengadaan serta perawatan perangkat keras khusus                   penelitian yang telah diuraikan, penelitian ini
+[3], [4]. Kedua, penelitian Pratiwi dkk. (2022) telah              bertujuan untuk: (1) merancang sistem absensi guru
+menggunakan QR Code berbasis web, namun                            berbasis QR Code yang terintegrasi dengan Google
+sistem tersebut menggunakan basis data                             Spreadsheet       di     SDK        Paupire;      (2)
+PhpMyAdmin dan belum terintegrasi dengan                           mengimplementasikan sistem tersebut dalam
+Google Spreadsheet secara real-time [5]. Ketiga,                   lingkungan operasional sekolah; dan (3) mengukur
+penelitian Setiawan dan Kurniawan (2015) yang                      tingkat akurasi serta efisiensi sistem dengan
+menggunakan RFID sendiri mengakui masih                            membandingkannya terhadap metode absensi
+terdapat praktik titip absen dan belum tersedianya                 manual yang sedang berjalan. Atas dasar tersebut,
+input data secara online [6]. Keempat, penelitian-                 penulis tertarik melakukan penelitian dengan judul:
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                 143
+
+                                                                                               E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                        P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+"Perancangan dan Implementasi Sistem Absensi                       tertentu. Berdasarkan pengertian tersebut, populasi
+Guru Berbasis QR Code Terintegrasi dengan                          dalam penelitian ini adalah seluruh tenaga pendidik
+Google Spreadsheet di SDK Paupire, Ende".                          dan tenaga kependidikan di SDK Paupire; yang
+                                                                   terdiri dari: 14 tenaga pendidik (1 kepala sekolah
+METODE PENELITIAN                                                  dan 13 guru), 3 tenaga kependidikan, sehingga total
+3.1 Jenis Penelitian                                               populasi dalam penelitian ini adalah 17 orang
+          Jenis penelitian yang digunakan dalam
+penelitian ini adalah Research and Development                     3.3.3 Sampel
+(R&D). Metode ini digunakan untuk menghasilkan                              Sampel adalah bagian dari populasi yang
+suatu produk berupa sistem absensi guru berbasis                   diambil untuk mewakili keseluruhan populasi.
+QR Code yang terintegrasi dengan Google                            Menurut Sugiyono (2017), sampel adalah bagian
+Spreadsheet serta menguji keefektifan sistem                       dari jumlah dan karakteristik yang dimiliki oleh
+tersebut dalam meningkatkan efisiensi dan                          populasi tersebut. Menurut Arikunto (2013),
+keakuratan pencatatan kehadiran. Menurut                           apabila jumlah populasi kurang dari 100 orang,
+Sugiyono (2017), metode Research and                               maka seluruh populasi sebaiknya dijadikan sebagai
+Development merupakan metode penelitian yang                       sampel penelitian (sampling jenuh), sehingga
+digunakan untuk menghasilkan produk tertentu dan                   penelitian tersebut disebut penelitian populasi.
+menguji keefektifan produk tersebut. Produk yang                   Berdasarkan teknik sampling jenuh yang
+dihasilkan dalam penelitian ini adalah sistem                      digunakan, maka seluruh populasi dijadikan
+absensi digital berbasis QR Code. Pendekatan yang                  sebagai sampel penelitian, yaitu sebanyak 17
+digunakan dalam penelitian ini adalah pendekatan                   responden yang terdiri dari guru dan tenaga
+deskriptif kuantitatif, yaitu dengan menggambarkan                 kependidikan (admin/operator). Seluruh responden
+hasil implementasi sistem serta melakukan                          akan terlibat dalam: Uji coba sistem absensi QR
+pengukuran terhadap tingkat keakuratan dan                         Code, pengisian kuesioner dan evaluasi sistem.
+efisiensi sistem yang dikembangkan.
+                                                                   3.4 Tahap – Tahap Penelitian
+3.2 Lokasi dan Waktu Penelitian                                             Tahap-tahap      penelitian    merupakan
+         Penelitian ini dilaksanakan di SDK                        rangkaian proses sistematis yang dilakukan peneliti
+Paupire Ende, yang menjadi tempat implementasi                     untuk mencapai tujuan penelitian. Menurut
+sistem absensi guru berbasis QR Code. Pemilihan                    Sugiyono (2017), tahapan penelitian adalah
+lokasi ini didasarkan pada adanya permasalahan                     langkah-langkah terstruktur yang dimulai dari
+dalam sistem absensi yang masih dilakukan secara                   identifikasi masalah hingga penarikan kesimpulan
+manual. Waktu pelaksanaan penelitian dilakukan                     guna menghasilkan solusi ilmiah yang dapat
+selama kurang lebih 3 (tiga) bulan, yang meliputi                  dipertanggungjawabkan.         Penelitian       ini
+tahap     perencanaan,    perancangan     sistem,                  menggunakan metode Research and Development
+implementasi, hingga pengujian sistem.                             (R&D), yaitu metode penelitian yang bertujuan
+                                                                   menghasilkan produk tertentu serta menguji
+3.3 Subjek/Populasi dan Sampel Penelitian                          keefektifan produk tersebut. Dalam pengembangan
+3.3.1 Subjek Penelitian                                            sistem, penelitian ini mengadopsi model Waterfall.
+         Subjek penelitian merupakan pihak atau                    Menurut Roger S. Pressman (2015), model
+individu yang menjadi sumber data dalam suatu                      Waterfall merupakan model pengembangan
+penelitian. Menurut Sugiyono (2017), subjek                        perangkat lunak yang dilakukan secara berurutan
+penelitian adalah individu atau kelompok yang                      dan sistematis, di mana setiap tahap harus
+memberikan informasi terkait variabel yang diteliti.               diselesaikan sebelum melanjutkan ke tahap
+Subjek penelitian biasanya berkaitan langsung                      berikutnya. Berikut adalah tahapan penelitian yang
+dengan pengguna atau pelaku dalam sistem yang                      dilakukan:
+dikaji. Dalam penelitian ini, subjek penelitian
+adalah pengguna sistem absensi, yaitu tenaga                       3.4.1 Identifikasi Masalah
+pendidik dan tenaga kependidikan di SDK Paupire.                            Tahap pertama adalah mengidentifikasi
+                                                                   masalah yang terjadi di lapangan. Menurut
+3.3.2 Populasi                                                     Sugiyono (2017), identifikasi masalah merupakan
+         Populasi adalah keseluruhan objek atau                    proses menemukan dan merumuskan masalah
+subjek yang memiliki karakteristik tertentu yang                   penelitian berdasarkan fenomena yang terjadi. Pada
+ditetapkan oleh peneliti untuk dipelajari dan                      penelitian ini, masalah yang ditemukan adalah:
+kemudian ditarik kesimpulannya. Menurut                                 a. Sistem absensi masih manual
+Sugiyono (2017), populasi merupakan wilayah                             b. Rentan kesalahan pencatatan
+generalisasi yang terdiri atas objek atau subjek                        c. Tidak efisien dan tidak real-time
+yang mempunyai kualitas dan karakteristik
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                               144
+
+                                                                                             E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                      P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+Tahap ini penting karena menjadi dasar dalam                            a. Flowchart yaitu alur sistem
+menentukan tujuan penelitian.                                           b. Use Case Diagram yaitu interaksi
+                                                                           pengguna
+3.4.2 Studi Literature                                                 c. Activity Diagram yaitu alur aktivitas
+         Studi    literatur  dilakukan      untuk                      d. Sequence Diagram yaitu urutan proses
+memperoleh dasar teori yang relevan. Menurut                           e. Desain Database (MySQL)
+Nazir (2014), studi literatur adalah teknik                        Tahap ini membantu meminimalisir kesalahan saat
+pengumpulan data dengan menelaah buku, jurnal,                     coding.
+dan sumber ilmiah lainnya. Pada tahap ini peneliti
+mengkaji:                                                          3.4.6 Implementasi Sistem (Coding)
+     a. Konsep sistem informasi                                            Implementasi adalah tahap pembangunan
+     b. Teknologi QR Code                                          sistem berdasarkan desain. Menurut Roger S.
+     c. Google Spreadsheet                                         Pressman (2015), implementasi merupakan proses
+     d. Sistem absensi                                             penerjemahan     desain    ke   dalam     bahasa
+                                                                   pemrograman. Teknologi yang digunakan:
+Tujuan utama tahap ini adalah:                                          a. PHP (backend)
+    a. Mengetahui teori pendukung                                       b. JavaScript (scan QR Code)
+    b. Menemukan research gap                                           c. HTML & CSS (interface)
+    c. Menentukan landasan penelitian                                   d. Google Spreadsheet (database cloud)
+                                                                   Hasil tahap ini adalah sistem absensi yang siap
+3.4.3 Pengumpulan Data                                             diuji.
+         Pengumpulan data dilakukan untuk
+memperoleh informasi yang dibutuhkan dalam                         3.4.7 Pengujian Sistem (Testing)
+penelitian. Menurut Sugiyono (2017), teknik                                 Pengujian dilakukan untuk memastikan
+pengumpulan data adalah cara yang digunakan                        sistem berjalan dengan baik. Menurut Roger S.
+untuk memperoleh data yang valid dan reliabel.                     Pressman (2015), testing bertujuan untuk
+Teknik yang digunakan:                                             menemukan kesalahan (error) dalam sistem.
+     a. Observasi dengan melihat langsung sistem                   Metode pengujian:
+         absensi                                                        a. Black Box Testing untuk uji fungsi
+     b. Wawancara melalui menggali kebutuhan                            b. User Testing untuk uji pengguna langsung
+         pengguna                                                       c. Uji Keakuratan untuk bandingkan dengan
+     c. Dokumentasi     yaitu    data    absensi                            sistem manual
+         sebelumnya                                                Tahap ini penting untuk menjamin kualitas sistem.
+
+Data yang diperoleh terdiri dari:                                  3.4.8 Implementasi di Lapangan
+    a. Data kuantitatif (kehadiran, waktu,                                   Sistem yang telah diuji kemudian
+        akurasi)                                                   diterapkan langsung di SDK Paupire. Menurut
+    b. Data kualitatif (pendapat pengguna)                         Sugiyono (2017), implementasi merupakan tahap
+                                                                   penggunaan produk dalam kondisi nyata. Pada
+3.4.4 Analisis Kebutuhan Sistem                                    tahap ini dilakukan:
+         Analisis kebutuhan dilakukan untuk                             a. Penggunaan oleh guru
+menentukan spesifikasi sistem yang akan                                 b. Monitoring sistem
+dikembangkan. Menurut Roger S. Pressman                                 c. Pengumpulan data penggunaan
+(2015), analisis kebutuhan adalah proses
+mendefinisikan kebutuhan pengguna secara rinci                     3.4.9 Analisa Data
+agar sistem yang dibangun sesuai dengan harapan.                            Analisis data dilakukan untuk menilai
+Analisis meliputi:                                                 keberhasilan sistem. Menurut Sugiyono (2017),
+     a. Kebutuhan fungsional (fitur sistem)                        analisis data adalah proses mengolah data menjadi
+     b. Kebutuhan non-fungsional (performa                         informasi yang bermakna. Analisis yang
+         sistem)                                                   digunakan:
+                                                                        a. Deskriptif yaitu menjelaskan hasil
+3.4.5 Perancangan Sistem (System Design)                                b. Kuantitatif untuk menghitung: tingkat
+         Perancangan sistem bertujuan untuk                                 keakuratan dan efisiensi waktu
+menggambarkan bagaimana sistem akan dibangun.
+Menurut Grady Booch (2005), desain sistem adalah                   3.4.10 Penarikan Kesimpulan dan Saran
+proses memvisualisasikan solusi sistem sebelum                              Tahap akhir adalah menyimpulkan hasil
+diimplementasikan.    Perancangan      dilakukan                   penelitian. Menurut Sugiyono (2017), kesimpulan
+dengan:
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                             145
+
+                                                                                                E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                         P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+merupakan jawaban dari rumusan masalah                                  1.   Observasi langsung di SDK Paupire
+berdasarkan hasil analisis data. Pada tahap ini:
+    a. Disusun kesimpulan penelitian                                    2.   Wawancara dengan guru dan admin
+    b. Diberikan saran pengembangan sistem
+                                                                        3.   Hasil pengisian kuesioner
+
+                                                                        4.   Hasil uji coba sistem
+
+                                                                   b. Data Sekunder
+                                                                       Data sekunder adalah data yang diperoleh dari
+                                                                   sumber yang sudah ada. Menurut Sekaran (2016),
+                                                                   data sekunder digunakan sebagai pendukung data
+                                                                   primer dalam penelitian. Dalam penelitian ini, data
+            Gambar 1. Metode Waterfall                             sekunder meliputi:
+               (Menurut Pressman)
+                                                                        1.   Buku dan literatur terkait sistem informasi
+3.5 Jenis dan Sumber Data
+3.5.1 Jenis Data                                                        2.   Jurnal penelitian sebelumnya
+         Jenis data yang digunakan dalam
+penelitian ini terdiri dari:                                            3.   Dokumen absensi sekolah
+a. Data Kuantitatif
+     Data kuantitatif adalah data yang berbentuk                        4.   Referensi terkait QR Code dan Google
+angka atau dapat diukur secara numerik. Menurut                              Spreadsheet
+Sugiyono (2017), data kuantitatif digunakan untuk
+mengukur variabel penelitian secara objektif.                      3.6 Prosedur Pengumpulan Data
+Dalam penelitian ini, data kuantitatif meliputi:                            Prosedur pengumpulan data merupakan
+                                                                   langkah operasional yang dilakukan peneliti dalam
+     1.   Data kehadiran guru                                      memperoleh data secara sistematis dan terencana.
+                                                                   Menurut Sugiyono (2017), prosedur pengumpulan
+     2.   Waktu proses absensi                                     data harus disusun secara jelas agar data yang
+                                                                   diperoleh valid dan reliabel. Adapun prosedur
+     3.   Tingkat keakuratan sistem                                pengumpulan data dalam penelitian ini adalah
+                                                                   sebagai berikut:
+     4.   Efisiensi waktu penggunaan sistem
+                                                                   3.6.1 Tahap Persiapan
+b. Data Kualitatif                                                 Pada tahap ini peneliti melakukan:
+    Data kualitatif adalah data yang berbentuk                          a. Menyusun instrumen penelitian (lembar
+deskripsi atau penjelasan. Menurut Moleong                                  observasi, pedoman wawancara)
+(2014), data kualitatif digunakan untuk memahami                        b. Menentukan responden (guru dan admin
+fenomena secara mendalam berdasarkan perspektif                             di SDK Paupire)
+subjek penelitian. Dalam penelitian ini, data                           c. Menyiapkan         perangkat    pendukung
+kualitatif meliputi:                                                        (smartphone, laptop, dan sistem absensi)
+
+     1.   Tanggapan pengguna terhadap sistem                       3.6.2 Tahap Pelaksanaan Pengumpulan Data
+                                                                   Pengumpulan data dilakukan dengan beberapa
+     2.   Kemudahan penggunaan sistem                              teknik berikut:
+                                                                        a. Observasi
+     3.   Tingkat kepuasan pengguna                                         Peneliti melakukan pengamatan langsung
+                                                                   terhadap proses absensi yang sedang berjalan di
+3.5.2 Sumber Data                                                  sekolah. Observasi dilakukan untuk mengetahui
+Sumber data dalam penelitian ini terdiri dari:                     kondisi nyata sistem manual yang digunakan.
+a. Data Primer                                                     Menurut Sugiyono (2017), observasi adalah teknik
+     Data primer adalah data yang diperoleh secara                 pengumpulan data dengan cara mengamati
+langsung dari sumber utama. Menurut Sugiyono                       langsung objek penelitian.
+(2017), data primer diperoleh melalui interaksi                         b. Wawancara
+langsung dengan objek penelitian. Dalam                                     Peneliti melakukan tanya jawab secara
+penelitian ini, data primer diperoleh melalui:                     langsung dengan guru dan admin untuk menggali
+                                                                   kebutuhan sistem. Wawancara dilakukan secara
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                 146
+
+                                                                                               E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                        P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+terstruktur menggunakan pedoman wawancara.                                   Peneliti telah memetakan celah antara
+Menurut Moleong (2014), wawancara merupakan                        sistem manual (tanda tangan) dengan kebutuhan
+teknik pengumpulan data melalui percakapan                         digital. Fokus utama bukan sekadar digitalisasi,
+dengan tujuan tertentu.                                            melainkan meminimalisir human error dan data
+     c. Dokumentasi                                                tampering (manipulasi data). Hasil analisis
+          Peneliti mengumpulkan data berupa                        menunjukkan bahwa kebutuhan mendesak sekolah
+dokumen yang berkaitan dengan absensi, seperti                     adalah sistem yang low-cost namun memiliki
+buku absensi manual dan laporan kehadiran.                         integritas data tinggi melalui integrasi cloud.
+Dokumentasi digunakan sebagai data pembanding.
+Menurut Arikunto (2013), dokumentasi adalah                        3.7.2 Desain Sistem (System Design)
+teknik pengumpulan data melalui arsip atau                                   Perancangan tidak hanya berfokus pada
+dokumen yang sudah ada.                                            antarmuka, tetapi pada data flow antara perangkat
+                                                                   client     (smartphone)   dan   server    (Google
+3.6.3 Tahap Pengolahan Data                                        Spreadsheet). Penggunaan UML bertujuan untuk
+Data yang telah dikumpulkan kemudian:                              memodelkan interaksi sistem agar pengembang
+     a. Dikelompokkan berdasarkan jenisnya                         (peneliti) dan pengguna (pihak sekolah) memiliki
+        (kuantitatif dan kualitatif)                               pemahaman yang sama mengenai batasan
+     b. Diperiksa kelengkapan dan kevalidannya                     operasional sistem, sehingga meminimalisir deviasi
+        Disiapkan untuk proses analisis                            fitur saat implementasi.
+
+3.6.4 Tahap Validasi Data                                          3.7.3 Implementasi (Coding)
+Untuk memastikan keabsahan data, dilakukan:                                Tahap ini merupakan proses penerjemahan
+     a. Pengecekan ulang hasil observasi dan                       desain ke dalam kode program. Sistem dibangun
+         wawancara                                                 menggunakan     bahasa    pemrograman      PHP,
+     b. Perbandingan data manual dengan data                       JavaScript, HTML, dan CSS, serta diintegrasikan
+         sistem                                                    dengan Google Spreadsheet melalui Google Apps
+                                                                   Script.
+3.7 Metode Pengembangan Sistem
+         Penelitian ini mengadopsi model Waterfall                 3.7.4 Pengujian (Testing)
+sebagai kerangka kerja pengembangan sistem.                                  Pengujian akan menggunakan pendekatan
+Pemilihan model ini didasarkan pada karakteristik                  triangulasi metode: Black Box Testing untuk
+kebutuhan sistem absensi di SDK Paupire yang                       validitas fungsional, User Acceptance Test (UAT)
+memiliki alur kerja tetap, linear, dan terukur.                    untuk mengukur kemudahan penggunaan, dan
+Berbeda dengan model Agile yang bersifat iteratif,                 pengujian komparatif untuk mengukur signifikansi
+model Waterfall memberikan struktur dokumentasi                    efisiensi waktu antara sistem baru dan sistem
+yang ketat di setiap fase, yang sangat krusial untuk               manual. Keberhasilan sistem tidak hanya diukur
+menjaga transparansi data dan akurasi administrasi                 dari apakah sistem "bisa berjalan", tetapi apakah
+sekolah. Status pengembangan sistem saat ini                       sistem "dapat diterima oleh pengguna" (aspek
+adalah sebagai berikut:                                            keberterimaan).
+
+                                                                   3.7.5 Pemeliharaan (Maintenance)
+                                                                            Model Waterfall sering kali dikritik
+                                                                   karena minim fleksibilitas di tahap akhir. Untuk
+                                                                   mengatasi ini, peneliti telah menyiapkan prosedur
+                                                                   maintenance       proaktif     yang     mencakup
+                                                                   pendampingan intensif bagi admin sekolah selama
+                                                                   1 bulan pasca-implementasi guna memastikan
+                                                                   sistem tetap relevan dengan dinamika administrasi
+                                                                   di SDK Paupire serta mengantisipasi potensi
+                                                                   kendala teknis (seperti perubahan API atau limit
+            Gambar 2. Metode Waterfall                             penyimpanan).
+                (Pressman, 2017)
+                                                                   3.8 Teknik Analisis Data
+Tahapan metode waterfall terdiri atas:                                      Teknik analisis data yang digunakan
+                                                                   dalam penelitian ini adalah analisis deskriptif dan
+3.7.1   Analisis       Kebutuhan         (Requirement              kuantitatif. Analisis deskriptif digunakan untuk
+Analysis)                                                          menjelaskan hasil implementasi sistem absensi,
+                                                                   sedangkan analisis kuantitatif digunakan untuk
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                               147
+
+                                                                                              E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                       P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+mengukur tingkat keakuratan dan efisiensi sistem.
+Rumus yang digunakan antara lain:
+
+1. Tingkat Akurat
+                                         𝐵𝑒𝑛𝑎𝑟
+ 𝑇𝑖𝑛𝑔𝑘𝑎𝑡 𝐴𝑘𝑢𝑟𝑎𝑡 = 𝐽𝑢𝑚𝑙𝑎ℎ 𝐷𝑎𝑡𝑎                  𝐷𝑎𝑡𝑎
+                                         𝑇𝑜𝑡𝑎𝑙
+                     × 100%
+
+2. Efisiensi Waktu
+
+  𝐸𝑓𝑖𝑠𝑖𝑒𝑛𝑠𝑖 𝑊𝑎𝑘𝑡𝑢
+    𝑊𝑎𝑘𝑡𝑢 𝑀𝑎𝑛𝑢𝑎𝑙 − 𝑊𝑎𝑘𝑡𝑢 𝑆𝑖𝑠𝑡𝑒𝑚
+  =                             𝑀𝑎𝑛𝑢𝑎𝑙
+               𝑊𝑎𝑘𝑡𝑢
+  × 100%
+
+3.8.1 Pengujian Sistem
+         Pengujian sistem dilakukan untuk
+memastikan sistem berjalan dengan baik dan sesuai
+dengan kebutuhan. Metode pengujian yang
+digunakan adalah:                                                    Gambar 3. Flowchart Sistem Absensi Manual di
+     a. Black Box Testing, yaitu pengujian                                        SDK Paupire Ende
+         terhadap fungsi sistem tanpa melihat kode                              (Sumber: Penulis, 2026)
+         program.
+     b. User Testing, yaitu pengujian langsung                     Absen Manual Sangat Mudah Untuk Memanipulasi
+         oleh pengguna (guru dan admin).                           Jam Kedatangan guru Maupun Jam Pulang.
+     c. Uji Keakuratan, yaitu membandingkan                        Operator Sangat Sulit Merekap Data Karna Harus
+         hasil sistem dengan metode manual.                        Mengisi Jam Kedatangan Guru Satu-Satu
+
+3.8.2 Indikator Keberhasilan Sistem                                3.9 Sistem Yang Diusulkan
+         Sistem absensi yang dikembangkan                          3.9.1 Flowchart/Diagram Alur Perancangan
+dikatakan berhasil apabila memenuhi kriteria                       Sistem
+berikut:                                                                    Perancangan sistem dilakukan untuk
+     a. Tingkat keakuratan data ≥ 90%                              menggambarkan alur kerja sistem absensi berbasis
+     b. Sistem mampu bekerja secara real-time                      QR Code. Salah satu alat bantu yang digunakan
+     c. Sistem mudah digunakan oleh pengguna                       adalah flowchart (diagram alir). Menurut Jogiyanto
+     d. Terjadi        peningkatan       efisiensi                 Hartono (2005), flowchart merupakan bagan yang
+         dibandingkan sistem manual.                               menggambarkan alur logika suatu sistem atau
+                                                                   prosedur menggunakan simbol-simbol tertentu.
+3.8.3 Alat dan Bahan Penelitian                                    Flowchart digunakan untuk mempermudah
+         Alat dan bahan yang digunakan dalam                       pemahaman terhadap proses kerja sistem yang akan
+penelitian ini meliputi:                                           dikembangkan. Jenis flowchart yang digunakan
+Perangkat Keras:                                                   dalam penelitian ini adalah flowchart sistem
+     a. Laptop atau komputer                                       (system flowchart). Flowchart sistem digunakan
+     b. Smartphone                                                 untuk menggambarkan keseluruhan alur kerja
+                                                                   sistem, mulai dari input, proses, hingga output.
+Perangkat Lunak:                                                   Menurut Raymond McLeod Jr. (2001), flowchart
+    a. Google Spreadsheet                                          sistem digunakan untuk menunjukkan arus data dan
+    b. QR Code Generator                                           proses dalam suatu sistem informasi secara
+    c. Aplikasi atau sistem berbasis web.                          menyeluruh.
+
+
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                              148
+
+                                                                                                E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                         P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+3.9.2 Flowchart Sistem Absensi Manual di                           dengan menggunakan buku hadir fisik (buku hadir
+Sekolah                                                            harian) yang diletakkan di ruang tata usaha (TU), di
+                                                                   mana setiap guru harus membubuhkan tanda
+                                                                   tangan menggunakan pulpen. Dari pengamatan
+                                                                   tersebut, ditemukan beberapa kendala utama pada
+                                                                   sistem manual, antara lain:
+                                                                            Durasi Waktu dan Antrean: Proses absensi
+                                                                   memakan waktu sekitar 1 hingga 2 menit per guru,
+                                                                   yang sering kali memicu terjadinya antrean singkat
+                                                                   menjelang jam masuk sekolah pada pukul 07.30
+                                                                   WITA.
+                                                                            Akurasi dan Validitas Data: Terdapat
+                                                                   potensi ketidakpastian jam kehadiran secara presisi
+                                                                   karena beberapa guru kerap kali menandatangani
+                                                                   daftar hadir untuk rekan kerja lain atau mengisi
+                                                                   presensi tidak tepat pada waktunya (indikasi titip
+                                                                   tanda tangan).
+                                                                            Keamanan dan Risiko Kerusakan: Buku
+ Gambar 4. Flowchart/Diagram Alur Sistem Yang
+                                                                   fisik yang ditaruh di meja piket/TU rentan terhadap
+                  Diusulkan
+                                                                   risiko rusak, basah, terselip, atau dimanipulasi oleh
+            (Sumber: Penulis, 2026)
+                                                                   pihak yang tidak bertanggung jawab.
+                                                                            Proses Rekapitulasi yang Lama: Operator
+3.9.3 Tampilan          Interface      Sistem      Yang
+                                                                   tata usaha membutuhkan waktu 2 hingga 3 hari
+Ditawarkan
+                                                                   kerja di akhir bulan hanya untuk menyalin dan
+                                                                   menghitung total kehadiran manual ke dalam
+a. Tampilan Aplikasi Untuk Mengscan Barcode
+                                                                   format laporan rekap.
+Yang Sudah Di Bagikan Ke Guru
+                                                                            Berdasarkan hasil wawancara pra-
+                                                                   implementasi dengan Kepala Sekolah, sistem
+                                                                   manual dinilai kurang efektif dalam memantau
+                                                                   kedisiplinan secara objektif karena pengawasan
+                                                                   yang terbatas, menyulitkan pelacakan rekapitulasi
+                                                                   bulanan, serta sering menyebabkan keterlambatan
+                                                                   dalam laporan evaluasi kinerja guru. Sementara itu,
+                                                                   pihak operator tata usaha dan perwakilan guru
+                                                                   menyatakan dukungannya terhadap peralihan
+                                                                   sistem menuju digital berbasis cloud yang
+                                                                   transparan dan dapat dipantau secara real-time.
+  Gambar 5. Tampilan Interface Aplikasi Absensi
+             Scan Barcode (Mobile)
+            (Sumber: Penulis, 2026)
+
+HASIL DAN PEMBAHASAN
+4.1 Deskripsi Hasil Penelitian
+         Subbab       ini    menguraikan     secara
+komprehensif tahapan implementasi perancangan                               4.1.1 Proses Pembuatan QR Code
+sistem absensi guru berbasis QR Code yang                                 Gambar 6. Proses Pembuatan QR Code
+terintegrasi dengan Google Spreadsheet di SDK                                    (Sumber: Penulis, 2026)
+Paupire. Pelaksanaan penelitian ini merujuk pada
+tahapan metode pengembangan perangkat lunak                                 Gambar tersebut menyajikan tampilan
+model       Waterfall     (analisis,  perancangan,                 antarmuka (user interface) dari perangkat lunak
+implementasi, dan pengujian) guna memastikan                       berbasis web, QRExplore.com, yang dioperasikan
+bahwa sistem yang dibangun mampu menjawab                          untuk melakukan otomatisasi pembuatan kode QR
+problematika administratif secara terstruktur,                     secara massal (bulk QR code generator). Secara
+sistematis, dan akurat. Berdasarkan hasil observasi                metodologis, sistem ini dimanfaatkan untuk
+lapangan yang dilakukan pada tanggal 13 Juli 2026                  mengonversi data teks terstruktur yang dalam
+di SDK Paupire, sistem absensi yang selama ini                     konteks visual ini memuat daftar nama beserta
+diterapkan     masih       menggunakan      metode                 atribut gelar akademik tenaga pendidik (nomor 1
+konvensional/manual. Proses pencatatan kehadiran                   sampai 17) menjadi format matriks data digital
+tenaga pendidik dan kependidikan dilakukan                         berupa QR code secara simultan.
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                 149
+
+                                                                                               E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                        P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+Dari sudut pandang efisiensi pengelolaan data,                     harus memindahkan data secara manual dari lembar
+pemanfaatan platform digital semacam ini                           kertas ke format laporan.
+mencerminkan transisi pengelolaan administrasi                              Kebutuhan Solusi Teknologi yang Efektif:
+manual menuju digitalisasi instan. Hal ini                         Analisis terhadap pengguna (end-user yang
+meminimalisir kesalahan manusia (human error)                      meliputi guru dan tenaga kependidikan)
+dalam proses transkripsi data massal serta                         menunjukkan perlunya sebuah instrumen presensi
+mempercepat proses pelabelan, pendataan, atau                      digital yang memiliki tingkat portabilitas tinggi,
+inventarisasi berbasis digital. Di sisi lain,                      mudah dioperasikan (user-friendly), serta tidak
+antarmuka        ini      juga      mengilustrasikan               memerlukan investasi infrastruktur server yang
+ketergantungan pada layanan pihak ketiga dalam                     mahal. Oleh karena itu, pemanfaatan teknologi
+ekosistem teknologi pendidikan atau administrasi                   berbasis cloud melalui Google Spreadsheet dinilai
+publik, lengkap dengan fitur komersial seperti                     sebagai alternatif paling strategis yang relevan
+pembelian kredit (purchase credits) untuk                          dengan kapasitas sumber daya institusi.
+skalabilitas data yang lebih besar.
+                                                                   4.1.4 Implementasi Sistem Absensi Berbasis QR
+                                                                   Code
+                                                                            Sebagai bentuk intervensi teknologi untuk
+                                                                   mengeliminasi inefisiensi yang melekat pada
+                                                                   metode konvensional, perancangan sistem absensi
+                                                                   guru berbasis QR Code di SDK Paupire dieksekusi
+                                                                   melalui serangkaian tahapan prosedural yang
+                                                                   sistematis.      Penjabaran       langkah-langkah
+                                                                   implementasi tersebut diuraikan secara kritis
+      4.1.2 Tampilan Google Spreadsheet
+                                                                   sebagai berikut:
+Gambar 7. Tampilan Database Google Spreadsheet
+             (Sheet Nama Relawan)
+                                                                   1. Inisialisasi Basis Data dan Pembuatan Identitas
+            (Sumber: Penulis, 2026)
+                                                                   Digital (QR Code Generation)
+                                                                        a. Pada tahap awal, sistem dirancang untuk
+          Gambar 4.2 merepresentasikan struktur
+                                                                             menghimpun basis data entitas pengguna
+database primer yang dikelola melalui platform
+                                                                             yang mencakup seluruh tenaga pendidik
+Google Spreadsheet. Sheet ini berfungsi sebagai
+                                                                             dan kependidikan di SDK Paupire.
+repositori data induk yang memuat identitas
+                                                                        b. Setiap individu dikonversi kedatangan
+relawan. Secara teknis, penggunaan format
+                                                                             identitasnya ke dalam bentuk representasi
+spreadsheet dalam penelitian ini dipilih karena
+                                                                             digital berupa kode matriks dua dimensi
+fleksibilitasnya dalam melakukan manajemen data
+                                                                             (QR Code) yang unik.
+relawan secara terpusat, yang memungkinkan
+                                                                        c. Keunikan parameter QR Code ini
+pemutakhiran data secara real-time dan terintegrasi.
+                                                                             berfungsi sebagai kunci primer (primary
+                                                                             key) guna meminimalisir celah manipulasi
+4.1.3 Analisis Kebutuhan Sistem (Requirement
+                                                                             data, sekaligus menutup total ruang bagi
+Analysis)
+                                                                             praktik kecurangan seperti titip presensi
+         Tahap analisis kebutuhan menduduki
+                                                                             (fraudulent attendance) yang kerap terjadi
+posisi krusial sebagai landasan empiris dalam
+                                                                             pada sistem manual berbasis tanda tangan
+memetakan kesenjangan antara kondisi eksisting
+                                                                             fisik.
+(as-is) dengan kondisi yang diharapkan (to-be).
+Berdasarkan       observasi    dan     wawancara
+                                                                   2. Desain Antarmuka Pemindalian Mandiri (Self-
+pendahuluan di SDK Paupire, ditemukan beberapa
+                                                                   Scanning Interface)
+permasalahan mendasar pada sistem absensi
+                                                                       a. Pengembang        merancang      antarmuka
+manual yang konvensional:
+                                                                           aplikasi berbasis web (web-based
+         Rentan Terhadap Manipulasi dan Human
+                                                                           application) yang dapat diakses secara
+Error: Penggunaan sistem absensi manual berbasis
+                                                                           fleksibel    menggunakan         perangkat
+tanda tangan kertas membuka celah bagi praktik
+                                                                           smartphone milik masing-masing guru.
+kecurangan, seperti titip absen antar rekan kerja,
+                                                                       b. Mekanisme ini menuntut keterlibatan aktif
+serta tingginya risiko kesalahan rekapitulasi data
+                                                                           pengguna (user engagement) untuk
+akibat kelelahan atau kelalaian manusia (human
+                                                                           melakukan        pemindalian       mandiri
+error).
+                                                                           (scanning) menggunakan modul kamera
+         Inefisiensi Waktu dan Biaya: Proses
+                                                                           perangkat seluler mereka.
+rekapitulasi kehadiran bulanan membutuhkan
+                                                                       c. Pendekatan ini dinilai sangat taktis dan
+waktu yang relatif lama karena operator sekolah
+                                                                           ekonomis       (cost-effective)     karena
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                150
+
+                                                                                                E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                         P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+          mengeksploitasi infrastruktur perangkat                       a.   Efisiensi Waktu Rekapitulasi: Operator
+          keras yang telah dimiliki oleh pengguna                            menyatakan terjadi penghematan waktu
+          secara mandiri (Bring Your Own Device /                            yang sangat drastis. Proses rekapitulasi
+          BYOD), sehingga institusi tidak perlu                              data bulanan yang sebelumnya memakan
+          mengalokasikan anggaran besar untuk                                waktu 2 hingga 3 hari kerja kini dapat
+          pengadaan mesin pemindai khusus (seperti                           diselesaikan dalam hitungan menit karena
+          pemindai sidik jari atau perangkat RFID).                          data telah terangkum otomatis.
+                                                                        b.   Akurasi dan Stabilitas: Data kehadiran
+3. Validasi Sistem dan Sinkronisasi Data Real-                               tercatat secara otomatis, akurat, dan
+Time Berbasis Cloud                                                          terorganisir ke dalam Google Spreadsheet
+    a. Ketika proses pemindaian QR Code                                      tanpa ada data yang terlewat. Sistem
+        berhasil dieksekusi, sistem secara otomatis                          berjalan stabil tanpa kendala data
+        memvalidasi         kesesuaian       waktu                           bertumpuk, serta fitur admin dinilai sangat
+        kedatangan terhadap parameter batas                                  praktis dan mudah dipahami dalam
+        waktu (deadline) yang telah dikonfigurasi                            mengelola data guru.
+        sebelumnya.
+    b. Data absensi yang valid tidak lagi dicatat                  4.2.2 Evaluasi dari Perwakilan Guru / Tenaga
+        ke dalam media cetak atau lokal yang                       Pendidik
+        rentan rusak, melainkan langsung                                a. Kemudahan            dan         Kecepatan
+        ditransmisikan melalui protokol jaringan                           Pengoperasian: Sebagian besar guru
+        ke penyimpanan awan (cloud storage).                               merasa aplikasi ini sangat mudah dan
+    c. Integrasi langsung dengan Google                                    praktis dioperasikan. Rata-rata waktu yang
+        Spreadsheet memastikan bahwa setiap                                dibutuhkan untuk menyelesaikan proses
+        entri data terekam secara real-time                                absensi adalah kurang dari 5 detik per
+        seketika setelah proses pemindaian selesai                         orang, sehingga berhasil mengeliminasi
+        dilakukan.                                                         masalah antrean panjang di meja tata
+                                                                           usaha.
+4. Eliminasi Redundansi dan Otomatisasi                                 b. Transparansi Kehadiran: Sistem dinilai
+Rekapitulasi Laporan                                                       jauh lebih transparan karena merekam
+   a. Melalui arsitektur integrasi cloud ini,                              waktu      kehadiran     secara    objektif
+        tahapan rekapitulasi data bulanan yang                             berdasarkan sistem digital tanpa celah
+        sebelumnya menuntut beban kerja repetitif                          untuk rekayasa atau penitipan presensi.
+        dan memakan waktu operasional staf tata                         c. Kendala Lapangan: Terdapat beberapa
+        usaha selama 2 hingga 3 hari dapat                                 kendala teknis minor yang sempat
+        dihilangkan secara mutlak.                                         dirasakan saat pemindaian (scan), seperti
+   b. Sistem secara otomatis mengalkulasi total                            kondisi pencahayaan ruangan yang agak
+        kehadiran, akumulasi keterlambatan, dan                            gelap serta fluktuasi koneksi jaringan
+        rekapitulasi akhir periode dalam bentuk                            seluler pengguna.
+        format tabel terstruktur.
+   c. Hal ini tidak hanya mendongkrak efisiensi                    4.2.3 Evaluasi dari Kepala Sekolah / Pimpinan
+        waktu kerja administratif secara drastis,                       a. Dampak Manajerial: Penerapan sistem ini
+        tetapi juga mengeliminasi potensi                                  dinilai     sangat     berhasil     dalam
+        kesalahan manusia (human error) berupa                             meningkatkan tingkat kedisiplinan guru
+        kekeliruan      transkripsi data    atau                           serta      mendongkrak        transparansi
+        interpretasi tulisan tangan yang tidak                             manajemen sekolah secara keseluruhan.
+        terbaca.                                                        b. Aksesibilitas Monitoring: Kepala sekolah
+                                                                           merasa sangat dimudahkan karena dapat
+4.2 Hasil Pengujian Tingkat Kepuasan                                       memantau kehadiran guru secara real-time
+Pengguna (User Acceptance Testing)                                         melalui ponsel dari luar kantor, tanpa
+         Pengujian User Acceptance Testing                                 harus mengecek buku fisik secara
+(UAT) dilakukan berdasarkan hasil wawancara                                langsung ke ruang tata usaha.
+pasca-implementasi yang melibatkan seluruh                              c. Keberlanjutan Sistem: Kepala sekolah
+pemangku kepentingan di SDK Paupire pada akhir                             menyatakan bahwa sistem ini sangat layak
+Juli 2026, yang meliputi Admin/Operator Sekolah,                           untuk diterapkan secara permanen sebagai
+Perwakilan Guru, dan Kepala Sekolah.                                       wujud nyata digitalisasi sekolah. Sebagai
+                                                                           saran pengembangan di masa mendatang,
+4.2.1 Evaluasi dari Admin / Operator Sekolah                               diharapkan sistem dapat diintegrasikan
+(Tata Usaha)
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                 151
+
+                                                                                               E-ISSN : 2655-8238
+                  Jurnal Teknologi Dan Sistem Informasi Bisnis
+                  Vol. 9 No. 1 Januari 2027 Hal.142-153                                        P-ISSN : 2964-2132
+                  https://jurnalunidha.id/index.php/jteksis
+          dengan fitur notifikasi pesan otomatis                   melalui perangkat seluler maupun komputer yang
+          (seperti WhatsApp).                                      terhubung ke jaringan internet.
+
+4.3 Pembahasan                                                     SIMPULAN
+         Berdasarkan      hasil  penelitian  dan                            Berdasarkan         hasil       penelitian,
+implementasi sistem absensi guru berbasis QR                       implementasi, serta evaluasi kepuasan pengguna
+Code yang terintegrasi dengan Google Spreadsheet                   (User Acceptance Testing) terkait perancangan
+di SDK Paupire, tahapan pengembangan dengan                        sistem absensi guru berbasis QR Code yang
+model Waterfall telah berhasil dieksekusi secara                   terintegrasi dengan Google Spreadsheet di SDK
+sistematis. Pembahasan ini difokuskan untuk                        Paupire, dapat ditarik kesimpulan sebagai berikut:
+mengkaji sejauh mana efektivitas, keandalan, dan                            Transformasi Sistem Absensi: Sistem
+dampak dari penerapan sistem digital ini dalam                     absensi digital berbasis QR Code berhasil
+menjawab permasalahan administratif yang selama                    menggantikan metode konvensional sebelumnya
+ini dihadapi oleh pihak sekolah.                                   yang menggunakan buku hadir fisik di ruang tata
+                                                                   usaha. Sistem ini mampu mengatasi berbagai
+4.3.1 Analisis Efektivitas dan Transformasi                        permasalahan administratif seperti antrean panjang,
+Sistem Absensi                                                     potensi kecurangan (titip absen), risiko kerusakan
+          Sistem absensi digital berbasis QR Code                  dokumen fisik, serta lambatnya proses rekapitulasi
+berhasil menggantikan metode konvensional                          data.
+sebelumnya yang menggunakan buku hadir fisik di                             Efisiensi     dan    Tingkat     Kepuasan
+ruang tata usaha. Sistem ini mampu mengatasi                       Pengguna: Hasil evaluasi User Acceptance Testing
+berbagai permasalahan administratif seperti antrean                (UAT) menunjukkan respon yang sangat positif
+panjang, potensi kecurangan (titip absen), risiko                  dari      seluruh       pemangku       kepentingan
+kerusakan dokumen fisik, serta lambatnya proses                    (Admin/Operator Tata Usaha, Perwakilan Guru,
+rekapitulasi data. Efisiensi waktu yang dicapai                    dan Kepala Sekolah). Pemanfaatan konsep Bring
+sangat signifikan, di mana proses rekapitulasi                     Your Own Device (BYOD) dan penyimpanan
+bulanan yang semula memakan waktu 2 hingga 3                       awan (cloud) berbasis Google Spreadsheet terbukti
+hari kini dapat diselesaikan dalam hitungan menit.                 sangat ekonomis, mampu memangkas waktu
+                                                                   rekapitulasi bulanan yang semula memakan waktu
+4.3.2 Keunggulan Integrasi Berbasis Cloud                          2 hingga 3 hari menjadi hitungan menit, serta
+(Google Spreadsheet)                                               mempermudah pimpinan sekolah dalam melakukan
+         Salah satu poin krusial dalam penelitian                  monitoring kehadiran secara real-time.
+ini adalah pemanfaatan Google Spreadsheet
+sebagai media penyimpanan dan pengelolaan basis                    SARAN
+data kehadiran. Pemilihan teknologi cloud ini                               Sebagai upaya untuk penyempurnaan,
+didasarkan atas pertimbangan efisiensi anggaran                    pengembangan lebih lanjut, dan keberlanjutan
+(cost-effective)   tanpa     harus     membangun                   sistem di masa mendatang, diajukan beberapa saran
+infrastruktur peladen (server) fisik yang mahal.                   sebagai berikut:
+Berdasarkan hasil uji coba dan pengamatan                                   Pengembangan Fitur Notifikasi Otomatis:
+implementasi, penggunaan Google Spreadsheet                        Menindaklanjuti saran dari pihak kepala sekolah,
+yang diintegrasikan dengan skrip otomatisasi                       sistem kedepannya dapat dikembangkan dengan
+memberikan beberapa keunggulan strategis:                          mengintegrasikan fitur notifikasi pesan otomatis
+         Perekaman Data secara Real-Time: Setiap                   (seperti WhatsApp Gateway) untuk memberikan
+kali guru melakukan pemindaan, sistem langsung                     informasi kehadiran secara langsung.
+memperbarui basis data seketika tanpa memerlukan                            Mitigasi Kendala Teknis Lapangan:
+intervensi manual dari operator sekolah, sehingga                  Mengingat adanya kendala minor terkait
+memangkas waktu rekapitulasi bulanan yang                          pencahayaan ruangan saat pemindaian (scan) dan
+sebelumnya memakan waktu berhari-hari.                             fluktuasi jaringan seluler pengguna, disarankan
+         Minimisasi Human Error: Eliminasi                         agar pihak sekolah menyediakan titik pencahayaan
+proses rekapitulasi manual secara drastis                          yang memadai di area pemindaian serta
+menurunkan potensi kesalahan manusia (human                        mempertimbangkan ketersediaan koneksi internet
+error) yang sering terjadi akibat kekeliruan dalam                 yang stabil di lingkungan sekolah.
+membaca tulisan tangan atau kesalahan rekap                                 Pengembangan Skala Sistem: Penelitian
+angka manual. Aksesibilitas dan Portabilitas                       selanjutnya diharapkan dapat memperluas cakupan
+Tinggi: Pihak manajemen sekolah (kepala sekolah                    sistem absensi ini tidak hanya untuk tenaga
+atau operator) dapat memantau tingkat kehadiran                    pendidik dan kependidikan (guru), tetapi juga dapat
+guru dari mana saja dan kapan saja secara fleksibel                diintegrasikan secara menyeluruh dengan presensi
+                                                                   peserta didik di SDK Paupire.
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027                                152
+
+                                                                                  E-ISSN : 2655-8238
+                    Jurnal Teknologi Dan Sistem Informasi Bisnis
+                    Vol. 9 No. 1 Januari 2027 Hal.142-153                         P-ISSN : 2964-2132
+                    https://jurnalunidha.id/index.php/jteksis
+UCAPAN TERIMAKASIH
+         Penulis mengucapkan terima kasih kepada
+Universitas Flores, Program Studi Sistem
+Informasi, SDK Paupire, serta semua pihak yang
+telah memberikan dukungan, informasi, dan
+kesempatan selama pelaksanaan penelitian. Ucapan
+terima kasih juga disampaikan kepada dosen
+pembimbing dan semua pihak yang telah
+memberikan arahan, bantuan, serta dukungan
+dalam     proses   perancangan,    implementasi,
+pengujian sistem, hingga penyusunan manuskrip
+ini.
+
+DAFTAR PUSTAKA
+[1] Kadir, A. 2014. Pengenalan Sistem Informasi. Yogyakarta:
+           Andi.
+[2] Laudon, K. C., & Laudon, J. P. 2016. Management
+           Information Systems: Managing the Digital Firm
+           (14th ed.). Pearson Education.
+[3] Pressman, R. S. 2015. Software Engineering: A Practitioner's
+           Approach (8th ed.). New York: McGraw-Hill.
+[4] Sugiyono. 2017. Metode Penelitian Kuantitatif, Kualitatif,
+           dan R&D. Bandung: Alfabeta.
+[5] Sutabri, T. 2012. Konsep Sistem Informasi. Yogyakarta:
+           Andi.
+[6] Hasibuan, M. S. P. 2016. Manajemen Sumber Daya
+           Manusia. Jakarta: Bumi Aksara.
+[7] Rouillard, J. 2008. Contextual QR Codes. Proceedings of the
+           Third International Multi-Conference on Computing
+           in the Global Information Technology, 50–55.
+[8] Rahman, A. 2020. Pemanfaatan Google Spreadsheet dalam
+           Sistem Informasi Berbasis Cloud. Jurnal Teknologi
+           Informasi, 5(2), 120–128.
+[9] Google. 2020. Google Sheets Documentation. Diakses dari
+           https://docs.Google.com
+[10] Jogiyanto. 2010. Analisis dan Desain Sistem Informasi.
+           Yogyakarta: Andi.
+[11] Rivai, V. 2015. Manajemen Sumber Daya Manusia untuk
+           Perusahaan. Jakarta: Raja Grafindo Persada.
+[12] Moleong, L. J. 2014. Metodologi Penelitian Kualitatif.
+           Bandung: Remaja Rosdakarya.
+[13] Arikunto, S. 2013. Prosedur Penelitian: Suatu Pendekatan
+           Praktik. Jakarta: Rineka Cipta.
+[14] Nazir, M. 2014. Metode Penelitian. Bogor: Ghalia
+           Indonesia.
+[15] Sekaran, U. 2016. Research Methods for Business: A Skill
+           Building Approach. New York: Wiley.
+[16] Kumar, A. 2018. Cloud-Based Office Applications. New
+           York: McGraw-Hill.
+[17] Mell, P., & Grance, T. 2011. The NIST Definition of Cloud
+           Computing. National Institute of Standards and
+           Technology.
+
+[18] Pettey, C. 2019. Benefits of Cloud Collaboration Tools.
+           Gartner Research.
+
+
+
+
+Jurnal Teknologi Dan Sistem Informasi Bisnis – JTEKSIS Vol.09 No.1 Januari 2027               153

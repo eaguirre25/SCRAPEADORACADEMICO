@@ -1,0 +1,981 @@
+6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+458                                                         ,661 3 ,661 ( ;
+                                                                        92/80(2&72%(5
+
+
+
+             DOI: 10.37943/UBBN8952
+
+             Rabiga Suleimenova
+             PhD Student, Department of Pedagogy and Educational Management
+             rabiga_suleimenova@mail.ru, orcid.org/0009-0002-9455-3601
+             Farabi University, Kazakhstan
+             Nursulu Algozhaeva
+             PhD, Professor, Head of the Department of Pedagogy and Educational Management
+             nalgozhaeva@mail.ru, orcid.org/0000-0002-3029-6696
+             Farabi University, Kazakhstan
+             Anar Alimbekova
+             PhD, Department of Preschool Education and Social Pedagogy
+             aaalimbekova66@mail.ru, orcid.org/0000-0001-5154-9560
+             Abai Kazakh National Pedagogical University, Kazakhstan
+             Gulnaz Kydyrbayeva
+             PhD, Senior Lecturer, Department of Philology
+             kydyrbaevag3@gmail.com, orcid.org/0000-0001-8784-879X
+             Abai Kazakh National Pedagogical University
+             Almaty, Kazakhstan
+             Raushan Koilybayeva
+             PhD, Senior Lecturer, Department of World Language
+             007_raushan@mail.ru, orcid.org/0000-0001-6261-3441
+             Abai Kazakh National Pedagogical University, Kazakhstan
+             Assem Bulshekbayeva
+             PhD, Department of Preschool Education and Social Pedagogy
+             bulshekbaeva@mail.ru, orcid.org/0000-0002-6229-4783
+             Abai Kazakh National Pedagogical University, Kazakhstan
+
+   ARTIFICIAL INTELLIGENCE-SUPPORTED CYBERBULLYING RISK
+ MANAGEMENT IN EDUCATIONAL INSTITUTIONS: A DECISION-SUPPORT
+                        FRAMEWORK
+         Abstract: The expansion of digital communication in schools has intensified concerns
+ about cyberbullying and its implications for student wellbeing, educational safety and school
+ management. Existing artificial intelligence (AI) research primarily addresses harmful-content
+ detection, but detection alone cannot determine appropriate institutional responses or establish
+ individual responsibility. This study develops a conceptual decision-support framework linking
+ AI-generated risk signals to structured, proportionate and accountable school action. Using a
+ design science approach, the study combined a literature review, requirements specification,
+ functional decomposition, architectural design, risk modelling, decision-rule development, ethical
+ analysis and illustrative walkthroughs of four author-constructed hypothetical scenarios. No
+ participants, experiments, surveys, expert panels, personal data or implemented software were
+ involved. Evaluation was limited to examining the framework’s internal logical consistency and
+ the alignment of proposed decision rules with its stated requirements. Accordingly, no claims are
+ made regarding detection accuracy, practical effectiveness or reductions in cyberbullying. The
+ resulting design artefacts include functional and ethical requirements; a layered architecture
+ integrating a replaceable detection service with risk scoring, decision support, human oversight,
+ response coordination and monitoring; a multifactor risk-grading scheme with uncalibrated
+ weights and thresholds; role-based escalation rules; privacy safeguards; and a dashboard concept.
+ The framework distinguishes preliminary risk indications from verified incidents and reserves
+ consequential decisions for authorised school personnel, with attention to documentation,
+ contextual assessment and procedural fairness. AI outputs are therefore treated as provisional
+
+ Copyright © 2026, Authors. This is an open access article under the Creative Commons CC BY-NC-ND license
+ Received: ..2        Accepted: 0.2026           Published: 3.0.2026
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                    459
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+decision-support signals rather than evidence of individual culpability. The principal contribution
+is to conceptualise cyberbullying management as a governed, human-led risk-decision process
+connecting automated detection to proportionate institutional responses. Future research requires
+parameter calibration, independent validation against practitioners’ judgements, jurisdiction-
+specific legal review and ethically approved pilot testing in school settings.
+        Keywords: artificial intelligence, cyberbullying, educational management, decision
+support systems, risk management, digital safety, intelligent systems, human-in-the-loop,
+explainability, privacy-by-design
+
+         1. Introduction
+         The everyday life of contemporary schools is increasingly mediated by digital technology.
+Learning management systems, institutional messaging channels, collaborative platforms and
+social media now form part of the ordinary communication environment of learners and staff, and
+the same expansion of artificial intelligence that reshapes this environment is being examined
+across the educational domain [1]. This connectivity supports teaching and administration, but it
+also creates new surfaces for harm [2]. Among the most persistent of these harms is cyberbullying:
+intentional, repeated aggression carried out through electronic means against a target who finds it
+difficult to defend themselves [3]. Because digital aggression can occur at any hour, spread rapidly
+and persist as a durable record, its consequences for wellbeing and for the learning climate are
+severe, and its management has become an explicit responsibility of educational institutions.
+         The traditional institutional response to cyberbullying is largely reactive. Cases tend to
+surface only after significant harm has occurred, are handled inconsistently across staff, and
+depend on manual reporting that is easily delayed or lost. Systematic and meta-analytical evidence
+indicates that structured prevention and intervention programmes can reduce cyberbullying, but
+that their effectiveness depends heavily on coordinated, timely and well-governed implementation
+rather than on ad-hoc reaction [4]. This points to an organizational problem: institutions need
+mechanisms that help them notice risk early, assess it consistently and route it to the right people
+with the right urgency.
+         Artificial intelligence has been proposed as a means of addressing the noticing problem. A
+substantial body of work applies machine learning and natural-language processing to the
+automatic detection of cyberbullying and related harmful content, and systematic reviews
+document rapid methodological progress in this area [5]. The dominant framing, however, is that
+of a classification task: given a message or a session, decide whether it is abusive [6-7]. Valuable
+as this is, a classifier output is not a management decision. Knowing that a message is probably
+harmful does not tell a school who should act, how urgently, with what safeguards, or how to
+follow up. A human-centred analysis of detection algorithms has argued that the field has paid
+comparatively little attention to how detection connects to the stakeholders and processes that must
+respond to it [8].
+         This study takes that observation as its point of departure. We argue that the central
+unsolved problem for educational institutions is not the accuracy of any single detector but the
+absence of a structured pathway from an artificial-intelligence-generated signal to a governed
+institutional decision. The paper does not propose a new classifier and does not report a software
+system. It proposes a conceptual, design-oriented framework that sits above the level of the
+detector and organizes the sequence detection, risk assessment, decision support, human
+validation, intervention coordination and monitoring into a single educational-management
+architecture in which automated output supports, but never replaces, professional judgement.
+         Four kinds of contribution are distinguished, because each rest on a different kind of
+evidence. The theoretical contribution is a reframing: cyberbullying signals are treated as inputs
+to an institutional risk decision governed by socio-pedagogical principles — prevention before
+sanction, proportionality of response, the coordinating role of the social pedagogue and the
+presumption that an automated flag is not evidence of guilt — rather than as the end point of a
+
+                                                             6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+460                                                       ,661 3 ,661 ( ;
+                                                                      92/80(2&72%(5
+
+
+ classification task. The methodological contribution is a design-science procedure that derives
+ decision rules and escalation roles from explicitly stated functional and ethical requirements and
+ that separates the levels at which the resulting artefact can be examined: internal logical
+ consistency, illustrative demonstration, independent validation of risk classification, and
+ effectiveness in practice. Only the first two levels are addressed in this paper. The design
+ contribution consists of the artefacts themselves: the requirements, the layered architecture, the
+ multi-factor risk-grading scheme, the role-based escalation logic and the privacy and human-in-
+ the-loop mechanism. The practical, engineering-oriented contribution is limited to an algorithmic
+ specification (Algorithm 1) and an interface concept (Figure 6) that could guide later
+ implementation; no software was built or deployed. The conceptual model, its algorithmic
+ specification and any future software implementation are therefore treated as distinct objects, and
+ the claims of the paper concern only the first two.
+          2. Literature Review and Problem Statement
+          To position the proposed framework, the relevant literature is organized into seven
+ thematic clusters. After each cluster we note what has been resolved and what remains open for
+ educational management.
+          2.1. Artificial intelligence and cyberbullying detection
+          The first cluster concerns detection as such. Broad reviews establish that cyberbullying
+ detection is now a mature machine-learning problem, with a wide range of feature sets and
+ classifiers reported. Large-scale surveys of the big-data era catalogue the algorithms, datasets and
+ open challenges of the field [6-7], and comparative studies benchmark conventional classifiers on
+ social-media data [9]. What is resolved is that automated recognition of individual abusive
+ messages is technically feasible at useful levels of performance. What remains unresolved for
+ institutions is that this literature optimizes a detection metric rather than an organizational
+ outcome; the human-centred review of detection algorithms [8] explicitly identifies the neglect of
+ stakeholders, deployment context and downstream response as a limitation of the field.
+          2.2. Natural-language processing and harmful-content detection
+          The second cluster concerns the underlying language technology. Reviews of deep-
+ learning-based detection describe the shift from hand-crafted features to neural and transformer-
+ based representations [10], and solution-oriented studies propose deep architectures for the task
+ [11]. A recognized limitation is that classifying isolated messages ignores the conversational
+ context in which cyberbullying is actually constituted; session-based approaches therefore model
+ repetition and power imbalance across whole interactions rather than single posts [12].
+ Multichannel and deep-learning identification systems continue to improve reported performance
+ [13-14], and some work moves beyond binary detection towards estimating the severity of an
+ incident [15]. The open issue is that even severity estimation produces a signal, not a decision: it
+ does not specify who is accountable for acting on that severity within an institution, or under what
+ safeguards.
+          2.3. Cyberbullying prevention in educational institutions
+          The third cluster is the educational-prevention literature. Meta-analytical evidence shows
+ that school-based anti-cyberbullying programmes can reduce both perpetration and victimization,
+ while emphasizing that outcomes depend on coordinated whole-school implementation [4].
+ Conceptual and theoretical syntheses stress that effective prevention must engage multiple
+ stakeholders and be embedded in institutional practice rather than delivered as isolated activities
+ [3]. This literature is strong on what should be done pedagogically but is largely silent on how
+ digital signals could be operationalized to trigger and coordinate these responses in real time; it
+ assumes human detection of cases.
+          2.4. Educational management and digital safety
+          The fourth cluster concerns the management of technology in education. Systematic
+ reviews of artificial intelligence in education map a rapidly expanding field but repeatedly observe
+ a shortage of work that connects technical capability to educational decision-making, governance
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                     461
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+and the role of educators [1-2]. Digital safety is increasingly recognized as a management
+responsibility, yet the reviewed work rarely provides an architecture that links automated safety
+signals to institutional roles and accountable action. The gap is one of integration between the
+technical and the managerial.
+         2.5. Decision support systems and risk management
+         The fifth cluster is the decision-support-systems tradition. Critical analyses of decision-
+support research describe a discipline devoted to systems that assist rather than replace human
+decision-makers, and note its increasing convergence with design-science approaches to building
+and evaluating such artefacts [16]. This tradition offers exactly the missing conceptual vocabulary
+for the cyberbullying problem: prioritization, recommendation, routing and the explicit
+preservation of human authority. It has not, however, been systematically applied to cyberbullying,
+where the prevailing framing remains detection rather than support for institutional risk decisions.
+         2.6. Human-in-the-loop artificial intelligence
+         The sixth cluster concerns keeping humans in control of machine-learning systems. State-
+of-the-art surveys of human-in-the-loop machine learning distinguish several modes of human
+involvement and argue that meaningful human control is essential where decisions affect people
+[17]. For a safeguarding-adjacent domain such as cyberbullying, this principle is not optional:
+automated systems must not autonomously assign blame, impose sanctions or make irreversible
+decisions about minors. The literature supplies the principle but not a domain-specific mechanism
+that operationalizes it for school cyberbullying management.
+         2.7. Ethics, privacy and explainability in educational artificial intelligence
+         The seventh cluster addresses responsibility. Surveys of explainable artificial intelligence
+set out the concepts, taxonomies and challenges of making model outputs intelligible and
+accountable [18-19], and unifying analyses of principles for artificial intelligence in society
+converge on beneficence, non-maleficence, autonomy, justice and explicability as guiding
+commitments [20]. Applied to schools, these commitments imply data minimization, lawful
+access, transparency, contestability and strict limits on the use of automated output as evidence.
+The literature articulates these requirements at the level of principle; what is missing is their
+embedding, by design, into a concrete cyberbullying-management architecture.
+         A related question — whether an algorithmic judgement can stand in for a professional one
+— has been examined most directly in educational assessment. Zacharis and Papadakis compared
+an artificial-intelligence rater with two trained human raters who scored 91 university coursework
+essays against a common rubric. The two human raters agreed closely, but agreement between the
+artificial-intelligence rater and either of them was much weaker; the automated scores were
+systematically higher, occupied a compressed range and showed proportional bias, over-scoring
+weaker work and under-scoring stronger work. The authors concluded that such tools are not
+suitable for high-stakes assessment and may be acceptable only for formative or administrative
+support under transparent human oversight [21]. Three points from that study carry over to the
+present problem. The validity of an automated judgement has to be established against an
+independent human reference rather than inferred from the plausibility of its outputs; agreement
+among the human raters is a precondition for such a reference; and fairness includes systematic
+distortion across levels of the construct being judged, not only differences between demographic
+groups. The analogy also has clear limits. Coursework grading is an ordinal judgement of a
+finished product against a rubric, with trained raters available as a reference. School cyberbullying
+risk grading concerns the safety of minors, deals with infrequent and heterogeneous incidents, has
+no established reference standard and carries strongly asymmetric error costs, since under-grading
+an explicit threat is more harmful than over-grading a minor conflict. These differences make the
+requirement of independent validation more demanding in the present domain, not less.
+         2.8. Research gap
+         Across the seven clusters a consistent pattern emerges. The technical clusters produce
+increasingly capable detection signals; the educational and managerial clusters describe what
+
+                                                                                   6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+462                                                                             ,661 3 ,661 ( ;
+                                                                                            92/80(2&72%(5
+
+
+ should happen once a case is known; and the decision-support, human-in-the-loop and ethics
+ clusters supply the governing principles. No existing approach, however, integrates these strands
+ into a unified, privacy-preserving architecture that converts an artificial-intelligence-generated
+ cyberbullying signal into a structured, role-based, auditable management decision with post-
+ intervention monitoring. This integration gap is the problem addressed by the present study. Table
+ 1 contrasts representative existing approaches with the management-oriented framework proposed
+ here.
+
+          Table 1 — Comparison of existing cyberbullying technology approaches and the proposed
+                                                                management-oriented framework
+                                                                   Management                            Post-
+                                           AI         Risk                     Human Intervention
+      Approach        Main purpose                                  decision                         intervention   Key limitation
+                                        detection stratification              oversight coordination
+                                                                    support                           monitoring
+                                                                                                                    Signal only; no
+   Text / toxicity    Label a message
+                                          Yes           No             No          No         No          No         institutional
+   classification       as harmful
+                                                                                                                       response
+                         Improve                                                                                     Optimizes a
+     ML / deep-
+                         detection        Yes           No             No          No         No          No         metric, not an
+ learning detection
+                         accuracy                                                                                      outcome
+                                                                                                                    Severity is not a
+  Session-based /     Add context and
+                                          Yes         Partial          No          No         No          No         decision or a
+ severity detection      severity
+                                                                                                                          role
+    School anti-                                                                                                       Assumes
+                        Prevent and
+   cyberbullying                           No         Partial         Partial      Yes       Partial     Partial      manual case
+                         intervene
+    programmes                                                                                                         discovery
+  Generic decision    Support human                                                                                 Not adapted to
+                                           No         Partial          Yes         Yes        No         Partial
+  support systems       decisions                                                                                   cyberbullying
+                                                                                                                    Conceptual; not
+                                                                                                                     yet calibrated
+       Proposed         AI-supported       Yes
+                                                       Yes             Yes         Yes        Yes         Yes              or
+      framework       risk management   (service)
+                                                                                                                     independently
+                                                                                                                       validated
+        Note. “Partial” denotes capabilities that are present in principle but not integrated into a
+                                   governed institutional workflow.
+
+          3. The Aim and Objectives of the Study
+          The aim of the study is to develop a conceptual, artificial-intelligence-supported decision-
+ support framework for cyberbullying risk management in educational institutions that integrates
+ automated risk signalling with human oversight, risk stratification, role-based escalation,
+ intervention recommendation and post-intervention monitoring.
+          To achieve this aim, the following objectives were pursued: (1) to analyse current
+ approaches to artificial-intelligence-supported cyberbullying detection and identify their
+ limitations for educational management; (2) to define the functional and ethical requirements of
+ an educational cyberbullying risk-management system; (3) to develop a multilayer system
+ architecture connecting artificial-intelligence analysis with risk assessment and decision support;
+ (4) to design a risk-stratification and role-based escalation mechanism; (5) to integrate privacy,
+ explainability and human-in-the-loop principles into the design; and (6) to demonstrate the
+ functional logic of the framework through hypothetical management scenarios.
+          The study is guided by four research questions. RQ1: What functional gap exists between
+ artificial-intelligence-based cyberbullying detection and school-level management response?
+ RQ2: How can automated cyberbullying risk signals be transformed into structured educational-
+ management decisions? RQ3: What architectural components are required for a human-in-the-
+ loop cyberbullying risk-management system? RQ4: How can privacy, explainability and
+ accountability be embedded into the proposed decision-support process?
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                      463
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+         4. Materials and Methods
+         This work is conceptual and design-oriented rather than empirical. No study of learners
+was conducted: there were no participants, no experimental or control groups, no surveys,
+interviews or expert panels, no collection of personal messages, no processing of personal or
+minors’ data and no pilot deployment in any institution. No expert, practitioner or stakeholder
+evaluation of the framework was carried out, and no software was implemented. Consequently the
+paper reports no accuracy, precision, recall, inter-rater agreement, effectiveness percentages or
+statistical results for any model. Because no human participants were involved and no personal
+data were collected or processed, the study was not submitted to an ethics committee; no formal
+ethics approval or exemption is claimed. Any subsequent expert evaluation, stakeholder study or
+pilot involving educators, learners or school records will require prior ethical review, informed
+consent and data-protection arrangements approved by the responsible institution. The object of
+study is the design of an intelligent decision-support architecture, and the results are the design
+artefacts produced by that design.
+         The methodological frame is design science research, which is concerned with the creation
+and evaluation of purposeful artefacts that address a class of problems, and which provides
+established process models and evaluation criteria for such work [22]. Its applicability here follows
+from the nature of the problem: the contribution is an artefact (a framework and its components)
+rather than a hypothesis test, and design science is the recognized paradigm for producing and
+justifying such artefacts in information systems, including decision-support systems [23]. Within
+the design science research methodology of Peffers et al. [23], the study covers problem
+identification, the definition of solution objectives, design and development, and demonstration;
+the evaluation activity, in which the artefact is observed in use and its performance is compared
+with those objectives, has not yet been carried out. Evaluation in this study is therefore limited to
+ex ante conceptual checks: a logical-consistency analysis of the requirements, architecture and
+decision rules; a requirements-based assessment that traces each requirement to the component
+addressing it; an architecture-level walkthrough; and an illustrative scenario demonstration. None
+of these is claimed as empirical validation, and none establishes that the framework classifies risk
+correctly, is acceptable to practitioners or improves outcomes for learners.
+         The design proceeded in eight stages. Stage 1, problem and literature analysis, established
+the integration gap set out in Section 2. Stage 2, requirements identification, derived functional
+and ethical requirements from that analysis. Stage 3, functional decomposition, separated the
+problem into cooperating modules. Stage 4, architecture development, arranged the modules into
+a layered structure. Stage 5, risk-management modelling, specified how heterogeneous factors
+combine into a risk level; the factors were selected on conceptual grounds from the literature
+reviewed in Section 2, whereas the functional form, the weights and the band boundaries were set
+as configurable design parameters rather than estimated from data (Section 5.5). Stage 6, decision-
+rule design, defined the mapping from risk level to recommended response and responsible role.
+Stage 7, scenario-based functional walkthrough, traced four hypothetical signals through the
+design. The scenarios were constructed by the author to cover the four risk bands; their input
+values, including the confidence values, are illustrative, and the expected band of each scenario
+was assigned by the author from the qualitative descriptors in Table 3. No second coder and no
+independent reference classification were used. The walkthrough therefore tests whether the
+routing and escalation logic behaves coherently for cases whose band is already specified, not
+whether the framework would classify unseen cases correctly. Stage 8, ethical and privacy
+constraint analysis, examined risks introduced by the artefact itself and the safeguards that mitigate
+them. The materials of the study were thus the peer-reviewed literature analysed in Section 2 and
+the methodological sources cited above; the outputs are described in Section 5.
+         5. Results
+         The results are presented as seven design artefacts (Results 1–7) and one illustrative
+demonstration (Result 8). Each artefact is a designed component of the Artificial Intelligence-
+
+                                                              6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+464                                                        ,661 3 ,661 ( ;
+                                                                       92/80(2&72%(5
+
+
+ Supported Cyberbullying Risk Management Framework (hereafter, the framework), developed
+ within this paper rather than proposed as future work. The artefacts are specified at the conceptual
+ and algorithmic level; they have not been implemented in software or tested with users.
+         5.1. Result 1 — System requirements
+         The requirements analysis produced two coordinated sets. The functional requirements
+ state that the system must acquire signals only from authorized institutional channels (FR1);
+ analyse them through a replaceable detection service that returns indicators and a confidence value
+ (FR2); aggregate multiple risk factors into a stratified risk level (FR3); recommend, prioritize and
+ route — but never impose — a response (FR4); require human validation before any consequential
+ action (FR5); and record every step for follow-up and audit (FR6). The ethical requirements state
+ that the system must operate on the minimum necessary data (ER1); enforce role-based access and
+ confidentiality (ER2); provide human-intelligible explanations of each signal (ER3); preserve
+ human authority over all decisions (ER4); support contestation and correction of false positives
+ (ER5); and treat every automated output as a decision-support signal rather than evidence of guilt
+ (ER6). These requirements jointly answer RQ1 by specifying precisely what a detector does not
+ provide. In the requirements-based assessment each requirement was traced to at least one
+ component of the design: FR1 to signal acquisition, FR2 to the detection service, FR3 to risk
+ assessment, FR4 to the decision-support engine, FR5 and ER4 to human oversight, FR6 to
+ monitoring and audit, ER1 and ER2 to the privacy-and-governance layer, ER3 and ER6 to the
+ explanation step of the human-in-the-loop mechanism, and ER5 to the contestation safeguard in
+ Table 4. This tracing shows that the design is complete with respect to its own requirements; it
+ does not show that the requirements are met in operation.
+         5.2. Result 2 — Conceptual architecture
+         The conceptual architecture organizes the framework into eight functional stages that
+ convert an external signal into a governed institutional outcome. As shown in Fig. 1, the pipeline
+ moves from digital signal acquisition through a data-governance and privacy filter, artificial-
+ intelligence analysis, risk assessment, the decision-support engine, human review, intervention
+ management and, finally, monitoring and audit, with a feedback path returning monitoring
+ outcomes to reassessment. The left of the pipeline is the external environment, the centre is
+ automated processing, and the right is human-centred management; authority shifts deliberately
+ from machine to human as the process advances. This staged design directly addresses RQ2 by
+ making explicit the transformation from signal to decision.
+
+
+
+
+      Figure 1. Conceptual architecture of the artificial intelligence-supported cyberbullying risk
+                                       management framework
+
+          5.3. Result 2 (workflow view) — Cyberbullying risk-management workflow
+          The same architecture can be read as an operational workflow. Figure 2 traces a single
+ authorized incident signal through verification and contextual enrichment, a confidence check, risk
+ stratification, role-based routing, a human decision by an authorized specialist, intervention
+ delivery with documentation, monitoring and reassessment. Low-confidence signals are not
+ discarded but are diverted to a priority human-review queue, and closed cases feed an iterative re-
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                      465
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+evaluation loop rather than terminating the process. The workflow makes clear that automation
+performs triage and preparation, whereas consequential judgement remains human.
+
+
+
+
+     Figure 2. Cyberbullying risk-management workflow: from detection to monitoring and
+                                        reassessment.
+
+        5.4. Result 2 (structural view) — Multilayer decomposition and functional modules
+        Viewed structurally, the framework is a stack of eight layers, presented in Figure 3, in
+which information flows upward from data to decisions while governance and control propagate
+downward. The data layer admits only authorized institutional signals; the privacy-and-
+governance layer enforces minimization, access control and purpose limitation before any
+analysis; the artificial-intelligence layer hosts a replaceable detection service; the risk-assessment
+layer performs multi-factor scoring; the decision-support layer prioritizes, recommends and routes;
+the human-oversight layer validates and decides; the intervention-management layer delivers
+responses; and the monitoring-and-audit layer closes the loop. Placing governance below the
+detector, rather than after it, is a deliberate design choice that operationalizes privacy-by-design.
+
+                                                                  6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+466                                                            ,661 3 ,661 ( ;
+                                                                           92/80(2&72%(5
+
+
+
+
+            Figure 3. Multilayer decision-support architecture of the proposed framework.
+
+         The behaviour of each layer is summarized as a functional module in Table 2, which lists
+ inputs, processing, outputs, the responsible component and the level of human oversight required.
+ The table shows that the artificial-intelligence layer is deliberately encapsulated as a replaceable
+ “AI Detection Service”: any suitable natural-language-processing, machine-learning, transformer-
+ based or multimodal detector may be substituted without altering the surrounding management
+ logic. The principal contribution of the framework therefore lies above the classifier, in the
+ transformation of its output into managed action, which answers RQ3.
+
+                                           Table 2 — Functional modules of the proposed framework
+                                                                              Responsible            Human
+      Module           Input            Processing            Output
+                                                                              component             oversight
+                     Authorized           Intake,
+     Signal                                                  Structured        Institutional
+                   channel events,     normalization,                                             Not required
+   acquisition                                             incident record       interface
+                       reports         source tagging
+                                       Minimization,
+    Privacy &                                              Governed data       Governance
+                   Incident record   pseudonymization,                                            Policy-defined
+   governance                                                 object            module
+                                       access control
+                                          Indicator
+   AI detection    Governed text /       extraction,        Indicators +       Replaceable
+                                                                                                  Not required
+     service          context          classification,       confidence         detector
+                                        confidence
+                     Indicators,        Multi-factor
+      Risk
+                     confidence,        aggregation,         Risk level        Risk engine         Reviewable
+   assessment
+                       history          stratification
+                                       Prioritization,
+      Decision       Risk level,                          Recommendation
+                                     recommendation,                     Decision engine          Advisory only
+      support         context                                 + route
+                                          routing
+                                        Contextual
+       Human      Recommendation,                           Authorized
+                                        validation,                          Specialist / staff    Mandatory
+      oversight       evidence                               decision
+                                        judgement
+   Intervention      Authorized      Response delivery,
+                                                          Recorded action     Assigned role        Human-led
+      mgmt            decision        documentation
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                           467
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+                                                                                Responsible    Human
+    Module             Input             Processing            Output
+                                                                                component     oversight
+ Monitoring &                         Tracking, follow-                         Monitoring     Human-
+                     Case record                          Status, audit trail
+    audit                                up, logging                             module       reviewed
+
+        5.5. Result 3 — Risk assessment mechanism
+       Risk assessment aggregates not only the presence of a potentially toxic message but a set
+of factors that jointly characterize danger. The conceptual factors are severity of content (S),
+frequency and repetition (F), threat level (T), persistence and public visibility (P), a vulnerability-
+context term applied only where ethically and legally permissible (V), and the confidence of
+automated detection (C). The composite risk is expressed as a function of these factors, given in
+equation (1).
+
+                                         R = f(S, F, T, P, V, C)                                          (1)
+
+        For implementation, a transparent weighted form is proposed in equation (2), where each
+factor is normalized to a common scale and each weight is a configurable parameter rather than an
+empirically established constant.
+
+                            R = wS·S + wF·F + wT·T + wP·P + wV·V + wC·C                                   (2)
+
+         It must be stressed that the weights in equation (2) are not claimed to be validated, and the
+paper fixes neither their values nor the numerical boundaries between risk bands. The six factors
+were chosen on conceptual grounds from the literature reviewed in Section 2. The linear form was
+chosen for transparency, because the contribution of each factor to a score can be shown to the
+reviewing specialist. Equal weights would be no more than a neutral starting configuration: a
+design assumption, not an expert-derived or empirically calibrated value. The same status applies
+to the band boundaries and to the confidence threshold Ĳ introduced in Algorithm 1. A sensitivity
+analysis of these parameters could show how stable band assignments are when the values are
+perturbed, but it could not show that the initial values are substantively correct. That requires
+calibration against cases whose risk level has been judged independently by practitioners, followed
+by testing on cases not used for calibration (Section 6).
+         Two properties of equation (2) need attention in any implementation. First, a weighted sum
+is compensatory: a high threat score can be offset by low scores for frequency, persistence or
+visibility, so that a single explicit threat could fall below the Critical band. A non-compensatory
+override that assigns a minimum band whenever explicit threat indicators are present is one
+possible remedy. Such a rule, however, would be a post hoc correction of the scoring model; its
+benefit, and its cost in over-escalating ambiguous or ironic messages, would have to be assessed
+on cases that were not used to design it. Second, detection confidence C enters the model both as
+a gate, through Ĳ, and as an additive term, although confidence describes the certainty of the signal
+rather than the danger of the situation. Implementations may therefore prefer to treat C as a
+qualifier displayed to the reviewer alongside the risk level rather than as a component of the risk
+score.
+         The resulting value maps onto four qualitative bands — Low, Moderate, High and Critical
+— whose indicative characteristics, priority, recommended system response, human role and
+management action are set out in Table 3. These bands are conceptual and configurable and must
+not be interpreted as a clinical or forensic diagnosis of any individual.
+
+                                                                                     6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+468                                                                               ,661 3 ,661 ( ;
+                                                                                              92/80(2&72%(5
+
+
+                                            Table 3 — Cyberbullying risk levels and decision-support responses
+                                                                                 (conceptual and configurable)
+                                                                 Recommended system
+   Risk level      Indicative characteristics       Priority                                 Human role          Management action
+                                                                      response
+                  Isolated, low-confidence, low-                   Monitoring; digital-     Teacher / staff
+      Low                                            Routine                                                   Preventive, non-punitive
+                          severity signal                         citizenship education       awareness
+                   Repetition or targeting with                   Human review; socio-                         Preventive conversation;
+   Moderate                                         Elevated                               Social pedagogue
+                      moderate confidence                        pedagogical assessment                            documentation
+                   Repeated targeted hostility;                   Priority notification;   Multidisciplinary   Coordinated intervention;
+      High                                            High
+                       higher confidence                          coordinated response           team                support plan
+                  Threat indicators; persistence;               Immediate human review;    Administration /    Escalation per policy and
+    Critical                                        Immediate
+                         high confidence                           safeguarding flag        safeguarding            applicable law
+         5.6. Result 4 — Decision-support engine
+         The decision-support engine is the pivot of the framework. It never issues a final
+ disciplinary decision; it prioritizes, flags, recommends, routes, supports and records, while the
+ authorized specialist decides. Its logic is a configurable decision-support matrix expressed as rules
+ over the risk level: if the risk is Low, the engine recommends monitoring and an educational
+ preventive response; if Moderate, it recommends human review and a socio-pedagogical
+ assessment; if High, it issues a priority notification and recommends a multidisciplinary response;
+ and if Critical, it triggers immediate human review and a safeguarding or escalation
+ recommendation to be executed according to institutional policy and applicable law. The end-to-
+ end procedure is stated compactly as Algorithm 1, which returns a prioritized management
+ recommendation and an auditable case status rather than a verdict.
+
+                Algorithm 1. Artificial-intelligence-supported cyberbullying risk-management workflow
+  Input: authorized incident signal s from an approved channel
+  Output: prioritized management recommendation and auditable case status
+  1. g <- govern(s)          // minimize, pseudonymize, access-check
+  2. (ind, conf) <- detect(g) // replaceable AI Detection Service
+  3. if conf < tau then
+     4.    enqueue(g, priority_human_review); return status("pending review")
+  5. factors <- aggregate(ind, history(g), context(g))
+  6. R <- stratify(risk_score(factors)) // Low | Moderate | High | Critical
+  7. (rec, role) <- decide(R) // recommendation + responsible role (Table 3)
+  8. route(case, role); log(case, ind, conf, R, rec)
+  9. decision <- human_validate(case, rec) // authority remains human
+  10. if decision.approved then act(decision); document(case)
+  11. monitor(case); if reopen(case) then goto 5
+  12. return recommendation(rec), status(case)
+
+         The parameter Ĳ (tau) in Algorithm 1 is a configurable confidence threshold; below it, no
+ automated stratification is performed and the case is routed to human review. By specification,
+ uncertainty therefore defaults to human judgement rather than to automated escalation. Like the
+ weights in (2), Ĳ is an uncalibrated design parameter: set too high, it would overload the human-
+ review queue; set too low, it would allow weak signals to be stratified automatically.
+         5.7. Result 5 — Role-based escalation workflow
+         Escalation binds each risk level to accountable human roles. Figure 4 maps the risk tiers
+ that the risk-assessment layer derives from the detection-service signal onto an escalating set of
+ roles: the teacher or authorized staff member who contributes context; the social pedagogue who
+ coordinates the socio-pedagogical response; the school psychologist who provides professional
+ support within their competence; the administration that makes organizational decisions; parents
+ or legal representatives who are involved where appropriate and legally justified; and the
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                    469
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+safeguarding or responsible authority to whom cases are escalated when required by institutional
+procedure or legislation. The mapping is illustrative and configurable, and the artificial-
+intelligence component is explicitly barred from autonomously accusing a learner, determining
+culpability, imposing sanctions, assigning a psychological diagnosis, notifying a wide audience or
+taking any irreversible action.
+
+
+
+
+        Figure 4. Role-based escalation mechanism linking risk tiers to responsible actors
+
+         5.8. Result 6 — Privacy and human-in-the-loop mechanism
+         Privacy-by-design and ethics-by-design are specified as an explicit design mechanism
+rather than as a disclaimer. Figure 5 presents the governed loop: data minimization precedes the
+artificial-intelligence signal; the signal is accompanied by an explanation; a human validates it; a
+decision is taken; the decision is recorded in an audit trail; and the case is later reassessed. The
+loop embodies the principle, stated once and enforced throughout, that the artificial-intelligence
+output is a decision-support signal, not evidence of guilt. This mechanism answers RQ4 at the
+level of design by embedding explainability, accountability and human control directly into the
+process flow. The corresponding ethical risks and their mitigations are catalogued in Table 4.
+
+
+
+
+  Figure 5. Privacy-by-design and human-in-the-loop mechanism as a governed, auditable loop
+
+                                                                    6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+470                                                              ,661 3 ,661 ( ;
+                                                                             92/80(2&72%(5
+
+
+                                      Table 4 — Ethical and privacy risks and mitigation mechanisms
+           Risk        Potential consequence              Framework safeguard                Responsible actor
+                                                   Confidence threshold; mandatory
+                      Unwarranted suspicion of
+ False positives                                   human validation; contestation and      Reviewing specialist
+                      a learner
+                                                   correction of records
+                                                   AI output framed as advisory only;
+                      Over-reliance on the AI
+ Automation bias                                   explanations required; human            Decision-maker
+                      signal
+                                                   authority preserved
+                      Chilling effect; loss of     Authorized channels only; data
+ Over-surveillance                                                                         Governance module
+                      trust                        minimization; purpose limitation
+                                                   Bias monitoring; auditability;
+                      Unequal treatment across
+ Algorithmic bias                                  periodic review of the detection        Institution / auditor
+                      groups
+                                                   service
+                      Use of data beyond its       Purpose limitation; retention limits;
+ Function creep                                                                            Governance module
+                      purpose                      access logging
+                                                   Explainability layer; recorded
+ Opacity              Unaccountable decisions                                              System / administrator
+                                                   rationale; audit trail
+                      AI signal used as proof of   Non-punitive orientation; signal is not
+ Punitive misuse                                                                           Administration
+                      guilt                        evidence; policy-bound escalation
+                                                   Role-based access;
+                      Breach of confidential
+ Data exposure                                     pseudonymization; minimum-              Institution
+                      data
+                                                   necessary storage
+
+         The status of these provisions should be stated precisely. Data minimization,
+ pseudonymization, role-based access control, purpose limitation, retention limits, audit logging
+ and mandatory human validation are design requirements of the framework (ER1–ER6 and Table
+ 4). They have not been implemented or tested, and the framework has not undergone a legal or
+ data-protection audit. The paper therefore makes no claim that the framework, or any system built
+ from it, complies with national personal-data legislation, with rules on processing the data of
+ minors or with school safeguarding regulations. Privacy-by-design is used here as a design
+ principle that shapes the architecture, not as a verified or certified property. Before any
+ deployment, the data flows, the legal bases for processing, the arrangements for informing parents
+ or legal representatives, retention periods and access rights would need to be assessed by
+ specialists in education law and personal-data protection in the jurisdiction concerned, including
+ Kazakhstan, to which the framework is intended to be adapted.
+         5.9. Result 7 — Management dashboard concept
+         To make the framework usable by staff, a conceptual case-management dashboard was
+ designed. Fig. 6 presents an interface mock-up whose columns include a case identifier, detection
+ timestamp, risk level, artificial-intelligence confidence, detected indicators, urgency, the assigned
+ responsible role, the recommended action, human-review status and case status with a follow-up
+ date. The dashboard is a conceptual prototype only; the three cases shown (A, B and C) are
+ hypothetical and contain no personal or real learner data. Its purpose is to demonstrate how the
+ artefacts of Sections 5.2–5.8 would surface to a human decision-maker as a prioritized, explainable
+ and auditable worklist.
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                                     471
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+
+
+     Figure 6. Conceptual Cyberbullying Risk Management Dashboard (interface mock-up;
+                                     hypothetical cases)
+
+        5.10. Result 8 — Scenario-based demonstration
+        Finally, the functional logic was demonstrated by tracing four hypothetical scenarios
+through the framework. Scenario A is a single isolated, low-confidence message; Scenario B is
+repeated targeted hostile communication; Scenario C is persistent harassment with threat
+indicators; and Scenario D is a high-severity explicit threat requiring immediate action. For each,
+Table 5 records the input and artificial-intelligence indication, contextual verification, resulting
+risk level, routing and recommended response, and the human decision that remains the final step.
+These scenarios are hypothetical and are used solely to demonstrate the functional logic of the
+proposed framework; they do not represent empirical cases or participant data. The scenarios were
+written by the author, and their risk levels were assigned by applying the descriptors in Table 3
+rather than computed from equation (2), whose weights are not fixed. For the walkthrough, Ĳ is
+assumed to lie below the lowest confidence value shown, so that all four signals are stratified; a
+signal below Ĳ would instead be sent to the priority human-review queue without an automated
+band. The walkthrough therefore shows that each band leads to the intended route, responsible role
+and human decision point; it does not show that the framework would assign these bands correctly
+to real or independently classified cases.
+
+                          Table 5 — Scenario-based functional walkthrough (hypothetical scenarios)
+                                                                              Routing and
+             Input signal and AI          Contextual                                                  Human
+ Scenario                                                   Risk level       recommended
+                 indication               verification                                             decision (final)
+                                                                                response
+            One message; low           Isolated; no                                                Staff note; no
+                                                                         Monitoring; digital-
+A           toxicity; confidence       history; confidence Low                                     action beyond
+                                                                         citizenship reminder
+            0.42                       above Ĳ                                                     monitoring
+                                                                                                   Preventive
+            Repeated targeting;        Pattern confirmed;                Social pedagogue;
+B                                                           Moderate                               conversation;
+            confidence 0.71            same target                       preventive assessment
+                                                                                                   documented
+            Persistent hostility                                                                   Coordinated
+                                       Recurrence and                    Multidisciplinary team;
+C           with threat cue;                                High                                   intervention;
+                                       threat verified                   priority notice
+            confidence 0.86                                                                        support plan
+                                                                                                   Immediate
+            Explicit, severe threat;   Immediate                         Administration;
+D                                                           Critical                               escalation per
+            confidence 0.93            corroboration                     safeguarding flag
+                                                                                                   policy and law
+
+                                                               6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+472                                                         ,661 3 ,661 ( ;
+                                                                        92/80(2&72%(5
+
+
+
+
+          6. Discussion of Results
+          The results reframe the cyberbullying problem for educational institutions. Where the
+ reviewed technical literature treats the task as classification [5–7, 9–11], the framework treats
+ detection as the first step of a managed process and locates its own contribution above the
+ classifier. This is why the artificial-intelligence layer is encapsulated as a replaceable service: the
+ framework is designed to outlive any particular detector, so that improvements in natural-language
+ processing, deep learning or session-based modelling [10, 12-13] can be absorbed without
+ disturbing the surrounding governance. The novelty of the framework therefore lies not in a claim
+ to superior detection but in the integration of risk stratification, human-centred decision support,
+ role-based escalation, intervention coordination, privacy safeguards and post-intervention
+ monitoring into a single educational-management architecture in which automated output is a
+ decision-support signal rather than evidence of guilt. This contribution is conceptual and design-
+ level. Its engineering counterpart — the specification in Algorithm 1 and the interface concept in
+ Figure 6 — is a basis for implementation rather than an implemented system, and the evidence on
+ the validity, reliability and fairness of algorithmic judgement in education [21] indicates that the
+ step from a coherent specification to trustworthy use has to be demonstrated empirically rather
+ than assumed.
+          Several potential advantages follow from this design, although none has yet been
+ demonstrated in use. The transition from detection to management gives institutions a defined
+ pathway from signal to action that the prevention literature assumes but does not operationalize
+ [3-4]. Risk-based prioritization allows scarce human attention to be directed where potential harm
+ is greatest, in the spirit of decision-support rather than automation [16]. Role-based routing
+ distributes responsibility explicitly, and the mandatory human-validation step operationalizes the
+ human-in-the-loop principle for a safeguarding-sensitive domain [17]. Privacy-by-design,
+ explainability and an audit trail are intended to make the process accountable and contestable,
+ consistent with the responsible-artificial-intelligence and explainability literatures [18–20], while
+ continuous monitoring converts a one-shot detector into a continuous risk-management cycle. The
+ framework could thus serve as an architectural basis for school digital-safety platforms,
+ educational-management dashboards, cyberbullying case-management systems, social-pedagogue
+ decision support and administrator alert systems.
+          These contributions must be stated with restraint, because the evidence supporting them is
+ of a limited kind. The design analysis indicates that the artefacts are internally consistent: each
+ functional and ethical requirement is traced to at least one component, the decision rules cover
+ every risk band, and the four hypothetical scenarios follow the intended routes. It has not been
+ established whether the framework classifies real or independently judged cases correctly, whether
+ school staff find it clear, relevant and usable, or whether its use would reduce cyberbullying or
+ improve the handling of cases; the framework is therefore not claimed to be more effective than
+ any alternative. Several specific limitations follow. The scenarios are few, synthetic and written
+ by the author, who also assigned their expected bands, so the walkthrough cannot reveal errors
+ that the author’s expectations share with the design. The weights and band boundaries in equation
+ (2) and Table 3 and the threshold Ĳ are uncalibrated design parameters, and the compensatory form
+ of equation (2) may under-grade isolated explicit threats unless an override rule is added and tested
+ on independent cases. No expert, practitioner or stakeholder evaluation was conducted. The
+ privacy and safeguarding provisions are design requirements that have not been implemented or
+ legally reviewed. Institutional policies, roles and legal duties differ across jurisdictions and must
+ be configured locally. The quality of the artificial-intelligence signal depends entirely on the
+ detector that is implemented, with the attendant risks of bias and false positives that the safeguards
+ in Table 4 are designed to mitigate but cannot eliminate; multilingual and contextual detection
+ remains difficult, which is material for settings such as Kazakhstan where several languages
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                     473
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+coexist; and the automated interpretation of intent is inherently uncertain, which is why the design
+defaults uncertainty to human review.
+        The next step is therefore an independent evaluation designed so that the framework is not
+tested on material produced by its author. A reproducible protocol would comprise five elements.
+First, a new set of case vignettes would be drafted by educators or social pedagogues who were
+not involved in the design, deliberately including ambiguous cases and isolated explicit threats.
+Second, each vignette would be classified into the four bands by at least three practitioners working
+independently from a written coding guide and blind to the framework’s output; agreement would
+be estimated with a statistic suited to ordinal categories and several raters, such as Krippendorff’s
+alpha or weighted kappa, and disagreements would be resolved by a documented consensus
+procedure to form the reference classification. Third, the vignettes would be divided into a
+development set, used to calibrate the weights, band boundaries, Ĳ and any threat override, and a
+held-out test set used only once. Fourth, the framework’s bands would be compared with the
+reference classification on the test set, reporting the full confusion matrix and treating under-
+grading of High and Critical cases as the primary error, given the asymmetric error costs discussed
+in Section 2.7. Fifth, a separate expert and stakeholder evaluation of clarity, relevance and
+feasibility would be conducted after ethical approval, with the instrument published and the full
+distribution of responses reported. Only after these steps would a supervised pilot be justified, and
+only a pilot with appropriate outcome measures could address effectiveness in practice.
+         7. Conclusion
+        This study set out to close the gap between artificial-intelligence-based cyberbullying
+detection and structured management response in educational institutions, and it addressed its four
+research questions at the level of design. In answer to RQ1, the functional gap is that detection
+yields a signal, not a decision: it does not specify responsibility, urgency, safeguards or follow-up
+(Result 1). In answer to RQ2, automated signals are transformed into decisions by a staged pipeline
+and a configurable decision-support matrix that prioritize, recommend and route while reserving
+judgement for humans (Results 2–4). In answer to RQ3, the required components are a governed
+data layer, a replaceable detection service, a multi-factor risk-assessment layer, a decision-support
+layer, a human-oversight layer, an intervention-management layer and a monitoring-and-audit
+layer (Results 2 and 5). In answer to RQ4, privacy, explainability and accountability are embedded
+through data minimization, an explainability step, mandatory human validation, an audit trail and
+the governing principle that the artificial-intelligence output is a decision-support signal rather
+than evidence of guilt (Result 6).
+        The work offers educational institutions a coherent, auditable and human-centred
+architecture for cyberbullying risk management, expressed in concrete artefacts — requirements,
+a layered architecture, a risk-assessment mechanism, decision rules, an escalation mechanism, a
+privacy and human-in-the-loop mechanism and a dashboard concept — developed within the
+paper. The status of these artefacts should be read precisely. They were designed and specified,
+not implemented in software. Their examination was limited to an analysis of internal logical
+consistency and an illustrative walkthrough of four author-constructed scenarios, which showed
+that the decision logic routes each risk band to the intended responsible role and keeps the final
+decision with a human. No expert evaluation was conducted, and the classification accuracy of the
+risk-grading scheme, the suitability of its weights and thresholds, the legal adequacy of its data-
+protection provisions and its effect on cyberbullying in schools all remain unconfirmed. Future
+work will move the framework towards practice through technical prototyping of the components;
+calibration of the risk weights, thresholds and any threat override on independently classified
+cases, followed by testing on a held-out set; development and evaluation of multilingual detection
+services; legal and data-protection review and adaptation to Kazakhstan-specific policy
+requirements; stakeholder evaluation with educators, social pedagogues and administrators; and
+pilot implementation undertaken only after the appropriate ethical and institutional approvals have
+been obtained.
+
+                                                               6FLHQWLʻF-RXUQDORI$VWDQD,78QLYHUVLW\
+474                                                         ,661 3 ,661 ( ;
+                                                                        92/80(2&72%(5
+
+
+
+         Acknowledgments
+        The author declares no external funding for this study and reports no conflict of interest.
+         Recommendations
+        It is recommended that educational institutions treat any future implementation of the
+ framework as a governance project as much as a technical one: the detection service should be
+ selected and audited for bias and multilingual performance; risk weights, thresholds and role
+ mappings should be calibrated on independently classified cases and configured to local policy
+ before use; data flows and access rights should be reviewed by specialists in education law and
+ personal-data protection; and deployment should proceed only through supervised pilots with
+ human oversight and a clear contestation mechanism, so that automated signals remain advisory
+ throughout.
+
+                                              References
+         [1] Zawacki-Richter, O., Marín, V. I., Bond, M., & Gouverneur, F. (2019). Systematic
+ review of research on artificial intelligence applications in higher education – where are the
+ educators? International Journal of Educational Technology in Higher Education, 16, Article 39.
+ https://doi.org/10.1186/s41239-019-0171-0
+         [2] Chiu, T. K. F., Xia, Q., Zhou, X., Chai, C. S., & Cheng, M. (2023). Systematic literature
+ review on opportunities, challenges, and future research recommendations of artificial intelligence
+ in education. Computers and Education: Artificial Intelligence, 4, 100118.
+ https://doi.org/10.1016/j.caeai.2022.100118
+         [3] Ansary, N. S. (2020). Cyberbullying: Concepts, theories, and correlates informing
+ evidence-based best practices for prevention. Aggression and Violent Behavior, 50, 101343.
+ https://doi.org/10.1016/j.avb.2019.101343
+         [4] Gaffney, H., Farrington, D. P., Espelage, D. L., & Ttofi, M. M. (2019). Are
+ cyberbullying intervention and prevention programs effective? A systematic and meta-analytical
+ review. Aggression and Violent Behavior, 45, 134–153. https://doi.org/10.1016/j.avb.2018.07.002
+         [5] Rosa, H., Pereira, N., Ribeiro, R., Ferreira, P. C., Carvalho, J. P., Oliveira, S., Coheur,
+ L., Paulino, P., Veiga Simão, A. M., & Trancoso, I. (2019). Automatic cyberbullying detection: A
+ systematic       review.      Computers         in     Human        Behavior,        93,      333–345.
+ https://doi.org/10.1016/j.chb.2018.12.021
+         [6] Al-Garadi, M. A., Hussain, M. R., Khan, N., Murtaza, G., Nweke, H. F., Ali, I.,
+ Mujtaba, G., Chiroma, H., Khattak, H. A., & Gani, A. (2019). Predicting cyberbullying on social
+ media in the big data era using machine learning algorithms: Review of literature and open
+ challenges. IEEE Access, 7, 70701–70718. https://doi.org/10.1109/ACCESS.2019.2918354
+         [7] Salawu, S., He, Y., & Lumsden, J. (2020). Approaches to automated detection of
+ cyberbullying: A survey. IEEE Transactions on Affective Computing, 11(1), 3–24.
+ https://doi.org/10.1109/TAFFC.2017.2761757
+         [8] Kim, S., Razi, A., Stringhini, G., Wisniewski, P. J., & De Choudhury, M. (2021). A
+ human-centered systematic literature review of cyberbullying detection algorithms. Proceedings
+ of the ACM on Human-Computer Interaction, 5(CSCW2), Article 325, 1–34.
+ https://doi.org/10.1145/3476066
+         [9] Muneer, A., & Fati, S. M. (2020). A comparative analysis of machine learning
+ techniques for cyberbullying detection on Twitter. Future Internet, 12(11), 187.
+ https://doi.org/10.3390/fi12110187
+         [10] Hasan, M. T., Hossain, M. A. E., Mukta, M. S. H., Akter, A., Ahmed, M., & Islam, S.
+ (2023). A review on deep-learning-based cyberbullying detection. Future Internet, 15(5), 179.
+ https://doi.org/10.3390/fi15050179
+         [11] Iwendi, C., Srivastava, G., Khan, S., & Maddikunta, P. K. R. (2023). Cyberbullying
+ detection solutions based on deep learning architectures. Multimedia Systems, 29(3), 1839–1852.
+ https://doi.org/10.1007/s00530-020-00701-5
+
+ DOI: 10.37943/UBBN8952
+ © Rabiga Suleimenova, Nursulu Algozhaeva,                                                    475
+   Anar Alimbekova, Gulnaz Kydyrbayeva,
+   Raushan Koilybayeva, Assem Bulshekbayeva
+
+
+        [12] Yi, P., & Zubiaga, A. (2023). Session-based cyberbullying detection in social media:
+A       survey.       Online      Social      Networks        and      Media,       36,      100250.
+https://doi.org/10.1016/j.osnem.2023.100250
+        [13] Alotaibi, M., Alotaibi, B., & Razaque, A. (2021). A multichannel deep learning
+framework for cyberbullying detection on social media. Electronics, 10(21), 2664.
+https://doi.org/10.3390/electronics10212664
+        [14] Aldhyani, T. H. H., Al-Adhaileh, M. H., & Alsubari, S. N. (2022). Cyberbullying
+identification system based on deep learning algorithms. Electronics, 11(20), 3273.
+https://doi.org/10.3390/electronics11203273
+        [15] Obaid, M. H., Guirguis, S. K., & Elkaffas, S. M. (2023). Cyberbullying detection and
+severity        determination        model.       IEEE         Access,      11,       97391–97399.
+https://doi.org/10.1109/ACCESS.2023.3313113
+        [16] Arnott, D., & Pervan, G. (2014). A critical analysis of decision support systems
+research revisited: The rise of design science. Journal of Information Technology, 29(4), 269–293.
+https://doi.org/10.1057/jit.2014.16
+        [17] Mosqueira-Rey, E., Hernández-Pereira, E., Alonso-Ríos, D., Bobes-Bascarán, J., &
+Fernández-Leal, Á. (2023). Human-in-the-loop machine learning: A state of the art. Artificial
+Intelligence Review, 56(4), 3005–3054. https://doi.org/10.1007/s10462-022-10246-w
+        [18] Barredo Arrieta, A., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado,
+A., Garcia, S., Gil-Lopez, S., Molina, D., Benjamins, R., Chatila, R., & Herrera, F. (2020).
+Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges
+toward          responsible         AI.       Information         Fusion,         58,        82–115.
+https://doi.org/10.1016/j.inffus.2019.12.012
+        [19] Adadi, A., & Berrada, M. (2018). Peeking inside the black-box: A survey on
+explainable      artificial   intelligence    (XAI).      IEEE      Access,     6,    52138–52160.
+https://doi.org/10.1109/ACCESS.2018.2870052
+        [20] Floridi, L., & Cowls, J. (2019). A unified framework of five principles for AI in
+society. Harvard Data Science Review, 1(1). https://doi.org/10.1162/99608f92.8cd550d1
+        [21] Zacharis, G., & Papadakis, S. (2025). Can AI grade like a human? Validity, reliability,
+and fairness in university coursework assessment. Educational Process: International Journal, 19,
+Article e2025591. https://doi.org/10.22521/edupij.2025.19.591
+        [22] vom Brocke, J., Hevner, A., & Maedche, A. (2020). Introduction to design science
+research. In J. vom Brocke, A. Hevner, & A. Maedche (Eds.), Design science research. Cases (pp.
+1–13). Springer. https://doi.org/10.1007/978-3-030-46781-4_1
+        [23] Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design
+science research methodology for information systems research. Journal of Management
+Information Systems, 24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302

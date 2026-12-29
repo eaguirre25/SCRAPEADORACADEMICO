@@ -1,0 +1,2107 @@
+IN PARTNERSHIP WITH
+
+
+
+
+Secondary
+Education in Africa:
+Enrolment,
+Progression and
+Completion
+Aggregate trends across Africa,
+2015–2024 (Volume 1 of 3)
+Prepared for the Mastercard Foundation
+Secondary Education in Africa Initiative
+November • 2026
+
+                                                                 ENROLMENT, PROGRESSION AND COMPLETION                   2
+
+
+
+
+Mastercard Foundation                                      Acknowledgements
+333 Bay St, Suite 4900 Toronto, ON M5H 2R2, Canada         This analysis and report were authored by Laterite with
+Internet: https://mastercardfdn.org/                       support and review from the REAL Centre at Cambridge
+Email: info@mastercardfdn.org                              University.
+
+Citation                                                   Laterite acknowledges the institutions and country data
+Dimitri Stoelinga, José Rubio Valverde, Kelsey Hunt, and   teams whose reporting underpins this analysis, including
+Ricardo Sabates, Secondary Education in Africa:            UNESCO UIS, the World Bank, and verified national and
+Enrolment, Progression and Completion: Aggregate           project-held sources.
+Trends 2015–2024 (Laterite, 2026), background paper
+prepared for the Mastercard Foundation.                    Laterite also acknowledges the research partners,
+                                                           analysts, reviewers and education stakeholders who
+Cover photo                                                contributed to the validation and interpretation presented
+Sunshine Seeds / Shutterstock.com                          in this report.
+
+Disclaimer                                                 Use of AI
+This study was produced as background research for the     Portions of this document were developed with AI-
+report, Secondary Education in Africa: Expanding           assisted tools. All content was reviewed, edited, and
+Pathways to Work, Livelihoods, and Lifelong Learning       approved by the author(s), who remain responsible for
+(2026) in partnership with the Mastercard Foundation.      its content.
+The views expressed do not necessarily represent those
+of the Foundation, its staff, or its Board of Directors.   In alignment with Laterite’s AI policy, this study utilized
+                                                           Laterite AI, Codex and Claude Code to support the
+                                                           sourcing and verification of data, the development and
+License                                                    verification of statistical scripts in R and Stata, and the
+This work is licensed under CC BY-NC-SA 4.0.               drafting of report sections. The use of AI has made the
+To view a copy of this license, visit                      analysis presented in this report technically feasible,
+https://creativecommons.org/licenses/by-nc-sa/4.0/         within the available time and budget. Throughout the
+                                                           sourcing, analysis and reporting phase, Laterite’s
+© 2026 Mastercard Foundation                               researchers have reviewed all inputs, code, and outputs
+                                                           to make sure AI was used responsibly without
+DOI                                                        compromising the analytical rigor and depth. External
+https://doi.org/10.82975/MG8C-C467                         review was also provided by the REAL Centre at
+                                                           Cambridge University.
+
+                                                           Accessibility
+                                                           This document was prepared to meet the Web Content
+                                                           Accessibility Guidelines (WCAG) 2.1 Level AA and
+                                                           checked with the Microsoft Word and Adobe Acrobat
+                                                           Pro accessibility checkers. Some charts reproduced as
+                                                           images may not fully meet colour contrast requirements;
+                                                           their key information is described in the text. For an
+                                                           alternative format, contact info@mastercardfdn.org.
+
+                                                           Publication Date
+                                                           November 24, 2026
+
+                                                                     ENROLMENT, PROGRESSION AND COMPLETION   3
+
+
+
+
+Acronyms
+COVID-19   coronavirus disease 2019
+
+FQSE       Free Quality School Education
+
+GER        gross enrolment ratio
+
+ISCED      International Standard Classification of Education
+
+LightGBM   Light Gradient Boosting Machine
+
+MAE        mean absolute error
+
+NER        net enrolment rate
+
+OECD       Organisation for Economic Co-operation and Development
+
+RMSE       root mean squared error
+
+TVET       technical and vocational education and training
+
+UIS        UNESCO Institute for Statistics
+
+UNESCO     United Nations Educational, Scientific and Cultural Organization
+
+WASSCE     West African Senior School Certificate Examination
+
+                                                                                    ENROLMENT, PROGRESSION AND COMPLETION                         4
+
+
+
+
+Contents
+................................................................................................................................................... 1
+
+ACRONYMS ................................................................................................................................ 3
+
+CONTENTS ................................................................................................................................. 4
+
+EXECUTIVE SUMMARY .............................................................................................................. 6
+   Headline finding                                                                                                                                6
+   What the evidence shows                                                                                                                         6
+    Scale has grown, but access has moved slowly                                                                                                   6
+    Bottlenecks differ across systems                                                                                                              6
+    Completion is improving, but out-of-school rates remain high                                                                                   6
+   Interpretation and limitations                                                                                                                  6
+   Methodology                                                                                                                                     6
+
+INTRODUCTION: FOLLOWING YOUNG PEOPLE THROUGH THE SECONDARY EDUCATION
+SYSTEM ..................................................................................................................................... 7
+
+HOW SECONDARY ENROLMENT HAS EVOLVED ...................................................................... 9
+   2.1 One continent, but many different educational realities                                                                                   13
+   2.2 Has secondary expansion changed the mix of general and vocational pathways?                                                               16
+   2.3 Has expansion changed who provides schooling?                                                                                             19
+
+SYSTEM STRUCTURE, EXAMINATIONS AND PROGRESSION ................................................. 23
+   3.1 Education systems and high-stakes exams                                                                                                   23
+   3.2 Mandatory and free education                                                                                                              26
+   3.3 Are high-stakes exams associated with lower progression into lower secondary?                                                             28
+   3.4 Do enrolment drops line up with the end of mandatory or free schooling?                29
+   3.5 What does progression through the secondary education system look like, and how important
+   is the lower-to-upper secondary school transition barrier?                                    30
+   3.6 Is secondary enrolment rising because of larger cohorts, or because progression rates are
+   improving?                                                                                    33
+
+COMPLETION AND EXCLUSION .............................................................................................. 35
+   4.1 Is earlier completion in a lower level predictive of future completion at a higher level?                                                 38
+   4.2 Heterogeneity in completion and out-of-school outcomes                                                                                    39
+
+DISCUSSION ............................................................................................................................ 42
+   Expansion is being absorbed by demographic pressure                                                                                           42
+   There is no single continental progression bottleneck                                                                                         43
+   Institutional barriers converge at upper secondary                                                                                            43
+   Expansion has done little to diversify secondary pathways                                                                                     44
+
+                                                                            ENROLMENT, PROGRESSION AND COMPLETION                     5
+
+
+  Completion gains have not consistently reduced out-of-school rates                                                                44
+  Data quality, missing data and the limits of interpretation                                                                       45
+
+REFERENCES .......................................................................................................................... 46
+
+ANNEX 1: TECHNICAL ANNEX: IMPUTATION METHODOLOGY, VALIDATION AND
+INTERPRETATION .................................................................................................................... 49
+  Purpose and data universe                                                                                                         49
+  Core method                                                                                                                       49
+  Leakage controls                                                                                                                  50
+  Validation design                                                                                                                 50
+  Validation results                                                                                                                50
+  Reliability classes and reporting use                                                                                             51
+  Implications for the report                                                                                                       51
+  Key limitations                                                                                                                   52
+
+ANNEX 2: DATA SOURCES AND COUNTRY COVERAGE BY FIGURE ..................................... 54
+
+ANNEX 3: COUNTRY COVERAGE BY FIGURE ........................................................................ 56
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION           6
+
+
+
+
+Executive Summary
+Headline finding
+Secondary education in Africa has expanded substantially, but growth has not yet fundamentally transformed
+access, progression or completion. Larger cohorts are moving through the system and more young people
+are completing secondary education, yet institutional bottlenecks, limited capacity and persistently high out-of-
+school rates continue to shape outcomes across the continent.
+
+
+What the evidence shows
+Scale has grown, but access has moved slowly
+    •   Across 53 countries, secondary enrolment rose from 78.9 million students in 2015 to 110.2 million in
+        2024, while aggregate secondary gross enrolment increased more modestly, from 49.0% to 53.6%.
+    •   Most recent enrolment growth reflects larger cohorts moving through the education system rather
+        than a broad transformation in progression rates.
+    •   Among countries with comparable data, vocational enrolment has changed little as a share of
+        secondary enrolment; expansion remains concentrated in general education.
+
+Bottlenecks differ across systems
+    •   High-stakes examinations and other formal selection points are widespread. They are associated with
+        lower progression, while also marking wider constraints such as limited places, household costs and
+        uneven preparation.
+    •   The largest losses occur at different points across countries: gradually during primary education in
+        some systems, and at the transition from lower to upper secondary in many others.
+
+Completion is improving, but out-of-school rates remain high
+    •   Lower-secondary completion increased from 40.5% in 2015 to 47.7% in 2024; upper-secondary
+        completion rose from 29.9% to 34.3%.
+    •   In 2024, 31.1% of lower-secondary-age adolescents and 43.4% of upper-secondary-age youth were
+        out of school in the available modelled series.
+
+
+Interpretation and limitations
+Samples vary by indicator, country and year, so each figure should be read with its reported sample. The
+COVID-19 period disrupted both schooling and data collection; the absence of a sharp signal in smoothed
+modelled series should not be interpreted as evidence that disruption did not occur. Small differences
+between modelled country estimates should also be interpreted cautiously.
+
+
+Methodology
+The enrolment panel combines project-held UNESCO UIS and World Bank data with verified supplementary
+observations. A denominator-aware smoothing and imputation stack is followed by residual correction,
+accounting reconciliation, masked-value validation and reliability-based reporting rules.
+
+                                                                 ENROLMENT, PROGRESSION AND COMPLETION              7
+
+
+
+
+01
+Introduction: following young
+people through the secondary
+education system
+KEY TAKEAWAYS IN THIS CHAPTER:
+
+Taken together, six messages stand out. Secondary education has expanded substantially: enrolment passed
+100 million in 2021 and reached 110.2 million in 2024. Gross enrolment and completion rates have also risen,
+but progress remains gradual. Most of the increase in enrolment reflects larger cohorts moving through the
+education system, with improved progression rates making a more limited contribution. The main bottlenecks
+vary across countries: some systems lose the largest share of students during primary education, while others
+contract most sharply at the transition from lower to upper secondary. Among countries with comparable data,
+TVET has generally not increased as a share of secondary enrolment, meaning that expansion has done little
+to shift the balance between general and vocational pathways. Out-of-school rates also remain stubbornly
+high, particularly at upper-secondary age: more young people are completing secondary education, but large
+shares of adolescents and youth remain outside the education system.
+
+
+The 2020 report (Mastercard Foundation, 2020) framed secondary education as Africa’s “next
+frontier”: primary access had expanded, but the education system was not yet carrying enough young
+people into and through secondary school. Five years later, our assessment is that Africa has added
+millions of secondary students, but this has not yet fundamentally changed the odds that young
+people move smoothly through and complete secondary education. Secondary education has
+expanded in scale, but many systems are still struggling to turn larger primary cohorts into sustained
+progression, lower- and upper-secondary completion, and to achieve universal quality secondary
+education for all young people.
+
+This volume, the first in a series of three, focuses on three linked questions:
+
+    •   First, have secondary systems expanded enough to absorb growing numbers of young people?
+    •   Second, how do students move through grade transitions, and where do the largest losses occur?
+    •   Third, are increases in enrolment translating into higher completion rates and lower out-of-school
+        rates?
+
+The report moves in sequence: from the scale of enrolment, to progression through primary, lower secondary
+and upper secondary, and finally to completion and exclusion from education.
+
+We begin with a focus on enrolment because it gives the clearest picture of system scale. Enrolment
+trends do not tell us whether young people are attending regularly, learning effectively, or acquiring the skills
+
+                                                                ENROLMENT, PROGRESSION AND COMPLETION            8
+
+
+they need. But they do show whether secondary systems are expanding fast enough to keep pace with
+demographic growth and rising demand. We therefore start by estimating how many students are enrolled in
+lower and upper secondary education, how gross enrolment ratios have changed since 2015 and since the
+2020 report (Mastercard Foundation, 2020), and how expansion differs across countries. This includes a
+closer look at the largest secondary systems, the very different trajectories countries have followed, and the
+role of technical and vocational pathways within secondary education.
+
+The next step is to examine how young people move through the education system. Rising enrolment
+can reflect several different dynamics: larger primary cohorts reaching secondary age, improved transition
+rates between grades, better retention, or changes in how education systems are structured and classified. To
+unpack this, we look at the architecture of schooling across the continent: where primary ends, where lower
+and upper secondary begin, how long schooling is compulsory and free, and where formal selection points or
+high-stakes examinations regulate progression. We then use grade-by-grade enrolment data to follow
+students from Primary 1 through the end of upper secondary, identifying where the largest losses occur and
+whether recent enrolment growth is driven mainly by larger cohorts moving through the system or by
+improved progression rates.
+
+The chapter then turns to completion and out-of-school rates. This is where the enrolment story
+becomes a story about whether systems are carrying young people through to the end of secondary
+education. If secondary systems are expanding, are more young people actually completing lower and upper
+secondary? And are fewer adolescents and youth outside education altogether? The answer is mixed.
+Completion rates have generally improved, but out-of-school rates remain stubbornly high, especially at upper
+secondary age. This tension is central to the chapter: systems can produce more completers while still
+struggling to reduce exclusion if the school-age population is growing, progression remains uneven, or
+transition points continue to ration access.
+
+This chapter focuses on the overall structure and movement of students through the education
+system. It does not yet ask, in detail, who is being left behind. Questions of gender, wealth, disability,
+geography, displacement, and intersecting disadvantage are taken up in the next chapter.
+
+The period covered by this chapter was heavily affected by COVID-19. The pandemic disrupted
+education systems worldwide, and in some countries the effects were severe and prolonged. It also affected
+the evidence base itself. School closures, delayed censuses, interruptions to administrative reporting,
+disrupted examinations, and reduced government capacity all made it harder to collect accurate and
+comparable data on enrolment, progression and completion. This matters for how the findings in this chapter
+should be read. The absence of a clear COVID-19 signal in the enrolment, transition and completion series
+should not be interpreted as evidence that the pandemic did not disrupt schooling. Rather, it reflects both the
+limitations of the data available around the COVID-19 period and the fact that the modelled series used for
+enrolment and completion are designed to smooth over short-term shocks. At the same time, the available
+evidence suggests that, at the aggregate level, secondary systems have broadly returned to their previous
+trajectory: average growth in enrolment and completion rates after COVID-19 appears broadly consistent with
+pre-pandemic trends.
+
+Volume 2 of this series focuses on inequalities and disadvantages in enrolment, completion and out-
+of-school rates; volume 3 focuses on secondary education and the transition to work.
+
+                                                                         ENROLMENT, PROGRESSION AND COMPLETION                    9
+
+
+
+
+02
+How secondary enrolment has
+evolved
+
+ KEY TAKEAWAY
+
+ Secondary education has expanded substantially, reaching 110.2 million students in 2024, but gross enrolment ratios have risen
+ only modestly, suggesting that much of this growth has been absorbed by larger cohorts rather than transforming access.
+ Progress varies widely across countries and remains constrained by differences in capacity, policy and system structure.
+ Expansion has also been concentrated in general education: among countries with comparable data, vocational enrolment has
+ changed little as a share of secondary enrolment.
+
+
+
+To understand how secondary education in Africa has evolved over the past decade, and in particular
+since 2020, when the previous Secondary Education in Africa report by the Mastercard Foundation
+was released, we start by looking at enrolment trends. Enrolment trends of course do not tell us
+everything about attendance, or the quality and effectiveness of secondary education, but they do provide a
+sense of scale and of how access to secondary education is changing.
+
+At the aggregate level, secondary enrolment in Africa has expanded substantially. For the 53 countries
+included in the headline estimates, secondary enrolment rose from 78.9 million students in 2015 to 110.2
+million in 2024, passing the 100 million mark in 2021. Since 2020, estimated secondary enrolment has
+increased by 14.7 million students, from 95.5 million to 110.2 million. Over 2015–2024, this implies an
+average increase of about 3.5 million additional secondary students each year. Secondary GER also rose,
+from 49.0% in 2015 to 53.6% in 2024, indicating that enrolment grew faster than the secondary-school-age
+population. Using the latest available UIS secondary teacher counts, this growth would imply roughly 160,000
+additional secondary teachers per year just to prevent pupil-teacher ratios from rising (assuming the current
+continental median of 22 students per secondary school teacher). Classroom needs are not directly observed
+in the modelling dataset; under an illustrative benchmark of 40 students per classroom, the same growth
+would imply around 88,000 additional classroom equivalents per year.
+
+                                                                                ENROLMENT, PROGRESSION AND COMPLETION                       10
+
+
+
+
+Figure 1. Enrolment in Africa, 2015–2024. N=53 countries included in the headline estimates. Source: UNESCO UIS and World Bank data, with
+Laterite modelled estimates where observed values are missing; see Annex 2.
+
+These headline estimates should be interpreted with the limitations of the underlying data in mind
+(see box 1). Because data availability varies by indicator, country and year, the sample changes across
+analyses. Each figure caption or accompanying text reports the relevant sample, and comparisons should be
+read within that figure-specific sample rather than as a fixed panel for the whole chapter.
+
+In absolute terms, most of the increase in enrolment has occurred at lower secondary level. We
+estimate that lower secondary enrolment grew from 49.9 million students in 2015 to 67.9 million in 2024, an
+increase of 18.0 million students, or about 36%. In relative terms, expansion has been fastest at upper
+secondary level, where enrolment increased from 29.0 million to 42.4 million students, an increase of 13.3
+million, or about 46%.
+
+The increase in secondary enrolment has outstripped population growth, but only modestly. Between
+2015 and 2024, the aggregate secondary gross enrolment ratio increased by 4.6 percentage points, from an
+estimated 49.0% to 53.6%. Lower secondary GER increased from 56.6% in 2015 to 60.6% in 2024, while
+upper secondary GER increased more sharply, from 39.9% to 45.3%. This suggests that secondary systems
+are expanding, but not yet fast enough to transform access at the pace implied by demographic pressure and
+rising demand for post-primary education, a gap that reads primarily as a supply-side constraint, since
+repetition bulges before exam gates and stubborn out-of-school rates signal unmet demand for scarce places
+rather than weak demand for schooling. 1 As we show later in the report, this expansion reflects the gradual
+movement of much larger primary cohorts through the education system, though with delays, repetition, and
+attrition along the way.
+
+
+1
+  Aggregate enrolment data cannot formally separate supply from demand, but the pattern of queuing,
+rationing, and cost-linked drop-off is most consistent with capacity lagging demand
+
+                                                                                   ENROLMENT, PROGRESSION AND COMPLETION                     11
+
+
+
+
+Figure 2. Estimated gross enrolment ratios by education level, using modelled data. N=53 countries included in the headline estimates. Own
+calculations.
+
+The largest secondary education systems are highly concentrated. The six largest systems shown in
+Figure 3 – Nigeria, Egypt, DR Congo, Ethiopia, Kenya and Algeria – account for an estimated 53.6 million
+secondary students, or 48.6% of all secondary enrolment in the 53-country headline panel in 2024. Nigeria
+alone accounts for 14.2 million students, while Nigeria and Egypt together account for 26.0 million students, or
+about one quarter of the total. These comparisons should be read with some caution, because totals are
+partly influenced by how each country structures secondary education and what is officially classified as
+secondary. Some systems have five years of secondary education, others six or seven. The uncertainty
+intervals also reflect uncertainty in modelled enrolment values, but do not fully capture uncertainty around the
+school-age population estimates used in GER calculations. That said, trends in a small number of populous
+countries have a large influence on the aggregate continental enrolment story.
+
+                                                                                  ENROLMENT, PROGRESSION AND COMPLETION                     12
+
+
+
+
+Figure 3. Largest secondary education systems, based on estimated student population. Top 20 of the 53 countries included in the headline
+estimates. Own calculations, based on UNESCO UIS data.
+
+
+BOX 1: HOW MISSING ENROLMENT VALUES WERE IMPUTED (ALSO SEE ANNEX 1)
+
+The analysis is constrained by gaps and inconsistencies in the underlying data. In the raw UNESCO
+Institute for Statistics (UIS) data, lower-secondary gross enrolment ratio (GER) is observed for 47.9% of
+country-year cells and upper-secondary GER for 42.3%. Adding Ministry-published data harmonised through
+Laterite’s grade-by-grade dataset increases coverage to 58.3% and 55.4%, respectively.
+
+Greater coverage does not necessarily mean greater accuracy. Reported enrolment may be affected by
+incomplete school returns; changes in the coverage of private, non-formal and technical and vocational
+education and training (TVET) providers; inconsistent treatment of repeaters and examination candidates; and
+breaks in definitions or reporting systems. Many countries still report aggregate school counts rather than
+learner-level records. This makes it difficult to identify duplicate registrations, distinguish transfers from
+dropout, or track progression from lower to upper secondary. GER estimates are also sensitive to errors in
+age data and population projections, particularly where late entry, repetition, displacement or outdated census
+projections affect estimates of the official school-age population.
+
+                                                                 ENROLMENT, PROGRESSION AND COMPLETION          13
+
+
+
+To fill country-year gaps, we combine observed UIS/World Bank series with verified Ministry data and
+use a denominator-first modelling approach. We first establish consistent school-age population
+denominators and then estimate missing enrolment and GER values using the country’s own historical trend,
+adjacent education levels, sex-disaggregated series, education-system structure and other internal
+consistency checks. The model is fitted to a panel covering 54 African countries from 2015 to 2024; data from
+2010–2014 are used only to provide historical context. Modelled UIS or GEM Report estimates of completion
+and out-of-school rates are not used as predictors, avoiding circularity; they are used only as external
+comparators.
+
+The model focuses on GER and aggregate enrolment by year, education level and gender. Net
+enrolment rates (NERs) are also policy-relevant, but they require systems to identify reliably which enrolled
+learners fall within the official age range. Across the 2015–2024 source panel, secondary NER is observed for
+only 15.2% of country-year cells. UIS reports NER for just 31 countries, with no observations after 2019.
+Consequently, all values for 2020–2024 would need to be modelled. NER is therefore excluded from the main
+findings, which rely instead on GER and aggregate enrolment.
+
+Imputed values should be interpreted as analytical estimates, not as replacements for official
+statistics. The method performs best where a country has observations close to the missing year, credible
+school-age population estimates and consistent information across education levels and sex-disaggregated
+series. It is less reliable where gaps are long, data sources are inconsistent, entire national series are missing
+or population denominators are weak. Estimates for recent years are particularly uncertain when no
+subsequent observation is available to anchor the trend. The model may therefore miss major disruptions
+caused by conflict, displacement, climatic shocks or abrupt policy changes. Because it smooths trends over
+time, it is also not designed to identify short-lived shocks such as those associated with COVID-19.
+
+Each output is assigned a reliability class. High-confidence observed or reconciled estimates are
+eligible for headline charts; medium-confidence estimates are retained for annexes and sensitivity
+analysis; and low-confidence estimates are suppressed. In the corrected July 2026 reporting extract,
+11,922 rows are headline-eligible, 909 are retained only for annex or sensitivity analysis, and 1,119 are
+suppressed.
+
+
+2.1 One continent, but many different educational realities
+The aggregate trend tells an important story of expansion, but it also hides major differences between
+countries. Secondary education in Africa is not one system moving at one pace. Countries start from very
+different levels of enrolment, have expanded at different speeds, and face different constraints.
+
+Figure 4 shows this variation using modelled secondary gross enrolment ratios for the 46 countries
+with acceptable data-quality estimates in both 2015 and 2024. These estimates are useful for
+understanding broad direction and relative position, but they should not be read as precise administrative
+counts because these are modelled values with estimation errors (see Annex 1). The estimates are strong
+enough to show broad direction and large differences, but small differences between countries should
+therefore not be over-interpreted.
+
+Access to secondary education varies a lot. In 2024, estimated secondary GER ranged from around 20%
+in Niger and 23% in Chad to above 100% in Algeria and Sao Tome and Principe (note that values above
+100% usually reflect late entry, repetition, over-age enrolment, or the inclusion of learners outside the official
+secondary-school-age range). The broader Sahel region, including Niger, Chad, Burkina Faso and Mali,
+stands out as the area where secondary education has fallen behind the furthest. These countries face a
+particularly difficult combination of poverty, demographic pressure, climate stress, insecurity and weak state
+
+                                                                              ENROLMENT, PROGRESSION AND COMPLETION                   14
+
+
+capacity. At the other end of the distribution are several of the continent’s wealthier or more urbanised
+systems, including Algeria, Egypt, Morocco, Tunisia (Northern African countries) and Mauritius, as well as
+outliers such as Sierra Leone, which we will discuss further.
+
+
+
+
+Figure 4. Changes in secondary GER, 2015–2024. N=46 countries with acceptable-quality estimates in both 2015 and 2024. Source: UNESCO UIS
+and World Bank data, with Laterite modelled estimates where observed values are missing; see Annex 2.
+
+The overall country-level story is one of modest improvement. Among the 46 countries included in Figure
+5, the mean change in secondary GER between 2015 and 2024 was +5.9 percentage points. Most countries
+moved in the right direction: 35 recorded an increase. But progress was far from universal. Eleven countries
+saw secondary GER decline, and the range was wide: from -14.4 percentage points in Cameroon to +44.8
+
+                                                                                 ENROLMENT, PROGRESSION AND COMPLETION                     15
+
+
+percentage points in Sierra Leone. These country-level changes should be read as indicative rather than
+precise: because many of the underlying GER values are modelled, each country’s change carries a wide
+uncertainty band, and no individual country’s change is statistically distinguishable from zero at conventional
+confidence levels. The robust finding is the distribution itself, most countries shifting upward, a minority
+slipping back, rather than any single country’s exact figure.
+
+
+
+
+Figure 5. Distribution of secondary GER change, 2015 to 2024. N=46 countries with acceptable-quality estimates in both years. Source: UNESCO
+UIS and World Bank data, with Laterite modelled estimates where observed values are missing; see Annex 2.
+
+
+
+The countries with the largest increases in GER show that policy choices matter. Sierra Leone, Côte
+d’Ivoire, Morocco and Mozambique all illustrate ways in which governments have succeeded in expanding
+access by changing rules, reducing costs or extending basic education:
+
+     •    In Sierra Leone, the Free Quality School Education programme, launched in 2018, shifted
+          major direct costs from households to the state in government and government-assisted
+          schools, including tuition fees, public examination fees, textbooks and other learning
+          materials (Ministry of Finance, 2023; Statistics Sierra Leone, 2023). The enrolment response was
+          large: the Sierra Leone Out-of-School Children Study reports a 34% increase in national school
+          enrolment between June 2018 and June 2019, including increases of 43% at junior secondary and
+          48% at senior secondary (Government of Sierra Leone, Irish Aid and UNICEF, 2021).
+     •    Côte d’Ivoire followed a different path. Its 2015 education law made schooling compulsory for
+          children aged 6 to 16, broadly covering primary and lower secondary education. OECD analysis
+          reports that secondary gross enrolment subsequently increased by more than 20 percentage points,
+          reaching 61% in 2021 (OECD, 2025).
+     •    Morocco represents a longer-run expansion story: between 2000 and 2023, the out-of-school rate
+          fell from 42% to 6% among adolescents of lower-secondary age, and from 63% to 23% among youth
+
+                                                              ENROLMENT, PROGRESSION AND COMPLETION        16
+
+
+         of upper-secondary age, supported by school construction, social transfers, school transport and
+         boarding provision (UNESCO Global Education Monitoring Report Team, 2026a).
+     •   Mozambique is more complicated. Its 2018 reform extended free and compulsory education from
+         seven to nine years, removed the Grade 5 transition examination, and reclassified Grade 7 as lower
+         secondary. This expanded the formal post-primary education cycle, but also means that part of the
+         recorded increase reflects a change in system structure, not only an expansion of traditional
+         secondary-school capacity (UNESCO Global Education Monitoring Report Team, 2026b; Bassi,
+         Medina and Nhampossa, 2019).
+
+These examples are encouraging, but they are also cautionary. Rapid access expansion can put
+pressure on classrooms, teachers, financing and data systems. In Sierra Leone, senior-secondary enrolment
+is affected by WASSCE re-sitters being counted alongside regular pupils (Ministry of Basic and Senior
+Secondary Education, 2023; West African Examinations Council, n.d.). In Côte d’Ivoire, expansion has not
+eliminated concerns about learning conditions, repetition, school violence, teacher absence and household
+costs (UNESCO IIEP Office for Africa, 2024; UNICEF Innocenti, 2023). In Morocco, lower-secondary
+repetition rose after 2015 (UNESCO Global Education Monitoring Report Team, 2026a). In Mozambique,
+administrative and survey estimates diverge sharply in a context marked by conflict, cyclones, COVID-19
+closures, weak infrastructure and absenteeism (UNESCO Global Education Monitoring Report Team, 2026b;
+Bassi, Medina and Nhampossa, 2019). 2
+
+
+    Country example: Cameroon. Cameroon shows how access gains can reverse when conflict,
+    displacement and weak system resilience interact. The World Bank reports that secondary GER fell from
+    59% in 2015 to 45% in 2021, while secondary net enrolment fell from 44% to below 37% and the primary-
+    to-secondary transition rate declined from 68% in 2014 to 48% in 2021 (World Bank, 2024). Schooling
+    was disrupted by the Anglophone crisis in the North-West and South-West and by poverty and
+    displacement pressures in the Far North, against a backdrop of financing, teacher deployment and
+    administrative constraints (World Bank, 2020; Human Rights Watch, 2021; Education Cannot Wait, 2022;
+    World Bank, 2024).
+
+
+2.2 Has secondary expansion changed the mix of general and vocational
+pathways?
+Before moving from scale to progression, we also check whether the composition of secondary
+education has changed. So far, the analysis has treated secondary enrolment as an aggregate. But
+secondary systems can expand through different pathways: general academic programmes, vocational and
+technical programmes, or some combination of the two. This section asks whether recent secondary
+expansion has been accompanied by a shift in the balance between general and vocational secondary
+education.
+
+The Mastercard Foundation’s 2020 Secondary Education in Africa report emphasized the need for
+more flexible and labour-market-relevant pathways for young people moving through secondary
+education. It called for technical and vocational skills to be strengthened within secondary education,
+
+
+2
+ Administrative estimates are compiled from school returns submitted to ministries through education
+management information systems, and so count learners as reported by schools; survey estimates come from
+nationally representative household samples, which record whether household members attend school. The
+two diverge where school returns are incomplete or double-count learners, where the coverage of private,
+non-formal and TVET provision is uneven, where the population denominators differ, and because surveys
+carry sampling error. Neither is a corrected version of the other, so a large gap between them usually signals
+a reporting or coverage problem rather than one figure being wrong.
+
+                                                                                  ENROLMENT, PROGRESSION AND COMPLETION                       17
+
+
+including through TVET courses in general secondary schools and clearer routes for lower- and upper-
+secondary learners between general education, TVET and post-secondary options.
+
+Secondary education, under UNESCO’s ISCED framework, covers ISCED 2 lower secondary and
+ISCED 3 upper secondary. TVET is included in secondary enrolment when it is mapped to vocational
+education at either of these levels. Vocational programmes prepare learners for specific occupations and
+recognised labour-market qualifications, unlike general education, which is not occupation-specific. In
+principle, UIS uses country-validated ISCED mappings to make these distinctions comparable internationally,
+but in practice TVET classification can be imperfect because national programmes are not always clearly
+harmonised by entry requirements, duration, orientation or qualification awarded. Another factor to keep in
+mind is that coverage of TVET enrolment data is low. In our UNESCO UIS panel, the secondary vocational
+enrolment share is observed for only 35.2% of country-year pairs. More generally, UNESCO identifies uneven
+definitions and standards, inadequate coverage, comparability and timeliness, and limited data-management
+capacity and resources as persistent constraints on internationally comparable TVET statistics (UNESCO,
+2024).
+
+
+
+
+Figure 6. Vocational enrolment as a share of secondary enrolment. N=25 countries with TVET data in both period averages. Sour ce: UNESCO UIS
+vocational and secondary enrolment series; see Annex 2.
+
+Note: A falling vocational share does not necessarily indicate a shrinking sector. In Rwanda, for example, absolute vocational secondary enrolment
+grew by roughly 79% between 2011 and 2024, while general secondary enrolment grew faster, by around 112%, causing the vocational share to fall.
+These figures refer only to secondary-level vocational education and exclude post-secondary TVET. Source: authors’ calculations using UNESCO
+UIS enrolment data.
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION         18
+
+
+Across the 25 countries with TVET data in both the 2015–2019 and 2020–2024 periods, vocational
+enrolment shares vary widely. In the 2020–2024 period average, vocational students range from 0.2% of
+secondary enrolment in Mauritania and around 0.5% in Comoros and Tanzania, to more than 20% in Angola,
+Egypt and Cameroon. DR Congo also has a large vocational track, at 18.8% of secondary enrolment. In
+absolute terms, Egypt and DR Congo have the largest estimated secondary vocational enrolments, followed
+by Angola and Cameroon.
+
+Overall, however, the vocational share of secondary enrolment has changed little since 2020.
+Comparing 2020–2024 with 2015–2019, the median change is close to zero: twelve countries record an
+increase and thirteen record a decrease, and only five move by more than two percentage points in either
+direction. Seychelles and Angola are the clearest upward exceptions, rising from 4.5% to 12.8% and from
+14.1% to 21.4%, respectively. Angola’s increase is consistent with a genuine policy effort to formalise
+technical-vocational education within the secondary system (see country example).
+
+
+Country example: Angola. Between 2015 and 2026, Angola’s lower-secondary vocational education
+became more clearly formalised within the national school system. The 2016 Education Law, later amended
+in 2020, defined Formação Profissional Básica as the first cycle of technical-professional secondary
+education, covering Grades 7–9 and normally starting after primary school, rather than treating it mainly as a
+separate vocational-training route (Republic of Angola, 2016, 2020, 2023). This gave lower-secondary TVET
+a clearer role: consolidating basic education while introducing practical, technical and entrepreneurial skills
+linked to further study and work. Implementation was reinforced through the EU-funded RETFOP programme,
+which supported curricula, teacher training, school management systems, internships and links with
+employers between 2018 and 2024 (Expertise France, 2023). The creation of Angola’s National Qualifications
+System in 2022 further anchored TVET in a competency-based framework, linking school-based technical
+education to nationally recognised qualifications and labour-market needs (Republic of Angola, 2022; Instituto
+Nacional de Qualificações, 2024). Overall, the main change was a shift toward a more structured,
+qualifications-based and labour-market-oriented lower-secondary vocational pathway, though evidence on
+enrolment and outcomes for Grades 7–9 remains limited.
+
+
+The countries with some of the largest vocational shares, including Cameroon, Egypt and DR Congo,
+remain close to their pre-2020 levels, moving by around one percentage point or less. Their sizeable
+vocational tracks appear to be structural features of these systems rather than signs of recent expansion.
+Egypt is the clearest example of a long-established, large-scale secondary technical education system: in
+2023/24, MoETE-administered technical schools served around 2.2 million students across 3,386 schools,
+rising to more than 2.7 million once the wider TVET sector is included (European Training Foundation, 2025).
+Since 2018, Egypt has pursued reform through TE 2.0, introducing competence-based curricula, teacher
+training, employer engagement, work-based learning and efforts to shift social perceptions of technical
+education (European Training Foundation, 2025). Yet Egypt also illustrates why scale is not the same as
+success: a recent study finds no clear employment or wage advantage for vocational over general upper-
+secondary graduates, and notes that general graduates in the private sector are more likely to hold formal
+jobs (Kemper and Renold, 2024).
+
+This broader pattern is also visible when changes in TVET share are plotted directly against changes
+in overall secondary enrolment. Figure 7 shows the period-average change in each country’s secondary
+GER on the horizontal axis and the change in vocational share on the vertical axis, comparing 2015–2019
+with 2021–2024 for the 21 countries with enough data for both comparisons. The fitted line is essentially flat,
+and most countries cluster tightly around zero on the vertical axis irrespective of how their secondary GER
+has moved. Where secondary systems have expanded, they have done so on average by adding general
+rather than vocational places.
+
+                                                                                 ENROLMENT, PROGRESSION AND COMPLETION                      19
+
+
+
+
+Figure 7. Changes in TVET share and secondary GER. N=22 for countries with sufficient data; Seychelles is excluded from the plotted sample as a
+visual outlier, leaving 21 countries shown. Source: UNESCO UIS TVET share and secondary GER series, with modelled GER used as fallback; see
+Annex 2.
+
+
+
+
+2.3 Has expansion changed who provides schooling?
+The first two questions in this chapter asked whether secondary systems have grown, and whether that
+growth changed the balance between general and vocational pathways. A third question is who provides the
+schooling. Expansion can be delivered through public systems, through private institutions, or through some
+combination of the two, and the answer matters for cost, for equity, and for the levers a government actually
+holds. This section uses UNESCO UIS data on the share of enrolment in private institutions.
+
+Private provision is not evenly spread across the education ladder. Figure 8 shows the share of enrolment in
+private institutions at four levels, with each country at its latest available year. The median country places 16.4
+percent of primary enrolment in private institutions, 14.1 percent at lower secondary, 22.6 percent at upper
+secondary and 27.5 percent at tertiary. This is not a simple upward gradient: private provision is smaller at
+lower secondary than at primary, and then rises sharply at upper secondary.
+
+                                                                                    ENROLMENT, PROGRESSION AND COMPLETION                        20
+
+
+
+
+Figure 8. Share of enrolment in private institutions, by education level. N=52 countries at primary, 47 at lower secondary, 43 at upper secondary and
+42 at tertiary, each at its latest available year between 2012 and 2025. Shares are of students enrolled at the level shown, not of the school-age
+population. Source: UNESCO UIS ETOIP private-institution enrolment indicators, February 2026 release; see Annex 2.
+
+That dip is consistent with the policy architecture described in section 3.2. Lower secondary is the level most
+often covered by compulsory schooling laws and by fee-free provision, and it is where the obligation on the
+state to provide is strongest. Upper secondary is where those guarantees most often end. The private share
+rises at precisely the point where public entitlement stops, which is also the transition this volume identifies as
+the main progression bottleneck.
+
+Variation between countries is far larger than the variation between levels. Figure 9 ranks countries by the
+private share of secondary enrolment at their latest available year. The range runs from 1.4 percent in
+Lesotho to 79.2 percent in Somalia, with a median of 20.2 percent. Algeria, Eswatini and Botswana sit below
+5 percent, while Zimbabwe, Liberia and Cote d'Ivoire are above 60 percent. A continental average would
+describe almost none of these systems.
+
+                                                                                   ENROLMENT, PROGRESSION AND COMPLETION                       21
+
+
+
+
+Figure 9. Private share of secondary enrolment, by country. N=45 countries, each at its latest available year between 2012 and 2025, printed beside
+each bar. Source: UNESCO UIS ETOIP private-institution enrolment indicators, February 2026 release; see Annex 2.
+
+
+Over the decade the direction of travel has been towards more private provision, although not everywhere.
+Figure 10 compares the average private share in 2010 to 2014 with the average in 2020 to 2024, for the 26
+countries reporting in both windows. The share rose in 17 of them, by an average of 3.4 percentage points,
+with the largest increases in Angola, Chad and Mali, each above 18 percentage points. It fell in nine, most
+sharply in Rwanda and Tanzania.
+
+                                                                               ENROLMENT, PROGRESSION AND COMPLETION                    22
+
+
+
+
+Figure 10. Change in the private share of secondary enrolment, early 2010s to early 2020s. N=26 countries reporting in both windows; window
+means over 2010-2014 and 2020-2024. Source: UNESCO UIS ETOIP private-institution enrolment indicators, February 2026 release; see Annex 2.
+
+Two cautions attach to this measure. The denominator is students already enrolled at the level in question,
+not the school-age population, so a rising private share does not by itself mean more children are in school; it
+is equally consistent with public enrolment falling. And private here means an institution not operated by a
+public authority, irrespective of who funds it, so government-subsidised and faith-based schools are counted
+as private. Across countries the private share is weakly negatively correlated with the secondary gross
+enrolment ratio, which is consistent with private provision expanding where public systems reach least far, but
+the association is descriptive and no direction of causation can be established from these data.
+
+                                                                 ENROLMENT, PROGRESSION AND COMPLETION           23
+
+
+
+
+03
+System structure, examinations and
+progression
+KEY TAKEAWAY:
+
+Progression through education systems is shaped by a combination of institutional barriers and country-
+specific bottlenecks. High-stakes examinations are widespread and are associated with substantially lower
+progression into lower secondary, although they often mark broader constraints such as limited places, costs
+and uneven preparation rather than acting alone. Enrolment also tends to fall where mandatory or free
+schooling ends, but these boundaries frequently coincide with examinations and cycle transitions, making
+their effects difficult to separate. The largest losses occur at different points across countries: often gradually
+during primary education or, just as commonly, at the transition from lower to upper secondary. Meanwhile,
+recent secondary enrolment growth has been driven mainly by larger cohorts moving through the system,
+rather than by broad improvements in progression rates.
+
+
+3.1 Education systems and high-stakes exams
+In this section, we examine how the structure of education systems shapes progression through
+secondary education. Countries differ in where primary ends, where secondary begins, how long each cycle
+lasts, and whether students must pass high-stakes exams or other selection points to advance. These
+differences matter: the same grade can represent different levels of schooling across countries, and
+transitions between cycles are not always automatic.
+
+Figure 11 maps this architecture across 54 African countries in 2024. Each row represents one country,
+with blocks denoting grade positions: yellow for primary, orange for lower secondary, red for upper secondary,
+and teal for secondary education in systems not split into lower and upper cycles. Boundary markers identify
+the two key transitions, primary-to-secondary and lower-to-upper secondary. Solid black markers indicate
+high-stakes exams or other formal selection points, while grey dashed markers indicate structural transitions
+without formal selection.
+
+Three patterns stand out. First, there is no single African secondary-school structure. The 6-3-3 ladder is
+common, but 5-4-3, 6-4-3, 7-3-2, 7-4-2, 8-4 and 9-3 systems all appear. Second, the entry point into
+secondary education varies: secondary can begin after as few as five or as many as nine years of primary
+schooling. Third, formal selection points are widespread. At the primary-secondary transition, 36 of 54
+countries (66.7%) use a high-stakes exam or other formal selection point; among the 49 countries with a
+separately identified lower secondary cycle, 33 (67.3%) do so. Selection is even more common at the lower-
+to-upper-secondary transition, where 45 of the 52 applicable countries (86.5%) have a high-stakes exam or
+other formal selection point.
+
+                                                              ENROLMENT, PROGRESSION AND COMPLETION        24
+
+
+This makes the lower-to-upper secondary transition one of the clearest institutional bottlenecks in the
+education system. A fall in enrolment between the two cycles may reflect household costs, capacity
+constraints, repetition, dropout or shifting demand, but it may also reflect a high-stakes exam or formal
+selection point regulating who is allowed to continue. Countries with longer primary cycles, shorter secondary
+cycles, or unsplit secondary structures may likewise appear different in grade-by-grade comparisons even
+when serving similar age groups. High-stakes examinations can also create unequal treatment across cohorts
+when their difficulty changes from year to year. In Ghana, differences in WASSCE mathematics examination
+difficulty explained more than 80% of the variation in pass rates across 2011–2019, with substantial
+consequences for which candidates passed (Rossiter et al., 2021).
+
+
+
+
+  Richard Julliart/Shutterstock
+
+                                                                                  ENROLMENT, PROGRESSION AND COMPLETION                      25
+
+
+
+
+Figure 11. Education system architecture, 2024. N=54 countries. Sudan’s lower-to-upper-secondary marker reflects the formally re-adopted 6-3-3
+structure and Grade 9 certificate examination; evidence confidence for Sudan is low, as conflict has disrupted both implementation and
+documentation of this policy since 2021. Source: EMIS high-stakes exam and education structure workbook; see Annex 2.
+
+                                                             ENROLMENT, PROGRESSION AND COMPLETION        26
+
+
+3.2 Mandatory and free education
+System architecture also depends on how far the state formally requires and supports children to stay
+in school. Figure 12 maps mandatory and free education across the same 54 countries: each tile is one year,
+and tiles are shaded according to the four categories in the legend: both mandatory and free, mandatory only,
+free only, and neither mandatory nor free. These are formal policy commitments rather than lived realities;
+households may still bear costs for uniforms, transport, materials, fees or boarding.
+
+State commitments are strongest at the primary level and weaken further up the system. Every country
+in the sample makes primary education mandatory, and 53 of 54 (98.1%) provide at least six free years.
+Beyond primary, only 31 countries (57.4%) require nine years or more, 17 (31.5%) require ten or more, and
+just three (5.6%) mandate twelve.
+
+Lower secondary tends to mark the outer boundary of mandatory schooling: 30 of the 49 countries
+with a distinct lower secondary cycle (61.2%) make it mandatory through that stage, but only 7 (14.3%)
+extend mandatory schooling into upper secondary. Free education reaches slightly further – 34 countries
+(69.4%) provide it through lower secondary and 16 (32.7%) through upper secondary – but upper secondary
+remains the exception. In most systems mandatory and free years align, though 17 countries extend free
+schooling beyond the mandatory period. In four – Guinea-Bissau, Togo, Cabo Verde and Senegal – the
+reverse holds: mandatory schooling exceeds free schooling, leaving families legally required to keep children
+in school after free schooling has ended.
+
+This reinforces the point that upper secondary is often where the school ladder becomes less publicly
+guaranteed and more selective. Progression into upper secondary depends not only on demand, capacity
+and household resources, but also on the design of mandatory and free-schooling rules: upper secondary is
+typically where mandatory schooling ends, where free education often no longer applies, and where a high-
+stakes exam or other formal selection point must be cleared.
+
+                                                                                ENROLMENT, PROGRESSION AND COMPLETION                    27
+
+
+
+
+Figure 12. Mandatory and free education years, 2024. N=54 countries; applicable lower- and upper-secondary denominators vary by system
+structure. Source: EMIS high-stakes exam and education policy workbook; see Annex 2.
+
+                                                                ENROLMENT, PROGRESSION AND COMPLETION          28
+
+
+3.3 Are high-stakes exams associated with lower progression into lower
+secondary?
+The 2020 report and its supporting background paper identified the primary-to-secondary transition
+as a major equity and access concern, shaped by both demand- and supply-side barriers (Mastercard
+Foundation, 2020; Sefa-Nyarko et al., 2018). We update this question using recent grade-by-grade
+enrolment data, asking whether high-stakes exams are associated with lower progression from the final grade
+of primary into the first grade of lower secondary.
+
+The analysis includes country-years for which three pieces of information are available: enrolment in
+the final primary grade, enrolment in the first lower-secondary grade, and the country’s examination
+policy in that year. This produces a sample of 94 country-year observations from 22 countries between 2018
+and 2024. A country-year represents one country observed in one year. Countries can therefore appear
+several times, although not every country has data for every year.
+
+We calculate the transition ratio by dividing enrolment in the first lower-secondary grade by
+enrolment in the final primary grade. A ratio of 100% means that enrolment is the same in the two grades.
+A value below 100% indicates a fall at the transition. Because the data contain aggregate grade-level
+enrolment rather than records that follow individual learners, this is an indicator of apparent progression, not a
+direct measure of how many learners successfully made the transition.
+
+The results show a clear descriptive difference. Where a high-stakes examination was present, enrolment
+in the first lower-secondary grade was, on average, 18.3% lower than enrolment in the final primary grade—
+equivalent to a transition ratio of about 81.7%. Where no such examination was present, enrolment in the first
+lower-secondary grade was 2.5% higher, giving a ratio of about 102.5%. The apparent progression ratio was
+therefore approximately 20 percentage points lower in country-years with high-stakes examinations (Figure
+13). Note that a transition ratio above 100% does not mean that more than 100% of individual learners
+progressed. The first lower-secondary grade may include repeaters, late entrants, transfers or learners
+returning to school, while differences in reporting coverage may also affect the comparison.
+
+Because some countries contribute observations for several years, we conducted an additional
+statistical check using a correlated random-effects specification that accounts for repeated
+observations (Mundlak, 1978). It produces a similar between-country association (see Figure 13
+supplementary materials). However, there is too little evidence from countries that changed their examination
+policy to assess the effect of introducing or removing an examination reliably: only Kenya and Niger have
+suitable grade-level data on both sides of a policy change, and each has only one post-change year.
+
+The findings should therefore be interpreted as an association, not as evidence that examinations
+alone cause lower progression. Evidence from rural Uganda identifies one mechanism through which
+examination accountability may matter: pressure around primary-leaving results can encourage educators to
+push weaker students out before they sit the examination (Gilligan et al., 2022).
+
+High-stakes examinations may formalise or amplify other constraints, including limited secondary places,
+distance to school, household costs, safety concerns, uneven primary-school quality, language of assessment
+and repetition. Access to private tutoring can also be unequal because it requires household financing,
+potentially widening disparities between learners (Bray, 2021). High-stakes examinations may consequently
+mark the point at which wider constraints in the education system become visible. Conversely, evidence from
+Tanzania suggests that expanding secondary access can strengthen outcomes before the transition: fee-free
+secondary education increased primary examination pass rates and secondary transition rates, apparently
+through greater attendance, less child work and movement into better schools (Sandholtz, 2024).
+
+                                                                                ENROLMENT, PROGRESSION AND COMPLETION                     29
+
+
+
+
+Figure 13. High-stakes exams and progression into lower secondary. N=94 country-year observations across 22 countries. Source: EMIS grade-by-
+grade enrolment records and the high-stakes exam workbook; see Annex 2.
+
+
+3.4 Do enrolment drops line up with the end of mandatory or free
+schooling?
+The high-stakes exam results above show that formal selection points are associated with lower
+progression into secondary education. Mandatory and free-schooling rules may also matter, but they are
+hard to isolate because the last mandatory or free grade often coincides with other institutional boundaries,
+including high-stakes exams and transitions into lower or upper secondary school.
+
+We therefore use the grade-by-grade enrolment data descriptively. For each country-year, we identify the
+last grade covered by mandatory schooling or free schooling, and compare enrolment in that grade with
+enrolment in the next grade. For example, if free schooling ends after Grade 9, we compare enrolment in
+Grade 9 with enrolment in Grade 10. This asks whether enrolment falls when the formal entitlement to
+mandatory or free schooling ends. It does not tell us whether extending the entitlement would, by itself,
+increase enrolment.
+
+In the latest observed country profiles, enrolment falls from 67% in the final mandatory grade to 56%
+in the first grade beyond it, a drop of 10.9 percentage points. The decline in enrolment between the last
+
+                                                                ENROLMENT, PROGRESSION AND COMPLETION          30
+
+
+mandatory grade and the first non-mandatory grade appears in 17 of 21 countries. At the free-schooling
+boundary, enrolment falls from 68% to 54%, a drop of 13.9 percentage points, with declines in 18 of 20
+countries. Results using all observed country-years show similar average drops.
+
+These enrolment drops cannot be interpreted as the independent effect of mandatory or free
+schooling. Most of the points where mandatory or free schooling ends also coincide with other transition
+points. In the latest country profiles, 90% of mandatory-schooling endings and 85% of free-schooling endings
+also cross a high-stakes exam or a secondary-cycle transition. This makes it difficult to separate the role of
+mandatory and free schooling from the role of exams, selection, school supply or the structure of the
+education system.
+
+The evidence echoes an important conclusion of the 2020 report (Mastercard Foundation, 2020;
+Zubairi & Rose, 2019), which is that fee-free lower secondary education can reduce one barrier to
+participation, but it does not automatically remove the wider set of costs and constraints faced by
+disadvantaged households. The earlier report argued that fee-free policies need to be complemented by
+equity-based financing, scholarships, bursaries or cash transfers that help students meet the full costs of
+secondary schooling, including transport, uniforms, learning materials and boarding where relevant. The
+boundary analysis here reinforces that point: enrolment often falls where mandatory or free schooling ends,
+but those points frequently coincide with examinations, cycle transitions and cost increases, making it difficult
+to separate the effect of policy entitlement from the wider institutional design of the school ladder.
+
+
+3.5 What does progression through the secondary education system
+look like, and how important is the lower-to-upper secondary school
+transition barrier?
+To examine where students are lost as they move through the education system, we use grade-by-
+grade administrative enrolment data for countries where enrolment can be followed grade by grade
+from Primary 1 through the end of secondary. The core sample covers 27 countries, using the latest
+complete grade-by-grade year available for each country between 2017 and 2024.
+
+These data should not be interpreted as cohort survival rates. Each grade contains different birth
+cohorts, and the comparisons are affected by repetition, late entry, over-age enrolment, examination re-sitting,
+population change and data quality. They instead provide a cross-sectional picture of how recorded enrolment
+changes across grades.
+
+The headline finding is that there are two main points where different education systems lose a lot of
+students:
+
+    •   Some countries lose students mainly during primary, before they reach secondary school at all.
+    •   Others keep more students through primary and lower secondary, but then lose a large group at the
+        move into upper secondary.
+
+Enrolment declines substantially between the beginning of primary and the end of secondary
+education, but the scale of the decline varies widely between countries. In the median country,
+enrolment in the final grade of upper secondary is equivalent to only 23% of Primary 1 enrolment. The
+interquartile range is approximately 10% to 40% (Figure 14).
+
+                                                                                      ENROLMENT, PROGRESSION AND COMPLETION                            31
+
+
+
+
+Figure 14. Grade-by-grade enrolment patterns, latest available year. N=27 countries with complete grade-by-grade data. Apparent enrolment
+increases at particular grades reflect grade repetition concentrating at cycle-transition and pre-exam grades (students re-sitting), rather than new
+entrants. Source: EMIS administrative grade-by-grade enrolment records; see Annex 2.
+
+Note: apparent increases from one grade to the next reflect grade repetition, which concentrates at the primary-to-lower-secondary transition and in
+the terminal grade before a gateway examination. They are not a data or plotting error, and show cross-sectional enrolment profiles rather than
+cohort survival curves.
+
+A useful way to summarise these patterns is to identify where each country’s enrolment pattern
+narrows the most. In nine of the 27 countries, the largest drop is within primary education. In another nine,
+the largest drop is the transition from lower to upper secondary. Four countries show their largest loss within
+upper secondary, three within lower secondary, and only two – Cameroon and Nigeria – have the primary-to-
+lower-secondary transition as the largest bottleneck. This does not mean that the primary-to-secondary
+transition is unimportant. It means that, in this grade-by-grade sample, it is not usually the point where the
+largest share of students stop appearing in the formal school system.
+
+Countries also differ in where enrolment narrows most. In Sierra Leone, Malawi, Chad, Rwanda, DRC,
+CAR, Liberia, Zambia and The Gambia, the largest decline occurs within primary education. In these systems,
+the challenge is not only whether learners enter secondary education, but whether high initial enrolment
+translates into sustained progression through primary. Late entry, repetition and over-age enrolment may
+inflate early-grade numbers, while poverty, irregular attendance, weak foundational learning, conflict or
+displacement, distance to school and poor school quality may contribute to subsequent declines (Figure 15).
+
+By contrast, the countries where the largest bottleneck is the lower-to-upper-secondary transition are
+a different group: Uganda, Botswana, Togo, Gabon, Côte d’Ivoire, Tanzania, Ghana, Morocco and
+Zimbabwe. These systems appear to keep the pathway more open through primary and lower secondary, but
+then contract sharply when students move into the more selective and more expensive upper-secondary tier.
+In many African education systems, this is the point where schooling shifts from broad basic education
+towards a smaller academic track, often mediated by examinations, limited school places, specialist teacher
+
+                                                                                ENROLMENT, PROGRESSION AND COMPLETION                      32
+
+
+shortages, higher direct and indirect costs, transport or boarding needs, and rising opportunity costs for
+adolescents.
+
+
+
+
+Figure 15. Where do the largest enrolment drops occur by country? N=27 Source: EMIS administrative grade-by-grade enrolment records; see
+Annex 2.
+
+This distinction matters because the same aggregate “secondary access” problem can reflect
+different binding constraints. In primary-narrowing countries, the priority is earlier in the ladder: improving
+early-grade progression, reducing repetition and late entry, strengthening foundational learning, supporting
+attendance, and addressing household and school-level barriers before the end of primary. In lower-to-upper-
+secondary bottleneck countries, the priority shifts towards expanding and financing upper-secondary places,
+smoothing transition rules, reducing exam and cost barriers, and building credible academic and technical
+pathways after lower secondary.
+
+Across the full sample, enrolment losses are concentrated within primary education and at the
+transition to upper secondary. Each accounts for approximately 27% of the total decline across grades.
+Declines within lower secondary account for about 19%, those within upper secondary for 17%, and the
+primary-to-lower-secondary transition for 10%. The largest losses therefore occur either before learners reach
+secondary education or when they move from lower to upper secondary (Figure 16).
+
+                                                                                ENROLMENT, PROGRESSION AND COMPLETION                     33
+
+
+
+
+Figure 16. Where enrolment declines most, on average. N=27 countries with complete grade-by-grade data. Source: EMIS administrative grade-by-
+grade enrolment records; see Annex 2.
+
+The same pattern appears when we look at grade-to-grade progression over time rather than only the
+latest cross-section. In the pooled 2018–2024 grade-by-grade panel, after excluding extreme transition
+ratios below 0.20 or above 2.00, the average primary-to-lower-secondary transition ratio is 0.924: the first
+lower-secondary grade is, on average, about 8% smaller than the previous year’s final primary grade. The
+lower-to-upper-secondary transition ratio is much lower, at 0.754, implying an average contraction of about
+25% at that point. Among country-years where both transitions can be observed, the lower-to-upper transition
+is smaller than the primary-to-lower transition in 76% of cases.
+
+This reinforces, rather than contradicts, the earlier finding on high-stakes exams at the primary-
+secondary transition. Primary-secondary transitions matter, especially in systems with high-stakes exams,
+but they are not the only or always the largest barrier. The bigger progression story is that many systems lose
+students gradually through primary, and then lose another large group at the lower-to-upper-secondary
+transition. The policy implication is that expanding access to lower secondary is necessary but not sufficient.
+Countries also need stronger progression through the primary grades, better retention through lower
+secondary, and a less abrupt transition into upper secondary, supported by enough places, teachers,
+financing and targeted support for learners most at risk of dropping out.
+
+
+3.6 Is secondary enrolment rising because of larger cohorts, or because
+progression rates are improving?
+We separate two possible drivers of enrolment growth. The first is cohort size: more students arriving
+from the previous grade because earlier grades have expanded. The second is the transition rate: the share
+of students who move from one grade or cycle to the next. The identity below uses grade-by-grade enrolment
+counts to split observed growth into these two components.
+
+                                                                 ENROLMENT, PROGRESSION AND COMPLETION          34
+
+
+This is not a learner-level tracking model. Administrative grade counts do not show whether the same
+individual student progressed from one grade to the next, and the ratios are affected by repetition, re-entry,
+migration, exam re-sitting and data quality. Still, the calculation is useful because it asks a simple question: is
+enrolment rising because larger groups are reaching each grade, or because a higher share of those groups
+is being absorbed into the next grade?
+
+The samples are narrower than the 27-country grade-by-grade sample because this analysis needs
+repeated grade-by-grade data. The main growth-driver comparison uses 19 countries with positive recent
+secondary growth, where the same country-grade transition can be compared over time. A second check
+uses 17 countries with consecutive years of grade-level data, so we can compare one grade with the next
+grade one year later.
+
+The answer is mostly cohort size. In the 19-country growth-driver sample, positive secondary enrolment
+growth amounts to about 5.1 million students. Around 85% of the positive contribution comes from larger
+cohorts moving through the system, compared with about 15% from higher progression rates. The pattern is
+similar at both levels: larger incoming cohorts account for about 85% of positive growth in lower secondary
+and about 84% in upper secondary.
+
+The second check points in the same direction. Across 625 grade-to-grade observations in 17 countries,
+changes in a grade’s enrolment track changes in the size of the group arriving from the previous grade
+reasonably closely: the correlation is 0.56. On average, incoming cohorts grew by 3.8%, while receiving
+grades grew by 4.1%, a difference of only 0.3 percentage points. In other words, most year-to-year movement
+in grade enrolment is explained by the size of the cohort arriving from the previous grade.
+
+There are also signs of improved transition at specific points. In the consecutive-year data, enrolment in
+the receiving grade grew about 3 percentage points faster than the incoming cohort at both the primary-to-
+lower-secondary and lower-to-upper-secondary transitions. This suggests that, in some countries and years,
+systems did absorb a slightly larger share of students at these transitions. But this improvement is not large
+enough to be the main explanation for aggregate enrolment growth.
+
+A final check asks whether larger incoming cohorts are associated with higher or lower progression
+ratios. If enrolment growth were mainly driven by improved transition rates, we might expect progression
+ratios to rise when more students reach the transition point. Instead, larger incoming cohorts appear to put
+pressure on progression. In a country-grade and year fixed-effects model, a 10% increase in incoming cohort
+size is associated with a 3.1% lower progression ratio, with a 95% confidence interval from -4.9% to -1.2%.
+The association is also negative at the primary-to-lower-secondary transition and within lower secondary; at
+the lower-to-upper-secondary transition it is negative but less precisely estimated.
+
+The main story is scale pressure. Secondary enrolment is rising mainly because larger cohorts are moving
+through education, not because progression rates have transformed. Transition rates still matter, and there
+are signs of improvement in some places, but the grade-by-grade evidence does not suggest a broad shift in
+progression. Larger cohorts may also be putting pressure on transition points, especially around lower
+secondary and the move into upper secondary.
+
+                                                              ENROLMENT, PROGRESSION AND COMPLETION         35
+
+
+
+
+04
+Completion and exclusion
+  KEY TAKEAWAY
+
+  Secondary completion is improving, but slowly, while exclusion remains stubbornly high, especially at
+  upper-secondary age. Countries with stronger primary and lower-secondary completion generally achieve
+  better upper-secondary outcomes, but many still fail to carry large shares of learners through the final
+  stage of secondary education. Progress also varies sharply across countries: in some, completion is rising
+  alongside falling out-of-school rates, while in others more young people are completing even as exclusion
+  worsens. Expanding access therefore does not automatically translate into broad-based progression and
+  completion.
+
+
+Rising enrolment is only the first part of the access story. The next question is whether more students
+are actually completing secondary education, and whether fewer adolescents and youth are outside
+the education system altogether. To examine this, we use the UIS modelled series for lower- and upper-
+secondary completion and out-of-school rates. The UIS completion rate measures the share of a cohort aged
+3 to 5 years above the official age for the last grade of a given level who have completed that grade. The out-
+of-school rate measures the share of children or young people in the official age range for a given level who
+are not enrolled in pre-primary, primary, secondary or higher education.
+
+                                                                                      ENROLMENT, PROGRESSION AND COMPLETION                         36
+
+
+
+
+Figure 17. Lower and upper secondary completion rates over time, 2010–2024. Population-weighted cross-country means across 48 countries.
+Source: UIS modelled series (ABCR model).
+
+Note: countries without modelled data for the required indicator are excluded. These are not a random subset; they skew towar d small-island and
+fragile or conflict-affected states (for example Cabo Verde, Eritrea, Libya, Eswatini, Seychelles and Tunisia for completion; Eritrea and Somalia for
+out-of-school rates). The cross-country averages should therefore be read as representative of data-available countries rather than the full region.
+
+Completion rates have improved, although progress remains gradual. Lower-secondary completion
+increased from 40.5% in 2015 to 47.7% in 2024, a rise of 7.1 percentage points. Upper-secondary completion
+rose from 29.9% to 34.3%, an increase of 4.4 percentage points. Progress has continued since the previous
+Secondary Education in Africa report, but at a slower pace: between 2020 and 2024, lower-secondary
+completion increased from 44.3% to 47.7%, while upper-secondary completion rose from 32.2% to 34.3%. A
+larger share of young people is therefore reaching the end of secondary education, but most still do not
+complete upper secondary.
+
+                                                                                 ENROLMENT, PROGRESSION AND COMPLETION                     37
+
+
+
+
+Figure 18. Lower- and upper-secondary-age out-of-school rates over time, 2010–2024. Population-weighted cross-country means using the available
+UIS modelled out-of-school series; sample follows UIS model availability; N=52. Point labels show percentages rounded to one decimal place.
+Source: UIS modelled series (Bayesian cohort model).
+
+
+
+The out-of-school series is the sobering counterpoint. The lower-secondary-age out-of-school rate was
+broadly unchanged, rising slightly from 30.3% in 2015 to 31.1% in 2024. The upper-secondary-age rate fell
+from 45.8% to 43.4%, but still left more than four in ten young people outside education. Changes since 2020
+have been particularly small: the lower-secondary-age rate declined from 31.5% to 31.1%, while the upper-
+secondary-age rate fell from 44.9% to 43.4%.
+
+These findings are not contradictory because the indicators cover different populations and periods.
+Completion is a lagged measure: it reflects the experience of older cohorts who entered school several years
+earlier. The out-of-school rate is a current measure: it reflects whether today’s school-age population is
+enrolled and responds more quickly to current capacity constraints, displacement, household circumstances
+and recent shocks (UIS and GEM Report, 2026a, 2026b).
+
+Rapid population growth makes reducing exclusion more difficult. This is the demographic treadmill
+problem: completion can rise because earlier cohorts are moving further through the system, while out-of-
+school rates remain flat because the current adolescent population is also growing. Countries can add places,
+teachers, classrooms, and graduates, yet still struggle to reduce the share of young people outside school if
+the denominator is growing at the same time. Secondary systems are therefore producing more completers,
+but they are not expanding quickly or equitably enough to reduce the current number of out-of-school youth at
+the same rate.
+
+                                                                                 ENROLMENT, PROGRESSION AND COMPLETION                     38
+
+
+4.1 Is earlier completion in a lower level predictive of future completion
+at a higher level?
+This combination of rising completion and stubbornly high out-of-school rates suggests that
+progression through the education system remains uneven. To examine this more closely, we compare
+earlier completion at one level with later completion at the next. These comparisons are not tracking individual
+learners over time, and they should not be read causally. They are a simple cross-country diagnostic: do
+countries with stronger completion at earlier levels also achieve stronger upper-secondary completion several
+years later?
+
+
+
+
+Figure 19. Earlier completion and later upper-secondary completion. Panel A compares primary completion in 2018 with upper-secondary completion
+in 2024. Panel B compares lower-secondary completion in 2021 with upper-secondary completion in 2024. UIS modelled series, N=48.
+
+The first comparison looks at primary completion in 2018 and upper-secondary completion in 2024.
+The six-year lag roughly reflects the time it would take a student who has completed primary to move through
+lower and upper secondary, although in practice this varies because of repetition, late entry, dropout and
+differences in system structure. The pattern is clear. Countries with low primary completion rarely achieve
+high upper-secondary completion six years later. But once primary completion is relatively high, upper-
+secondary outcomes diverge sharply. Some countries convert broad primary completion into much higher
+upper-secondary completion, while others remain stuck at low upper-secondary completion despite a large
+base of primary completers. This suggests that primary completion is necessary for later secondary success,
+but not sufficient.
+
+The second comparison brings the secondary transition more directly into view by comparing lower-
+secondary completion in 2021 with upper-secondary completion in 2024. Here the relationship is tighter,
+as expected: countries with higher lower-secondary completion tend to have higher upper-secondary
+completion three years later. But most countries still sit well below the diagonal, meaning upper-secondary
+completion remains far lower than earlier lower-secondary completion. The gap between the two is a visual
+indication of how much of the lower-secondary completion base is not being carried through to upper-
+
+                                                                              ENROLMENT, PROGRESSION AND COMPLETION                    39
+
+
+secondary completion. This reinforces the earlier evidence that the transition into upper secondary, and
+progression through upper secondary itself, remain major constraints.
+
+
+4.2 Heterogeneity in completion and out-of-school outcomes
+The continental average again hides very large differences between countries. Figure 20 shows upper-
+secondary completion rates in 2015, 2020 and 2024 for the 48 countries covered in the UIS modelled
+completion series. By 2024, upper-secondary completion ranged from 2.1% in South Sudan to 87.5% in
+Egypt. Only six countries had upper-secondary completion rates of 50% or higher, while 22 of the 48
+remained below 20%, and ten remained below 10%.
+
+
+
+
+Figure 20. Upper secondary completion by country, 2015, 2020 and 2024. UNESCO UIS modelled both-sex completion rate; N=48. Lines connect
+2015 and 2024 values; 2020 is shown as the middle point. Countries are ordered by 2024 completion.
+
+                                                                ENROLMENT, PROGRESSION AND COMPLETION         40
+
+
+The direction of change is mostly positive. Between 2015 and 2024, 47 of the 48 countries recorded an
+increase in upper-secondary completion, and the median change was +4.7 percentage points. Since 2020, all
+countries in the sample show some increase, with a median gain of about +2.0 percentage points, suggesting
+a similar pace of change as prior to 2020.
+
+A small group of countries account for the clearest improvements. Mauritius, Sao Tome and Principe
+and Ghana each increased upper-secondary completion by more than 20 percentage points between 2015
+and 2024. Algeria, Botswana and Comoros also recorded gains of more than 10 percentage points. These
+cases show that completion can improve quickly, but Ghana also illustrates that reforms which increase entry
+into upper secondary need matching investment in capacity, financing and quality.
+
+
+  Country example: Ghana. Ghana’s Free Senior High School policy, introduced in 2017/18, removed
+  major direct costs for students admitted to public senior and vocational high schools (REAL Centre, n.d.;
+  Stenzel, Osei Kwadwo and Vincent, 2024; Asuming et al., 2023). Because completion is measured
+  several years after the official completion age, the effects of upper-secondary access reforms would be
+  expected to appear with a lag (UIS and GEM Report, 2026a). Studies point to reduced financial barriers
+  as an important mechanism, but the reform also created capacity pressures: Ghana introduced a double-
+  track calendar in 400 schools, while evaluations highlighted infrastructure, materials, contact-hour, food-
+  supply, financing and learning-quality constraints (Duflo, Dupas and Kremer, 2021; Ministry of Education,
+  2019; Dwomoh et al., 2022; Asuming et al., 2023).
+
+
+The key warning is that the countries furthest from universal upper-secondary completion are not
+necessarily catching up quickly. In South Sudan, Niger, Chad and the Central African Republic, upper-
+secondary completion remained below 7% in 2024. In Zimbabwe, Mozambique, Tanzania, Somalia,
+Equatorial Guinea and Burundi, it remained below 10%. Several of these countries also saw only very small
+gains over the decade.
+
+The out-of-school data point to the same conclusion. Even where completion rates have improved, large
+shares of young people of upper-secondary age remain outside education.
+
+Figure 21 plots the change in upper-secondary completion against the reduction in the upper-
+secondary-age out-of-school rate between 2015 and 2024. The desirable pattern is the upper-right
+quadrant: completion rising while out-of-school rates fall. This is where 23 of the 47 countries with paired data
+sit. Sao Tome and Principe, Ghana, Rwanda, Egypt, Algeria, Djibouti and Mauritania are among the clearer
+positive cases, combining higher completion with meaningful reductions in exclusion. But even within this
+group, the story differs. Sierra Leone and The Gambia saw some of the largest reductions in out-of-school
+rates, but much smaller gains in completion, suggesting that more young people may be entering or staying in
+education without this yet translating into large increases in upper-secondary completion.
+
+                                                                                 ENROLMENT, PROGRESSION AND COMPLETION                     41
+
+
+
+
+Figure 21. Change in upper-secondary-age out-of-school rates and upper-secondary completion, 2015–2024. Positive values on the horizontal axis
+indicate a decline in out-of-school rates. UIS modelled series; N=47.
+
+Progress on completion and exclusion does not move together automatically. In 23 of the 47 countries,
+upper-secondary completion increased while the upper-secondary-age out-of-school rate also increased. This
+includes countries with relatively large completion gains, such as Mauritius and Botswana, as well as
+countries where exclusion worsened sharply, including Cameroon, Malawi, Madagascar, Lesotho, Zambia,
+Benin and Burundi.
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION        42
+
+
+
+
+05
+Discussion
+The 2020 Secondary Education in Africa report described secondary schooling as the continent’s
+“next frontier”: primary access had broadened, but too few young people were progressing into and
+through secondary education. Five years later, that frontier has moved, but not as far as the headline
+enrolment numbers might suggest.
+
+Secondary enrolment rose from 78.9 million students in 2015 to 110.2 million in 2024, passing 100
+million in 2021 and increasing by 14.7 million students since 2020 alone. This is a substantial
+achievement, particularly given the demographic, fiscal and institutional pressures facing many education
+systems. Yet the corresponding improvement in access and completion since 2015 has been much more
+gradual. The aggregate secondary gross enrolment ratio increased from 49.0% to 53.6%; lower-secondary
+completion rose from 40.5% to 47.7%; and upper-secondary completion from 29.9% to 34.3%.
+
+The central finding is therefore not that secondary expansion has failed, but that growth in scale has
+outpaced improvements in progression. In the countries where recent enrolment growth can be
+decomposed, approximately 85% of the positive increase is attributable to larger cohorts arriving from the
+preceding grade, and only around 15% to improved progression rates. Systems are educating many more
+students, but they are not yet carrying a substantially larger proportion of each cohort through to the end of
+secondary education.
+
+
+Expansion is being absorbed by demographic pressure
+The grade-by-grade evidence suggests that cohort growth may be placing active pressure on
+progression. In a model accounting for country-grade and year differences, a 10% increase in the size of the
+incoming cohort is associated with a 3.1% lower progression ratio into the next grade. This is an association
+rather than a causal estimate, and administrative enrolment counts cannot track individual learners.
+Nevertheless, the result is consistent with a system in which places, teachers and classrooms are not
+expanding as quickly as the number of learners reaching each transition point.
+
+The scale of the capacity requirement is considerable. At the continental median of 22 secondary
+students per teacher, recent enrolment growth would require roughly 160,000 additional secondary teachers
+each year to prevent pupil-teacher ratios from rising. Under an illustrative benchmark of 40 students per
+classroom, it would require approximately 88,000 additional classroom equivalents annually. These are order-
+of-magnitude estimates rather than costed projections, but they illustrate how demanding it is merely to keep
+pace. This also makes secondary planning inherently forward-looking. The cohorts that will seek upper-
+secondary places in the late 2020s and early 2030s are already enrolled in primary and lower-secondary
+grades. Capacity that is added only when congestion becomes visible will generally arrive too late for the
+learners already moving through the system.
+
+                                                              ENROLMENT, PROGRESSION AND COMPLETION        43
+
+
+There is no single continental progression bottleneck
+The findings revise the assumption that the primary-to-secondary transition is invariably the main
+point of exclusion. Among the 27 countries with complete grade-by-grade profiles, this transition is the
+largest bottleneck in only two – Cameroon and Nigeria – and accounts for approximately 10% of the total
+recorded decline across grades.
+
+Instead, two other loss points dominate: (i) attrition within primary education accounts for around
+27% of total enrolment decline and is the largest bottleneck in nine countries; (ii) the transition from
+lower to upper secondary accounts for another 27% and is also the largest bottleneck in nine
+countries. In the pooled 2018–2024 data, the average lower-to-upper-secondary transition ratio is 0.754,
+compared with 0.924 at the primary-to-lower-secondary boundary. Where both transitions are observed, the
+lower-to-upper transition is the narrower of the two in 76% of country-years.
+
+These patterns reveal two broadly different system challenges. In countries such as Sierra Leone,
+Malawi, Chad, Rwanda, the Democratic Republic of Congo, the Central African Republic, Liberia, Zambia and
+The Gambia, enrolment contracts most sharply within primary education. High initial enrolment is not being
+converted into sustained progression through the primary cycle. Late entry and repetition may inflate early-
+grade numbers, while weak foundational learning, irregular attendance, poverty, conflict, displacement, school
+distance and poor learning conditions can accumulate before learners reach secondary school.
+
+A different pattern is visible in countries such as Uganda, Botswana, Togo, Gabon, Côte d’Ivoire,
+Tanzania, Ghana, Morocco and Zimbabwe. These systems maintain a comparatively wider pathway
+through primary and lower secondary, but contract sharply at entry into upper secondary. At that stage,
+schooling often becomes more selective, more costly and less widely available, while the opportunity cost of
+remaining in education also rises.
+
+The value of this distinction is diagnostic. “Low secondary access” can be the outcome of very
+different processes. Aggregate indicators alone do not show whether a system is losing learners gradually
+during primary education, excluding them at a formal transition, or failing to retain them after they have
+entered secondary school.
+
+
+Institutional barriers converge at upper secondary
+The structure of education systems helps explain why the lower-to-upper-secondary transition is a
+prominent bottleneck. Formal selection is widespread at this point: 45 of the 52 applicable countries operate
+a high-stakes examination or another formal selection mechanism. Public guarantees also weaken. Although
+every country makes primary education mandatory and 53 of 54 provide at least six years of free education,
+only 7 of the 49 countries with a distinct lower-secondary cycle extend mandatory schooling into upper
+secondary, and only 16 provide free upper-secondary education.
+
+Recorded enrolment falls by approximately 11 percentage points after the final mandatory grade and
+by around 14 points after the final free grade. These differences cannot be interpreted as the independent
+effect of mandatory or fee-free schooling: in 85-90% of cases, the boundary also coincides with an
+examination or a transition between education cycles. What the analysis does show is that several constraints
+frequently converge at the same point – formal selection, reduced public entitlement, household costs and
+limited school capacity.
+
+The primary-to-lower-secondary transition nevertheless remains important, particularly where
+examinations regulate entry. Country-year observations with high-stakes examinations show an apparent
+progression ratio approximately 20 percentage points lower than observations without them. The association
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION         44
+
+
+persists when repeated country observations are accounted for, but it should not be interpreted as evidence
+that examinations alone cause lower progression. Examinations may instead formalise or reveal wider
+inequalities in preparation, school quality, tutoring, affordability and access to secondary places.
+
+
+Expansion has done little to diversify secondary pathways
+The 2020 report (Mastercard Foundation, 2020) called for stronger and more flexible vocational and
+technical pathways within secondary education. The available evidence suggests that the subsequent
+expansion has not significantly altered the balance between general and vocational provision.
+
+Among countries with comparable data for 2015–2019 and 2020–2024, the median change in
+vocational enrolment as a share of secondary enrolment is close to zero. Twelve countries recorded an
+increase, thirteen a decrease, and only five moved by more than two percentage points in either direction.
+Changes in the vocational share are also largely unrelated to changes in overall secondary GER. In general,
+countries that expanded secondary education did so by adding general rather than vocational places. Angola
+illustrates what may be required to shift this balance: its increase in the vocational share followed sustained
+changes to legislation, curricula, qualifications, teacher preparation and links with employers. Egypt, by
+contrast, shows that a large vocational sector does not automatically produce stronger employment or wage
+outcomes. The implication is not that vocational expansion is undesirable, but that enrolment shares alone
+say little about programme quality, labour-market relevance or progression opportunities.
+
+This conclusion must also be treated cautiously. Vocational enrolment is reported for only 35.2% of
+country-year observations, classification remains inconsistent, and secondary-level statistics do not capture
+much post-secondary or non-formal provision. The findings describe the recorded composition of secondary
+education, not the full African skills-development system.
+
+
+Completion gains have not consistently reduced out-of-school rates
+One of the most important findings is that improved completion and reduced out-of-school rates do
+not necessarily move together. In 23 of the 47 countries with both indicators, upper-secondary completion
+increased between 2015 and 2024 while the upper-secondary-age out-of-school rate also rose. The group
+includes countries with substantial completion gains, such as Mauritius and Botswana, as well as countries
+where exclusion worsened more sharply, including Cameroon, Malawi, Madagascar, Lesotho, Zambia, Benin
+and Burundi.
+
+Lower-secondary-age out-of-school rates were effectively unchanged over the decade, moving from
+30.3% to 31.1%. Upper-secondary-age rates fell from 45.8% to 43.4%, but still left more than four in ten
+young people outside education.
+
+These findings are not contradictory because completion and out-of-school rates measure different
+populations and periods. Completion is a lagged indicator, measured among cohorts three to five years
+beyond the official completion age (Dharamshi et al., 2022). It reflects the accumulated experience of young
+people who entered school several years earlier. The out-of-school rate is a current measure of participation
+among today’s adolescents and youth and responds more quickly to demographic growth, displacement,
+household pressures and current capacity constraints.
+
+A system can therefore produce more completers from earlier cohorts while struggling to
+accommodate the larger population currently reaching secondary age. Completion provides evidence of
+genuine historical progress, but it is a weak early-warning indicator. Read on its own, it may improve for
+several years even while contemporary exclusion remains unchanged or worsens. Completion and out-of-
+school indicators consequently need to be interpreted together.
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION         45
+
+
+Data quality, missing data and the limits of interpretation
+A central finding of this analysis is that the evidence base itself remains uneven. Many countries do not
+report complete, timely and internally consistent enrolment data, particularly for the most recent years. In the
+raw source panel, lower-secondary GER is observed for 47.9% of country-year cells and upper-secondary
+GER for 42.3%. Adding verified Ministry data raises coverage to 58.3% and 55.4%, respectively, but
+substantial gaps remain. The problem is especially pronounced for net enrolment rates: secondary NER is
+observed for only 15.2% of country-year cells, and the UIS series contains no observations after 2019.
+
+Modelling can recover some missing information, but its reliability depends heavily on the nature of
+the gap. The imputation approach performs relatively well when a missing value lies between nearby
+observations or can be supported by related enrolment identities. Across GER indicators, the mean absolute
+error is approximately 2.6 percentage points for interior gaps. Performance deteriorates for recent end-of-
+series gaps, where the error rises to around 8.0 points, and becomes substantially weaker when an entire
+country trajectory must be inferred from information in other countries: errors exceed 20 percentage points in
+the country-holdout validation exercises. Missing data are therefore not all equivalent. An estimate anchored
+by observations before and after the missing year provides a different basis for interpretation from one
+constructed largely through cross-country extrapolation.
+
+These differences shape what the report can establish confidently. The estimates provide a credible
+basis for describing broad continental trends, large differences between systems and the overall distribution of
+change. They are less suited to fine country rankings, small year-to-year movements or precise claims about
+individual national trajectories. Even among the countries with acceptable estimates in both 2015 and 2024,
+uncertainty around changes in secondary GER is sufficiently wide that no individual country’s estimated
+change is statistically distinguishable from zero at conventional levels. The more robust conclusion is that
+most countries appear to have moved upwards while a minority slipped backwards, rather than the precise
+position or change attributed to any one country.
+
+The available data also limit what can be learned about progression. Most administrative systems report
+aggregate enrolment by grade rather than learner-level records. As a result, apparent changes between
+grades cannot reliably distinguish progression from repetition, transfers, re-entry, migration or examination re-
+sitting. Grade profiles remain useful for identifying where recorded enrolment narrows, but they are not cohort-
+survival measures. Greater availability of anonymised learner-level or consistently linked cohort data would
+make it possible to move from apparent progression to direct measures of retention and transition.
+
+Other gaps constrain the analysis in specific areas. Comparable observations around changes in
+examination policy are too limited to estimate their causal effects. TVET data are also incomplete and
+inconsistently classified, with vocational enrolment shares observed for only 35.2% of country-year pairs. This
+makes it difficult to determine whether technical pathways are genuinely broadening, particularly where newer
+programmes sit outside conventional secondary classifications.
+
+Finally, the modelled series are designed to recover underlying trends rather than short-lived
+disruptions. They smooth across time and may therefore understate abrupt changes caused by conflict,
+displacement, administrative breakdowns or COVID-19. The absence of a pronounced pandemic signal in the
+estimates cannot be taken as evidence that disruption was limited; it reflects both the weakness of reporting
+during that period and the design of the modelling approach.
+
+These limitations point to a real need and opportunity to strengthen the underlying information
+systems on which secondary education planning depends. More timely grade-level reporting, better
+school-age population denominators, greater consistency across administrative and household-survey
+estimates, improved TVET classifications and, where feasible, anonymised learner-level records would
+reduce reliance on modelling and make it easier to distinguish genuine expansion and progression from
+repetition, delayed enrolment and changes in reporting. Until such data are more widely available, modelled
+estimates remain useful for identifying broad patterns, but need to be interpreted in proportion to the amount
+and quality of observed information supporting them.
+
+                                                                ENROLMENT, PROGRESSION AND COMPLETION         46
+
+
+
+
+References
+Asuming, P. O., Dzansi, J., Lagakos, D., Otoo, I., & Telli, H. (2023). Free secondary education in Ghana:
+Macroeconomic impacts and adjustments going forward. International Growth Centre Policy Brief GHA-
+22169. https://www.theigc.org/publications/free-secondary-education-ghana-macroeconomic-impacts-and-
+adjustments-going-forward
+
+Bassi, M., Medina, O., & Nhampossa, L. (2019). Education service delivery in Mozambique: A second round
+of the Service Delivery Indicators survey. World Bank.
+https://documents1.worldbank.org/curated/en/811891562864504006/pdf/Education-Service-Delivery-in-
+Mozambique-A-Second-Round-of-the-Service-Delivery-Indicators-Survey.pdf
+
+Bray, M. (2021). Shadow education in Africa: Private supplementary tutoring and its policy implications
+(CERC Monograph Series in Comparative and International Education and Development No. 14).
+Comparative Education Research Centre, University of Hong Kong.
+https://unesdoc.unesco.org/ark:/48223/pf0000375325
+
+Dharamshi, A., Barakat, B., Alkema, L., & Antoninis, M. (2022). A Bayesian model for estimating Sustainable
+Development Goal indicator 4.1.2: School completion rates. Journal of the Royal Statistical Society Series C:
+Applied Statistics, 71(5), 1822–1864. https://doi.org/10.1111/rssc.12595
+
+Duflo, E., Dupas, P., & Kremer, M. (2021). The impact of free secondary education: Experimental evidence
+from Ghana (NBER Working Paper No. 28937). National Bureau of Economic Research.
+https://www.nber.org/papers/w28937
+
+Dwomoh, D., Godi, A., Tetteh, J., Amoatey, C., Otoo, R., Tornyevah, L., & Hazlett, C. (2022). The impact of
+the Free Senior High School education policy and double-track system on quality education outcomes: A
+quasi-experimental policy evaluation study in Ghana. Africa Education Review, 19(2), 1–24.
+https://doi.org/10.1080/18146627.2023.2225754
+
+Education Cannot Wait. (2022). ECW Multi-Year Resilience Programme Cameroon 2022–2025. Education
+Cannot Wait. https://www.educationcannotwait.org/sites/default/files/2023-09/ecw_multi-
+year_resilience_programme_in_cameroon_2022-2025_.pdf
+
+European Training Foundation. (2025). Assessment of the progress of the Egyptian Strategy for Technical
+Education (TE 2.0). https://www.eumedbridge.eu/wp-content/uploads/2025/04/Egypt-TE-2.0-Assessment-
+Report_final_EN.pdf
+
+Expertise France. (2023). RETFOP: Boosting technical and vocational education and training in Angola.
+https://www.expertisefrance.fr/en/projects/retfop-boosting-technical-and-vocational-education-and-training-
+angola
+
+Gilligan, D. O., Karachiwalla, N., Kasirye, I., Lucas, A. M., & Neal, D. (2022). Educator incentives and
+educational triage in rural primary schools. Journal of Human Resources, 57(1), 79–111.
+https://doi.org/10.3368/jhr.57.1.1118-9871R2
+
+Government of Sierra Leone, Irish Aid, & UNICEF. (2021). Sierra Leone out-of-school children study.
+Government of Sierra Leone, Irish Aid, and UNICEF. https://www.unicef.org/sierraleone/media/1186/file/Out-
+Of-School%20Children%20Study%20Sierra%20Leone.pdf
+
+Human Rights Watch. (2021). “They are destroying our future”: Armed separatist attacks on students,
+teachers, and schools in Cameroon’s Anglophone regions. Human Rights Watch.
+
+                                                              ENROLMENT, PROGRESSION AND COMPLETION          47
+
+
+https://www.hrw.org/report/2021/12/16/they-are-destroying-our-future/armed-separatist-attacks-students-
+teachers-and
+
+Instituto Nacional de Qualificações. (2024). Sistema Nacional de Qualificações.
+https://inq.gov.ao/pt/servicos/sistema-nacional-de-qualificacoes
+
+Kemper, J., & Renold, U. (2024). Evaluating the impact of general versus vocational education on labor
+market outcomes in Egypt by means of a regression discontinuity design. Journal of Development Economics,
+166, 103172. https://doi.org/10.1016/j.jdeveco.2023.103172
+
+Mastercard Foundation. (2020). Secondary education in Africa: Preparing youth for the future of work.
+https://mastercardfdn.org/en/our-research/secondary-education-in-africa-preparing-youth-for-the-future-of-
+work/
+
+Ministry of Basic and Senior Secondary Education. (2023). Government of Sierra Leone 2022 Annual Schools
+Census Report. Government of Sierra Leone. https://mbsse.gov.sl/wp-content/uploads/2023/07/Annual-
+School-Census-Report_2022.pdf
+
+Ministry of Education. (2019). 2019 budget estimates: Ministry of Education. Government of Ghana.
+https://www.mofep.gov.gh/sites/default/files/pbb-estimates/2019/2019-PBB-MOE.pdf
+
+Ministry of Finance. (2023). Benefit incidence analysis of the education sector in Sierra Leone. Government of
+Sierra Leone. https://mof.gov.sl/wp-content/uploads/2023/07/Benefit-Incidence-Analysis-of-the-Education-
+Sector-in-Sierra-Leone.pdf
+
+Mundlak, Y. (1978). On the pooling of time series and cross section data. Econometrica, 46(1), 69–85.
+https://doi.org/10.2307/1913646
+
+OECD. (2025). Côte d’Ivoire’s 2015 legal and policy reform for gender equality in education. OECD.
+https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/12/gender-equality_3e91e184/cote-d-
+ivoire-s-2015-legal-and-policy-reform-for-gender-equality-in-education_e282c392/bc8deb38-en.pdf
+
+REAL Centre. (n.d.). Ghana’s free senior high school policy. Faculty of Education, University of Cambridge.
+https://www.educ.cam.ac.uk/centres/real/researchprojects/ongoing/free-senior-high-school-policy-ghana/
+
+Republic of Angola. (2016). Lei n.º 17/16, de 7 de Outubro: Lei de Bases do Sistema de Educação e Ensino.
+https://files.lex.ao/assembleia-nacional/2016/lei-n-o-17-16-de-07-de-outubro/download/lei-n-o-17-16-de-07-
+de-outubro_assembleia-nacional_lex-ao.pdf
+
+Republic of Angola. (2020). Lei n.º 32/20, de 12 de Agosto: Lei que altera a Lei n.º 17/16, de 7 de Outubro —
+Lei de Bases do Sistema de Educação e Ensino. https://lex.ao/docs/assembleia-nacional/2020/lei-n-o-32-20-
+de-12-de-agosto/
+
+Republic of Angola. (2022). Decreto Presidencial n.º 210/22, de 23 de Julho: Regime Jurídico do Sistema
+Nacional de Qualificações. https://inq.gov.ao/legislation/decreto-presidencial-n-o-210-22-de-23-de-julho-
+regime-juridico-do-sistema-nacional-de-qualificacoes.pdf
+
+Republic of Angola. (2023). Decreto Presidencial n.º 167/23 de 08 de agosto: Regime Jurídico do Subsistema
+de Ensino Secundário Técnico-Profissional. https://lex.ao/docs/presidente-da-republica/2023/decreto-
+presidencial-n-o-167-23-de-08-de-agosto/
+
+Rossiter, J., Abreh, M. K., Ali, A., & Sandefur, J. (2021). Do high-stakes exams promote consistent
+educational standards? (CGD Working Paper 581). Center for Global Development.
+https://www.cgdev.org/publication/do-high-stakes-exams-promote-consistent-educational-standards
+
+                                                               ENROLMENT, PROGRESSION AND COMPLETION      48
+
+
+Sandholtz, W. A. (2024). Secondary school access raises primary school achievement (CESifo Working
+Paper No. 11343). CESifo. https://www.ifo.de/en/cesifo/publications/2024/working-paper/secondary-school-
+access-raises-primary-school-achievement
+
+Sefa-Nyarko, C., Kyei, P., & Mwambari, D. (2018). Transitions from primary to lower secondary school: A
+focus on equity. Mastercard Foundation. https://pdaghana.com/download/transitions-from-primary-to-lower-
+secondary-school-a-focus-on-equity/
+
+Statistics Sierra Leone. (2023). Report on the evaluation of the Free Quality School Education (FQSE) in
+government and government-assisted schools in Sierra Leone. Statistics Sierra Leone.
+https://www.statistics.sl/images/StatisticsSL/Documents/Evaluation_of_the_free_quality_school_Report.pdf
+
+Stenzel, A. G., Osei Kwadwo, V., & Vincent, R. C. (2024). Free secondary education policy and education
+attainment. International Journal of Educational Development, 106, 103021.
+https://doi.org/10.1016/j.ijedudev.2024.103021
+
+UIS and GEM Report. (2026a). VIEW: Completion rate. https://www.unesco.org/en/education/view/completion
+
+UIS and GEM Report. (2026b). VIEW: Out-of-school rate.
+https://www.unesco.org/en/education/view/outofschool
+
+UNESCO. (2024). Data on TVET and skills development: current state and options for future development.
+Concept note, UNESCO Conference on Education Data and Statistics, Paris, 6 February 2024.
+https://www.uis.unesco.org/sites/default/files/medias/fichiers/2025/08/TVET-and-skills-development-UIS-
+Conference-Concept-Note-and-Agenda.pdf
+
+UNESCO IIEP Office for Africa. (2024). Côte d’Ivoire: Éléments factuels pour orienter la planification
+sectorielle. Analyse du secteur de l’éducation. UNESCO IIEP Office for Africa.
+https://unesdoc.unesco.org/ark:/48223/pf0000390179
+
+UNESCO Global Education Monitoring Report Team. (2026a). Morocco: 2026 GEM Report country case
+study. UNESCO. https://www.unesco.org/gem-report/en/2026-gem-report-country-case-studies/morocco
+
+UNESCO Global Education Monitoring Report Team. (2026b). Mozambique: 2026 GEM Report country case
+study. UNESCO. https://www.unesco.org/gem-report/en/2026-gem-report-country-case-studies/mozambique
+
+UNICEF Innocenti. (2023). Data Must Speak: Unpacking factors influencing school performance in Côte
+d’Ivoire. UNICEF Office of Research – Innocenti. https://www.unicef.org/innocenti/media/2936/file/UNICEF-
+DMS-Cote-dIvoire-Unpacking-Factors-Influencing-School-Performance-11.09.2023.pdf
+
+West African Examinations Council. (n.d.). WASSCE for school candidates. West African Examinations
+Council. https://waecgh.org/home/wassce-school/
+
+World Bank. (2020). Cameroon Secondary Education and Skills Development Project (P170561): Project
+appraisal document. World Bank.
+https://documents1.worldbank.org/curated/en/913591595210515945/pdf/Cameroon-Secondary-Education-
+and-Skills-Development-Project.pdf
+
+World Bank. (2024). Cameroon Public Finance Review: Collect more, spend better to achieve Vision 2035
+goals. World Bank. https://documents1.worldbank.org/curated/en/099061224152015712/pdf/P178982-
+1056460b-fd05-4158-bbe6-114370399c6d.pdf
+
+Zubairi, A., & Rose, P. (2019). Equitable Financing of Secondary Education in Sub-Saharan Africa.
+Background paper prepared for Mastercard Foundation, Secondary Education in Africa: Preparing Youth for
+the Future of Work. https://cdn.buttercms.com/32aVPgQuTKSTGxe4LZ2w
+
+                                                                     ENROLMENT, PROGRESSION AND COMPLETION               49
+
+
+
+
+Annex 1:
+Technical annex: imputation
+methodology, validation and
+interpretation
+Purpose and data universe
+The imputation experiment was designed to produce a coherent country-year panel of enrolment indicators for 2015–2024.
+The main targets are gross enrolment ratios (GER), reconstructed enrolment counts, and a limited set of net enrolment rates
+(NER). The panel covers 54 countries and 10 years, giving 540 possible country-year cells per target concept.
+
+The model uses project-held data only. Direct target series come mainly from UNESCO UIS and World Bank sources,
+supplemented by verified Laterite grade-by-grade estimates where these fill UIS gaps. School-age population denominators
+are central to the method, because they allow the analysis to reconcile rates and counts rather than treating them as
+unrelated series. Historical observations from 2010–2014 can inform trends and lags, but they are not exported as final
+imputed rows. Rows from 2025 are not used as final outputs.
+
+
+Core method
+The production method is a denominator-first, state-space-inspired imputation stack rather than a single gap-filling
+rule.
+
+First, the pipeline builds a Laterite supplement for UIS gaps, then organises the data into a canonical country-year-
+concept panel. Each concept is linked to its level, sex, value type, source, and denominator. Missingness is therefore
+defined as a missing country-year-concept cell in the expected panel, not simply as a blank value in the raw source file.
+
+Second, values are modelled on scales appropriate to the indicator. GER is modelled as a log gross-intensity measure
+and can exceed 100. Count concepts are modelled as log count intensity where valid school-age denominators are
+available. Bounded NER values are transformed before fitting and are treated more cautiously because direct post-2019
+anchors are sparse.
+
+Third, the model combines three linked layers:
+
+    ▪   A denominator-aware smoother that starts from observed UIS, World Bank, and verified Laterite values, then
+        estimates country trajectories using same-country trends, concept-level year patterns, source measurement error,
+        anchor-distance uncertainty, and source-switch or large-jump weights.
+    ▪   Observed-only support features that capture nearby values, related education concepts, and peer-country same-
+        year context built from unmasked observations after the validation or production mask is applied.
+    ▪   A LightGBM residual correction trained on transformed-scale residuals and applied only where weighted out-of-fold
+        validation improves on the smoother. The correction is shrunk and capped so it adjusts systematic residual patterns
+        without driving the estimate on its own.
+
+Finally, draw-level reconciliation enforces the main accounting relationships where denominators are valid, and
+validation-based calibration sets the reporting intervals after reconciliation. For example, lower and upper secondary
+
+                                                                       ENROLMENT, PROGRESSION AND COMPLETION                 50
+
+
+GER are reconciled with aggregate secondary measures, sex totals with male and female series, and counts with GER and
+school-age denominators. Observed source values are not silently overwritten: when an observed value conflicts with
+reconciled identities, it is retained as an observed source value and the discrepancy is documented as a measurement
+residual or quality flag.
+
+
+Leakage controls
+The experiment excludes modelled UIS/GEMR completion and out-of-school series from the production feature
+layer. This matters because the report later compares imputed enrolment estimates with modelled UIS completion rates. If
+those completion estimates had been used as predictors, the comparison would partly reflect circularity. Instead, completion
+is held out of the imputation model and used only as an external descriptive comparison.
+
+The validation pipeline also masks source observations before rebuilding features and refitting the model. This
+prevents hidden validation values from entering through lags, rolling averages, derived identities, or source-support tables.
+
+
+Validation design
+Validation is based on masked observed values. The model hides selected real observations, refits the imputation stack
+without them, and compares predicted values with the hidden source values. The validation masks cover several kinds of
+missingness:
+
+    •   Interpolation: single-year and short interior gaps where a country has observations on both sides.
+    •   Short and long extrapolation: missing values beyond the last observed country anchor.
+    •   Country-tail imputation: recent end-of-series gaps, which are common in 2020–2024 reporting.
+    •   Country-target holdout: a whole target series hidden for one country.
+    •   Country holdout: country folds that test transfer to countries with less direct information.
+    •   Source harmonisation: one source is hidden while a near-duplicate source remains visible.
+    •   Identity-supported masks: a value is hidden but related sex, level, or denominator identities remain available.
+    •   True imputation masks: duplicate sources are hidden together to approximate a genuine missing-data setting.
+
+    •   Performance is reported separately by mask type because these tasks are not equally difficult. Predicting a
+        missing interior year between two observed values is much easier than estimating an entire country trajectory or a
+        recent tail with no current anchor.
+
+
+Validation results
+The corrected July 2026 rerun confirms that performance depends sharply on the type of missingness. Across all GER
+concepts, the reconciled final model has a mean absolute error (MAE) of 2.6 percentage points for random-cell interpolation,
+8.0 points for recent end-of-series gaps, and 9.5 points when a whole country-target series is hidden. Transfer to countries
+with little or no own information remains substantially harder: MAE is 20.7 points in country holdout and 21.5 points in
+repeated country cross-validation. The final model improves markedly on the transparent baseline for end-of-series, whole-
+country-target and identity-supported tasks, but does not improve the hardest cross-country tests; country-holdout MAE is
+20.0 points for the baseline and 20.7 for the final model.
+
+For the lower and upper secondary both-sex GER series most relevant to this report, random-cell MAE is 0.8 and 1.2
+percentage points, respectively. For recent end-of-series gaps, the corresponding errors are 8.5 and 5.5 points. Repeated
+country cross-validation is much weaker, with MAE of 26.1 points for lower secondary and 20.8 points for upper secondary.
+These contrasts are the reason reporting-use rules are applied at row level: values supported by nearby observations or
+accounting identities are not treated as equivalent to estimates that rely mainly on cross-country transfer.
+
+Interval calibration is deliberately conservative. Before calibration, nominal 90% intervals in repeated country cross-validation
+cover 83.6% of hidden lower secondary GER observations and 77.9% of hidden upper secondary observations. On the held-
+out calibration evaluation half, coverage rises to 100.0% and 93.2%, respectively; recent end-of-series coverage is 100.0%
+for both series after calibration. The resulting intervals are useful for signalling relative uncertainty, but they should not be
+read as precise confidence intervals in the strict survey-sampling sense.
+
+                                                                                           ENROLMENT, PROGRESSION AND COMPLETION                                 51
+
+
+Net enrolment rates are weaker. The available NER target is sparse and largely ends before the most recent years, so
+NER estimates, especially after 2019, are not treated as headline evidence unless they have close observed anchors and
+acceptable validation performance.
+
+
+
+
+Figure 22. GER validation mean absolute error by missingness task and model stage. Corrected July 2026 rerun; lower values indicate more accurate predictions.
+Source: Laterite imputation pipeline, model-stage comparison.
+
+
+Reliability classes and reporting use
+Each output row receives a reliability class and reporting-use decision. Headline charts use classes A, B, R/P, and S. These
+include directly observed high-quality values, well-supported reconciled predictions, and values strongly supported by
+identities. Class C and a limited subset of Q-flagged rows are retained for appendix or sensitivity analysis. D, D/M, C/M, and
+remaining low-quality Q rows are suppressed from headline analysis.
+
+In the current reporting extract:
+
+ Reporting use                                      Rows                                               Interpretation
+ Headline                                           11,922                                             Suitable for main charts and
+                                                                                                       descriptive claims, subject to
+                                                                                                       normal caveats
+ Appendix or sensitivity                            909                                                Useful for robustness checks, not
+                                                                                                       for headline claims
+ Suppressed                                         1,119                                              Not used in the report because
+                                                                                                       reliability is too low
+
+
+
+Implications for the report
+The imputed enrolment series are appropriate for broad descriptive comparisons, trend summaries, and cross-
+country patterns where the report focuses on headline-eligible values. They are especially useful for lower and upper
+secondary GER, where validation suggests the model can recover many missing values with moderate error and
+conservative uncertainty.
+
+They are less appropriate for ranking countries based on small differences, making claims about exact year-to-year
+changes, or drawing strong conclusions from countries with long missing spells. Differences smaller than roughly 5-
+10 percentage points should usually be interpreted cautiously unless the values are directly observed or identity-supported.
+Larger cross-country patterns and changes over time are more defensible, especially when they are robust across quality
+filters.
+
+                                                                                          ENROLMENT, PROGRESSION AND COMPLETION                              52
+
+
+The comparison with UIS modelled completion rates is descriptive rather than causal, but it is still informative as an
+external coherence check. If the imputed GER series were producing implausible country-year patterns, we would not
+expect such a clear relationship with later completion rates from a separate UIS modelled series that was excluded from the
+imputation feature set.
+
+
+
+
+Figure 23. Lower and upper secondary enrolment and completion. Sample varies by panel according to paired headline-eligible GER and UIS completion observations.
+Corrected July 2026 imputation rerun.
+
+
+
+Figure 23 provides an external plausibility check on the imputed enrolment series and on the report’s interpretation of the link
+between access and completion. The relationship is strong in both panels: country-year pairs with higher imputed GER four
+years earlier tend to have higher UIS modelled completion rates later. This is reassuring because completion rates were not
+used as predictors in the imputation model, so the association is not mechanically built into the estimates.
+
+At the same time, the scatter around the fitted lines is substantively important. Enrolment is a necessary condition for
+completion, but it is not sufficient. Some systems appear to convert earlier participation into later completion more effectively
+than others, while others show relatively high prior enrolment but weaker completion outcomes. These differences may
+reflect repetition, late entry, exam re-sitting, transition barriers, affordability constraints, school quality, data-definition issues,
+or policy shocks that are not fully captured by a simple four-year lag.
+
+The upper secondary panel is particularly revealing. The association between earlier GER and later completion is clear,
+but completion remains much lower and more variable than lower secondary. This supports the report’s wider conclusion
+that upper secondary expansion depends not only on getting more students into the system, but also on whether students
+can progress through a more selective, costly, and capacity-constrained stage of schooling.
+
+The labelled country-year pairs should therefore be read as diagnostic outliers rather than as automatic data
+problems. They indicate where a simple access-to-completion relationship does not fully explain the observed pattern, and
+where country-specific context or data-quality checks may be especially important.
+
+
+
+
+Key limitations
+The imputation is only as reliable as the information available in the project-held data. It cannot fully recover
+unobserved policy shocks, sudden administrative changes, source-definition changes, conflict disruptions, or reporting
+revisions unless those patterns are visible in observed data or related indicators.
+
+The method depends on school-age denominators. When denominators are missing, invalid, or manually corrected,
+derived count-rate identities are weakened and values receive lower reliability or wider uncertainty. South Sudan lower and
+
+                                                                      ENROLMENT, PROGRESSION AND COMPLETION               53
+
+
+upper secondary denominators are a known special case in the denominator construction, so affected rows are treated
+cautiously.
+
+Finally, the validation exercise hides observed source values and checks whether the model can recover them. This
+is a strong internal test, but it is not the same as independent ground truth. If an observed source value is itself noisy or
+revised later, validation statistics will inherit that source uncertainty.
+
+                                                                                       ENROLMENT, PROGRESSION AND COMPLETION             54
+
+
+
+
+Annex 2:
+Data sources and country
+coverage by figure
+The table below records what each main-text figure (Figures 1–21) is built from: the underlying data source, the number of
+countries in that figure, how country values are combined, and the main limitation to bear in mind. Sample sizes differ across
+figures because indicator coverage and quality gating differ. Aggregation also differs by design: figures reporting continental
+levels are weighted by school-age population, while figures comparing countries with one another are unweighted, so levels
+in the two kinds of figure are not directly comparable.
+
+ Figure   Countries   Data source                            Aggregation                           Main limitation
+                                                                                                   Modelled values carry estimation
+                      UNESCO UIS and World Bank, with        Country sums; 95% intervals from
+ 1        53                                                                                       error; quality-flagged years are
+                      Laterite modelled estimates            combined country standard errors
+                                                                                                   marked
+                                                             Population-weighted mean,
+                      UNESCO UIS and World Bank, with                                              Modelled values carry estimation
+ 2        53                                                 weighted by school-age
+                      Laterite modelled estimates                                                  error
+                                                             population
+                      UNESCO UIS and World Bank, with                                              A top-20 subset, not a ranking of
+ 3        20 of 53                                           Country totals, unweighted
+                      Laterite modelled estimates                                                  all countries
+                      UNESCO UIS and World Bank, with        Country-level change, percentage      Acceptable quality required at
+ 4        46
+                      Laterite modelled estimates            points                                both endpoints
+                      UNESCO UIS and World Bank, with        Density over country-level            Shape is sensitive to bandwidth
+ 5        46
+                      Laterite modelled estimates            changes, unweighted                   and to the quality gate
+                      UNESCO UIS vocational and              Pre-2020 and post-2020 country        A falling vocational share need not
+ 6        25
+                      secondary enrolment series             averages                              mean a shrinking sector
+                      UNESCO UIS TVET share and
+                                                             Period-average change, 2015–          Seychelles excluded as a visual
+ 7        22          secondary GER, modelled GER as
+                                                             2019 to 2021–2024                     outlier
+                      fallback
+                      UNESCO UIS ETOIP private-institution   Country values by level,              Latest year differs by country, so
+ 8        52          enrolment shares, February 2026        unweighted; each country at its       the panel mixes vintages rather
+                      release                                latest available year                 than showing one year
+                      UNESCO UIS ETOIP private-institution                                         Reference years differ across
+                                                             Country values, unweighted; latest
+ 9        45          enrolment shares, February 2026                                              countries, so the bars are not a
+                                                             available year per country
+                      release                                                                      single-year comparison
+                      UNESCO UIS ETOIP private-institution                                         Only countries reporting in both
+                                                             Window means over 2010–2014
+ 10       26          enrolment shares, February 2026                                              windows; windows rest on
+                                                             and 2020–2024
+                      release                                                                      different numbers of observations
+                      EMIS high-stakes exam and education    Country-level classification,         Policy records rather than survey
+ 11       54
+                      structure workbook                     unweighted                            data; Sudan boundary uncertain
+                      EMIS high-stakes exam and education    Country-level policy-year counts,     Entitlement in law may differ from
+ 12       54
+                      policy workbook                        unweighted                            what is delivered
+                                                                                                   Sheet also holds group-mean
+                      EMIS grade-by-grade records and the    Country-year transition ratios with
+ 13       22                                                                                       summary rows, which are not
+                      high-stakes exam workbook              intervals
+                                                                                                   countries
+                      EMIS administrative grade-by-grade     Grade-level enrolment counts,         Increases between grades reflect
+ 14       27
+                      enrolment records                      latest year                           repetition, not new entrants
+                      EMIS administrative grade-by-grade     Country-level grade-to-grade          Drops can reflect reporting
+ 15       27
+                      enrolment records                      change                                practice as well as genuine exit
+                      EMIS administrative grade-by-grade     Mean grade-to-grade change            A cross-country average can
+ 16       27
+                      enrolment records                      across countries                      mask offsetting country patterns
+                      UNESCO UIS modelled completion         Population-weighted mean over a       Not directly comparable with
+ 17       48
+                      series, UN school-age population       fixed country panel                   figures built on a different sample
+                      UNESCO UIS modelled out-of-school      Population-weighted mean over a       A larger panel than the completion
+ 18       52
+                      series, UN school-age population       fixed country panel                   series, so the two differ
+
+                                                                              ENROLMENT, PROGRESSION AND COMPLETION          55
+
+
+Figure   Countries   Data source                      Aggregation                         Main limitation
+                                                                                          Pairs cohorts cross-sectionally;
+                     UNESCO UIS modelled completion   Paired country comparison across
+19       48                                                                               not a follow-up of the same
+                     series                           two panels
+                                                                                          students
+                     UNESCO UIS modelled completion   Country values for 2015, 2020 and   2020 falls in the COVID-affected
+20       48
+                     series                           2024, unweighted                    period
+                     UNESCO UIS modelled completion   Country-level change, percentage    Positive horizontal values mean
+21       47
+                     and out-of-school series         points                              out-of-school rates fell
+
+Annex 3:
+Country coverage by figure
+The table below lists the 54 countries in the study universe and shows which of this report’s figure samples each country
+appears in. Sample sizes differ across figures because indicator coverage varies by country and year; each figure’s caption
+states its exact N. Columns group figures only where the set of countries is identical, so a column applies to every figure
+named in its heading. A tick means the country is in that figure’s sample and a dash means it is not; exact per-figure sources
+and aggregation are in the data-sources annex above.
+
+                                                                                                                                    Figs
+                              Figs 1–            Figs 4–                                                 Figs              Figs
+                                         Fig 3              Fig 6    Fig 7    Fig 8    Fig 9   Fig 10            Fig 13            17, 19,   Fig 18   Fig 21
+ Country                         2                  5                                                   11–12             14–16
+                                        (N=20)             (N=25)   (N=22)   (N=52)   (N=45)   (N=26)            (N=22)              20      (N=52)   (N=47)
+                              (N=53)             (N=46)                                                 (N=54)            (N=27)
+                                                                                                                                   (N=48)
+ Algeria                        ✓         ✓        ✓         –        –        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Angola                         ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Benin                          ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Botswana                       ✓         –        ✓         –        –        ✓        ✓        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Burkina Faso                   ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Burundi                        ✓         –        ✓         ✓        –        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Cabo Verde                     ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        –         ✓        –
+ Cameroon                       ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Central African Republic       ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        ✓        ✓         ✓        ✓
+ Chad                           ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Comoros                        ✓         –        ✓         ✓        ✓        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Congo                          ✓         –        ✓         –        –        ✓        –        –        ✓        –        –        ✓         ✓        ✓
+ Côte d’Ivoire                  ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Democratic Republic of the
+                                ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        ✓        ✓         ✓        ✓
+ Congo
+ Djibouti                       ✓         –        –         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Egypt                          ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Equatorial Guinea              ✓         –        –         –        –        ✓        –        –        ✓        –        –        ✓         ✓        ✓
+ Eritrea                        ✓         –        ✓         –        –        –        –        –        ✓        –        –        –         –        –
+ Eswatini                       ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        –        –         ✓        –
+ Ethiopia                       ✓         ✓        ✓         –        –        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Gabon                          ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        ✓        ✓         ✓        ✓
+ Gambia                         ✓         –        ✓         –        –        ✓        ✓        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Ghana                          ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        ✓        ✓         ✓        ✓
+ Guinea                         ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Guinea-Bissau                  ✓         –        –         –        –        ✓        –        –        ✓        –        –        ✓         ✓        ✓
+ Kenya                          ✓         ✓        ✓         –        –        ✓        –        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Lesotho                        ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Liberia                        ✓         –        ✓         –        –        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Libya                          ✓         –        –         –        –        –        –        –        ✓        –        –        –         ✓        –
+ Madagascar                     ✓         ✓        ✓         ✓        ✓        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Malawi                         ✓         –        –         –        –        ✓        ✓        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Mali                           ✓         ✓        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Mauritania                     ✓         –        ✓         ✓        –        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+ Mauritius                      ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        –        ✓         ✓        ✓
+ Morocco                        ✓         ✓        ✓         ✓        ✓        ✓        ✓        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Mozambique                     ✓         ✓        ✓         –        –        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Namibia                        ✓         –        –         –        –        ✓        –        –        ✓        ✓        ✓        ✓         ✓        ✓
+ Niger                          ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Nigeria                        ✓         ✓        ✓         –        –        ✓        ✓        ✓        ✓        –        ✓        ✓         ✓        ✓
+ Rwanda                         ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓        ✓         ✓        ✓
+ Sao Tome and Principe          ✓         –        ✓         –        –        ✓        ✓        –        ✓        –        –        ✓         ✓        ✓
+ Senegal                        ✓         –        ✓         ✓        ✓        ✓        ✓        ✓        ✓        –        –        ✓         ✓        ✓
+
+                                                                                                                                                 Figs
+                              Figs 1–              Figs 4–                                                        Figs                Figs
+                                          Fig 3                Fig 6     Fig 7     Fig 8     Fig 9     Fig 10              Fig 13               17, 19,   Fig 18    Fig 21
+ Country                         2                    5                                                          11–12               14–16
+                                         (N=20)               (N=25)    (N=22)    (N=52)    (N=45)     (N=26)              (N=22)                 20      (N=52)    (N=47)
+                              (N=53)               (N=46)                                                        (N=54)              (N=27)
+                                                                                                                                                (N=48)
+ Seychelles                      ✓         –          –         ✓         –         ✓         ✓          ✓         ✓         –          –         –         ✓         –
+ Sierra Leone                    ✓         –         ✓          –         –         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓
+ Somalia                         ✓         ✓         ✓          –         –         ✓         ✓          –         ✓         –          –         ✓         –         –
+ South Africa                    ✓         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓
+ South Sudan                     –         –          –         –         –         ✓         ✓          –         ✓         –          –         ✓         ✓         ✓
+ Sudan                           ✓         ✓         ✓          –         –         ✓         ✓          –         ✓         –          –         ✓         ✓         ✓
+ Tanzania                        ✓         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓
+ Togo                            ✓         –         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓         ✓          ✓         ✓         ✓
+ Tunisia                         ✓         –         ✓          –         –         ✓         ✓          –         ✓         ✓         ✓          –         ✓         –
+ Uganda                          ✓         ✓         ✓          –         –         ✓          –         –         ✓         –         ✓          ✓         ✓         ✓
+ Zambia                          ✓         ✓         ✓          –         –         ✓          –         –         ✓         ✓         ✓          ✓         ✓         ✓
+ Zimbabwe                        ✓         –         ✓          –         –         ✓         ✓          –         ✓         ✓         ✓          ✓         ✓         ✓
+✓ = included; ◦ = partially included; – = not included. Figures 8–9 (policy panel) cover all 54 countries. South Sudan is excluded from the headline enrolment estimates
+(Figures 1–3) by design; Central African Republic appears in the primary and lower-secondary series only (◦). For Figures 6–7, ◦ marks countries in Figure 6’s sample
+but not Figure 7’s. For Figures 14–18, ◦ marks countries included in some but not all of those figures.
+
+Mastercard Foundation
+333 Bay St. Ste 4900,
+Toronto, ON M5H 2R2, Canada
+Internet: https://mastercardfdn.org/
+Email: info@mastercardfdn.org

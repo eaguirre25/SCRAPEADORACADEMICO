@@ -1,0 +1,450 @@
+Journal Scientific of Mandalika (JSM)                                                               Vol. 7, No. 11, 2026
+                                                                                             e-ISSN: 2745-5955 ǀ p-ISSN: 2809-0543
+           https://www.ojs.cahayamandalika.com/index.php/jomla                                                        pp. 1096-1104
+
+
+Pengembangan sistem informasi perizinan siswa berbasis website pada sekolah SMP daarul qur’an
+                        internasional menggunakan metode waterfall
+                                                 Ahmad Herdiansyah1*,Windu Gata2
+                                             Universitas Nusa Mandiri, Depok, Indonesia
+                                             1,2
+
+                                    *Corresponding Author e-mail: ahmad_herdiansyah@gmail.com
+
+Abstract: The development of this leave-authorization system aims to streamline the process for managing student leave requests. By
+digitizing these records, the system prevents data loss and mitigates the risk of misuse by irresponsible students—a significant
+improvement over the previous manual method, which relied on handwritten notes often recorded by unauthorized individuals. The
+development and testing phases involved the school principal, the student affairs team, and various homeroom teachers or faculty
+members. The project followed the waterfall methodology, ensuring the system was tailored to the school's specific requirements. It was
+built using the Laravel framework, with MySQL serving as the database. The system’s functionality—ranging from user login and
+student data entry to the generation of leave authorization forms and "return-to-school" confirmation letters—was thoroughly tested.
+Based on the results of black-box testing, it can be concluded that this system has successfully simplified the student leave-authorization
+process at the institution where the author is employed.
+Keywords: licensing system; website, SMP daarul qur'an; waterfall method; data recapitulatio.
+
+Abstrak: Pengembangan sistem perizinan ini bertujuan untuk memudahkan dalam melakukan proses perizinan siswa dengan tujuan untuk
+menyimpan data perizinan secara digital agar tidak hilang atau disalahgunakan oleh siswa yang tidak bertanggung jawab, karena selama ini
+proses perizinan siswa ini dilakukan secara manual dengan cara di tulis pada selembar kertas dan penulisannya pun dilakukan oleh orang
+yang bukan ditugaskan. Pengembangan dan pengujian ini melinbatkan kepala sekolah, tim kesiswaan dan juga walikelas atau guru.
+Pengembangan menggunakan metode waterfall sehinggu tersusun berdasarkan kebutuhan sekolah. sedangkan untuk pengembangan sistem
+menggunakan framework Laravel, MySQL sebagai database. Pengujian sistem ini dimulai dengan login pada sistem, tambah data siswa,
+input data siswa, cetak surat perizinan hingga surat keterangan siswa kembali sekolah. berdasarkan pengujian black box testing maka
+dapat di simpulkan bahwa pengembangan ini berhasil memudahkan proses perizinan siswa di tempat penulis bekerja.
+Kata Kunci: sistem perizinan; website; SMP daarul qur'an; metode waterfall; rekapitulasi data.
+
+PENDAHULUAN
+          Perkembangan teknologi informasi saat ini telah memberikan pengaruh yang signifikan terhadap berbagai bidang kehidupan,
+termasuk dunia pendidikan. Pemanfaatan teknologi informasi tidak hanya terbatas pada kegiatan pembelajaran dan penyampaian materi,
+tetapi juga mencakup pengelolaan administrasi, pelayanan siswa, pengarsipan dokumen, serta penyediaan informasi yang dibutuhkan oleh
+pihak sekolah. Transformasi digital dalam bidang pendidikan menjadi salah satu upaya untuk meningkatkan efektivitas, efisiensi, dan
+kualitas pelayanan administrasi. Sistem informasi berbasis website merupakan salah satu bentuk penerapan teknologi yang dapat
+membantu lembaga pendidikan dalam mengelola data secara terstruktur, mempercepat proses pelayanan, serta mempermudah akses
+terhadap informasi yang dibutuhkan oleh pengguna [1], [2].
+          Salah satu aspek administrasi pendidikan yang memerlukan pengelolaan secara sistematis adalah proses perizinan siswa.
+Perizinan merupakan bagian dari pelayanan administrasi sekolah yang berkaitan dengan ketidakhadiran siswa karena alasan tertentu,
+seperti sakit, keperluan keluarga, kegiatan pribadi, maupun kegiatan lomba yang mewakili sekolah. Proses perizinan tersebut perlu dikelola
+dengan baik karena berhubungan langsung dengan pencatatan kehadiran, pengawasan kedisiplinan, serta penyampaian informasi kepada
+pihak sekolah dan orang tua siswa. Pengelolaan perizinan yang tidak terstruktur dapat menimbulkan kesulitan dalam melakukan
+pencatatan, pencarian dokumen, dan penyusunan laporan administrasi. Oleh karena itu, diperlukan sistem yang mampu mendukung
+proses perizinan siswa secara tertib, transparan, dan terdokumentasi dengan baik.
+          SMP Daarul Qur’an Internasional merupakan sekolah swasta yang berada di bawah naungan Pesantren Daarul Qur’an
+Indonesia dan berlokasi di Kelurahan Ketapang, Kecamatan Cipondoh, Kota Tangerang, Provinsi Banten. Sekolah ini telah memanfaatkan
+sistem berbasis website dalam kegiatan penginputan data siswa dan pengelolaan administrasi tertentu. Namun, proses perizinan siswa
+masih dilakukan secara manual dengan menggunakan surat tertulis pada selembar kertas. Kondisi tersebut menyebabkan proses
+administrasi perizinan belum sepenuhnya terintegrasi dengan sistem informasi sekolah yang telah tersedia. Selain itu, penggunaan surat
+izin secara manual berpotensi menimbulkan permasalahan, seperti kehilangan dokumen, kesulitan dalam melakukan rekapitulasi data,
+ketidakteraturan pengarsipan, serta kemungkinan penyalahgunaan surat perizinan oleh siswa yang tidak bertanggung jawab. Permasalahan
+                                                                                             Copyright©2026, Author (s)
+https://doi.org/10.36312/jomla.v7i11.6904                     This is an open-access article under the CC-BY-SA License.         | |1096
+
+     Ahmad Herdiansyah et al                                                  Pengembangan sistem informasi perizinan siswa ……
+
+
+tersebut menunjukkan perlunya pengembangan sistem informasi yang dapat membantu sekolah mengelola proses perizinan secara lebih
+efektif dan aman [1].
+           Pengembangan sistem informasi perizinan siswa dalam penelitian ini dilakukan melalui penambahan menu perizinan pada
+website sekolah yang telah dibangun sebelumnya. Pengembangan tersebut difokuskan pada pengelolaan data perizinan siswa tanpa
+mengubah keseluruhan sistem informasi yang telah digunakan. Pendekatan ini diharapkan dapat menghasilkan sistem yang terintegrasi
+dengan data siswa, sehingga proses administrasi perizinan dapat dilakukan secara lebih terorganisasi. Sistem informasi berbasis website
+juga memungkinkan data disimpan dalam basis data digital, sehingga memudahkan pihak sekolah dalam melakukan pencatatan,
+pencarian, pengelolaan, dan pengarsipan dokumen perizinan. Penelitian sebelumnya mengenai pengembangan aplikasi perizinan siswa
+berbasis website menunjukkan bahwa pemanfaatan sistem digital dapat mendukung proses administrasi dan monitoring siswa secara lebih
+sistematis [6], [11], [12].
+           Dalam pengembangan sistem informasi, pemilihan metode pengembangan perangkat lunak menjadi faktor penting untuk
+memastikan bahwa sistem yang dibangun sesuai dengan kebutuhan pengguna. Penelitian ini menggunakan metode Waterfall karena
+memiliki tahapan pengembangan yang terstruktur, mulai dari analisis kebutuhan, perancangan sistem, implementasi, pengujian, hingga
+penerapan. Metode Waterfall memungkinkan proses pengembangan dilakukan secara sistematis berdasarkan kebutuhan yang telah
+diidentifikasi pada tahap awal. Penggunaan metode ini diharapkan dapat membantu menghasilkan sistem informasi perizinan siswa yang
+sesuai dengan kebutuhan administrasi SMP Daarul Qur’an Internasional. Pengembangan aplikasi menggunakan framework Laravel dan
+basis data MySQL sebagai teknologi pendukung dalam pengelolaan data serta implementasi fungsi sistem berbasis website [5], [11].
+           Keberadaan sistem informasi perizinan siswa diharapkan dapat memberikan manfaat bagi pihak sekolah, khususnya dalam
+meningkatkan efektivitas dan efisiensi pelayanan administrasi. Sistem ini dapat membantu tim kesiswaan dalam melakukan penginputan
+data izin, mencetak surat perizinan, mencatat status siswa kembali ke sekolah, serta menyusun rekapitulasi data perizinan secara digital.
+Selain itu, data perizinan yang tersimpan secara terintegrasi dapat dimanfaatkan oleh sekolah sebagai bahan evaluasi kedisiplinan siswa dan
+pendukung pengambilan keputusan dalam rapat kenaikan kelas. Guru dan wali kelas juga dapat memperoleh informasi mengenai jumlah
+serta riwayat perizinan siswa pada kelas masing-masing, sehingga proses pengawasan administrasi dapat dilakukan dengan lebih mudah.
+           Berdasarkan permasalahan tersebut, penelitian ini bertujuan untuk mengembangkan sistem informasi perizinan siswa berbasis
+website pada SMP Daarul Qur’an Internasional menggunakan metode Waterfall. Sistem yang dikembangkan diharapkan mampu
+mengatasi keterbatasan proses perizinan manual, meningkatkan keteraturan pengelolaan data, mengurangi risiko kehilangan dan
+penyalahgunaan dokumen, serta mendukung integrasi administrasi perizinan dengan data siswa yang telah tersedia. Dengan demikian,
+penelitian ini diharapkan dapat memberikan kontribusi dalam pengembangan sistem informasi administrasi sekolah yang lebih efektif,
+efisien, dan sesuai dengan kebutuhan pelayanan pendidikan di era digital.
+
+METODE PENELITIAN
+           Teknik penelitian yang disebut penelitian dan pengembangan digunakan untuk pengembangan sistem tertentu serta
+mengevaluasi efektivitasnya. Sementara penilaian efektivitas sistem yaitu memastikan sistem tersebut terintegrasi dengan baik pada sistem
+database siswa yang sudah diciptakan terlebih dahulu, pengembangan sistem itu sendiri melibatkan penelitian yang didasarkan pada
+analisis kebutuhan. Oleh karena itu, penelitian dan pengembangan bersifat berulang-ulang dan sering kali dilaksanakan dalam beberapa
+tahapan.[10]Sistem informasi izin siswa berbasis website di SMP Daarul Qur'an Internasional Tangerang menjadi objek penilaian untuk
+aspek efisiensi dan keandalan, sementara responden ahli khususnya mereka yang bekerja secara profesional di bidang pengembangan web
+menjadi subjek untuk pengujian fungsionalitas.
+           Enam pengguna dilibatkan sebagai subjek untuk komponen kegunaan (usability). Kepala Sekolah (1), Koordinator Kesiswaan
+(2), Guru Bimbingan Konseling (3), Tim TI Sekolah (4), Tim Kesiswaan (5), Guru dan Wali Kelas (6) dipilih berdasarkan potensi peran
+mereka sebagai pengguna akhir perangkat lunak tersebut. Pemilihan anggota tim kesiswaan didasarkan pada potensi penggunaan
+perangkat lunak tersebut.
+Pembuatan Model
+     Pengembangan sistem perizinan siswa yang digunakan dalam penelitian ini adalah model Waterfall. Metode Waterfall adalah salah
+satu model dalam system development Life Cycle (SDLC) yang digunakan untuk mengembangkan sistem atau perangkat lunak secara
+sistematis dan terstruktur. [11] Metode pengembangan ini dipilih karena meneruskan dengan sistem data siswa yang sudah diterpakan di
+sekolah SMP Daarul Qur’an internasional.
+
+
+
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                     | |1097
+
+     Ahmad Herdiansyah et al                                               Pengembangan sistem informasi perizinan siswa ……
+
+
+
+
+Gambar 1. Motode waterfall dalam pengembangan sistem perizinan siswa ini SMP Daarul Qur’an Internasional. Pada gambar diatas
+memperlihatkan proses pengembangan sistem perizinan siswa ini dilakukan dan pengujian dilakukan menggunakan black box testing oleh
+pada guru dan walikelas.
+Pengujian Sistem
+           Pada tahap ini akan dilakukan pengujian sistem atau website dengan menggunakan metode Block box testing untuk mengetahui
+sejauh mana sistem dapat berfungsi, untuk dapat memastikan hak akses pengguna yang sudah dijadikan user sistem perizinan ini.
+Pengujian melakukan login username dan password yang tidak terdaftar dan sistem menolak akses karena username dan password tidak
+terdaftar.
+           Pengujian berhasil saat menggunakan username dan password yang sudah terdaftar dan dapat melakukan akses pada proses
+perizinan lainnya sesuai dengan akses yang sudah di tentukan.
+
+
+
+
+Gambar 2. Penelitian ini dilakukan oleh 20 respondent yang terdiri dari Kepala Sekolah, Tim Kesiswaan dan Guru atau Walikelas untuk
+melakukan pengujian sistem perizinan siswa ini unutk mengetahui sejauh mana tingkat keberhasilan sistem ini saat digunakan. Dan hasil
+dari pengujian mendapatkan skor rata-rata sebesar 94,375.
+Use Case Diagram
+          Arsitektur sistem dikembangkan selama proses perancangan dengan memanfaatkan hasil analisis kebutuhan. Pada tahap ini
+penulis menyusun struktur sistem yang mencakup struktur basis data yang akan digunakan alur proses sistem serta antarmuka pengguna.
+Diagram use case dan model UML (Unified Modeling Language) lainnya digunakan dalam perancangan sistem untuk menggambarkan
+
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                | |1098
+
+     Ahmad Herdiansyah et al                                               Pengembangan sistem informasi perizinan siswa ……
+
+
+interaksi sistem. Entity Relationship Diagram (ERD) juga digunakan dalam perancangan basis data untuk menentukan hubungan antar-
+entitas dalam sistem.
+
+
+
+
+Gambar 3. Menunjukan proses perizinan dan penginputan data siswa oleh tim kesiswaan, sistem juga dapat dilihat oleh walikelas dan
+guru untuk melihat jumlah siswa kelasnya.
+Validasi fungsi
+          Berdasarkan kebutuhan instruktur yang bertugas, validasi fungsional dilakukan menggunakan teknik daftar periksa yang
+diterapkan pada kasus uji yang mencakup operasional sistem informasi. Tujuan dari kasus uji tersebut adalah untuk memastikan tidak
+adanya kesalahan teknis maupun non-teknis selama sistem informasi beroperasi.[14]
+Untuk menentukan fungsi mana yang valid dan mana yang tidak, responden ahli yaitu mereka yang pekerjaan sehari-harinya mencakup
+pengembangan website melakukan validasi.
+
+
+
+
+Gambar 4. Menilai keberhasilan sistem saat dilakukan pengujian black box testing. Sehingga sistem siap digunakan untuk digunakan atau
+di publish.
+Validasi Reliability
+          Ketika fenomena yang sama dievaluasi dalam kurun waktu yang sama, uji reliabilitas menilai konsistensi data pengukuran.
+Kualitas instrumen dan validitas data penelitian khususnya di bidang pendidikan ditentukan oleh dua elemen penting dalam penelitian
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                | |1099
+
+     Ahmad Herdiansyah et al                                                  Pengembangan sistem informasi perizinan siswa ……
+
+
+kuantitatif, validitas dan reliabilitas. Jika reliabilitas menjamin konsistensi hasil pengukuran, maka validitas menjamin akurasi instrumen
+dalam mengukur konstruk yang sedang diteliti.[15]
+
+
+
+
+                                     Gambar 5. Performa Website
+         Berdasarkan Gambar 5 pengujian performance website dilakukan menggunakan gtmetrix.com Hasil pengujian menunjukkan
+bahwa aplikasi Website siakad.daqu.sch.id memperoleh nilai Performance sebesar 65% dan Structure sebesar 80%, sehingga dapat
+disimpulkan bahwa website memiliki performa yang baik dan mampu memberikan pengalaman penggunaan yang optimal.
+
+HASIL DAN PEMBAHASAN
+           Pengembangan Sistem Informasi Perizinan Siswa Berbasis Website pada SMP Daarul Qur’an Internasional Tangerang
+merupakan salah satu bentuk pemanfaatan teknologi informasi untuk meningkatkan kualitas pelayanan administrasi pendidikan. Sistem
+ini dikembangkan sebagai solusi terhadap permasalahan pengelolaan perizinan siswa yang sebelumnya masih dilakukan secara manual
+menggunakan surat tertulis. Penggunaan metode manual tersebut memiliki sejumlah kelemahan, antara lain pencatatan yang tidak
+terstruktur, risiko kehilangan dokumen, keterbatasan dalam proses pencarian data, serta kemungkinan terjadinya penyalahgunaan surat
+izin oleh pihak yang tidak berwenang. Oleh karena itu, pengembangan sistem informasi perizinan berbasis website menjadi langkah
+strategis untuk mendukung pengelolaan administrasi siswa yang lebih efektif, efisien, dan terdokumentasi dengan baik.
+1. Analisis Kebutuhan Sistem Informasi Perizinan Siswa
+           Tahap analisis kebutuhan merupakan bagian penting dalam pengembangan sistem informasi karena menjadi dasar dalam
+menentukan fungsi dan karakteristik sistem yang akan dibangun. Berdasarkan hasil identifikasi permasalahan di SMP Daarul Qur’an
+Internasional, proses perizinan siswa sebelumnya masih menggunakan media kertas yang ditulis secara manual. Kondisi tersebut
+menyebabkan proses administrasi belum berjalan secara optimal, terutama dalam hal pengarsipan, pengawasan, dan penyampaian
+informasi perizinan kepada pihak sekolah.
+           Permasalahan tersebut menunjukkan bahwa sistem administrasi manual belum sepenuhnya mampu memenuhi kebutuhan
+sekolah dalam mengelola data perizinan siswa secara terintegrasi. Surat izin yang berbentuk dokumen fisik memiliki keterbatasan dalam
+penyimpanan dan pengelolaan. Selain itu, proses pencatatan yang dilakukan oleh pihak yang tidak memiliki tanggung jawab khusus dapat
+menimbulkan ketidaksesuaian data dan mengurangi tingkat kepercayaan terhadap dokumen perizinan yang digunakan.
+           Pengembangan sistem informasi perizinan ini dilakukan dengan menambahkan fitur perizinan pada website sekolah yang telah
+tersedia sebelumnya. Dengan demikian, pengembangan tidak dilakukan melalui pembangunan sistem baru secara keseluruhan, melainkan
+melalui penambahan fungsi yang terintegrasi dengan sistem informasi siswa yang telah digunakan. Pendekatan tersebut memungkinkan
+sekolah memanfaatkan infrastruktur digital yang sudah ada sekaligus mengurangi kebutuhan terhadap proses administrasi yang terpisah.
+           Hasil pengembangan menunjukkan bahwa sistem dirancang untuk mendukung pengelolaan data siswa, data kelas, pengajuan
+izin, pencetakan surat izin, serta pencatatan siswa yang telah kembali ke sekolah. Fitur-fitur tersebut disesuaikan dengan kebutuhan
+operasional tim kesiswaan dan pihak sekolah. Hal ini sejalan dengan penelitian Fathoni [1] dan Bihi et al. [2] yang menjelaskan bahwa
+pemanfaatan website dalam administrasi sekolah dapat membantu pengelolaan informasi menjadi lebih terorganisasi, mudah diakses, dan
+mendukung pelayanan pendidikan.
+  Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                 | |1100
+
+     Ahmad Herdiansyah et al                                                  Pengembangan sistem informasi perizinan siswa ……
+
+
+           Dengan adanya sistem informasi perizinan siswa, proses administrasi yang sebelumnya dilakukan secara manual dapat dialihkan
+ke dalam bentuk digital. Perubahan ini tidak hanya berkaitan dengan penggunaan teknologi, tetapi juga merupakan upaya memperbaiki
+tata kelola administrasi sekolah melalui sistem pencatatan yang lebih sistematis.
+2. Penerapan Metode Waterfall dalam Pengembangan Sistem
+           Metode Waterfall digunakan dalam penelitian ini karena memiliki tahapan pengembangan yang sistematis dan terstruktur.
+Metode tersebut memungkinkan pengembangan sistem dilakukan secara berurutan, mulai dari analisis kebutuhan, perancangan,
+implementasi, pengujian, hingga penerapan sistem. Penggunaan metode Waterfall dinilai sesuai dengan kebutuhan penelitian yang
+berfokus pada pengembangan fitur perizinan siswa berdasarkan kebutuhan sekolah.
+           Dalam proses pengembangan, tahap analisis dilakukan untuk mengidentifikasi permasalahan yang terjadi pada proses perizinan
+manual. Hasil analisis kemudian digunakan sebagai dasar dalam merancang sistem yang sesuai dengan kebutuhan pengguna. Tahap
+perancangan meliputi penyusunan arsitektur sistem, perancangan basis data, serta pembuatan diagram yang menggambarkan hubungan
+antara pengguna dan sistem.
+           Penerapan metode Waterfall memberikan keuntungan berupa kejelasan tahapan kerja dan dokumentasi proses pengembangan.
+Setiap tahapan memiliki tujuan yang saling berkaitan sehingga memudahkan pengembang dalam mengidentifikasi kebutuhan dan
+memastikan bahwa sistem yang dibangun sesuai dengan rancangan awal. Penelitian Setiawan dan Tsany [11] serta Riyanto dan Sufandi
+[12] juga menunjukkan bahwa metode Waterfall dapat digunakan dalam pengembangan aplikasi perizinan siswa karena menyediakan
+tahapan pengembangan yang terstruktur.
+           Meskipun demikian, penggunaan metode Waterfall memerlukan analisis kebutuhan yang cukup matang pada tahap awal.
+Perubahan kebutuhan yang muncul setelah sistem dikembangkan dapat memerlukan penyesuaian terhadap rancangan maupun
+implementasi sistem. Oleh sebab itu, keterlibatan kepala sekolah, tim kesiswaan, guru bimbingan konseling, guru, dan wali kelas dalam
+proses pengembangan menjadi penting untuk memastikan bahwa sistem dapat memenuhi kebutuhan pengguna.
+           Berdasarkan penelitian ini, penerapan metode Waterfall membantu mengarahkan pengembangan sistem secara terencana.
+Namun, keberhasilan sistem tidak hanya ditentukan oleh metode pengembangan yang digunakan, melainkan juga oleh ketepatan analisis
+kebutuhan, kualitas implementasi, pengujian, serta kesiapan pengguna dalam menerapkan sistem pada kegiatan administrasi sekolah.
+3. Perancangan Sistem dan Pengelolaan Basis Data
+           Perancangan sistem dilakukan berdasarkan hasil analisis kebutuhan dengan menggunakan pendekatan pemodelan sistem. Dalam
+penelitian ini, diagram use case digunakan untuk menggambarkan interaksi antara pengguna dan sistem informasi perizinan siswa.
+Diagram tersebut menunjukkan bahwa pengguna memiliki peran tertentu sesuai dengan hak akses yang diberikan.
+           Penggunaan hak akses merupakan bagian penting dalam pengembangan sistem informasi administrasi sekolah. Sistem perizinan
+siswa memuat informasi yang berkaitan dengan identitas siswa, kelas, alasan perizinan, dan status izin. Oleh karena itu, pengelolaan akses
+perlu dilakukan secara tepat agar data hanya dapat diolah atau dilihat oleh pengguna yang memiliki kewenangan.
+           Sistem yang dikembangkan menyediakan fungsi pengelolaan data siswa, kelas, dan konfigurasi sistem bagi administrator.
+Sementara itu, proses pengajuan izin dan pengelolaan laporan perizinan dapat dilakukan oleh staf kesiswaan sesuai dengan kewenangan
+yang diberikan. Guru dan wali kelas juga dapat memperoleh informasi mengenai jumlah siswa yang mengajukan izin pada kelas masing-
+masing.
+           Perancangan basis data menggunakan MySQL memungkinkan data perizinan disimpan secara terstruktur dan dihubungkan
+dengan data siswa yang telah tersedia. Integrasi tersebut menjadi salah satu keunggulan pengembangan sistem karena sekolah tidak perlu
+melakukan pencatatan identitas siswa secara berulang pada setiap proses perizinan.
+           Penggunaan framework Laravel dalam pengembangan sistem juga mendukung proses pembuatan aplikasi berbasis website.
+Laravel menyediakan struktur pengembangan yang dapat membantu pengelolaan kode program, pengaturan proses autentikasi, serta
+pengembangan fungsi aplikasi secara terorganisasi. Penelitian Yuniarti et al. [5] menunjukkan bahwa framework Laravel dapat
+dimanfaatkan dalam pengembangan aplikasi berbasis web untuk mendukung pengelolaan data dan proses transaksi secara sistematis.
+           Dengan demikian, kombinasi Laravel dan MySQL dalam penelitian ini menjadi dasar teknis untuk membangun sistem
+perizinan siswa yang terintegrasi. Akan tetapi, keberhasilan integrasi tersebut tetap perlu didukung oleh pengelolaan basis data yang baik,
+termasuk pemeliharaan data, pencadangan berkala, serta pengaturan keamanan informasi.
+4. Implementasi Sistem Informasi Perizinan Siswa
+           Implementasi sistem dilakukan dengan membangun fitur-fitur yang mendukung proses administrasi perizinan siswa. Fitur
+utama yang dikembangkan meliputi login pengguna, pengelolaan data siswa, penginputan data perizinan, pencetakan surat izin, dan
+pencatatan surat keterangan siswa kembali ke sekolah.
+           Fitur login berfungsi sebagai mekanisme autentikasi untuk memastikan bahwa pengguna yang mengakses sistem merupakan
+pengguna yang telah terdaftar. Proses ini menjadi langkah awal dalam menjaga keamanan sistem dan membatasi akses terhadap informasi
+administrasi siswa. Pengguna yang memasukkan nama pengguna dan kata sandi yang tidak terdaftar akan ditolak oleh sistem, sedangkan
+pengguna dengan kredensial yang valid dapat mengakses fitur sesuai dengan hak aksesnya.
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                     | |1101
+
+     Ahmad Herdiansyah et al                                                 Pengembangan sistem informasi perizinan siswa ……
+
+
+            Fitur pengelolaan data siswa menjadi bagian penting karena informasi tersebut digunakan sebagai dasar dalam proses pengajuan
+izin. Dengan tersedianya data siswa secara digital, proses penginputan perizinan dapat dilakukan dengan lebih terstruktur. Hal ini
+berpotensi mengurangi kesalahan pencatatan yang sering terjadi pada proses administrasi manual.
+            Fitur pencetakan surat izin juga memberikan kemudahan bagi pihak sekolah dalam menghasilkan dokumen perizinan. Surat
+yang dihasilkan melalui sistem dapat memiliki format yang lebih seragam dan memuat informasi yang sesuai dengan data yang telah
+dimasukkan. Dengan demikian, proses administrasi menjadi lebih tertib dan mengurangi ketergantungan terhadap penulisan surat secara
+manual.
+            Selain itu, fitur pencatatan siswa kembali ke sekolah memberikan dukungan terhadap proses pemantauan status perizinan.
+Informasi tersebut dapat digunakan untuk mengetahui apakah siswa yang telah memperoleh izin sudah kembali mengikuti kegiatan
+pembelajaran. Keberadaan fitur ini menunjukkan bahwa sistem tidak hanya berfungsi sebagai media pencatatan izin, tetapi juga
+mendukung proses pengawasan administrasi siswa.
+            Pengembangan sistem ini sejalan dengan penelitian Kasogi dan Adiguna [6] yang membahas sistem perizinan dan monitoring
+siswa berbasis website. Penggunaan sistem digital dalam proses perizinan dapat membantu sekolah melakukan pengawasan secara lebih
+terstruktur dan meminimalkan ketergantungan terhadap dokumen fisik.
+5. Pengujian Fungsional Menggunakan Black Box Testing
+            Pengujian sistem dilakukan menggunakan metode Black Box Testing untuk mengetahui apakah fungsi-fungsi yang
+dikembangkan telah berjalan sesuai dengan kebutuhan. Metode ini berfokus pada pengujian keluaran sistem berdasarkan masukan yang
+diberikan tanpa harus memeriksa struktur kode program secara langsung.
+            Pengujian dilakukan terhadap beberapa fungsi utama, seperti login pengguna, penginputan data siswa, proses perizinan,
+pencetakan surat izin, serta pencatatan siswa kembali ke sekolah. Pengujian login dilakukan dengan memasukkan nama pengguna dan kata
+sandi yang tidak terdaftar. Hasil pengujian menunjukkan bahwa sistem menolak akses terhadap pengguna yang tidak memiliki kredensial
+valid.
+            Sebaliknya, ketika pengguna memasukkan nama pengguna dan kata sandi yang telah terdaftar, sistem memberikan akses sesuai
+dengan hak pengguna. Hasil tersebut menunjukkan bahwa mekanisme autentikasi dasar telah berjalan sesuai dengan rancangan sistem.
+            Pengujian terhadap fungsi perizinan juga dilakukan untuk memastikan bahwa pengguna dapat mengakses dan menjalankan
+proses administrasi sesuai dengan kewenangannya. Berdasarkan hasil penelitian, sistem dapat digunakan untuk mendukung proses
+penginputan dan pengelolaan data perizinan siswa.
+            Penggunaan Black Box Testing dalam penelitian ini sesuai dengan tujuan pengujian fungsional, yaitu memastikan bahwa setiap
+fitur dapat memberikan keluaran yang sesuai dengan kebutuhan pengguna. Penelitian Setiawan dan Tsany [11] juga menggunakan
+pendekatan pengembangan aplikasi perizinan berbasis website yang menekankan pentingnya pengujian terhadap fungsi sistem.
+Meskipun hasil pengujian menunjukkan bahwa sistem dapat menjalankan fungsi utama, penyajian hasil pengujian dalam artikel masih
+perlu diperjelas. Penelitian selanjutnya sebaiknya menyertakan tabel pengujian yang memuat skenario pengujian, data masukan, hasil yang
+diharapkan, hasil aktual, dan status keberhasilan. Penyajian tersebut akan meningkatkan transparansi serta memudahkan pembaca dalam
+menilai kualitas fungsional sistem.
+6. Evaluasi Pengguna dan Kualitas Sistem
+Berdasarkan hasil penelitian, pengujian sistem melibatkan 20 responden yang terdiri atas kepala sekolah, tim kesiswaan, guru, dan wali
+kelas. Hasil evaluasi yang dilaporkan memperoleh skor rata-rata sebesar 94,375. Nilai tersebut menunjukkan adanya penilaian yang
+positif terhadap sistem yang dikembangkan.
+            Keterlibatan pengguna dari berbagai peran memberikan gambaran bahwa sistem perizinan siswa tidak hanya digunakan oleh satu
+bagian administrasi, tetapi juga memiliki keterkaitan dengan kegiatan pengawasan dan pelayanan siswa. Kepala sekolah dapat memperoleh
+informasi sebagai bahan pertimbangan administrasi, tim kesiswaan dapat mengelola data perizinan, sedangkan guru dan wali kelas dapat
+memantau informasi siswa pada kelas masing-masing.
+            Namun, interpretasi terhadap skor 94,375 perlu disesuaikan dengan instrumen evaluasi yang digunakan. Artikel belum
+menjelaskan secara terperinci jumlah butir pertanyaan, skala penilaian, rumus perhitungan, maupun kategori interpretasi skor. Oleh karena
+itu, nilai tersebut sebaiknya dipahami sebagai hasil evaluasi yang dilaporkan oleh peneliti dan belum dapat dijadikan satu-satunya dasar
+untuk menyatakan tingkat usability atau kepuasan pengguna secara menyeluruh.
+Evaluasi kualitas sistem juga dilakukan melalui pengujian performa website menggunakan GTmetrix. Hasil pengujian menunjukkan nilai
+Performance sebesar 65% dan Structure sebesar 80%. Nilai tersebut memberikan gambaran bahwa website telah memiliki struktur teknis
+yang cukup baik, tetapi masih terdapat peluang untuk meningkatkan performa aplikasi.
+            Peningkatan performa dapat dilakukan melalui optimasi ukuran gambar, pengurangan penggunaan sumber daya yang tidak
+diperlukan, pengelolaan cache, serta peningkatan efisiensi pemuatan halaman. Dengan demikian, sistem dapat memberikan pengalaman
+penggunaan yang lebih baik, terutama ketika diakses oleh beberapa pengguna secara bersamaan.
+
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                    | |1102
+
+     Ahmad Herdiansyah et al                                                 Pengembangan sistem informasi perizinan siswa ……
+
+
+           Penelitian Hilabi [8] menekankan pentingnya analisis kualitas perangkat lunak dalam menilai kemampuan sistem informasi.
+Dalam konteks penelitian ini, evaluasi tidak hanya perlu memperhatikan keberhasilan fungsi, tetapi juga aspek keamanan, kecepatan akses,
+kemudahan penggunaan, dan keandalan sistem.
+7. Kontribusi dan Implikasi Pengembangan Sistem
+           Pengembangan sistem informasi perizinan siswa berbasis website memberikan kontribusi terhadap peningkatan tata kelola
+administrasi pendidikan di SMP Daarul Qur’an Internasional. Sistem ini membantu sekolah beralih dari pencatatan manual menuju
+pengelolaan data digital yang lebih terorganisasi.
+           Kontribusi utama penelitian terletak pada pengembangan fitur perizinan yang terintegrasi dengan sistem informasi siswa yang
+telah digunakan sekolah. Integrasi tersebut memungkinkan data perizinan dikelola secara lebih konsisten dan dapat dimanfaatkan sebagai
+bahan rekapitulasi administrasi.
+           Data perizinan yang tersimpan secara digital juga berpotensi digunakan untuk mendukung proses evaluasi kedisiplinan siswa.
+Informasi mengenai frekuensi izin, alasan perizinan, dan status siswa kembali ke sekolah dapat menjadi bahan pertimbangan dalam rapat
+evaluasi sekolah atau pengambilan keputusan pada akhir semester maupun akhir tahun ajaran.
+           Dengan demikian, sistem yang dikembangkan tidak hanya memberikan manfaat dalam proses administrasi harian, tetapi juga
+memiliki potensi sebagai sumber informasi untuk mendukung pengambilan keputusan sekolah. Meskipun demikian, pemanfaatan data
+tersebut harus dilakukan secara bijaksana dengan memperhatikan kerahasiaan informasi siswa dan ketepatan interpretasi data.
+           Secara keseluruhan, hasil penelitian menunjukkan bahwa pengembangan sistem informasi perizinan siswa berbasis website
+merupakan langkah yang relevan dalam mendukung transformasi digital administrasi sekolah. Sistem ini telah menyediakan fungsi utama
+yang dibutuhkan dalam pengelolaan perizinan dan menunjukkan hasil pengujian yang positif. Pengembangan lebih lanjut masih
+diperlukan untuk meningkatkan kualitas performa, memperjelas evaluasi usability, memperkuat keamanan data, serta mengoptimalkan
+pemanfaatan sistem dalam kegiatan administrasi sekolah.
+
+KESIMPULAN
+          Berdasarkan hasil penelitian dan pembahasan mengenai pengembangan sistem informasi perizinan siswa berbasis website pada
+SMP Daarul Qur’an Internasional Tangerang menggunakan metode Waterfall, dapat disimpulkan bahwa pengembangan sistem ini
+merupakan solusi yang relevan untuk mengatasi permasalahan administrasi perizinan siswa yang sebelumnya dilakukan secara manual.
+Proses perizinan yang menggunakan surat tertulis memiliki sejumlah keterbatasan, seperti risiko kehilangan dokumen, ketidakteraturan
+pencatatan, kesulitan dalam melakukan rekapitulasi data, serta kemungkinan penyalahgunaan surat izin oleh pihak yang tidak berwenang.
+Kondisi tersebut menjadi dasar perlunya pengembangan sistem informasi yang mampu mendukung pengelolaan perizinan secara digital,
+terstruktur, dan terintegrasi.
+          Pengembangan sistem dilakukan dengan menggunakan metode Waterfall yang terdiri atas tahapan analisis kebutuhan,
+perancangan sistem, implementasi, pengujian, dan penerapan. Metode ini membantu proses pengembangan berjalan secara sistematis
+berdasarkan kebutuhan sekolah. Penggunaan metode Waterfall juga memberikan kerangka kerja yang jelas bagi pengembang dalam
+merancang fitur dan memastikan bahwa sistem yang dibangun sesuai dengan kebutuhan pengguna. Dalam penelitian ini, sistem
+dikembangkan menggunakan framework Laravel dengan MySQL sebagai basis data. Kombinasi teknologi tersebut digunakan untuk
+mendukung pengelolaan informasi siswa dan administrasi perizinan secara terintegrasi.
+          Sistem informasi perizinan siswa yang dikembangkan memiliki sejumlah fungsi utama, yaitu autentikasi pengguna, pengelolaan
+data siswa, penginputan data perizinan, pencetakan surat izin, serta pencatatan siswa kembali ke sekolah. Sistem juga menyediakan
+pengaturan hak akses berdasarkan peran pengguna sehingga proses administrasi dapat dilakukan sesuai dengan kewenangan masing-
+masing. Administrator dapat mengelola data siswa, kelas, dan konfigurasi sistem, sedangkan staf kesiswaan dapat melakukan pengelolaan
+pengajuan serta laporan perizinan. Guru dan wali kelas dapat memanfaatkan informasi yang tersedia untuk memantau jumlah siswa yang
+mengajukan izin pada kelas masing-masing.
+          Hasil pengujian menggunakan metode Black Box Testing menunjukkan bahwa fungsi-fungsi utama sistem dapat berjalan sesuai
+dengan rancangan. Pengujian login memperlihatkan bahwa sistem mampu menolak akses dari pengguna yang memasukkan nama
+pengguna dan kata sandi tidak terdaftar, serta memberikan akses kepada pengguna yang memiliki kredensial valid. Pengujian terhadap
+fungsi pengelolaan data dan perizinan juga menunjukkan bahwa sistem dapat digunakan untuk mendukung proses administrasi siswa.
+Hasil tersebut memberikan indikasi bahwa sistem telah memenuhi kebutuhan fungsional dasar yang ditetapkan dalam penelitian.
+          Evaluasi pengguna yang melibatkan 20 responden dari unsur kepala sekolah, tim kesiswaan, guru, dan wali kelas menghasilkan
+skor rata-rata sebesar 94,375. Hasil tersebut menunjukkan penilaian yang positif terhadap sistem yang dikembangkan. Namun,
+interpretasi nilai tersebut perlu didukung oleh penjelasan mengenai instrumen, skala penilaian, dan kategori evaluasi yang digunakan agar
+dapat memberikan gambaran yang lebih akurat mengenai tingkat penerimaan dan kemudahan penggunaan sistem.
+Pengujian performa website menggunakan GTmetrix memperoleh nilai Performance sebesar 65% dan Structure sebesar 80%. Hasil
+tersebut menunjukkan bahwa sistem telah memiliki struktur teknis yang cukup baik, tetapi masih memerlukan optimasi untuk
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                    | |1103
+
+     Ahmad Herdiansyah et al                                               Pengembangan sistem informasi perizinan siswa ……
+
+
+meningkatkan kecepatan dan efisiensi akses. Oleh karena itu, pengembangan selanjutnya perlu memperhatikan aspek performa, keamanan,
+dan keandalan sistem agar dapat memberikan pelayanan administrasi yang lebih optimal.
+          Secara umum, penelitian ini menunjukkan bahwa pengembangan sistem informasi perizinan siswa berbasis website dapat
+membantu sekolah meningkatkan efektivitas dan efisiensi pengelolaan administrasi perizinan. Sistem mampu mengurangi ketergantungan
+terhadap dokumen kertas, menyediakan pencatatan digital, mempermudah pencarian data, serta mendukung proses rekapitulasi perizinan
+siswa. Selain itu, sistem memiliki potensi untuk menjadi sumber informasi bagi pihak sekolah dalam melakukan evaluasi kedisiplinan
+siswa dan mendukung pengambilan keputusan administratif.
+          Dengan demikian, sistem informasi perizinan siswa berbasis website pada SMP Daarul Qur’an Internasional Tangerang dapat
+dinyatakan telah berhasil dikembangkan sesuai dengan kebutuhan fungsional dasar sekolah. Keberhasilan tersebut tidak hanya ditunjukkan
+melalui tersedianya fitur perizinan digital, tetapi juga melalui kemampuannya mendukung proses administrasi yang lebih tertib dan
+terorganisasi. Meskipun demikian, pengembangan lanjutan tetap diperlukan, khususnya dalam peningkatan performa website, penguatan
+keamanan dan perlindungan data siswa, penyempurnaan instrumen evaluasi pengguna, serta pengembangan fitur pelaporan yang lebih
+komprehensif. Upaya tersebut diharapkan dapat menjadikan sistem informasi perizinan siswa sebagai bagian yang berkelanjutan dari
+transformasi digital administrasi pendidikan di SMP Daarul Qur’an Internasional.
+
+DAFTAR PUSTAKA
+1. M. Fathoni, ―Perancangan Website Profil Sekolah Berbasis Content Management System Pada Sma Negeri 1 Kutacane,‖ War.
+    Dharmawangsa, vol. 19, no. 1, pp. 478–487, 2025, doi: 10.46576/wdw.v19i1.5882.
+2. A. K. Bihi, E. Daniati, and A. Ristyawan, ―Gudang Jurnal Multidisiplin Ilmu Pengembangan Sistem Informasi Sekolah Berbasis Web,‖
+    Gudang J. Multidisiplin Ilmu, vol. 2, no. 12, pp. 931–940, 2024, [Online]. Available: https://gudangjurnal.com/index.php/gjmi
+3. w. A. Nurrohman, ―Pengembangan dan analisa kuliatas sistem informasi perijinan siswa berbasis web di SMK Negeri 1 Wonosari,‖
+    no. June, 2016.
+4. D. S. Jira, Y. Y. Sugo, M. Hogar, G. T. Nitit, and G. N. E. Fernande, ―Pengembangan Sistem Informasi Profil Sekolah Pada SDN
+    Wailiti Berbasis Web Menggunakan Metode Waterfall sebagai salah satu senjata bagi sekolah yang ingin menunjukan jati diri mereka
+    pada menggunakan metode waterfall , untuk memudahkan menyimpan data seko,‖ Nian Tana Sikk. J. Ilm. Mhs., vol. 3, no. 4, pp. 34–
+    51, 2025, [Online]. Available: https://ejournal-nipamof.id/index.php/NianTanaSikka/article/view/911
+5. R. Yuniarti, I. Hartami Santi, and W. Dwi Puspitasari, ―Perancangan Aplikasi Point of Sale Untuk Manajemen Pemesanan Bahan
+    Pangan Berbasis Framework Laravel,‖ JATI (Jurnal Mhs. Tek. Inform., vol. 6, no. 1, pp. 67–74, 2022, doi: 10.36040/jati.v6i1.4283.
+6. M. A. Kasogi and M. A. Adiguna, ―PERANCANGAN SISTEM PERIZINAN DAN MONITORING SISWA KELUAR
+    KAWASAN SEKOLAH BERBASIS WEBSITE DENGAN METODE SCRUM (STUDI KASUS : SMA DARUL MA’ARIF
+    JAKARTA SELATAN),‖ 2025. [Online]. Available: https://mypublikasi.com/
+7. Y. A. Arista, ―Jurnal Comasie Jurnal Comasie,‖ Anal. POLA PEMBELIAN Konsum. BERDASARKAN DATA Hist. DENGAN
+    Metod. Asos. DI PT Excell. PERKASA Ganefa, vol. 6, no. 2, pp. 40–51, 2022, [Online]. Available:
+    http://ejournal.upbatam.ac.id/index.php/comasiejournal%0AJurnal Comasie ISSN (Online) 2715-6265%0APERANCANGAN
+8. S. S. HILABI, ―Analisis Kualitas Perangkat Lunak Terhadap Sistem Informasi Stt Wastukancana Purwakarta,‖ J. Inform., vol. 1, pp.
+    27–32, 2018.
+9. Demi Adidrana, Hertanto Suryoprayogo, Ilham Roni Yansyah, Fikri Tri Wibowo, and Astri Nur Rahmah, ―Pengembangan Website
+    Sekolah Smk Nagrak Boarding School Purwakarta,‖ Proficio, vol. 6, no. 2, pp. 890–896, 2025, doi: 10.36728/jpf.v6i2.5163.
+10. H. Wisman, Sistem Informasi Akademik Sekolah Dengan Metode Structured Analysis And Design Technique ( SADT ). 2011.
+11. H. Setiawan and I. S. Tsany, ―Rancang Bangun Aplikasi Surat Izin Sekolah Berbasis Web Menggunakan Metode WDLC,‖ Info
+    Kripto, vol. 18, no. 3, pp. 105–109, 2024, doi: 10.56706/ik.v18i3.109.
+12. M. T. Riyanto and U. U. Sufandi, ―Pengembangan Aplikasi Perizinan Siswa Di Smkn 1 Kragilan Dengan Metode Waterfall Untuk
+    Meningkatkan Kedisiplinan Siswa,‖ Semin. Nas. Sains dan Teknol. ―SainTek‖ Seri 01, pp. 113–121, 2023.
+13. B. A. B. Iii, ―Bab iii pengembangan sistem informasi,‖ pp. 9–13.
+14. I. A. R. M. A. A. S. Anam3, ―VALIDITAS DAN RELIABILITAS DALAM PENELITIAN KUANTITATIF,‖ Artik. Ilm. Nurul,
+    vol. 5, no. 2, pp. 25–33, 2023.
+15. F. Yusup, ―UJI VALIDITAS DAN RELIABILITAS INSTRUMEN PENELITIAN KUANTITATIF,‖ Jorpres (Jurnal Olahraga
+    Prestasi), vol. 13, no. 1, pp. 53–59, 2017, doi: 10.21831/jorpres.v13i1.12884.
+
+
+
+
+ Journal Scientific of Mandalika (JSM), Vol. 7, No. 11, 2026                                                                 | |1104

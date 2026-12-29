@@ -1,0 +1,635 @@
+ISSN 3025-0757
+                                                                    Indonesian Educational Research Journal, 4(2), 176-188
+
+
+
+
+                          Indonesian Educational Research Journal
+                        Journal homepage: https://journal.soncolega.org/index.php/ierj/index
+
+
+     https://doi.org/10.56773/ierj.v4i2.169
+
+
+Mapping Learning Needs and Establishing Design Specifications for
+INCLUDE-AI: an Adaptive Learning Media for Students with Disabilities in
+Inclusive Mathematics Education
+
+Khusna Yulinda Udhiyanasari1*, Diyah Ayu Rizki Pradita2, Siti Rochayah1, Indah
+Rahayu Panglipur3
+1
+ Special Education Program, PGRI Argopuro University, Jember, Indonesia
+2
+ Faculty of Tarbiyah, Ibrahimy University of Situbondo, Indonesia
+3
+ Mathematics Education Program, PGRI Argopuro University, Jember, Indonesia
+* khusnayulinda37@gmail.com
+
+                     Received                   Revised                Accepted                Published
+                   July 3, 2026             November 9, 2026       November 23, 2026        December 1, 2026
+                                                                            :
+
+
+       Abstract
+       Students with disabilities in special schools often experience mathematics instruction that does not
+       adequately accommodate differences in their cognitive, sensory, motor, and socio-emotional
+       characteristics. This study mapped students’ mathematics learning and accessibility needs and
+       examined teachers’ instructional challenges to inform the design of INCLUDE-AI, a proposed AI-
+       based adaptive learning medium integrating differentiated instruction and graduated scaffolding.
+       This descriptive qualitative study was conducted at SLB-C TPA, a special school in Jember, East
+       Java, Indonesia. The participants were six students with physical disabilities, one mathematics
+       teacher, two special education teachers, and the school principal. Data were collected through
+       classroom observations, semi-structured interviews, and document analysis. The data were analyzed
+       thematically, and findings were compared across sources and methods. Student interviews
+       highlighted the need for worked examples, step-by-step explanations, repeatable instructions,
+       flexible response time, and simple navigation with large controls. Teachers reported challenges in
+       preparing differentiated materials, providing individualized assistance, and monitoring students’
+       progress. These findings informed design specifications for adaptive content recommendations,
+       graduated scaffolding, accessible interface controls, formative feedback, and a teacher dashboard.
+       The resulting conceptual design provides a basis for subsequent prototype development and
+       evaluation.
+
+       Keywords: Accessible technology; individualized instruction; learning needs assessment;
+                      special education; students with disabilities.
+
+
+1.   INTRODUCTION
+
+Inclusive education has become a global commitment to ensuring equitable learning opportunities for
+all students regardless of their physical, cognitive, sensory, or social conditions (Jardinez & Natividad,
+2024; Qureshi et al., 2020). This commitment is reflected in Sustainable Development Goal (SDG) 4,
+
+                Open Access. This article is licensed under a Creative Commons Attribution 4.0 International License, which
+                permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give
+appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if
+changes were made. To view a copy of this licence, visit https://creativecommons.org/licenses/by-sa/4.0/.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 177
+
+
+which emphasizes inclusive and quality education, as well as equal access to learning for every learner
+(Reimers, 2024). In Indonesia, the implementation of inclusive education has continued to expand across
+educational levels, including special schools and inclusive mainstream schools. However, providing
+equitable access does not merely involve placing students with disabilities in the same classroom as their
+peers. It also requires learning environments, instructional strategies, and educational resources that are
+responsive to the diverse learning characteristics and needs of students. Consequently, teachers are
+expected to design learning experiences that accommodate individual differences while ensuring
+meaningful participation and achievement for all learners (Fernández-Batanero et al., 2022).
+     Among various subjects taught in inclusive classrooms, mathematics presents unique challenges
+because it requires abstract reasoning, logical thinking, and sequential conceptual understanding. In
+mathematics assessment, Panglipur et al. (2026) developed a geometry literacy test to explore creative
+thinking among students with visual impairments. Students with disabilities often experience different
+types of learning barriers when studying mathematics. Learners with intellectual disabilities generally
+require repeated explanations and concrete representations, while students with visual impairments need
+accessible learning materials and alternative forms of representation (Guo et al., 2020). Likewise,
+students with autism spectrum disorders frequently require structured learning environments and
+individualized instructional support. Despite these diverse needs, classroom instruction is often
+delivered using uniform teaching approaches, resulting in limited engagement, unequal participation,
+and suboptimal learning outcomes.
+     The successful implementation of inclusive mathematics education depends not only on curriculum
+accessibility but also on teachers' ability to recognize and respond to individual learning needs. Van der
+Sprong et al. (2026) examined what sources of information primary school teachers draw on when
+adapting and differentiating instruction and how students contribute to those decisions (Van der Sprong
+et al., 2026). In practice, many teachers experience difficulties in identifying students' learning
+characteristics and providing differentiated instruction within limited instructional time (Al-Shaboul et
+al., 2020). The diversity of disabilities requires different instructional strategies, learning resources,
+communication methods, and assessment approaches. Consequently, teachers frequently rely on
+conventional teaching practices that emphasize uniform instruction rather than personalized learning
+experiences. This condition indicates that one of the major challenges in inclusive mathematics
+education is not merely the availability of learning media but the absence of systematic information
+regarding students' learning needs that can guide instructional planning (Pozas et al., 2023).
+     Learning needs mapping is considered an essential stage before developing adaptive learning
+systems because it provides comprehensive information regarding learners' academic characteristics,
+learning preferences, accessibility requirements, and instructional challenges. Through systematic needs
+analysis, educational technology can be designed based on actual classroom conditions rather than solely
+on technological assumptions. Esteve-mon et al. (2019) and Desmet & Sternberg (2024) instructional
+design studies have emphasized that educational innovations are more effective when they originate
+from empirical analyses of users' needs. Therefore, identifying the learning needs of students with
+disabilities and understanding teachers' instructional challenges become fundamental steps for designing
+adaptive learning media capable of supporting inclusive mathematics education.
+     Recent advances in Artificial Intelligence (AI) have created new opportunities to support inclusive
+education through adaptive learning systems capable of responding to individual learner characteristics
+(Strielkowski et al., 2024). Unlike conventional digital learning media, AI-based adaptive learning
+continuously analyzes students' learning performance and provides personalized instructional content,
+feedback, and learning assistance according to their progress and learning difficulties (Gligorea et al.,
+2023). Within inclusive mathematics education, such adaptive systems have the potential to assist
+teachers in implementing differentiated instruction by recommending appropriate learning materials,
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   178
+
+
+adjusting task complexity, and providing alternative learning pathways that accommodate diverse
+student needs (Inge Molenaar, 2022). Therefore, AI should not be viewed merely as a technological
+innovation but as an educational tool that supports equitable and learner-centered instruction.
+    Previous research has examined several applications of artificial intelligence in personalized
+learning. Fajriati et al. (2024) discussed the use of AI in learner-centered digital instruction, while Rizvi
+(2023) reviewed AI-powered tutoring systems that provide personalized guidance and assessment. Hu
+(2024) synthesized empirical evidence on the learning outcomes of AI-assisted personalized instruction.
+Martin et al. (2020) reviewed adaptive learning strategies and technologies across educational settings,
+and Sayed et al. (2023) developed an e-learning platform that adapts content presentation, exercise
+navigation, and feedback. Together, these studies explain how AI can support personalization and what
+outcomes have been studied. For mathematics instruction at SLB-C TPA, a design question remains
+about how classroom evidence can guide the selection of features that address the learning and
+accessibility needs of students with physical disabilities (Alam et al., 2025).
+    This distinction matters because a student's performance on a digital mathematics task may reflect
+both mathematical understanding and the effort required to use the interface. A delayed response may
+indicate that a student needs more time to interpret a mathematical representation or more time to operate
+the response controls. The first situation may call for a worked example or a step-by-step prompt, while
+the second may call for flexible response time or larger controls. Response time alone may therefore
+provide insufficient information for selecting the appropriate support. Teachers' accounts can
+complement students' accounts by identifying which adjustments are practical when preparing materials,
+providing assistance, and monitoring progress.
+    This study addresses that gap by mapping the mathematics learning and accessibility needs of
+students with physical disabilities at SLB-C TPA in Jember and identifying the instructional challenges
+reported by their teachers. Drawing on classroom observations, semi-structured interviews, and
+document analysis, the study connects the identified needs to proposed INCLUDE-AI features for
+differentiated instruction, graduated scaffolding, and accessible interaction. The resulting design
+specifications show how classroom evidence informs feature selection before prototype development.
+
+
+2.   METHODS
+
+This study examined mathematics instruction at SLB-C TPA in Jember, East Java, Indonesia. It focused
+on the learning and accessibility needs of students with physical disabilities and the challenges teachers
+encountered in adapting mathematics instruction. The findings informed the conceptual design
+specifications for INCLUDE-AI.
+
+Research Design
+A descriptive qualitative design was used to characterize mathematics instruction as it occurred in the
+classroom and to document students’ learning and accessibility needs alongside teachers’ accounts of
+instructional challenges. The study proceeded in three stages. First, a preliminary needs assessment drew
+on classroom observations, semi-structured interviews, and document analysis. Second, the qualitative
+data were analyzed thematically to identify barriers to learning and participation and the support needed
+by students and teachers. Third, the findings were synthesized to formulate conceptual design
+specifications for INCLUDE-AI. The study ended at the specification stage. Prototype development,
+classroom implementation, and evaluation of effectiveness were outside its scope.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 179
+
+
+Research Procedure
+The procedure began with a preliminary examination of mathematics instruction at SLB-C TPA.
+Classroom observations documented teaching practices, students’ participation, and the use of learning
+materials. Semi-structured interviews explored students’ learning and accessibility needs and the
+instructional challenges reported by teachers. Instructional documents were examined to provide context
+for the learning materials and assessment practices used at the school. Evidence from these sources was
+coded and compared to identify recurring learning barriers, accessibility needs, and instructional
+priorities. The resulting themes were then linked to proposed features of INCLUDE-AI. For example,
+the reported need for repeatable explanations informed the specification for replayable instructions,
+while difficulties in monitoring individual progress informed the specification for a teacher dashboard.
+Figure 1 summarizes this procedure.
+
+
+
+
+                                          Figure 1. Research procedure
+
+Research Subject
+The study was conducted at SLB-C TPA (Yayasan Taman Pendidikan dan Asuhan), Jember, East Java,
+Indonesia. A total of ten participants were selected using purposive sampling based on their direct
+involvement and experience in mathematics education for students with disabilities. The participants
+comprised one mathematics teacher, two special education teachers, one school principal, and six
+students with physical disabilities. Data from these participant groups were used complementarily but
+analyzed according to the focus of each research objective. To address the first objective, which
+concerned identifying students’ learning and accessibility needs, primary data were obtained from the
+six students through classroom observations and interviews. Data from the mathematics teacher and
+special education teachers were used to clarify and corroborate students’ cognitive, motor,
+communication, accessibility, and instructional needs. To address the second objective, which focused
+on formulating the design specifications of the adaptive learning medium, primary data were obtained
+from the mathematics teacher, special education teachers, and school principal regarding instructional
+practices, curriculum requirements, technological readiness, teacher workload, and the expected features
+of adaptive learning media. The students’ data were also incorporated to ensure that the proposed design
+specifications addressed their actual learning and accessibility needs. Finally, data from all participant
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   180
+
+
+groups were integrated through source and method triangulation to formulate the INCLUDE-AI design
+specifications.
+
+Instrument
+The study used three qualitative research instruments: a classroom observation sheet, a semi-structured
+interview guide, and a document analysis checklist. An observation sheet was used to document
+classroom learning activities, including instructional strategies, the use of learning media, classroom
+interactions, student participation, and the implementation of accessibility practices during mathematics
+instruction. The semi-structured interview guide was used to explore students’ mathematics learning
+and accessibility needs, teachers’ instructional challenges and support needs, and the school principal’s
+perspective on school-level requirements for INCLUDE-AI. In addition, a document analysis checklist
+was used to examine relevant instructional documents, such as lesson plans, teaching materials, student
+worksheets, assessment instruments, and other documents related to inclusive education. The use of
+multiple instruments enabled the researchers to obtain rich and comprehensive data while supporting
+data triangulation to enhance the credibility of the research findings.
+
+Data Collection Technique
+Data were collected using three complementary techniques: classroom observation, semi-structured
+interviews, and document analysis. Classroom observations at SLB-C TPA documented mathematics
+teaching practices, students’ participation, and the use of learning materials. Instructional documents,
+including lesson plans, teaching materials, student worksheets, and assessment instruments, were
+reviewed to contextualize the observed classroom practices. Semi-structured interviews were conducted
+individually with one mathematics teacher, two special education teachers, one school principal, and six
+students with physical disabilities. The interviews explored students’ mathematics learning and
+accessibility needs, teachers’ instructional challenges, and the school principal’s perspective on school-
+level requirements for INCLUDE-AI. With the participants’ consent, the interviews were recorded and
+transcribed. To maintain confidentiality, participant identities were replaced with codes: MT for the
+mathematics teacher, SET1 and SET2 for the special education teachers, SP for the school principal,
+and S1–S6 for the students. Representative excerpts from teachers and students are presented in the
+Results and Discussion section to support the identified themes.
+
+Data Analysis
+Classroom observation records, interview transcripts, and instructional documents were analyzed using
+the six-phase thematic analysis procedure illustrated by Byrne (2022). The analysis involved
+familiarization with the data, generation of initial codes, development of candidate themes, review of
+the themes against the coded data and the full dataset, definition and naming of the themes, and reporting
+of the findings. Coding focused on students’ mathematics learning and accessibility needs and the
+instructional challenges reported by teachers. Evidence from observations, interviews, and documents
+was compared through triangulation to examine where the sources converged and where they provided
+complementary insights. The resulting themes informed the conceptual design specifications for
+INCLUDE-AI. For example, students’ reported need to hear explanations again informed the
+specification for replayable instructions, while teachers’ difficulties in monitoring individual progress
+informed the proposed dashboard.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 181
+
+
+3.   RESULTS AND DISCUSSION
+
+Mapping Learning Needs
+Classroom observations at SLB-C TPA indicated that mathematics instruction was generally conducted
+using conventional teaching approaches dominated by teacher explanations and textbook-based
+exercises. Learning activities were delivered uniformly to all students despite considerable differences
+in learning characteristics and educational needs. Teachers attempted to provide additional assistance
+for students with disabilities; however, instructional support was mostly provided spontaneously without
+systematic planning or adaptive instructional strategies. Most learning media available in classrooms
+consisted of printed worksheets, textbooks, and simple concrete manipulatives. Digital learning
+resources were rarely integrated into daily instruction, particularly those capable of accommodating
+different accessibility requirements. Consequently, students with disabilities frequently experienced
+difficulties in understanding mathematical concepts, participating actively during classroom
+discussions, and completing learning tasks independently.
+                 Tabel 1. Observed conditions of mathematics instruction at SLB-C TPA
+  Observed aspect             Observation results                   Implications for learning
+ Learning strategy Teachers still predominantly use         The observed teaching approaches
+                    lecture-based instruction and           offered limited opportunities to vary
+                    question-and-answer sessions.           instruction according to individual
+                                                            students’ needs.
+ Learning media     Learning materials are primarily        Learning media do not yet support
+                    limited to textbooks, student           adaptive learning.
+                    worksheets, and simple teaching aids.
+ Learning           Learning materials and assignments      Individual students' learning needs
+ differentiation    are provided uniformly to all students. have not been adequately addressed.
+ Technology         Technology is used only to a limited    Technology has not been fully utilized
+ integration        extent, mainly for presenting           as an adaptive learning medium.
+                    instructional materials.
+ Learning           Student assessment is conducted         Using the same assessment
+ assessment         using the same assessment               instruments for all learners may limit
+                    instruments for all learners.           opportunities to document individual
+                                                            learning progress.
+Note. The findings are based on classroom observations at SLB-C TPA.
+
+    As shown in Table 1, classroom observations at SLB-C TPA indicated that mathematics instruction
+relied primarily on teacher explanations and question-and-answer sessions. Teachers mainly used
+textbooks, student worksheets, and simple teaching aids. Digital technology was used chiefly to present
+instructional materials. Students generally received the same materials and assignments and were
+assessed using the same instruments. These practices offered limited opportunities to vary tasks and
+instructional support according to individual needs. Using the same assessment instruments may also
+limit opportunities to document individual learning progress. These observations provide a starting point
+for identifying what INCLUDE-AI should help teachers adapt. Martin et al. (2020) reviewed strategies
+for adapting instruction to learner characteristics, while Gligorea et al. (2023) discussed how AI-based
+systems can adjust content and feedback in response to learner performance. Strielkowski et al. (2024)
+discussed the role of AI in supporting personalized instruction. In the context of SLB-C TPA, the
+observed use of uniform materials and assessment instruments points to two design priorities for
+INCLUDE-AI: helping teachers vary tasks and instructional support and helping them monitor each
+student’s progress.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   182
+
+
+    Based on these theoretical perspectives and empirical findings, the analytical framework of this study
+begins with the identification of existing instructional conditions through observations, interviews, and
+document analysis. These conditions were examined to identify gaps between current practices and the
+principles of differentiated and adaptive learning. The identified gaps were subsequently translated into
+students’ learning and accessibility needs and teachers’ instructional needs. Finally, the mapped needs
+served as the empirical foundation for formulating the design specifications of INCLUDE-AI. Thus, the
+proposed features were derived from both relevant theoretical principles and the actual experiences of
+teachers and students rather than from technological assumptions alone.
+
+
+
+
+             Figure 2. From classroom evidence to proposed include-ai design specifications
+
+     Figure 2 shows how classroom evidence at SLB-C TPA informed the proposed design of
+INCLUDE-AI. Classroom observations and instructional documents helped characterize existing
+teaching and assessment practices, while interviews identified specific learning, accessibility, and
+instructional needs. S1’s account of learning more easily with step-by-step explanations informed the
+proposal for graduated prompts. S4’s account informed the proposed options for replayable instructions,
+adjustable response time, and large interface controls. Teachers’ reports of difficulties monitoring
+individual progress informed the proposal for a teacher dashboard. These examples show how the
+proposed features were linked to the needs identified in the study.
+
+Teacher Needs Analysis
+Interviews with teachers at SLB-C TPA identified challenges in preparing materials for individual
+students, providing assistance within the available lesson time, conducting assessments, and monitoring
+individual progress. Teachers also emphasized that the learning medium should be easy to use. Table 2
+summarizes the challenges and requirements reported in the teacher interviews and presents their
+implications for the proposed design of INCLUDE-AI.
+
+  Table 2. Teacher-reported instructional needs and proposed design implications for INCLUDE-AI
+    Theme             Teacher-Reported Challenge or               Proposed Design Implication
+                               Requirement
+ Material      Preparing different materials for individual Adaptive recommendations for
+ preparation   students takes time.                          learning materials and tasks
+ Individual    Teachers have limited time to provide         Adjustable, step-by-step prompts
+ assistance    individualized assistance during lessons.
+ Assessment Conducting assessments takes time.               Automated checks for structured
+                                                             exercises
+ Progress      Tracking each student’s learning progress     A teacher dashboard summarizing
+ monitoring    is difficult.                                 individual progress
+ Ease of use   Teachers want a learning medium that is       A simple, easy-to-use interface
+               easy to operate.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 183
+
+
+     As shown in Table 2, teachers at SLB-C TPA reported challenges in preparing differentiated
+materials, providing individual assistance, conducting assessments, and monitoring student progress.
+The difficulty of preparing materials for individual learners informed the proposal for adaptive
+recommendations, while limited time for individual assistance informed the use of adjustable, step-by-
+step prompts. The time required for assessment and the difficulty of tracking individual progress
+informed two further proposals: automated checks for structured exercises and a teacher dashboard.
+Teachers’ preference for an easy-to-use medium informed the proposed simple interface. The
+recommendations and prompts are consistent with adaptive learning approaches that use learner
+characteristics and performance data to guide adjustments to content and instructional support (Martin
+et al., 2020; Gligorea et al., 2023).
+     These findings were supported by the participants’ interview statements. The mathematics teacher
+explained the difficulty of accommodating different learning abilities through uniform instruction:
+     “When I provide the same material and exercises to all students, some students can follow the lesson,
+whereas others need more time, repeated explanations, and direct assistance. Preparing different
+materials for each student also requires considerable additional time.” (MT, mathematics teacher)
+     A similar concern was expressed by a special education teacher:
+     “The students need clear instructions and tasks divided into smaller steps. The learning medium
+should allow teachers to adjust the difficulty of the material and the amount of assistance according to
+each student’s ability.” (SET,special education teacher)
+     These excerpts demonstrate that teachers require an adaptive learning medium that can differentiate
+learning materials, organize tasks into manageable steps, and provide individualized assistance. The
+findings therefore support the inclusion of adaptive content recommendations, scaffolded learning
+pathways, and progress-monitoring features in INCLUDE-AI.
+
+Student Learning Needs Analysis
+The six students who participated in the study had physical disabilities. The interview excerpts from S1
+and S4 illustrate the mathematics learning and accessibility needs identified at SLB-C TPA. S1
+described how examples and step-by-step explanations helped them understand mathematics. S4
+reported needing more time to complete exercises and identified interface features that would make the
+learning medium easier to use.
+    Representative student excerpts further illustrate the identified learning and accessibility needs. One
+student described the importance of gradual explanations:
+    “I understand mathematics more easily when the teacher shows an example and explains it one step
+at a time. When the explanation is too fast, I have to ask the teacher to repeat it.” (S1, student with a
+physical disability)
+    Another student emphasized the need for additional response time and an accessible interface:
+    “I need more time to complete the exercises. It is easier for me when the instructions can be repeated
+and the learning medium has large buttons and a simple menu.” (S4, student with a physical disability)
+    These student excerpts directly address the first research objective. They indicate that students
+require step-by-step explanations, repeatable instructions, visual and concrete examples, flexible
+response time, and interface controls that are easy to operate. These findings demonstrate that the
+proposed adaptive learning medium should accommodate both instructional and motor-accessibility
+needs.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   184
+
+
+               Tabel 3. Mathematics learning and accessibility needs reported by S1 and S4
+      Data
+                                   Reported Experience                                   Identified Need
+     Source
+                   An example and a step-by-step explanation                   Examples and step-by-step
+  S1
+                   helped the student understand mathematics.                  explanations
+                   S1 asked the teacher to repeat explanations
+                                                                               Repeatable explanations or
+  S1 and S4        when they were too fast. S4 described the
+                                                                               instructions
+                   benefit of being able to repeat instructions.
+                   The student needed more time to complete
+  S4                                                                           Flexible response time
+                   exercises.
+                   The student said large buttons and a simple                 Large controls and simple
+  S4
+                   menu would make the medium easier to use.                   navigation
+
+    As shown in Table 3, S1’s account points to the need for support in following a mathematical
+explanation, while S4’s account highlights the need for sufficient response time and controls that are
+easy to operate. Both accounts support allowing learners to revisit explanations or instructions. These
+findings informed two types of proposed support for INCLUDE-AI. Worked examples and graduated
+prompts would help learners follow the steps of a mathematics task (Park & Bouck, 2022). In a related
+mathematics intervention, Bassette and Bouck (2023) evaluated a graduated instructional sequence that
+moved from virtual manipulatives to representational and abstract tasks with students with autism and
+mild intellectual disability. Adjustable response time and large controls would help learners interact with
+the medium. This distinction is consistent with adaptive learning approaches that adjust how content is
+presented and how support is provided according to learner needs (Martin et al., 2020; Gligorea et al.,
+2023).
+
+Accessibility Requirements
+The needs mapping identified accessibility requirements related to how students receive instructions and
+interact with mathematics tasks. Teachers emphasized presenting learning materials in multiple formats,
+including audio and visual formats. In the student interviews, S4 reported that repeatable instructions,
+additional time to respond, large buttons, and a simple menu would make the learning medium easier to
+use. Table 4 links these reports to proposed accessibility requirements for INCLUDE-AI.
+
+           Table 4. Evidence informing the proposed accessibility requirements for INCLUDE-AI
+   Accessibility
+                       Reported Need or Preference      Data Source        Proposed Requirement
+      Aspect
+ Content             Mathematics materials should      Teacher          Offer audio explanations and
+ presentation        be available in multiple formats. interviews       clear visual representations.
+ Access to           Instructions should be available Student           Allow learners to replay
+ instructions        for repetition when needed.       interview, S4 instructions on demand.
+                     More time was needed to           Student          Allow learners additional
+ Response time
+                     complete exercises.               interview, S4 time to respond.
+                     Large buttons and a simple
+ Interface                                             Student          Provide large controls and
+                     menu would make the medium
+ navigation                                            interview, S4 simple navigation.
+                     easier to use.
+
+        As shown in Table 4, the proposed accessibility requirements address both access to
+instructional content and interaction with mathematics tasks. Teachers’ emphasis on multiple
+presentation formats informed the proposal for audio explanations and visual representations
+(Almeqdad et al., 2023). S4’s account informed the proposed options for replaying instructions,
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 185
+
+
+allowing additional response time, and navigating tasks through large controls and a simple
+menu. These proposals are consistent with the use of flexible presentation and interaction
+options in accessible adaptive learning environments (Nasution et al., 2025).
+
+Proposed Design Specification of INCLUDE-AI
+Table 5 presents the proposed design specifications for INCLUDE-AI. It brings together the
+instructional challenges reported by teachers (Table 2), the learning and accessibility needs reported by
+S1 and S4 (Table 3), and the accessibility requirements derived from those reports (Table 4). Each
+specification is linked to the evidence that informed it.
+
+           Table 5. Evidence informing the proposed design specifications of INCLUDE-AI
+              Identified Need                   Data Source        Proposed Design Specification
+ Support in preparing materials and tasks Teacher                Recommend materials and tasks
+ for individual learners                    interviews, Table 2 based on learner profiles and
+                                                                 responses.
+ Examples, step-by-step explanations,       S1 and teacher       Provide worked examples and
+ and individual assistance during lessons interviews, Tables adjustable, step-by-step prompts.
+                                            2–3
+ Opportunities to hear explanations or      S1 and S4, Table 3 Allow learners to replay
+ instructions again                                              explanations or instructions on
+                                                                 demand.
+ Additional time to complete exercises      S4, Tables 3–4       Allow learners additional response
+                                                                 time.
+ Controls and menus that are easy to        S4 and teacher       Provide large buttons and a simple
+ operate                                    interviews, Tables menu.
+                                            2–4
+ Mathematics materials presented in         Teacher              Offer audio explanations and clear
+ multiple formats                           interviews, Table 4 visual representations.
+ Support in conducting assessments          Teacher              Provide automated response
+                                            interviews, Table 2 checks and feedback for structured
+                                                                 exercises.
+ Support in monitoring individual student Teacher                Provide a teacher dashboard that
+ progress                                   interviews, Table 2 summarizes each learner’s
+                                                                 progress.
+
+    As shown in Table 5, the proposed specifications address needs identified in the teacher and student
+interviews at SLB-C TPA. S1’s account informed the use of worked examples and step-by-step prompts.
+Both S1 and S4 described situations in which repeating explanations or instructions would be helpful,
+while S4 specifically reported needing additional time and controls that were easy to operate. Teachers’
+accounts informed the proposals for material recommendations, assessment support, and individual
+progress monitoring (Wiley et al., 2023). The proposed material recommendation feature draws on the
+use of structured frameworks and AI tools to guide teachers in adapting learning materials for students
+with disabilities (Basaruddin & Mustafa, 2026). The proposed options for adaptive presentation and
+feedback draw on the adaptive e-learning approach described by Sayed et al. (2023). These
+specifications provide a basis for subsequent prototype development and evaluation.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   186
+
+
+4.   CONCLUSION
+
+Classroom observations at SLB-C TPA showed that mathematics instruction relied mainly on teacher
+explanations and uniform learning materials and tasks, with limited use of digital resources. S1’s account
+highlighted the value of examples and step-by-step explanations, while S4 reported needing more time
+to complete exercises and identified large buttons and a simple menu as helpful features. Both accounts
+pointed to the value of being able to revisit explanations or instructions. Teachers reported difficulties
+in preparing differentiated materials, providing individualized assistance, conducting assessments, and
+monitoring student progress.
+    These findings informed the conceptual design specifications for INCLUDE-AI. The proposed
+features include adaptive material recommendations, adjustable prompts, replayable instructions,
+flexible response time, accessible controls, and tools to support assessment and progress monitoring.
+The specifications reflect the needs identified at SLB-C TPA and provide a basis for prototype
+development. Subsequent research should evaluate the prototype’s usability and accessibility with
+students and teachers before examining its effects on mathematics learning.
+
+
+ACKNOWLEDGEMENTS
+
+The authors gratefully acknowledge funding from the Direktorat Penelitian dan Pengabdian Kepada
+Masyarakat, Direktorat Riset dan Pengembangan, Kementerian Pendidikan Tinggi, Sains dan Teknologi
+Republik Indonesia, through the Early-Career Lecturer Research Grant Scheme (Penelitian Dosen
+Pemula) for fiscal year 2026 under research funding contract No. 04/SP2H/PT.106/LPPM/2026. The
+authors also thank the Institute for Lembaga Penelitian dan Pengabdian Kepada Masyarakat Universitas
+PGRI Argopuro Jember for administering the grant and supporting the study.
+
+
+REFERENCES
+
+Al-Shaboul, Y., Al-Azaizeh, M., & Al-Dosari, N. (2020). Differentiated Instruction between
+   Application and Constraints: Teachers’ Perspective. European Journal of Educational Research,
+   10(1), 127–143. https://doi.org/10.12973/eu-jer.10.1.127.
+Alam, S. S., Gao, J., & Dubé, A. K. (2025). A Systematic Review and Meta-Analysis of Digital
+   Mathematics Interventions for K-12 Students with Mathematical Learning Disabilities.
+   International Journal of Science and Mathematics Education, 23(8), 4099–4126.
+   https://doi.org/10.1007/s10763-025-10617-z.
+Almeqdad, Q. I., Alodat, A. M., Alquraan, M. F., Mohaidat, M. A., & Al-Makhzoomy, A. K. (2023).
+   The Effectiveness of Universal Design for Learning: A Systematic Review of the Literature and
+   Meta-Analysis.               Cogent              Education,              10(1),            2218191.
+   https://doi.org/10.1080/2331186X.2023.2218191.
+Basaruddin, M. A. Bin, & Mustafa, H. R. (2026). Integrating the ADAPT-ED Framework and AI Tools
+   to Guide Material Adaptation in Malaysian Primary Special Education. Journal of Research in
+   Special Educational Needs, 26(2). https://doi.org/10.1111/1471-3802.70095.
+Bassette, L., & Bouck, E. (2023). Adapting a Virtual Manipulative-Based Instructional Sequence to
+   Target      Maintenance.     Research      in    Developmental      Disabilities,    136,   104488.
+   https://doi.org/10.1016/j.ridd.2023.104488.
+Byrne, D. (2022). A worked example of Braun and Clarke’s Approach to Reflexive Thematic Analysis.
+   Quality & Quantity, 56(3), 1391–1412. https://doi.org/10.1007/s11135-021-01182-y.
+Desmet, O. A., & Sternberg, R. J. (2024). Innovative Teaching Strategies for Fostering Transformational
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive … 187
+
+
+    Creativity. Thinking Skills and Creativity, 52, 101543. https://doi.org/10.1016/j.tsc.2024.101543.
+Esteve-mon, F. M., Adell-segura, J., Ángeles, M., Nebot, L., Novella, G. V., & Aparicio, J. P. (2019).
+    The Development of Computational Thinking in Student Teachers through an Intervention. Journal
+    of Information Technology Education: Innovations in Practice, 18, 139–152.
+    https://doi.org/https://doi.org/10.28945/4442.
+Fajriati, A., Wisroni, W., & Handrianto, C. (2024). Pemanfaatan Teknologi Artificial Intelligence (AI)
+    dalam Pembelajaran Berbasis Peserta Didik di Era dIgital [The Use of Artificial Intelligence (AI)
+    Technology in Learner-Centered Education in the Digital Era]. Wahana Pedagogika: Jurnal Ilmiah
+    Pendidikan Dan Pembelajaran, 6(2), 71–85. https://doi.org/10.52166/wp.v6i2.7890.
+Fernández-Batanero, J. M., Montenegro-Rueda, M., Fernández-Cerero, J., & García-Martínez, I. (2022).
+    Assistive Technology for the Inclusion of Students with Disabilities: A Systematic Review.
+    Educational        Technology       Research       and      Development,       70(5),    1911–1930.
+    https://doi.org/10.1007/s11423-022-10127-7.
+Gligorea, I., Cioca, M., Oancea, R., Gorski, A.-T., Gorski, H., & Tudorache, P. (2023). Adaptive
+    Learning Using Artificial Intelligence in e-Learning: A Literature Review. Education Sciences,
+    13(12), 1216. https://doi.org/10.3390/educsci13121216.
+Guo, D., Matthews, S. D., & Zimmer, W. (2020). ScholarWorks The Impact of Visual Displays on
+    Learning Across the Disciplines : A Systematic Review. Educational Psychology Review, 32, 627–
+    656. https://doi.org/10.1007/s10648-020-09523-3.
+Hu, S. (2024). The Effect of Artificial Intelligence- Assisted Personalized Learning on Student Learning
+    Outcomes: A Meta-Analysis Based on 31 Empirical Research Papers. Science Insights Education
+    Frontiers, 24(1), 3873–3894. https://doi.org/10.15354/sief.24.re395.
+Inge Molenaar. (2022). Towards Hybrid Human-AI Learning Technologies. European Journal of
+    Education, 5(6), 632–645. https://doi.org/10.1111/ejed.12527.
+Jardinez, M. J., & Natividad, L. R. (2024). The Advantages and Challenges of Inclusive Education :
+    Striving for Equity in the Classroom. Shanlax International Journal of Education, 12(2), 57–65.
+    https://doi.org/10.34293/ education.v12i2.7182.
+Martin, F., Moore, R. L., & Westine, C. D. (2020). Systematic Review of Adaptive Learning Research
+    Designs, Context, Strategies, and Technologies From 2009 to 2018. Educational Technology
+    Research and Development, 68, 1903–1929. https://doi.org/10.1007/s11423-020-09793-2%20.
+Nasution, E. J. A. H., Molefe, L., & Utami, R. T. (2025). Platform E-Learning Adaptif Meningkatkan
+    Aksesibilitas bagi Berbagai Demografi Pembelajar [Adaptive E-Learning Platform Enhances
+    Accessibility for Diverse Learner Demographics]. Jurnal Mentari: Manajemen, Pendidikan Dan
+    Teknologi Informasi, 3(2), 177–186. https://doi.org/https://doi.org/10.33050/mentari.v3i2.774.
+Panglipur, I. R., Enad, F. B., & Fiantika, F. R. (2026). Geometry Literacy Test to Explore Creative
+    Thinking Behavior of Visually Impaired Students: A Research and Development Study. Indonesian
+    Educational                 Research                Journal,             3(3),              241–254.
+    https://doi.org/https://doi.org/10.56773/ierj.v3i3.146.
+Park, J., & Bouck, E. (2022). Teacher-Delivered Virtual Manipulative Mathematics Intervention to
+    Individuals with Extensive Support Needs. Research in Developmental Disabilities, 131, 104339.
+    https://doi.org/10.1016/j.ridd.2022.104339.
+Pozas, M., Letzel-alt, V., & Schwab, S. (2023). The Effects of Differentiated Instruction on Teachers ’
+    Stress      And       Job.      Teaching      and      Teacher      Education,      122,     103962.
+    https://doi.org/10.1016/j.tate.2022.103962.
+Qureshi, S., Malkani, R., & Rose, R. (2020). Achieving Inclusive and Equitable Quality Education for
+    All. In Handbook on Promoting Social Justice in Education. Cham: Springer International
+    Publishing. https://doi.org/10.1007/978-3-030-14625-2_129.
+Reimers, F. M. (2024). The Sustainable Development Goals and Education, Achievements and
+    Opportunities and Opportunities. International Journal of Educational Development, 104(Januari).
+    https://doi.org/10.1016/j.ijedudev.2023.102965.
+Rizvi, M. (2023). Investigating AI-Powered Tutoring Systems that Adapt to Individual Student Needs,
+    Providing Personalized Guidance and Assessments. The Eurasia Proceedings of Educational and
+    Social Sciences, 31, 67–73.https://doi.org/10.55549/epess.1381518.
+
+Udhiyanasari, et al., Mapping learning needs and establishing design specifications for INCLUDE-AI: an adaptive …   188
+
+
+Sayed, W. S., Noeman, A. M., Abdellatif, A., Abdelrazek, M., Badawy, M. G., Hamed, A., & El-
+    Tantawy, S. (2023). AI-Based Adaptive Personalized Content Presentation And Exercises
+    Navigation for an Effective and Engaging E-Learning Platform. Multimedia Tools and Applications,
+    82, 3303–3333. https://doi.org/10.1007/s11042-022-13076-8.
+Strielkowski, W., Grebennikova, V., Lisovskiy, A., Rakhimova, G., & Vasileva, T. (2024). AI-Driven
+    Adaptive Learning for Sustainable Educational Transformation. Sustainable Development, 33(2),
+    1921–1947. https://doi.org/10.1002/sd.3221.
+Van der Sprong, M. C. J., Van Hooijdonk, M., Espin, C. A., & Denessen, E. J. P. G. (2026). Primary
+    Teachers’ Information Source Use and the Student Role in Adaptive Teaching and Differentiation.
+    Journal of Research in Special Educational Needs, 26(3), 1–16. https://doi.org/10.1111/1471-
+    3802.70118.
+Wiley, K., Dimitriadis, Y., & Linn, M. (2023). A Human-Centred Learning Analytics Approach for
+    Developing Contextually Scalable K-12 Teacher Dashboards. British Journal of Educational
+    Technology, 55(3), 845–885. https://doi.org/10.1111/bjet.13383.

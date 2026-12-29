@@ -1,0 +1,1024 @@
+e-ISSN 3165-1933
+                                                                              Sentra Kekayaan Intelektual dan Publikasi Ilmiah
+                                                                              https://juma.umko.ac.id/index.php/justika
+
+
+
+
+Vol. 1 No. 1 (2025), 20-36
+
+
+Aplikasi Sistem Pendukung Keputusan Penilaian
+Kinerja Guru untuk Menentukan Wali Kelas di SMA
+Kemala Bhayangkari Menggunakan Metode
+Analytical Hierarchy Process (AHP)
+Fauzal Azhari
+Fauzal Azhari — UMKO
+
+
+
+   DOI                     https://doi.org/10.47637/justine.v1i1.1309
+   Received                2024-05-03
+   Published               2026-10-15
+   License                 CC BY-SA 4.0 · © 2026 Fauzal Azhari
+   Article page            https://juma.umko.ac.id/index.php/justika/article/view/1309
+
+
+
+
+How to cite
+Azhari, F. (2025). Aplikasi Sistem Pendukung Keputusan Penilaian Kinerja Guru untuk Menentukan Wali
+Kelas di SMA Kemala Bhayangkari Menggunakan Metode Analytical Hierarchy Process (AHP). Jurnal
+Sistem, Teknologi, dan Informatika, 1(1), 20-36. https://doi.org/10.47637/justine.v1i1.1309
+
+
+
+
+This cover page was added automatically by the journal.
+This work is licensed under a Creative Commons licence: https://creativecommons.org/licenses/by-sa/4.0
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                         e-ISSN 3165-1933
+
+
+
+
+                                                 Jurnal Sistem, Teknologi, dan Informatika
+                                                              https://juma.umko.ac.id/index.php/justika
+                                                            DOI: https://doi.org/10.47637/justine.v1i1.1309
+
+
+
+             Aplikasi Sistem Pendukung Keputusan Penilaian Kinerja Guru untuk
+             Menentukan Wali Kelas di SMA Kemala Bhayangkari Menggunakan
+                          Metode Analytical Hierarchy Process (AHP)
+
+                                                                        Fauzal Azhari*
+                                                                 fauzal.azhari.80@gmail.com
+                                                                     Universitas Muhammadiyah Kotabumi
+
+                                                    *Korespondensi:            fauzal.azhari.80@gmail.com
+
+                                           Abstrak
+            The homeroom teacher is a teacher who is given a special task besides Status Artikel:
+            teaching to also manage a particular class and is responsible for Diterima: 03-05-2024
+            assisting the process of teaching and learning activities, coordinating Direvisi: -
+            information and completeness of data about the students he manages. Disetujui: 15-10-2026
+            In family terms, the homeroom teacher is the second parent of the
+                                                                                    Kata Kunci:
+            students who has a role like the head of the family in a particular SMA Kemala Bhayangkari
+            class, creating conducive conditions and environment so that the Kotabumi;
+            teaching and learning process runs well. By assessing the Sistem Pendukung Keputusan;
+            performance of teachers to become homeroom teachers. The Analytical Hierarchy Process
+            performance assessment will be a reference in decision support for (AHP).
+            the school principal to determine teachers as homeroom teachers who
+            are in accordance with the character and traits of the students in the
+            class. The decision support system was created using the Analytical
+            Hierarchy Process (AHP) method, this method is capable of carrying
+            out systematic calculations based on the value of each criterion
+            obtained from each teacher. The criteria used to determine teacher
+            performance at SMA Kemala Bhayangkari Kotabumi use the criteria
+            of professionalism, pedagogy, personality and social sense. With the
+            criteria that have been determined, the results of the weight
+            calculation based on the comparison of the AHP method criteria
+            produce weights, namely for the criteria of professionalism = 0.5579,
+            Pedagogy = 0.2633, personality = 0.1219 and Social Sense = 0.0569.
+            Of the total 21 teachers, the highest score was obtained, namely the
+            teacher named M.ZAIDIR YULIANTO with a score of 0.4742. Then
+            the lowest score is NABILA MAHARANI PUTRA A with a score of
+            0.0745. Overall, the resulting average score is 0.2500, so the teacher
+            whose score is the same as the average or above the average is the
+            best teacher in terms of average score.
+
+                                  © 2026 Fauzal Azhari
+                                  This work is licensed under a
+                                  Creative Commons Attribution-ShareAlike 4.0 International License.
+
+
+
+          PENDAHULUAN
+                Teknologi informasi dan komunikasi juga sangat membantu dalam penyelesaian penentuan
+          suatu keputusan karena hasilnya sangat akurat. Salah satu contoh kemampuan dari teknologi
+
+
+
+                                                                      Jurnal Sistem, Teknologi, dan Informatika Volume 1 Nomor 1, 2025
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                   2/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                             e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          informasi dan komunikasi adalah sistem pendukung keputusan penilaian kinerja guru untuk
+          menentukan wali kelas di sekolah.
+                Wali kelas adalah guru yang diberi tugas khusus selain mengajar juga untuk mengelola kelas
+          tertentu dan bertanggung jawab membantu proses kegiatan belajar mengajar, mengoordinasi
+          informasi dan kelengkapan data tentang siswa yang dikelolanya. Secara kekeluargaan wali kelas
+          adalah orang tua kedua dari siswa-siswi yang memiliki peran seperti kepala keluarga dalam kelas
+          tertentu, menciptakan kondisi dan lingkungan yang kondusif sehingga proses belajar mengajar
+          berjalan dengan baik. Wali kelas memiliki peran yang sangat besar bagi siswa, yang
+          sesungguhnya menjadi pendorong bagi perkembangan kemajuan di dalam kelas dan bertanggung
+          jawab atas berhasil tidaknya komunitas kelas yang menjadi tanggung jawabnya.
+                Menjadi seorang wali kelas tidak mudah yang kita bayangkan, karena wali kelas sekaligus
+          guru yang harus memiliki kemampuan untuk mengondisikan siswa-siswinya dengan jumlah yang
+          banyak. Dalam sebuah sekolah pasti memiliki
+                beberapa kelas di dalamnya, dan kelas tersebut masing-masing memiliki karakter yang
+          berbeda-beda. Ada kalanya sekolah memiliki kelas-kelas yang sangat nyaman dan mudah
+          diarahkan para siswanya, ada kalanya juga memiliki kelas-kelas yang sangat sulit untuk
+          dikondisikan. Kelompok berdasarkan jurusan yang diambilnya. Apalagi jika sebuah sekolah
+          menentukan kelas berdasarkan nilai rapor dan tes maka hasilnya akan memiliki kelas-kelas yang
+          siswanya berkemampuan tinggi dan berkemampuan rendah. Demikian juga seorang wali kelas,
+          memiliki tingkat kemampuan dan tanggung jawab yang berbeda-beda. Wali kelas SMAS Kemala
+          Bhayangkari Kotabumi Lampung Utara adalah Sekolah Menengah Atas yang memiliki jumlah
+          siswa di tahun pelajaran 2022/2023 sebanyak 362 siswa dari kelas X sampai dengan XII. Terbagi
+          atas rombel, kelas X = 5 Rombel, kelas XI = 3 Rombel dan kelas XII = 3 Rombel. SMAS Kemala
+          Bhayangkari Kotabumi Lampung Utara para siswa dan siswinya memiliki kepribadian yang kritis
+          dan bermacam-macam sifat dan tingkah lakunya. Maka dari itu tugas menjadi seorang wali kelas
+          menjadi lebih berat dan penuh kesabaran. Karena sulitnya menentukan seorang wali kelas, agar
+          menjadi lebih mudah sekolah melakukan penilaian kinerja terlebih dulu sebelum ditetapkan
+          menjadi wali kelas dan tidak langsung menentukan begitu saja siapa yang menjadi wali kelas di
+          kelas tersebut. Penilaian kinerja tersebut selama ini belum dilakukan oleh SMAS Kemala
+          Bhayangkari guna untuk menentukan wali kelas.
+                Sesuai dengan masalah pemilihan wali kelas yang sedang menghadap di SMAS Kemala
+          Bhayangkari maka penulis akan membantu untuk menyelesaikan masalah tersebut yaitu dengan
+          dibuatkan aplikasi sistem pendukung keputusan. Solusi yang didapat adalah dengan melakukan
+          penilaian kinerja guru untuk menjadi wali kelas. Penilaian kinerja tersebut akan menjadi acuan
+          dalam pendukung keputusan bagi kepala sekolah untuk menentukan guru sebagai wali kelas yang
+          sesuai dengan karakter serta sifat-sifat siswa yang ada di kelas tersebut. Aplikasi sistem
+          pendukung keputusan dibuat dengan menggunakan metode Analytical Hierarchy Process (AHP)
+          dan bahasa pemrograman Borland Delphi 10 dengan database Access 2007.
+
+          METHODS
+          2.1. Sistem Pendukung Keputusan (SPK)
+                Sistem pendukung keputusan memiliki beberapa hal yang dijabarkan dalam bukunya yaitu
+          sebagai berikut (Poningsih, 2020):
+
+
+
+          21
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                       3/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                            e-ISSN 3165-1933
+
+
+                                                                                                            Fauzal Azhari
+                                                                          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          A. Sejarah Perkembangan SPK
+                Teori pengambilan keputusan organisasi dikembangkan di Institut Teknologi Carnegie pada
+          tahun 1950. Ini harus dianggap sebagai salah satu alternatif terbaik karena alternatif terbaik yang
+          tersedia. Ada teori yang bagus dalam definisinya:
+                  a) Teori Rasional Komprehensif, dalam teori ini alternatif dievaluasi dengan skema,
+                      pengambil keputusan mengambil keputusan berdasarkan pedoman yang jelas
+                      berdasarkan tujuan atau target yang telah ditetapkan dan diprioritaskan, permasalahan
+                      yang ingin diselesaikan diselesaikan berdasarkan urutan prioritas. Teori Incremental
+                  b) Teori observasi terpadu, teori ini merupakan integrasi teori komprehensif dan
+                      inkremental.
+          B. Definisi SPK
+                Secara umum definisi sistem pendukung keputusan (SPK) adalah sistem berbasis komputer
+          yang interaktif, yang membantu pengambil keputusan memanfaatkan data dan model untuk
+          menyelesaikan masalah-masalah yang tak terstruktur dan semi terstruktur. Berdasarkan kerangka
+          ini dapat didefinisikan bahwa sistem pendukung keputusan ini berkaitan erat dengan sistem
+          informasi atau model analisis yang dirancang untuk membantu para pengambil keputusan dan
+          para profesional agar mendapatkan informasi yang akurat.
+          C. Tujuan Pengembangan SPK
+                Mengapa kita perlu membangun sistem pendukung keputusan? Perusahaan saat ini
+          beroperasi dalam kondisi perekonomian yang tidak stabil sehingga pengambilan keputusan yang
+          salah dapat membuat perusahaan bangkrut. Selain itu, saat ini persaingan baik dalam negeri
+          maupun luar negeri sangat kompetitif. Keadaan ini mendesak perusahaan untuk meningkatkan
+          dukungan informasi guna meningkatkan dukungan terhadap tujuan perusahaan terutama dalam
+          hal efisiensi, profitabilitas dan mencari cara memasuki pasar yang menguntungkan. Tujuan
+          implementasi sistem pendukung keputusan antara lain:
+              a. Sistem pendukung keputusan berbasis komputer dapat memudahkan pengambil keputusan
+                  dalam mengambil keputusan dalam waktu yang cepat karena adanya dukungan sistem
+                  yang dapat mengolah data dengan cepat dan dalam jumlah banyak.
+              b. Sistem pendukung hasil dimaksudkan untuk membantu pengelola dalam mengambil hasil,
+                  namun tidak menggantikan tugas pengelola sampai data tersebut didukung.
+              c. Menentukan efektivitas dan efisiensi sistem ini untuk efisiensi, efisiensi energi dan
+                  kualitas informasi.
+              d. Meningkatkan tingkat penanganan guna meningkatkan kemampuan mendeteksi kesalahan
+                  pada sistem.
+              e. Hasil yang diperoleh berkualitas karena hasil yang diperoleh didasarkan pada data yang
+                  lengkap dan akurat.
+          D. Arsitektur SPK
+                Arsitektur sistem pendukung keputusan dapat digambarkan sebagai berikut:
+
+
+
+
+                                                                                                                      22
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                      4/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                           e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+
+
+
+                                          Gambar 2.3. Arsitektur Sistem Pendukung Keputusan
+                Komponen utama pada sistem pendukung keputusan adalah:
+          a. Model Management Sistem
+                Sistem ini mencatat beberapa aktivitas, mengukur data, dan menggunakan berbagai model
+          kuantitatif untuk menganalisis SPK
+          b. Knowledge Base
+                Kegiatan yang berkaitan dengan identifikasi masalah, dan menghasilkan solusi final dan
+          sementara, serta permasalahan yang berkaitan dengan proses manajemen pemecahan masalah
+          merupakan inti dari komponen ini. Basis pengetahuan membagi “akar” dari kata komponen SPK.
+          Data dan model digunakan untuk mengoptimalkan kinerja tubuh pengguna dalam kumpulan data.
+          c. User Interface
+                Merupakan penghubung antara sistem dan pengguna, sehingga komponen-komponen
+          sistem SPK dapat diakses dan dimanipulasi dengan mudah oleh pengguna untuk memberikan
+          dukungan dalam pengambilan keputusan. Kemudahan penggunaan dan komunikasi antara
+          pengguna dan SPK pada dasarnya menjadi tolak ukur keberhasilan penggunaan SPK itu sendiri.
+          d. User(s)
+                Perancangan, implementasi dan penggunaan SPK tidak akan efektif jika tidak didukung
+          oleh pengguna. Kemampuan, perlengkapan, motivasi, dan pengetahuan penggunaan SPK, akan
+          menentukan efektivitas penggunaan SPK.
+          E. Tahapan Pengembangan SPK
+                Proses pengembangan sistem pendukung keputusan:
+              a. Tahap Pra Desain
+            Tahap A:                                 Perencanaan.
+                                                     Pada tahap ini perlu dilakukan penentuan kebutuhan sistem,
+                                                     mendiagnosis permasalahan dan menentukan tujuan pengembangan
+                                                     sistem yang mendukung hasil.
+            Tahap B:                                 Penelitian.
+                                                     Melihat kebutuhan pengguna, melihat sumber data yang tersedia di
+                                                     lingkungan, sistem pendukung hasil yang akan dibangun.
+            Tahap C:                                 Analisis.
+                                                     Menentukan nilai optimal, menentukan sistem tergantung pada data,
+                                                     menentukan model normalisasi dari alternatif yang diketahui yang
+                                                     dipilih sebagai alternatif optimal dari semua alternatif yang ada.
+          b. Tahap Desain
+               Desain antarmuka, dialog, desain basis data, desain model dan desain komponen
+          pengetahuan.
+
+          23
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                     5/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                            e-ISSN 3165-1933
+
+
+                                                                                                            Fauzal Azhari
+                                                                          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          c. Tahap Konstruksi
+                Mengimplementasi semua tahap desain ke dalam program sistem pendukung keputusan.
+          d. Tahap Implementasi
+                Melakukan pengujian dan evaluasi, demonstrasi dan pelatihan pengguna.
+              b. Tahap Adaptasi
+              c. Melakukan proses secara berulang-ulang untuk meningkatkan desain yang sudah ada.
+          2.2. Analytical Hierarchy Process (AHP)
+                  Merupakan salah satu model pengambilan keputusan untuk membantu kerangka berpikir
+          manusia. Metode ini pertama kali dikembangkan oleh Thomas L. Saaty pada tahun 70-an. Dasar
+          berpikirnya metode Analytical Hierarchy Process (AHP) adalah proses untuk membentuk skor
+          secara numerik untuk menyusun rangking setiap alternatif keputusan berbasis kepada bagaimana
+          sebaiknya alternatif itu dicocokkan dengan kriteria pembuat keputusan (Suprapto, 2022).
+                  Analytical Hierarchy Process (AHP) merupakan salah satu metode untuk membantu
+          untuk menyusun suatu prioritas dari berbagai pilihan dengan menggunakan kriteria. Karena
+          sifatnya yang multikriteria, Analytical Hierarchy Process (AHP) cukup banyak digunakan dalam
+          penyusunan prioritas. Sebagai contoh lembaga penelitian sering menggunakan beberapa kriteria
+          seperti, dampak penelitian, biaya, kemampuan SDM, dan waktu pelaksanaan.
+                  Menurut Penulis Analytic Hierarchy Process (AHP) adalah sebuah hierarki penilaian
+          fungsional dengan input utamanya persepsi dari orang yang memiliki jabatan tertinggi kepada
+          bawahannya. Dengan hierarki tersebut suatu masalah kompleks dan tidak terstruktur dapat
+          dipecahkan ke dalam kelompok-kelompok yang memiliki level yang berbeda-beda.
+          1. Alasan Menggunakan AHP
+                AHP sering digunakan sebagai metode pemecahan masalah dibanding dengan metode yang
+          lain karena alasan-alasan sebagai berikut:
+              a. Struktur yang berhierarki, sebagai konsekuensi dari kriteria yang dipilih, sampai pada sub
+                  kriteria yang paling dalam.
+              b. Memperhitungkan validitas sampai dengan batas toleransi inkonsistensi berbagai kriteria
+                  dan alternatif yang dipilih oleh pengambil keputusan.
+              c. Memperhitungkan daya tahan output analisis sensitivitas pengambilan keputusan.
+          2. Kelebihan Metode Analytic Hierarchy Process (AHP)
+                Layaknya sebuah metode analisis, Analytic Hierarchy Process (AHP) pun memiliki
+          kelebihan dalam sistem analisisnya.
+          a. Kesatuan (Unity)
+                AHP membuat permasalahan yang luas dan tidak terstruktur menjadi suatu model yang
+          fleksibel dan mudah dipahami.
+          b. Kompleksitas (Complexity)
+                Analytic Hierarchy Process (AHP) memecahkan permasalahan yang kompleks melalui
+          pendekatan sistem dan pengintegrasian secara deduktif.
+          c. Saling ketergantungan (Inter Dependence)
+                Analytic Hierarchy Process (AHP) dapat digunakan pada elemen sistem yang saling bebas
+          dan tidak memerlukan hubungan linier.
+          d. Struktur Hierarki (Hierarchy Structuring)
+                AHP mewakili pemikiran alamiah yang cenderung mengelompokkan elemen sistem ke
+          level-level yang berbeda dari masing-masing level berisi elemen yang serupa.
+
+
+
+
+                                                                                                                      24
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                      6/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          e. Pengukuran (Measurement)
+                 Analytic Hierarchy Process (AHP) menyediakan skala pengukuran dan metode untuk
+          mendapatkan prioritas.
+          f. Konsistensi (Consistency)
+                 Analytic Hierarchy Process (AHP) mempertimbangkan konsistensi logis dalam penilaian
+          yang digunakan untuk menentukan prioritas.
+          g. Sintesis (Synthesis)
+                 AHP mengarah pada perkiraan keseluruhan mengenai seberapa diinginkannya masing-
+          masing alternatif.
+          h. Trade Off
+                 Analytic Hierarchy Process (AHP) mempertimbangkan prioritas relatif faktor-faktor pada
+          sistem sehingga orang mampu memilih alternatif terbaik berdasarkan tujuan mereka.
+          i. Penilaian dan Konsensus (Judgement and Consensus)
+                 Analytic Hierarchy Process (AHP) tidak mengharuskan adanya suatu konsensus, tapi
+          menggabungkan hasil penilaian yang berbeda.
+          j. Pengulangan Proses (Process Repetition)
+                 Analytic Hierarchy Process (AHP) mampu membuat orang menyaring definisi dari suatu
+          permasalahan dan mengembangkan penilaian serta pengertian mereka melalui proses
+          pengulangan.
+          1. Kekurangan metode Analytic Hierarchy Process (AHP)
+              a. Ketergantungan model Analytic Hierarchy Process (AHP) pada input utamanya. Input
+                  utama ini berupa persepsi seorang ahli sehingga dalam hal ini melibatkan subjektivitas
+                  sang ahli selain itu juga model menjadi tidak berarti jika ahli tersebut memberikan
+                  penilaian yang keliru.
+              b. Metode Analytic Hierarchy Process (AHP) ini hanya metode matematis tanpa ada
+                  pengujian secara statistik sehingga tidak ada batas kepercayaan dari kebenaran model yang
+                  terbentuk.
+          4. Tahapan Analytic Hierarchy Process (AHP)
+                 Dalam metode Analytic Hierarchy Process (AHP) dilakukan langkah-langkah sebagai
+          berikut:
+              a. Mendefinisikan masalah dan menentukan solusi yang diinginkan.
+                 Dalam tahap ini kita berusaha menentukan masalah yang akan kita pecahkan secara jelas,
+          detail dan mudah dipahami. Dari masalah yang ada kita coba tentukan solusi yang mungkin cocok
+          bagi masalah tersebut. Solusi dari masalah mungkin berjumlah lebih dari satu. Solusi tersebut
+          nantinya kita kembangkan lebih lanjut dalam tahap berikutnya.
+              b. Membuat struktur hierarki yang diawali dengan tujuan utama.
+                 Setelah menyusun tujuan utama sebagai level teratas akan disusun level hierarki yang
+          berada di bawahnya yaitu kriteria-kriteria yang cocok untuk mempertimbangkan atau menilai
+          alternatif yang kita berikan dan menentukan alternatif tersebut. Tiap kriteria mempunyai intensitas
+          yang berbeda-beda. Hierarki dilanjutkan dengan subkriteria (jika mungkin diperlukan).
+              c. Membuat matriks perbandingan berpasangan yang menggambarkan kontribusi relatif atau
+                  pengaruh setiap elemen terhadap tujuan atau kriteria yang setingkat di atasnya. Matriks
+                  yang digunakan bersifat sederhana, memiliki kedudukan kuat untuk kerangka konsistensi,
+                  mendapatkan informasi lain yang mungkin dibutuhkan dengan semua perbandingan yang
+                  mungkin dan mampu menganalisis kepekaan prioritas secara keseluruhan untuk
+
+
+          25
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                          7/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                            e-ISSN 3165-1933
+
+
+                                                                                                            Fauzal Azhari
+                                                                          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+                 perubahan pertimbangan. Pendekatan dengan matriks mencerminkan aspek ganda dalam
+                 prioritas yaitu mendominasi dan didominasi. Perbandingan dilakukan berdasarkan
+                 judgment dari pengambil keputusan dengan menilai tingkat kepentingan suatu elemen
+                 dibandingkan elemen lainnya. Untuk memulai proses perbandingan berpasangan dipilih
+                 sebuah kriteria dari level paling atas hierarki misalnya K dan kemudian dari level di
+                 bawahnya diambil elemen yang akan dibandingkan misalnya E1, E2, E3, E4, E5.
+             d. Melakukan Mendefinisikan perbandingan berpasangan sehingga diperoleh jumlah
+                 penilaian seluruhnya sebanyak n x [(n-1)/2] buah, dengan n adalah banyaknya elemen
+                 yang dibandingkan. Hasil perbandingan dari masing-masing elemen akan berupa angka
+                 dari 1 sampai 9 yang menunjukkan perbandingan tingkat kepentingan suatu elemen.
+                 Apabila suatu elemen dalam matriks dibandingkan dengan dirinya sendiri maka hasil
+                 perbandingan diberi nilai 1. Skala 9 telah terbukti dapat diterima dan bisa membedakan
+                 intensitas antar elemen. Hasil perbandingan tersebut diisikan pada sel yang bersesuaian
+                 dengan elemen yang dibandingkan. Skala perbandingan perbandingan berpasangan dan
+                 maknanya yang diperkenalkan bisa dilihat di bawah. Intensitas Kepentingan.
+      a. 1 = Kedua elemen sama pentingnya, Dua elemen mempunyai pengaruh yang sama besar.
+      b. 3 = Elemen yang satu sedikit lebih penting daripada elemen yang lainnya, Pengalaman dan
+          penilaian sedikit menyokong satu elemen dibandingkan elemen yang lainnya.
+      c. 5 = Elemen yang satu lebih penting daripada yang lainnya, Pengalaman dan penilaian sangat kuat
+          menyokong satu elemen dibandingkan elemen yang lainnya.
+      d. 7 = Satu elemen jelas lebih mutlak penting daripada elemen lainnya, Satu elemen yang kuat
+          disokong dan dominan terlihat dalam praktik.
+      e. 9 = Satu elemen mutlak penting daripada elemen lainnya, Bukti yang mendukung elemen yang
+          satu terhadap elemen lain memiliki tingkat penegasan tertinggi yang mungkin menguatkan.
+      f. 2,4,6,8 = Nilai-nilai antara dua nilai pertimbangan-pertimbangan yang berdekatan, Nilai ini
+          diberikan bila ada dua kompromi di antara 2 pilihan.
+      g. Kebalikan = Jika untuk aktivitas i mendapat satu angka dibanding dengan aktivitas j, maka j
+          mempunyai nilai kebalikannya dibanding dengan i.
+         RESULTS AND DISCUSSION
+         3.1. Hasil Penelitian
+               Hasil dari penelitian ini didapat dengan cara observasi, wawancara dan studi pustaka yang
+         dilakukan selama berada di tempat penelitian di antaranya berupa data-data yang akurat dan
+         bentuk fisik di antaranya adalah:
+         1. Gambaran umum SMAS Kemala Bhayangkari Kotabumi yang tertuang dalam sejarah, visi,
+             misi, tujuan, struktur organisasi.
+         2. Data guru sebagai populasi penelitian SMAS Kemala Bhayangkari Kotabumi dalam bentuk
+             tabel dan file Excel.
+         3. Data kelas dan siswa dalam bentuk tabel dan file Excel.
+         4. Gambaran umum proses penentuan menjadi wali kelas di SMAS Kemala Bhayangkari
+             Kotabumi
+         5. Lembar kuesioner penilaian kinerja untuk menentukan wali kelas di SMAS Kemala
+             Bhayangkari Kotabumi
+         6. Data guru sebagai sampel perhitungan menggunakan metode Analytic Hierarchy Process
+             (AHP).
+
+
+
+                                                                                                                      26
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                      8/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                     e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          7. Data kriteria dan sub kriteria dalam bentuk tabel yang berguna dalam standar penilaian kinerja
+              guru di SMAS Kemala Bhayangkari Kotabumi
+          8. Data rekapitulasi guru berdasarkan hasil kuesioner perhitungan metode Analytic Hierarchy
+              Process (AHP).
+          3.2. Pembahasan Perhitungan Manual
+          3.2.1. Proses perhitungan metode Analytic Hierarchy Process (AHP)
+          1. Matriks perbandingan berpasangan antar kriteria
+                Membandingkan data antar kriteria dalam bentuk matriks berpasangan dengan
+          menggunakan skala intensitas kepentingan AHP. Proses ini dilakukan untuk mengetahui nilai
+          konsistensi rasio perbandingan (CR). Dimana syarat konsistensi harus kecil dari 10% atau
+          CR<0.1. Sebelum menentukan matriks perbandingan berpasangan antar kriteria, terlebih dahulu
+          ditentukan intensitas kepentingan dari masing-masing kriteria.
+                        Tabel 4.1. Matriks Perbandingan Berpasangan Pada Setiap Kriteria
+            Kriteria                                    PN                         PG                   KD       RS
+            PN                                           1                          3                    5              7
+            PG                                        0.3333                        1                    3              5
+            KD                                        0.2000                     0.3333                  1              3
+            RS                                          0.1                      0.2000                 0.3             1
+            Jumlah                               1.6762                     4.5333             9.3333            16
+                 Keterangan:
+                  A. Angka 1,3,5,7 merupakan intensitas kepentingan AHP (Halaman 26).
+                 Untuk membacanya:
+                      1. PN berbanding PN diberi nilai 1 karena berbanding dirinya sendiri.
+                      2. PN berbanding PG diberi nilai 3 karena kriteria PN sedikit lebih penting daripada
+                          kriteria PG.
+                      3. PN berbanding KD diberi nilai 5 karena kriteria PN lebih mutlak penting daripada
+                          kriteria KD.
+                      4. PN berbanding RS diberi nilai 7 karena kriteria PN mutlak penting daripada kriteria
+                          RS.
+                  B. Angka 0.3333 pada kolom PN didapatkan dari (1/3), angka 0.2000 didapatkan dari
+                      (1/5), angka 0.1 didapatkan dari (1/7) begitu pun seterusnya dengan kolom PG dan KD.
+          2. Membuat Matriks Nilai Kriteria
+                 Setelah diinputkan data ke dalam tabel berpasangan di atas, maka akan dibuat matriks nilai
+          kriteria dilakukan dengan cara kolom PN baris PN pada tabel 4.1 dibagi dengan kolom jumlah
+          dan seterusnya:
+                                           Tabel 4.2. Matriks Nilai Kriteria
+                                                                                                        Jum       Prio
+            Kri-ter-ia             PN                   PG                    KD          RS             lah      ritas
+               PN              0.5966               0.6618                0.5357      0.4375        2.2316        0.5579
+               PG              0.1989               0.2206                0.3214      0.3125        1.0534        0.2633
+               KD              0.1193               0.0735                0.1071      0.1875        0.4875        0.1219
+               RS              0.0852               0.0441                0.0357      0.0625        0.2276        0.0569
+          3. Membuat Matriks Penjumlahan Setiap Baris
+                          Tabel 4.3. Membuat Matriks Penjumlahan Setiap Baris
+            Kriteria                  PN                    PG                 KD              RS              Jumlah
+
+
+          27
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                               9/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                              e-ISSN 3165-1933
+
+
+                                                                                                                            Fauzal Azhari
+                                                                                          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+            PN                        0.5579                0.7900                 0.6094             0.3982           2.3555
+            PG                        0.1860                0.2633                 0.3656             0.2844           1.0994
+            KD                        0.1116                0.0878                 0.1219             0.1707           0.4919
+            RS                        0.0797                0.0527                 0.0406             0.0569           0.2299
+          4. Perhitungan Rasio Konsistensi
+                                  Tabel 4.4. Perhitungan Rasio Konsistensi
+            Kriteria                  Jumlah Perbaris                         Prioritas                    Hasil
+            PN                        2.3555                                  0.5579                       4.2222
+            PG                        1.0994                                  0.2633                       4.1747
+            KD                        0.4919                                  0.1219                       4.0362
+            RS                        0.2299                                  0.0569                       4.0408
+            Jumlah                                                                                         16.4739
+          5. Membuat Perhitungan Konsistensi Rasio (CR)
+                         Tabel 4.5. Membuat Perhitungan Konsistensi Rasio (CR)
+            1             Penjumlahan                                                                                           16.4739
+            2             N                                                                                                            4
+            3             Max (jumlah/n)                                                                                         4.1185
+            4              CI (jumlah-N)                                                                                         0.1185
+            5             CI (N-1)                                                                                                     3
+            6             CI (Jumlah/n)                                                                                          0.0395
+            7              IR                                                                                                       0.90
+            8             CR (CI/IR)                                                                                             0.0439
+            Karena CR lebih kecil dari 0,1 maka hasil Konsisten
+          6. Bobot per kriteria yang didapat
+                                                    Tabel 4.6. Bobot per kriteria yang didapat
+                                                                                                           Bobot
+            No                    Simbol                            Nama Kriteria
+
+            1                     PN                                Profesionalisme                        0.5579
+            2                     PG                                Pedagogik                              0.2633
+            3                     KD                                Kepribadian                            0.1219
+            4                     RS                                Rasa Sosial                            0.0569
+          3.2.2. Menentukan Prioritas Sub Kriteria Profesionalisme
+          1. Matriks Perbandingan Berpasangan Profesionalisme
+                        Tabel 4.7. Matriks Perbandingan Berpasangan Profesionalisme
+            Kriteria                   Sangat Baik                        Baik              Cukup              Tidak
+            Sangat Baik                1                                  3                 7                  9
+            Baik                       0.3333                             1                 3                  7
+            Cukup                      0.1429                             0.3333            1                  3
+            Tidak                      0.1111                             0.1429            0.3                1
+            Jumlah                     1.5873                             4.4762            11.3333            20
+          2. Matriks Nilai Kriteria Profesionalisme
+                                Tabel 4.8. Matriks Nilai Kriteria Profesionalisme
+            Krit                 Sangat
+            eria                 Baik                Baik                 Cukup             Tidak        Jumlah          Prioritas
+            Sangat Baik          0.6300              0.6702               0.6176            0.4500       2.3679          0.5920
+
+
+                                                                                                                                        28
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                      10/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                          e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+            Baik                 0.2100              0.2234               0.2647         0.3500       1.0481         0.2620
+            Cukup                0.0900              0.0745               0.0882         0.1500       0.4027         0.1007
+            Tidak                0.0700              0.0319               0.0294         0.0500       0.1813         0.0453
+          3. Matriks Penjumlahan Setiap Baris Kriteria Profesionalisme
+                     Tabel 4.9. Matriks Penjumlahan Setiap Baris Kriteria Profesionalisme
+            Kriteria                   Sangat Baik                    Baik              Cukup            Tidak       Jumlah
+            Sangat Baik                0.5920                         0.7861            0.7047           0.4080      2.4908
+            Baik                       0.1973                         0.2620            0.3020           0.3173      1.0787
+            Cukup                      0.0846                         0.0873            0.1007           0.1360      0.4086
+            Tidak                      0.0658                         0.0374            0.0336           0.0453      0.1821
+          4. Perhitungan Rasio Konsistensi Kriteria Profesionalisme
+                      Tabel 4.10. Perhitungan Rasio Konsistensi Kriteria Profesionalisme
+            Kriteria                 Jumlah Perbaris C                                 Prioritas           Hasil
+            Sangat Baik              2.4908                                            0.5920              4.2076
+            Baik                     1.0787                                            0.2620              4.1167
+            Cukup                    0.4086                                            0.1007              4.0584
+            Tidak                    0.1821                                            0.0453              4.0170
+                                                                                                Jumlah     16.3997
+          5. Membuat Perhitungan Konsistensi Rasio (CR)
+                           Tabel 4.11. Membuat Perhitungan Konsistensi Rasio (CR)
+            1. Penjumlahan                                                                                                    16.3997
+            2. N                                                                                                                     4
+            3. Max (jumlah/n)                                                                                                  4.0999
+            4. CI (jumlah-N)                                                                                                   0.0999
+            5. CI (N-1)                                                                                                              3
+            6. CI (Jumlah/n)                                                                                                   0.0333
+            7. IR                                                                                                                 0.90
+            8. CR (CI/IR)                                                                                                      0.0370
+          3.2.3. Menentukan Prioritas Sub Kriteria Pedagogik
+          1. Matriks Perbandingan Berpasangan Pedagogik
+                          Tabel 4.12. Matriks Perbandingan Berpasangan Pedagogik
+            Kriteria                  Sangat Baik           Baik                   Cukup                  Tidak
+            Sangat Baik               1                     3                      7                      9
+            Baik                      0.3333                1                      3                      5
+            Cukup                     0.1429                0.3333                 1                      3
+            Tidak                     0.1111                0.2000                 0.3333                 1
+            Jumlah                    1.5873                4.5000                 11.3333                18
+          2. Matriks Nilai Kriteria Pedagogik
+                                   Tabel 4.13. Matriks Nilai Kriteria Pedagogik
+                                  Sangat
+            Kriteria                                  Baik                Cukup              Tidak    Jumlah         Prioritas
+                                  Baik
+            Sangat Baik           0.6300              0.6618              0.6176             0.5000   2.4094         0.6024
+            Baik                  0.2100              0.2206              0.2647             0.2778   0.9731         0.2433
+            Cukup                 0.0900              0.0735              0.0882             0.1667   0.4184         0.1046
+            Tidak                 0.0700              0.0441              0.0294             0.0556   0.1991         0.0498
+
+
+          29
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                  11/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                            e-ISSN 3165-1933
+
+
+                                                                                                                        Fauzal Azhari
+                                                                                      Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          3. Matriks Penjumlahan Setiap Baris Kriteria Pedagogik
+                      Tabel 4.14. Matriks Penjumlahan Setiap Baris Kriteria Pedagogik
+            Kriteria                 Sangat Baik            Baik             Cukup            Tidak              Jumlah
+            Sangat Baik              0.6024                 0.7298           0.7323           0.4479             2.5124
+            Baik                     0.2008                 0.2433           0.3138           0.2489             1.0067
+            Cukup                    0.0861                 0.0811           0.1046           0.1493             0.4211
+            Tidak                    0.0669                 0.0487           0.0349           0.0498             0.2002
+          4. Perhitungan Rasio Konsistensi Kriteria Pedagogik
+                        Tabel 4.15. Perhitungan Rasio Konsistensi Kriteria Pedagogik
+            Kriteria                 Jumlah Perbaris               Prioritas                 Hasil
+            Sangat Baik              2.5124                        0.6024                    4.1709
+            Baik                     1.0067                        0.2433                    4.1384
+            Cukup                    0.4211                        0.1046                    4.0251
+            Tidak                    0.2002                        0.0498                    4.0228
+            Jumlah                                                                           16.3573
+          5. Membuat Perhitungan Konsistensi Rasio (CR)
+                           Tabel 4.16. Membuat Perhitungan Konsistensi Rasio (CR)
+            1. Penjumlahan                                                                                                   16.3573
+            2. N                                                                                                                    4
+            3. Max (jumlah/n)                                                                                                 4.0893
+            4. CI (jumlah-N)                                                                                                  0.0893
+            5. CI (N-1)                                                                                                             3
+            6. CI (Jumlah/n)                                                                                                  0.0298
+            7. IR                                                                                                                0.90
+            8. CR (CI/IR)                                                                                                     0.0331
+          3.2.4. Menentukan Prioritas Sub Kriteria Kepribadian
+          1. Matriks Perbandingan Berpasangan Kepribadian
+                         Tabel 4.17. Matriks Perbandingan Berpasangan Kepribadian
+            Kriteria                   Sangat Baik            Baik                 Cukup               Tidak
+            Sangat Baik                1                      3                    7                   9
+            Baik                       0.3333                 1                    3                   5
+            Cukup                      0.1429                 0.3333               1                   3
+            Tidak                      0.1111                 0.2000               0.3333              1
+            Jumlah                     1.5873                 4.45333              11.3333             18
+          2. Matriks Nilai Kriteria Kepribadian
+                                 Tabel 4.18. Matriks Nilai Kriteria Kepribadian
+            Krite               San                                                                     Jum               Prio
+                                                     Baik                 Cukup         Tidak
+            ria                 gat Baik                                                                lah               ritas
+            Sangat Baik         0.6300               0.6618               0.6176        0.5000          2.4094            0.6024
+            Baik                0.2100               0.2206               0.2647        0.2778          0.9731            0.2433
+            Cukup               0.0900               0.0735               0.0882        0.1667          0.4184            0.1046
+            Tidak               0.0700               0.0441               0.0294        0.0556          0.1991            0.0498
+          3. Matriks Penjumlahan Setiap Baris Kriteria Kepribadian
+                     Tabel 4.19. Matriks Penjumlahan Setiap Baris Kriteria Kepribadian
+            Kriteria                 Sangat Baik            Baik             Cukup            Tidak            Jumlah
+
+
+                                                                                                                                      30
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                    12/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                         e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+            Sangat Baik              0.6024                 0.7298         0.7323           0.4479         2.5124
+            Baik                     0.2008                 0.2433         0.3138           0.2489         1.0067
+            Cukup                    0.0861                 0.0811         0.1046           0.1493         0.4211
+            Tidak                    0.0669                 0.0487         0.0349           0.0498         0.2002
+          4. Perhitungan Rasio Konsistensi Kriteria Kepribadian
+                       Tabel 4.20. Perhitungan Rasio Konsistensi Kriteria Kepribadian
+            Kriteria                  Jumlah Perbaris C                      Prioritas            Hasil
+            Sangat Baik               2.5124                                 0.6024               4.1709
+            Baik                      1.0067                                 0.2433               4.1384
+            Cukup                     0.4211                                 0.1046               4.0251
+            Tidak                     0.2002                                 0.0498               4.0228
+            Jumlah                                                                                16.357
+          5. Membuat Perhitungan Konsistensi Rasio (CR)
+                           Tabel 4.21. Membuat Perhitungan Konsistensi Rasio (CR)
+            1. Penjumlahan                                                                                               16.3573
+            2. N                                                                                                                4
+            3. Max (jumlah/n)                                                                                             4.0893
+            4. CI (jumlah-N)                                                                                              0.0893
+            5. CI (N-1)                                                                                                         3
+            6. CI (Jumlah/n)                                                                                              0.0298
+            7. IR                                                                                                            0.90
+            8. CR (CI/IR)                                                                                                 0.0331
+          3.2.5. Menentukan Prioritas Sub Kriteria Rasa Sosial
+          1. Matriks Perbandingan Berpasangan Rasa Sosial
+                         Tabel 4.22. Matriks Perbandingan Berpasangan Rasa Sosial
+            Kriteria                   Sangat Baik              Baik            Cukup              Tidak
+            Sangat Baik                1                        3               5                  9
+            Baik                       0.3333                   1               3                  7
+            Cukup                      0.2000                   0.3333          1                  3
+            Tidak                      0.1111                   0.1429          0.3333             1
+            Jumlah                     1.6444                   4.4762          9.3333             20
+          2. Matriks Nilai Kriteria Rasa Sosial
+                                  Tabel 4.23. Matriks Nilai Kriteria Rasa Sosial
+            Kriteria               Sangat Baik              Baik          Cukup          Tidak        Jumlah        Prioritas
+            Sangat Baik            0.6081                   0.6702        0.5357         0.4500       2.2640        0.5660
+            Baik                   0.2027                   0.2234        0.3214         0.3500       1.0975        0.2744
+            Cukup                  0.1216                   0.0745        0.1071         0.1500       0.4532        0.1133
+            Tidak                  0.0676                   0.0319        0.0357         0.0500       0.1852        0.0463
+          3. Matriks Penjumlahan Setiap Baris Kriteria Rasa Sosial
+                      Tabel 4.24. Matriks Penjumlahan Setiap Baris Kriteria Rasa Sosial
+            Kriteria                 Sangat Baik              Baik          Cukup            Tidak             Jumlah
+            Sangat Baik              0.5660                   0.8232        0.5665           0.4167            2.3724
+            Baik                     0.1887                   0.2744        0.3399           0.3241            1.1271
+            Cukup                    0.1132                   0.0915        0.1133           0.1389            0.4569
+            Tidak                    0.0629                   0.0392        0.0378           0.0463            0.1862
+
+
+          31
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                 13/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                        e-ISSN 3165-1933
+
+
+                                                                                                                       Fauzal Azhari
+                                                                                     Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+          4. Perhitungan Rasio Konsistensi Kriteria Rasa Sosial
+                        Tabel 4.25. Perhitungan Rasio Konsistensi Kriteria Rasa Sosial
+            Kriteria                        Jumlah Perbaris                   Prioritas            Hasil
+            Sangat Baik                     2.3724                            0.5660               4.1914
+            Baik                            1.1271                            0.2744               4.1076
+            Cukup                           0.4569                            0.1133               4.0321
+            Tidak                           0.1862                            0.0463               4.0207
+            Jumlah                                                                                 16.3519
+          5. Membuat Perhitungan Konsistensi Rasio (CR)
+                           Tabel 4.26. Membuat Perhitungan Konsistensi Rasio (CR)
+            1. Penjumlahan                                                                                                16.3519
+            2. N                                                                                                                 4
+            3. Max (jumlah/n)                                                                                              4.0880
+            4. CI (jumlah-N)                                                                                               0.0880
+            5. CI (N-1)                                                                                                          3
+            6. CI (Jumlah/n)                                                                                               0.0293
+            7. IR                                                                                                             0.90
+            8. CR (CI/IR)                                                                                                  0.0326
+          3.2.6. Menentukan Hasil Perhitungan
+          1. Matriks Hasil
+                                                                Tabel 4.27. Matriks Hasil
+
+            Prioritas                        PN                           PG              KD              RS
+            Prioritas Utama                  0.5579                       0.2633          0.1219          0.0569
+                                             Sangat Baik                  Sangat Baik     Sangat Baik     Sangat Baik
+            Prioritas PN
+                                             0.5920                       0.6024          0.6024          0.5660
+                                             Baik                         Baik            Baik            Baik
+            Prioritas PG
+                                             0.2620                       0.2433          0.2433          0.2744
+                                             Cukup                        Cukup           Cukup           Cukup
+            Prioritas KD
+                                             0.1007                       0.1046          0.1046          0.1133
+                                             Tidak                        Tidak           Tidak           Tidak
+            Prioritas RS
+                                             0.0453                       0.0498          0.0498          0.0463
+                   2. Nilai Seleksi Berkas Guru Dengan Angka
+                                            Tabel 4.28. Nilai Seleksi Berkas Guru Dengan Angka
+               Nilai-nilai di bawah ini didapat dari pengambilan nilai oleh kurikulum secara langsung
+          berdasarkan kondisi yang ada pada setiap guru.
+                                                                  Kriteria
+            No             Nama Guru                              Profesio-                           Kepri-          Rasa
+                                                                  nalisme             Peda-gogik      badian          Sosial
+            1              Apryza Ryzchy PPNS                     80                  65              80              65
+            2              Ilza Rahmayuni                         65                  45              45              65
+            3              Kartika Wulandayanti                   65                  65              80              45
+            4              Ahmad Yani                             80                  65              80              80
+            5              Diyantina Kartubi Mega                 45                  80              80              45
+
+
+                                                                                                                                  32
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                                14/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                               e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+            6              Hodijah                                100              65          80            65
+            7              Ibnu Hasim Gani                        80               65          80            45
+            8              Ida Ayu Lingga Parwati                 80               65          80            65
+            9              Krisnawati                             65               80          45            65
+            10             Mariyana Rizka                         45               65          45            80
+            11             Maylina Susanti                        100              65          80            80
+            12             Meriyani                               65               65          65            45
+            13             Monna Yanti Gustina                    80               65          80            65
+            14             Muhammad Abid Sidik                    65               45          100           45
+            15             Nabila Maharani Putri A                45               45          80            65
+            16             Ona Putra                              65               65          45            45
+            17             Agus Rohani                            80               80          80            65
+            18             Ansory                                 65               45          80            65
+            19             Indah Nofiana                          45               65          80            45
+            20             M. Zaidir Yulianto                     100              80          100           65
+            21             Nurul Huda                             80               65          80            80
+          3. Nilai Hasil Kuesioner Guru
+                                                      Tabel 4.29. Nilai Hasil Kuesioner Guru
+                                                                     Kriteria
+            No             Nama Guru                                 Profesio-      Peda-      Kepri-        Rasa
+                                                                     nalisme        gogik      badian        Sosial
+            1              Apryza Ryzchy PPNS                        Baik           Cukup      Baik          Cukup
+            2              Ilza Rahmayuni                            Cukup          Tidak      Tidak         Cukup
+            3              Kartika Wulandayanti                      Cukup          Cukup      Baik          Tidak
+            4              Ahmad Yani                                Baik           Cukup      Baik          Baik
+            5              Diyantina Kartubi Mega                    Tidak          Baik       Baik          Tidak
+            6              Hodijah                                   Sangat Baik    Cukup      Baik          Cukup
+            7              Ibnu Hasim Gani                           Baik           Cukup      Baik          Tidak
+            8              Ida Ayu Lingga Parwati                    Baik           Cukup      Baik          Cukup
+            9              Krisnawati                                Cukup          Baik       Tidak         Cukup
+            10             Mariyana Rizka                            Tidak          Cukup      Tidak         Baik
+            11             Maylina Susanti                           Sangat Baik    Cukup      Baik          Baik
+            12             Meriyani                                  Cukup          Cukup      Cukup         Tidak
+            13             Monna Yanti Gustina                       Baik           Cukup      Baik          Cukup
+            14             Muhammad Abid Sidik                       Cukup          Tidak      Sangat Baik   Tidak
+            15             Nabila Maharani Putri A                   Tidak          Tidak      Baik          Cukup
+            16             Ona Putra                                 Cukup          Cukup      Tidak         Tidak
+            17             Agus Rohani                               Baik           Baik       Baik          Cukup
+            18             Ansory                                    Cukup          Tidak      Baik          Cukup
+            19             Indah Nofiana                             Tidak          Cukup      Baik          Tidak
+            20             M. Zaidir Yulianto                        Sangat Baik    Baik       Sangat Baik   Cukup
+            21             Nurul Huda                                Baik           Cukup      Baik          Baik
+          4. Hasil Akhir Perhitungan
+                                                        Tabel 4.30. Hasil Akhir Perhitungan
+            N          Nama                              Kriteria                                            Ju
+
+
+          33
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                       15/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                                      e-ISSN 3165-1933
+
+
+                                                                                                                     Fauzal Azhari
+                                                                                   Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+                                                         Prof             Pe
+                                                         esio             da           Kep
+            o           Guru                                                                                        mlah
+                                                         nalis            Go           ri-badi       Rasa So
+                                                         me               gik          an            sial
+                       Apryza Ryzchy
+            1
+                       PPNS                              0,1462           0,0275       0,0296        0,0064         0,2098
+            2          Ilza Rahmayuni                    0,0562           0,0131       0,0061        0,0064         0,0818
+                       Kartika
+            3
+                       Wulandayanti                      0,0562           0,0275       0,0296        0,0026         0,1160
+            4          Ahmad Yani                        0,1462           0,0275       0,0296        0,0156         0,2190
+                       Diyantina Kartubi
+            5
+                       Mega                              0,0253           0,0641       0,0296        0,0026         0,1216
+            6          Hodijah                           0,3303           0,0275       0,0296        0,0064         0,3939
+            7          Ibnu Hasim Gani                   0,1462           0,0275       0,0296        0,0026         0,2060
+                       Ida Ayu Lingga
+            8
+                       Parwati                           0,1462           0,0275       0,0296        0,0064         0,2098
+            9          Krisnawati                        0,0562           0,0641       0,0061        0,0064         0,1327
+            10         Mariyana Rizka                    0,0253           0,0641       0,0061        0,0156         0,1110
+            11         Maylina Susanti                   0,3303           0,0275       0,0296        0,0156         0,4031
+            12         Meriyani                          0,0562           0,0275       0,0127        0,0026         0,0991
+            13         Monna Yanti Gustina               0,1462           0,0275       0,0296        0,0064         0,2098
+                       Muhammad Abid
+            14
+                       Sidik                             0,0562           0,0131       0,0734        0,0026         0,1453
+                       Nabila Maharani
+            15
+                       Putri A                           0,0253           0,0131       0,0296        0,0064         0,0745
+            16         Ona Putra                         0,0562           0,0275       0,0061        0,0026         0,0924
+            17         Agus Rohani                       0,1462           0,0641       0,0296        0,0064         0,2463
+            18         Ansory                            0,0562           0,0131       0,0296        0,0064         0,1054
+            19         Indah Nofiana                     0,0253           0,0275       0,0296        0,0026         0,0851
+            20         M. Zaidir Yulianto                0,3303           0,0641       0,0734        0,0064         0,4742
+            21         Nurul Huda                        0,1462           0,0275       0,0296        0,0156         0,2190
+                                                                                                     MAX            0,4742
+                                                                                                     MIN            0,0745
+                                                                                                     Rata2          0,2500
+          5. Kesimpulan Perhitungan
+                                                        Tabel 4.31. Kesimpulan Perhitungan
+
+            No           Nama Guru                           Jumlah                     Keterangan
+
+            1            Apryza Ryzchy PPNS                  0,2098                     Jadi Wali Kelas
+            2            Ilza Rahmayuni                      0,0818                     Tidak Jadi Wali Kelas
+            3            Kartika Wulandayanti                0,1160                     Tidak Jadi Wali Kelas
+            4            Ahmad Yani                          0,2190                     Jadi Wali Kelas
+                         Diyantina Kartubi
+                                                             0,1216
+            5            Mega                                                           Tidak Jadi Wali Kelas
+            6            Hodijah                             0,3939                     Jadi Wali Kelas
+            7            Ibnu Hasim Gani                     0,2060                     Jadi Wali Kelas
+                         Ida Ayu Lingga
+                                                             0,2098
+            8            Parwati                                                        Jadi Wali Kelas
+            9            Krisnawati                          0,1327                     Tidak Jadi Wali Kelas
+
+
+                                                                                                                                34
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                              16/18
+
+Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                            e-ISSN 3165-1933
+
+
+          Fauzal Azhari
+          Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+            10           Mariyana Rizka                      0,1110       Tidak Jadi Wali Kelas
+            11           Maylina Susanti                     0,4031       Jadi Wali Kelas
+            12           Meriyani                            0,0991       Tidak Jadi Wali Kelas
+            13           Monna Yanti Gustina                 0,2098       Jadi Wali Kelas
+                         Muhammad Abid
+                                                             0,1453
+            14           Sidik                                            Tidak Jadi Wali Kelas
+                         Nabila Maharani Putri
+                                                             0,0745
+            15           A                                                Tidak Jadi Wali Kelas
+            16           Ona Putra                           0,0924       Tidak Jadi Wali Kelas
+            17           Agus Rohani                         0,2463       Jadi Wali Kelas
+            18           Ansory                              0,1054       Tidak Jadi Wali Kelas
+            19           Indah Nofiana                       0,0851       Tidak Jadi Wali Kelas
+            20           M. Zaidir Yulianto                  0,4742       Jadi Wali Kelas
+            21           Nurul Huda                          0,2190       Jadi Wali Kelas
+          4. SIMPULAN
+                Setelah melakukan penelitian, pembahasan, dan pengujian yang telah dilakukan di SMAS
+          Kemala Bhayangkari Kotabumi, penerapan Analytical Hierarchy Process (AHP) Dalam Aplikasi
+          Sistem Pendukung Keputusan Penilaian Kinerja Guru untuk menentukan wali kelas dapat diambil
+          beberapa kesimpulan sebagai berikut:
+          A. Kriteria yang digunakan untuk menentukan kinerja guru di SMAS Kemala Bhayangkari
+              Kotabumi menggunakan kriteria profesionalisme, pedagogik, kepribadian, dan rasa sosial.
+          B. Dengan kriteria yang telah ditentukan, maka hasil perhitungan bobot berdasarkan
+              perbandingan kriteria metode AHP dihasilkan bobot yaitu untuk kriteria profesionalisme =
+              0,5579, Pedagogik = 0,2633, kepribadian = 0,1219 dan Rasa Sosial = 0,0569.
+          C. Dari total guru yang ada sejumlah 21 orang, didapatkan hasil nilai tertinggi yaitu guru yang
+              bernama M.ZAIDIR YULIANTO dengan nilai 0,4742, kemudian nilai terendah yaitu
+              NABILA MAHARANI PUTRI A dengan nilai 0,0745. Secara keseluruhan dihasilkan nilai
+              rata-rata (average) dengan nilai 0,2500 maka guru yang nilai sama dengan rata-rata atau di
+              atas rata-rata maka guru tersebut terbaik secara rata-rata nilai.
+          D. Menggunakan sistem pendukung keputusan dengan bantuan kerangka kerja AHP sangat
+              membantu bagi kepala sekolah dan kurikulum karena nilai bobot dari kriteria yang didapat
+              sangat akurat dan konsisten untuk Penilaian Kinerja Guru Untuk Menentukan Wali Kelas.
+
+          REFERENSI
+
+          Aminuddin, Huda, Fattachul, 2022. Sistem Pendukung Keputusan Penentuan Wali Kelas
+               Berdasarkan Prestasi Guru Dengan Metode Analytical Hierarchy Process (AHP) Berbasis
+               Web. Universitas Nurdin Hamzah, Jambi.
+           Aziza Putri Ningsi, 2020. Tingkat Peduli Sosial Dan Sikap Peduli Sosial Siswa Berdasarkan
+               Faktor Lingkungan. Fkip Universitas Jambi
+          Roni, Habibi, 2020. Aplikasi Kehadiran Dosen Menggunakan PHP OOP. Kreatif Industri
+               Nusantara. Bandung
+          Wahyudi, Mochamad, 2021. Fullstack Android Developer Aplikasi Penjualan Tiket Bioskop.
+               Yayasan Kita Menulis
+          Poningsih, 2020. Sistem pendukung keputusan penerapn dan 10 contoh studi kasus.Yayasan Kita
+               menulis.
+          Engreini, Shofianti, 2020. Buku Panduan Manajemen Tugas Wali Kelas Berbasis Teknologi
+
+
+          35
+
+https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                    17/18
+
+                                   Jurnal Sistem, Teknologi, dan Informatika · Vol. 1 No. 1 (2025) · 20-36                                            e-ISSN 3165-1933
+
+
+                                                                                                                                               Fauzal Azhari
+                                                                                                             Aplikasi Sistem Pendukung Keputusan Penilaian…
+
+                                                   Informasi. Edu Publisher. Jawa Barat
+                                             Riskiandari, Windy. 2022. Peran Wali Kelas Dalam Meningkatkan Minat Belajar Siswa Pada
+                                                   Pembelajaran Daring Di Masa Pandemi Covid-19.Studi Kasus pada SD Kanisius
+                                                   Sidowayah 02 Klaten
+
+                                             Suprapto, Bambang, 2022. Monograf Model Sistem dan Penerapan Metode Analytical Hierarchy
+                                                  Process (AHP) Pada Sistem Pendukung Keputusan. Zahira Media Publisher. Jawa Tengah
+                                             Seiman Jaya, 2022. Dinamika Perubahan Profesionalisme Pegawai Sebagai Bentuk Adaptasi
+                                                  Sistem Kerja Baru Di Tempat Usaha Di Kota Gunungsitoli (Studi Perbandingan Sistem
+                                                  Kerja Antara Alfamidi/Franchise Mart Dan City Mart/Indomaret). Universitas Nias,
+                                                  Sumatera Utara
+                                             Dicloud, Media, 2022. Pemrograman Dekstop Sampai Mahir. CV. Andi Offset. Yogyakarta
+                                             Ginantra, Rahayu, Sri, Wiwik, Luh, Ni, 2020. Basis Data Teori dan perancangan. Yatasan Kita
+                                                  Menulis
+                                             Rachmadi, Tri, 2020. Sistem Basis Data. Tiga ebook. Yogyakarta.
+                                             Sugiono, 2019. Metode Penelitian Kuantitatif, Kualitatif dan R&D. Penerbit ALFABETA.
+                                                  Bandung
+                                             Sumargo, Bagus, 2020. Teknik Sampling. Ikatan Penerbit Indonesia (IKAPI). Jakarta Timur
+                                             Supriyadi, 2020. Pengembangan Instrumen Penelitian dan Evaluasi. PT. Nasya Expanding
+                                                  Manajement. Bojong
+                                             Suhaimi, 2022. Penguasaan Ilmu Dasar Pendidikan (Pedagogik) Sebagai Elemen Utama Kualitas
+                                                  Pengajaran Guru. Samarinda. Kalimantan Timur
+                                             Rahmi, Iswantir, Hariyadi, 2022. ITC dan Perkembangan Media Pendidikan Islam. Deepublish
+                                                  Publisher. Yogyakarta
+
+                                             Pambudi, Rilo, 2019. Aplikasi Microsoft Office Untuk Paraktik Bisnis. Penerbit Universitas
+                                                  Katolik Indonesia Atma Jaya. Jakrta
+                                             Yuprastiwi, Yessy. 2020. Sistem Pendukung Keputusan Penilaian Kinerja Guru Menggunakan
+                                                  Metode Analytical Hierarchy Process (AHP).Universitas Nusantara PGRI Kediri
+                                             Hendri Julian Pramana. 2022. Sistem Pendukung Keputusan Penilaian Kinerja Guru Dengan
+                                                  Metode AHP dan PROMETHEE. STMIK Tasikmalaya; Jl. R.E. Martadinata No. 272 A
+                                                  Tasikmalaya
+                                             Shodik Nuryadhin. 2022. Sistem Pendukung Keputusan Pemilihan Wali Kelas Terbaik
+                                                  Menggunakan Metode Simple Additive Weighting Pada Sdn Blok C Cilegon. Universitas
+                                                  Al-Khairiyah
+
+
+
+
+                                                                                                                                                         36
+
+                                   https://doi.org/10.47637/justine.v1i1.1309 · CC BY-SA 4.0                                                                    18/18
+
+Powered by TCPDF (www.tcpdf.org)

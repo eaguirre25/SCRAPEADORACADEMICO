@@ -1,0 +1,396 @@
+INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+               VOLUME: 10 ISSUE: 11 | NOV - 2026                   SJIF RATING: 8.659                    ISSN: 2582-3930
+
+
+
+
+  IntelliEdu: An AI-Based School Management Software for Smart
+                    Educational Administration
+   Shaikh Zaid Ahmed Javed Ahmed1                   Niraj Santosh Kedare2                      Kalyani Anil Gurav3
+             BTech Student                             BTech Student                              BTech Student
+    School of Computer Sciences and           School of Computer Sciences and            School of Computer Sciences and
+              Engineering                                Engineering                               Engineering
+  Department of Computer Science and         Department of Computer Science and         Department of Computer Science and
+              Engineering                                Engineering                               Engineering
+           Sandip University                          Sandip University                          Sandip University
+   Nashik, Maharashtra, India 422213          Nashik, Maharashtra, India 422213          Nashik, Maharashtra, India 422213
+  ORCID: https://orcid.org/0009-0004-        ORCID: https://orcid.org/0009-0007-        ORCID: https://orcid.org/0009-0006-
+               1599-2126                                  7149-5177                                 3573-7063
+
+           Gauri Pradip Patil4                        Samiksha Gawali5
+            BTech Student                             Assistant Professor
+   School of Computer Sciences and            School of Computer Sciences and
+             Engineering                                 Engineering
+  Department of Computer Science and         Department of Computer Science and
+             Engineering                                 Engineering
+           Sandip University                          Sandip University
+   Nashik, Maharashtra, India 422213          Nashik, Maharashtra, India 422213
+  ORCID: https://orcid.org/0009-0006-        ORCID: https://orcid.org/0009-0001-
+              7810-2666                                   0171-5580
+
+
+Abstract—The increasing use of digital technologies in               dashboards, automated notifications, and chatbots-
+education has created a need for school management                   based assistance.
+systems that can do more than store and process
+                                                                     The proposed solution helps reduce manual work,
+information. Traditional systems generally support
+                                                                     improve data consistency, simplify administrative
+routine activities such as maintaining student records,
+                                                                     processes, and support informed decision-making. By
+attendance, examinations, fees, and staff information,
+                                                                     integrating AI with conventional school management
+but they provide limited support for analyzing
+                                                                     functions, the system provides a foundation for smarter
+educational data and identifying students who may
+                                                                     and more efficient educational administration. Future
+require additional attention. The proposed AI-Based
+                                                                     improvements can further enhance the platform through
+School Management Software aims to address this gap
+                                                                     advanced machine learning, personalized learning
+by combining school administration with Artificial
+                                                                     recommendations,       mobile     applications,   cloud
+Intelligence and data analytics.
+                                                                     deployment, facial-recognition attendance, and AI-
+The system provides a centralized web-based platform                 assisted educational services.
+for administrators, teachers, students, parents, and staff.
+                                                                     Index Terms—Academic Analytics, Machine Learning,
+It manages important activities including student
+                                                                     Artificial Intelligence, Decision Support System,
+admission, attendance, examination and result
+                                                                     Educational Administration, Educational Technology,
+management, fee management, timetable scheduling,
+                                                                     School Management Software, Smart Education,
+library administration, staff management, and parent
+                                                                     Student Performance Prediction, Web Application.
+communication. The system uses role-based access to
+ensure that users can access information according to                                I. INTRODUCTION
+their responsibilities.
+                                                                     Modern educational institutions handle a large amount
+Artificial Intelligence is used to analyze academic                  of information related to students, teachers,
+records, attendance patterns, examination results, and
+                                                                     attendance, examinations, fees, staff, libraries, and
+other available student information. The analysis can
+                                                                     communication. Managing these activities through
+help identify learning trends, predict academic
+performance, recognize students who may be at                        manual methods or separate systems can require
+academic risk, and provide useful information for timely             considerable time and effort and may make it difficult
+intervention. The system also supports analytical                    to maintain consistent and easily accessible
+
+
+
+
+© 2026, IJSREM      | https://ijsrem.com                      DOI: 10.55041/IJSREM68718                        |    Page 1
+
+        INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+               VOLUME: 10 ISSUE: 11 | NOV - 2026                 SJIF RATING: 8.659                   ISSN: 2582-3930
+
+
+
+information. The development of integrated School                  improved efficiency and reduced paperwork, many
+Management Software provides a way to bring these                  existing solutions still function as traditional data
+activities together through a centralized digital                  management platforms without incorporating
+platform.                                                          intelligent analytical capabilities. As Artificial
+                                                                   Intelligence (AI) continues to evolve, researchers have
+With the growth of Artificial Intelligence, educational
+                                                                   increasingly focused on integrating AI into
+software can move beyond basic record management
+                                                                   educational management systems to provide
+and provide intelligent analysis of available academic
+                                                                   predictive analytics, intelligent automation, and
+data. AI can identify patterns in historical information,
+                                                                   personalized educational support.
+support prediction, and assist users in making
+informed decisions. In a school environment, data                  Early research in school management primarily
+such as attendance, examination results, assignments,              concentrated on developing centralized database
+and academic history can be analyzed to understand                 systems capable of storing and managing institutional
+student progress and identify students who may need                records. These systems simplified administrative tasks
+additional support.                                                by replacing manual registers with digital databases,
+                                                                   improving data accessibility, reducing storage
+The AI-Based School Management Software is
+                                                                   requirements, and minimizing clerical errors.
+proposed as a centralized web application that
+                                                                   However, their functionality was generally limited to
+combines regular school management activities with
+                                                                   record maintenance, report generation, and transaction
+AI-based capabilities. The system is designed to
+                                                                   processing. Decision-making continued to rely heavily
+support administrators, teachers, students, parents, and
+                                                                   on human interpretation of the stored data, limiting the
+staff through role-based access. It includes major
+                                                                   ability of educational institutions to identify patterns
+functions such as student admission, attendance
+                                                                   or predict future academic outcomes.
+management, examination and result management, fee
+management,      timetable      scheduling,      library           Several researchers have explored web-based school
+management, staff administration, and parent                       management applications to improve accessibility and
+communication.                                                     operational efficiency. These applications provide
+                                                                   role-based access for administrators, teachers,
+The AI component adds intelligent features such as
+                                                                   students, parents, and staff members through
+student performance analysis, performance prediction,
+                                                                   centralized online platforms. Cloud-based deployment
+identification of academic risks, analytical
+                                                                   enables users to access educational information from
+dashboards, and chatbot assistance. These features are
+                                                                   multiple devices and locations while ensuring data
+intended to help teachers and administrators
+                                                                   synchronization and availability.
+understand    student-related information        more
+effectively and take timely action. The centralized                Such systems have significantly improved
+database also supports consistent and secure                       communication among stakeholders by providing
+information sharing among authorized users.                        online attendance records, examination results, digital
+                                                                   assignments, fee payment status, and notification
+             II. LITERATURE SURVEY
+                                                                   services. Despite these improvements, many web-
+The integration of Information and Communication                   based solutions still depend on manual analysis of
+Technology (ICT) into the education sector has                     educational data and lack intelligent decision-support
+significantly transformed the way educational                      mechanisms.
+institutions manage academic and administrative
+                                                                     III. PROPOSED SYSTEM ARCHITECTURE &
+activities. School Management Systems (SMS) have
+                                                                                 METHODOLOGY
+become an essential component of modern educational
+organizations by digitizing operations such as student             The proposed AI-Based School Management Software
+admission, attendance monitoring, examination                      is a comprehensive web-based application designed to
+management, fee collection, library administration,                automate       academic,     administrative,    and
+timetable scheduling, and communication between                    communication processes while incorporating
+teachers and parents. Although these systems have                  Artificial Intelligence (AI) to support intelligent
+
+
+
+
+© 2026, IJSREM      | https://ijsrem.com                    DOI: 10.55041/IJSREM68718                       |    Page 2
+
+        INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+              VOLUME: 10 ISSUE: 11 | NOV - 2026                 SJIF RATING: 8.659                   ISSN: 2582-3930
+
+
+
+decision-making.      Unlike     traditional    school            independently while sharing information through a
+management systems that primarily focus on                        centralized database. This modular approach improves
+maintaining records, the proposed solution analyzes               maintainability, scalability, and future expansion. All
+institutional data to generate meaningful insights,               users access the system through a responsive web
+predict student performance, automate repetitive tasks,           interface, allowing seamless operation on desktop
+and improve overall operational efficiency. The                   computers, laptops, tablets, and smartphones. Secure
+system provides a centralized platform that connects              authentication mechanisms ensure that users can
+administrators, teachers, students, parents, and non-             access only the information relevant to their assigned
+teaching staff through secure role-based access,                  roles.
+ensuring smooth coordination and effective
+information sharing.
+
+
+
+
+                                               Fig. 1. System Architecture
+
+
+
+
+                                                    Fig. 2. Methodology
+The software follows a modular architecture in
+which each functional component operates
+
+
+
+
+© 2026, IJSREM     | https://ijsrem.com                   DOI: 10.55041/IJSREM68718                       |    Page 3
+
+        INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+              VOLUME: 10 ISSUE: 11 | NOV - 2026                SJIF RATING: 8.659                   ISSN: 2582-3930
+
+
+
+       IV. IMPLEMENTATION & RESULTS                              support communication between the school, students,
+                                                                 teachers, and parents.
+A. Implementation
+                                                                      9) Dashboards and Reports
+The implementation was carried out through the
+following major stages:                                              Analytical dashboards and reports provide
+                                                                 administrators and teachers with useful information
+   1) Requirement Analysis                                       for monitoring institutional and student performance.
+   The functional and non-functional requirements of
+the school management system were identified and                 B. Results
+analyzed.                                                           The implemented system successfully combines
+    2) System Desgin                                             conventional school management functions with AI-
+    The overall architecture, user roles, module                 based capabilities. The major results obtained are:
+relationships, and application workflow were designed.                1) Successfully developed a web-based AI-
+   3) Database Design                                                    Based School Management Software.
+   A centralized Microsoft SQL Server database was                    2) Automated student admission and record
+designed to store student, teacher, attendance,                          management.
+examination, fee, library, and academic information                   3) Implemented secure role-based login for
+securely.                                                                different users.
+                                                                      4) Digitized attendance management and
+   4) User Authentication Module                                         enabled AI-based attendance analysis.
+    Role-based authentication was implemented so                      5) Automated examination, result, and report
+that users can access only the information and                           generation.
+functions permitted for their roles.                                  6) Implemented fee management and payment
+                                                                         tracking.
+   5) Student Management Module
+                                                                 V. ADVANTAGES OF THE PROPOSED SYSTEM
+   The system supports student admission and
+centralized student record management.                           A.    Centralized Data Management
+   6) Teacher, Parent and Staff Management                            All student, teacher, attendance, examination, fee,
+    Separate modules were designed to manage                     library, and academic records are maintained in a
+teacher, parent, and staff-related information.                  centralized database, making information easier to
+   4) Attendence Management                                      manage and access.
+Attendance records are digitized and analyzed to                 B. Intelligent Academic Performance Analysis
+support academic monitoring and identify attendance-
+related patterns.                                                    The system analyzes attendance, examination
+                                                                 scores, assignments, and classroom activities to
+   5) Examination and Result Management
+                                                                 monitor individual student performance.
+Examination records, student results, and report
+generation are managed through the system.                       C. Early Prediction of Student Performance
+   6) Fee Management                                                 Machine learning techniques can use historical
+                                                                 academic data to predict future student performance
+    Fee records and payment tracking are maintained
+digitally, reducing the need for manual record keeping.          and identify students who may need additional
+                                                                 academic support.
+   7) AI Module
+    Python-based AI and machine learning                         D. Automation of Administrative Activities
+components are used to analyze attendance,                            Routine activities such as student registration,
+examination performance, assignments, and academic               attendance recording, timetable preparation, fee
+history. The AI module supports student performance
+prediction, identification of academic risks, and                management, report card generation, and library
+analytical recommendations.                                      management are automated, reducing manual effort.
+   8) AI Chatbot and Communication
+   An AI-powered chatbot is included for instant
+query resolution, while automated notifications
+
+
+
+
+© 2026, IJSREM     | https://ijsrem.com                   DOI: 10.55041/IJSREM68718                       |    Page 4
+
+        INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+              VOLUME: 10 ISSUE: 11 | NOV - 2026                 SJIF RATING: 8.659                   ISSN: 2582-3930
+
+
+
+E. Improved Accuracy and Data Consistency                         Voice-Enabled AI Assistant
+    Centralized data storage reduces duplicate records            A voice-based AI virtual assistant can be developed to
+and minimizes errors associated with manual record                help students, teachers, and parents access information
+keeping.                                                          using voice commands.
+                                                                  Mobile Application
+F. AI-Assisted Decision Support
+                                                                  Android and iOS applications can be developed to
+     Intelligent dashboards and analytical reports help
+                                                                  provide convenient access to school services from
+administrators and teachers monitor student and                   mobile devices.
+institutional performance and make better data-driven
+decisions.                                                        Cloud-Based Deployment
+                                                                  The system can be deployed on cloud infrastructure to
+G. Role-Based Access and Security
+                                                                  provide remote access, better scalability, centralized
+     Administrators, teachers, students, parents, and             backups, and improved availability.
+staff can access information according to their                   Learning Management System Integration
+assigned roles, improving security and privacy.
+                                                                  The software can be integrated with Learning
+H. Better Parent Communication                                    Management Systems such as Moodle and Google
+                                                                  Classroom to provide a more complete digital learning
+     Automated notifications, attendance alerts,
+                                                                  environment.
+progress reports, examination updates, and fee
+reminders help parents stay informed about their                                   VII. CONCLUSION
+child's academic activities.                                      The AI-Based School Management Software provides
+I.   Reduced Paperwork and Workload                               an intelligent and centralized solution for managing
+                                                                  academic, administrative, and communication
+    Digital management of school records reduces
+                                                                  activities in educational institutions. The system
+dependence on physical registers and decreases the
+                                                                  combines traditional school management functions
+administrative workload.
+                                                                  with Artificial Intelligence to overcome the limitations
+          VI. FUTURE ENHANCEMENT                                  of conventional systems, particularly in predictive
+                                                                  analysis, personalized support, and data-driven
+The proposed AI-Based School Management Software
+provides a strong foundation for intelligent educational          decision-making.
+administration. In the future, the system can be                  The proposed system automates important activities
+enhanced with advanced technologies and additional
+features to make it more intelligent, personalized,               such as student admission, attendance management,
+secure, and accessible.                                           examination processing, fee management, timetable
+                                                                  scheduling, library administration, staff management,
+Advanced Machine Learning Models
+                                                                  and communication between schools and parents. A
+More advanced machine learning models can be                      centralized database with role-based access helps
+integrated to improve the accuracy of student
+                                                                  maintain data accuracy, security, and efficient
+performance prediction.
+                                                                  information sharing among different users.
+Personalized Learning Recommendations
+                                                                  The integration of AI enables the system to analyze
+The AI system can provide personalized learning                   student attendance, examination results, assignments,
+recommendations based on each student's strengths,
+                                                                  and academic history. This helps identify learning
+weaknesses, academic performance, attendance, and
+learning pace.                                                    patterns, predict academic performance, recognize
+                                                                  students who may require additional support, and
+Facial Recognition-Based Attendance
+                                                                  provide useful analytical information to teachers and
+Facial recognition technology can be integrated to                administrators.
+automate student and staff attendance and reduce
+manual attendance entry.                                          Overall, the project demonstrates that Artificial
+                                                                  Intelligence can significantly enhance school
+                                                                  management by reducing manual work, improving
+
+
+
+
+© 2026, IJSREM     | https://ijsrem.com                    DOI: 10.55041/IJSREM68718                       |    Page 5
+
+        INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT (IJSREM)
+              VOLUME: 10 ISSUE: 11 | NOV - 2026                SJIF RATING: 8.659     ISSN: 2582-3930
+
+
+
+data accuracy, supporting timely decision-making, and
+strengthening communication between schools,
+students, teachers, and parents. With future
+enhancements such as advanced machine learning,
+facial-recognition attendance, mobile applications,
+cloud deployment, AI-based question generation, and
+NLP-based answer evaluation, the system can become
+a more comprehensive and adaptive platform for smart
+educational administration.
+                   REFERENCES
+[1]   [1] T. M. Mitchell, Machine Learning, New
+     York, NY, USA: McGraw-Hill, 1997.
+[2] C. M. Bishop, Pattern Recognition and Machine
+     Learning, New York, NY, USA: Springer, 2006.
+[3] I. H. Witten, E. Frank, M. A. Hall, and C. J. Pal,
+     Data Mining: Practical Machine Learning Tools
+     and Techniques, 4th ed., Burlington, MA, USA:
+     Morgan Kaufmann, 2016.
+[4] J. Han, M. Kamber, and J. Pei, Data Mining:
+     Concepts and Techniques, 3rd ed., Burlington,
+     MA, USA: Morgan Kaufmann, 2012.
+[5] Kumar and R. Sharma, “Artificial Intelligence in
+     Education:       Applications      and     Future
+     Opportunities,”     International    Journal    of
+     Computer Applications, vol. 182, no. 45, pp. 20–
+     26, 2020.
+[6] UNESCO, Artificial Intelligence and Education:
+     Guidance for Policy Makers, Paris, France:
+     UNESCO Publishing, 2021.
+[7] Romero and Ventura, “Educational Data Mining:
+     A Review of the State of the Art,” IEEE
+     Transactions on Systems, Man, and Cybernetics,
+     Part C, 2010.
+[8] R. S. Baker and K. Yacef, “The State of
+     Educational Data Mining in 2009: A Review and
+     Future Visions,” Journal of Educational Data
+     Mining, vol. 1, no. 1, pp. 3–17, 2009.
+[9] O. Zawacki-Richter, V. I. Marín, M. Bond, and F.
+     Gouverneur, “Systematic Review of Research on
+     Artificial Intelligence Applications in Higher
+     Education,” International Journal of Educational
+     Technology in Higher Education, vol. 16, 2019.
+[10] S. Liu, “Wi-Fi Energy Detection Testbed
+     (12MTC),” 2023, gitHub repository. [Online].
+     Available: https://github.com/liustone99/Wi-Fi-
+     Energy-Detection-Testbed-12MTC
+
+
+
+
+© 2026, IJSREM     | https://ijsrem.com                   DOI: 10.55041/IJSREM68718       |   Page 6

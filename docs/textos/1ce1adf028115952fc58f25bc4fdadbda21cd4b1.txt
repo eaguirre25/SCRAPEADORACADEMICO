@@ -1,0 +1,1036 @@
+Chapter
+
+High-School Student Performance
+and Adolescent Mental Health
+Ugo Buy
+
+
+
+Abstract
+
+    Mental and behavioral health conditions, such as depression and anxiety, affect
+a large and growing share of high-school students, yet they often go undiagnosed
+until well past the point where early support would be most effective. Schools are
+uniquely positioned to help close this gap: They observe students almost daily, and
+they already maintain a rich, continuously updated record of student performance –
+the grade book. Because declining or fluctuating academic performance often
+accompanies the onset of mental and behavioral health conditions, grade records can
+serve as an early warning signal when analyzed with appropriate statistical tools. This
+chapter introduces educators, school leaders, counselors, and policy makers to this
+emerging capability. We survey two machine learning approaches – one
+unsupervised and one supervised – that were applied to the academic records of
+approximately 500 students in a midsized high school in the state of Illinois, USA,
+with the shared goal of partitioning students into stable, monitor, and critical groups.
+The supervised approach is more accurate but requires expert-labeled training data;
+the unsupervised approach is somewhat less accurate yet deployable at any school
+without any labeling effort. We then discuss how such analyses could be integrated
+into the school management software that districts already use, the privacy and
+fairness safeguards that this integration demands, and the tiered interventions – from
+counselor check-ins and parent outreach to referral for professional care – that
+should follow when a student is flagged as being at risk.
+
+Keywords: adolescent mental health, academic performance, early intervention,
+school counseling, machine learning, time series classification, depression detection
+
+
+1. Introduction
+
+    In recent years, the prevalence of mental and behavioral health conditions in
+adolescents has reached epidemic proportions. The onset of social networks, along
+with the isolation inflicted by the recent pandemic, has contributed to the
+proliferation of these conditions. While the underlying causes are debatable,
+statistics paint a stark and worsening picture. According to the US Centers for
+Disease Control and Prevention (CDC), in 2023, 40% of high-school students
+reported persistent feelings of sadness or hopelessness, 20% had considered suicide,
+and 9% had made a suicide attempt [1]. A recent study [2] found that 20.3% of
+
+1
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+adolescents aged 12–17 had a diagnosed mental or behavioral health condition in
+2023, with anxiety being the most common (16.1%), followed by depression (8.4%)
+and behavioral problems (6.3%).
+    Moreover, past research has established a strong correlation between mental and
+behavioral health conditions in adolescents and their academic performance [3, 4].
+Students experiencing depression, anxiety, or related conditions frequently exhibit
+declining or fluctuating grades over the course of an academic year. These findings
+suggest that academic performance data, which schools already collect routinely,
+could serve as an early warning signal for mental and behavioral health conditions,
+provided it is analyzed with appropriate statistical tools.
+    This chapter is addressed primarily to educators, school leaders, counselors,
+and policy makers rather than to machine learning specialists. Our goal is to
+explain what the statistical analysis of grades can and cannot reveal about student
+mental health, what adopting such analyses would require of schools, and –
+crucially – what should happen after a student is flagged as being at risk. To
+ground the discussion, we survey and compare two machine learning methods
+that were applied to the same dataset: The academic records of approximately 500
+students from a midsized high school in the state of Illinois, USA, covering all
+grades received during the academic year 2021–22. The common goal of both
+methods is to partition students into three classes – stable, monitor, and critical
+students. Stable students are deemed not to be affected by mental or behavioral
+health conditions. Monitor students may show early signs of such conditions and
+warrant attention. Critical students exhibit academic performance patterns
+consistent with severe mental or behavioral health challenges; prompt
+intervention is highly desirable for this group.
+    The first method [5] is unsupervised: It is never shown examples of what an at-risk
+trajectory looks like, and instead flags students whose grade patterns deviate most
+from those of their peers. The second method [6] is supervised: It learns to recognize
+at-risk trajectories from a subset of student records labeled by a pediatric
+psychologist. This distinction matters greatly in practice, because obtaining expert
+labels is costly and raises privacy concerns, whereas an unsupervised method can be
+deployed at any school essentially as is. In line with CDC statistics, both approaches
+seek to partition the three student classes into a 70–20–10 percent breakdown for the
+stable, monitor and critical classes.
+    The empirical results of the two approaches are quite encouraging. The
+supervised approach achieved F1 scores of 95% for the stable class, 80% for the
+monitor class, and 86% for the critical class, and it never mistook students at the
+opposite ends of the three classes: A stable student was never classified as critical or
+vice versa. The unsupervised approach was less accurate on the two at-risk classes
+(approximately 69%) but reached a 92% F1 score for the stable class – a result of
+genuine practical value given that it requires no labeling effort whatsoever.
+    The remainder of this chapter is organized as follows. Section 2 briefly reviews
+related work. Sections 3 and 4 summarize the unsupervised and supervised
+approaches, respectively. Section 5 contrasts and compares the empirical results of
+both approaches. We discuss threats to the validity of the two studies in Section 6.
+Section 7 advocates for the integration of statistical analysis methods into the
+software systems that schools already use to manage student records and outlines
+intervention strategies for students flagged as being at risk. Section 8 offers
+conclusions and directions for future work.
+
+2
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+2. Related work
+
+    The relationship between mental health and academic performance in
+adolescents is well documented in the literature. Longitudinal studies have
+demonstrated that depressive symptoms and declining academic performance
+reinforce each other over time [4], while other work has confirmed this link in
+diverse geographic and demographic settings [3]. These findings provide the
+motivating evidence for using grade data as a surrogate signal for mental and
+behavioral health conditions.
+    The use of machine learning for mental health detection in young people has been
+explored through a variety of data sources. Some researchers have leveraged social media
+content to detect depression and anxiety [7], while others have proposed deep learning
+approaches applied to user-generated text [8]. Detection through feedback from parents
+and teachers has also been investigated [9]. More recently, emotion detection in school
+settings has been attempted using facial expression analysis and computer vision [10, 11],
+as well as multimodal approaches combining facial and vocal cues [12].
+    Time series analysis is a natural fit for academic performance data, as grades
+accumulate over the weeks of an academic year and their temporal patterns can carry
+diagnostic information. The field of time series classification encompasses
+supervised, semi-supervised, and unsupervised approaches; see, for instance, Javed
+et al. [13] for a comparative survey. Transformer-based representation learning has
+recently emerged as a powerful technique for multivariate time series classification
+[14], and self-supervised contrastive learning methods such as TS2Vec [15] have
+shown strong performance across diverse time series benchmarks.
+    To our knowledge, the two studies compared in this chapter are the first
+systematic applications of machine learning to academic performance data for the
+purpose of detecting mental and behavioral health challenges in high-school students.
+
+
+3. Unsupervised learning approach
+
+   The unsupervised method [5] works entirely on raw grade data, requiring no
+labeled examples. The goal of Porello et al. was to partition 539 students into stable,
+monitor, and critical clusters whose sizes align with nationally reported statistics:
+roughly 70%, 20%, and 10% of the student population, respectively, following
+guidelines published by the US Centers for Disease Control and Prevention (CDC)
+and the National Alliance on Mental Illness (NAMI). Here, we simply summarize the
+key aspects of the approach. The interested reader is referred to Porello et al. [5] for
+additional details of the method [5].
+
+3.1 Data preparation
+
+   The grades of each student were aggregated by week to form a single time series
+spanning approximately 35 weeks of the 2021–22 academic year. Letter grades were
+converted to a numeric scale (0 for F through 12 for A+), and weekly scores were
+computed as a weighted average across all subjects, with each grade weighted by the
+point range of the corresponding assignment. Students missing more than 25% of
+weekly values were excluded from the analysis, reducing the cohort from 539 to 518
+students.
+
+3
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+3.1.1 Interpolation of missing values
+
+   Even after excluding students with excessive missing data, the remaining 518
+time series collectively contained 55 missing weekly values that had to be filled
+before clustering. Rather than choosing a fill-in strategy arbitrarily, 248 candidate
+interpolation configurations were evaluated empirically. Known values were masked
+out of complete time series; each configuration was asked to reconstruct them, and
+the configuration whose reconstructions were closest to the original masked values
+was selected. Simple linear interpolation with bidirectional filling won this
+comparison and was adopted; the full protocol is described elsewhere [5].
+
+3.1.2 Data smoothing
+
+   Prior to learning, each time series was smoothed to suppress week-to-week
+fluctuations while preserving general trends. Three standard smoothing strategies
+were compared empirically – simple moving averages, exponential moving averages,
+and delta averaging, which aligns all series around a common mean so that clustering
+focuses on shape rather than absolute grade level – by measuring their effect on the
+quality of the downstream clustering [5]. A simple three-week moving average
+emerged as the best option and was adopted for all subsequent analyses.
+
+3.2 Machine learning model
+
+   The core model combined principal component analysis (PCA)-based
+dimensionality reduction with density-based spatial clustering of applications with noise
+(DBSCAN)-based outlier detection, governed by Bayesian hyperparameter tuning [5].
+
+3.2.1 PCA and the choice of components
+
+    After smoothing, each 35-week time series was reduced to just two numbers using
+PCA, a standard statistical technique that summarizes high-dimensional data while
+retaining as much of the variation in the data as possible. With the chosen
+preprocessing, the first two principal components captured about 70% of the total
+variance in the grade trajectories, so relatively little information was lost, and each
+student could be represented as a single point in a two-dimensional plane –
+a representation in which unusual grade trajectories become visually and
+algorithmically easy to separate from typical ones.
+
+3.2.2 DBSCAN outlier detection
+
+    The resulting two-dimensional points formed a dense central region surrounded
+by outlying points; time series with unusual trends such as large fluctuations or
+sustained declines tended to lie farther from the center.
+    The DBSCAN was then applied to detect outliers corresponding to at-risk
+students. The model was run twice in succession: first to identify approximately 10%
+of students as critical, and then, after removing the critical students from the dataset,
+to identify an additional 20% as monitor students. The remaining 70% formed the
+stable cluster. Because manually searching the DBSCAN parameter space (epsilon
+and minimum samples) combined with the PCA component count would be
+
+4
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+computationally prohibitive, Bayesian optimization was used to tune these
+hyperparameters automatically and to achieve cluster sizes close to the desired 70–
+20–10 breakdown. Figure 1 summarizes this workflow.
+
+3.3 Empirical results
+
+   The resulting clusters were validated by a pediatric psychologist familiar with
+adolescent mental health, who provided ground-truth labels for the student cohort.
+Table 1 reports precision, recall and F1 score rounded off to the nearest integer for
+each cluster. The stable cluster achieved precision of 91% and recall of 94%, yielding
+an F1 score of 92%. Performance was lower for the more challenging minority
+classes: the monitor and critical clusters reached an F1 score of 69%.
+
+
+4. Supervised learning approach
+
+   The supervised method [6] took a considerably richer view of the data and
+leveraged labeled examples to train a classifier. Rather than aggregating all subjects
+
+
+                   Grade records (518 students, all subjects combined)
+
+
+                Aggregated grades per week, one time series per student
+
+
+                    Linear interpolation, 248 parameter combinations
+
+
+                           Moving average smoothing (W = 3)
+
+
+                          PCA reduction to 2-dimensional space
+
+
+                      DBSCAN Pass 1: Identify 10% (critical) outliers
+                                                                                 Bayesian tuning
+                 DBSCAN Pass 2: Identify 20% (monitor) leftover outliers
+
+
+                Three clusters: Stable (70%), monitor (20%), critical (10%)
+
+Figure 1.
+Workflow of the unsupervised learning approach. Source: Adapted from the study by Porello et al. [5].
+
+
+
+
+    Cluster                        Precision                            Recall                      F1 score
+
+    Stable                           91%                                 94%                            92%
+    Monitor                           73%                                66%                            69%
+    Critical                         69%                                 69%                            69%
+
+
+Table 1.
+Precision and recall for the unsupervised approach.
+
+
+5
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+into a single time series per student, it constructed five separate time series per
+student – one for each of five subject areas: English Language, Math, Science, Social
+Studies, and Other (e.g., Arts, Physical Education, and Foreign Languages) –
+resulting in over 2,500 time series in total for the 539 students in the cohort. Labels
+for a subset of roughly 300 of these time series were provided by the pediatric
+psychologist and used to train the supervised classifier. Here we summarize the
+method, which is discussed in detail elsewhere [6].
+
+4.1 Data preparation
+
+    Grade conversion followed the same 0–12 numeric scale used in the unsupervised
+approach. Unlike the unsupervised method, which aggregated all subjects into
+a single time series per student, here, a separate time series was constructed for each
+of the five subject areas. For each student, subject, and week of the academic year, all
+grades received in that subject during that week were averaged to produce one
+data point. The resulting time series spanned approximately 40 weeks but could
+contain missing values for weeks in which a student received no grades in
+a particular subject.
+
+4.1.1 Missing value imputation
+
+    Missing values were addressed using a custom padding strategy tailored to the
+characteristics of academic data. Gaps before a student’s first recorded grade were
+back-filled with that first grade. The reason for this choice was that assignments in
+the earliest weeks of the school year often receive inflated, completion-based scores
+that say little about a student’s true trajectory. However, gaps occurring later in
+the year were forward-filled with the most recent observed grade, treating an
+ungraded week as a continuation of the student’s current trend. This strategy was
+preferred over generic interpolation because the primary analytical focus is on
+detecting shifts and fluctuations in performance; a steadily imputed trend neither
+inflates nor suppresses such signals. Additional preprocessing steps –z-score
+standardization [16] and Fourier transform smoothing were also evaluated but did
+not consistently improve accuracy, so the best-performing configuration used the
+custom padding alone.
+
+4.2 Deep encoder
+
+    The key architectural innovation of this approach was a deep convolutional
+encoder inspired by the TS2Vec framework [15]. The encoder learned embeddings –
+compact numerical summaries of each grade time series – that are specifically
+optimized for the downstream task of classifying students into stable, monitor, and
+critical groups.
+    Rather than being told which features of a grade trajectory matter, the encoder
+discovers them through contrastive learning: During training, it repeatedly sees two
+randomly altered views of the same time series (with some weeks masked out or
+cropped away) and is rewarded for producing similar embeddings for both views,
+while keeping the embeddings of different students’ series well separated. In this
+way the encoder learns to capture the stable, characteristic shape of each trajectory
+while ignoring incidental noise. Beyond the original TS2Vec formulation, the
+
+6
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+training objective also included a clustering term that encourages the embeddings to
+gather into well-separated groups, anticipating the three-class structure of the final
+classification. The encoder itself is a ten-block convolutional neural network; readers
+interested in its architecture, training objective, and hyperparameter settings are
+referred elsewhere [6].
+
+4.3 Classification and label aggregation
+
+   Once trained, the encoder produced an embedding for each of the ~ 2,500 time
+series. These embeddings were passed to a downstream classifier.
+
+4.3.1 Classifier selection
+
+   Six supervised classifiers were evaluated on the encoder’s embeddings: Time
+Series Forest (TSF), Bag-of-SFA Symbols in Vector Space (BOSSVS), Symbolic
+Aggregate Approximation–Vector Space Model (SAXVSM), Time Series Bag-of-
+Features (TSBF), k-Nearest Neighbors, and Learning Shapelets. The optimal
+configuration for each classifier was identified through a systematic search over
+combinations of preprocessing steps (padding, standardization, smoothing) and
+encoder hyperparameters (i.e., number of epochs, α value). The TSF classifier
+consistently emerged as the best-performing option across these configurations,
+achieving a weighted F1 score of 93%.
+
+4.3.2 Per-student label aggregation
+
+    Because the classifier assigns a label to each of the five subject-specific time series
+independently, a final aggregation step is used to produce a single label per student.
+Each subject label is mapped to a numeric value: 2 for critical, 1 for monitor, and 0 for
+stable. The five values are averaged with equal weight across subjects, and two
+thresholds determine the final student-level label: A student whose average exceeds
+1.5 is labeled critical; a student whose average falls below 0.6 is labeled stable; and the
+remaining students are labeled monitor [6]. These thresholds are calibrated to
+approximate the 70–20–10 cluster size distribution targeted by both approaches.
+Figure 2 summarizes this workflow.
+
+4.4 Empirical results
+
+    Table 2 reports the weighted F1 scores and accuracy for the six supervised
+classifiers evaluated. The TSF classifier achieved the best overall F1 score of 93% with
+an accuracy of 92%, substantially outperforming the next best method (TSBF at 73%).
+Notably, the final predicted class distribution – 66% stable, 21% monitor, and
+13% critical – aligns closely with the national statistics cited by NAMI, mirroring the
+70–20–10 target breakdown. An additional noteworthy property of the TSF classifier’s
+predictions is that no student in the stable class was misclassified as critical, and
+vice versa, limiting errors to transitions between adjacent classes (stable–monitor and
+monitor–critical).
+    Table 3 reports precision, recall, and F1 score for the supervised approach using
+the TSF classifier [17]. It is worth noting that critical precision was 100%: No stable
+or monitor student was misclassified as critical. This is clinically significant as the
+
+7
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+
+                                  Grade records (539 students, 5 subject areas)
+
+
+                               Time series per student and subject (~2,500 total)
+
+
+                                Custom padding (back-fill start, forward-fill gaps)
+
+
+                 Deep convolutional encoder (10 residual blocks, contrastive + clustering loss)
+
+
+                                        Learned time series embeddings
+
+
+                       Time Series Forest classifier (trained on ~300 expert-labeled series)
+
+
+                           Per-student label aggregation (average of 5 subject labels)
+
+
+                            Three classes: Stable (66%), monitor (21%), critical (13%)
+
+Figure 2.
+Workflow of the supervised learning approach. Source: Adapted from the study by Radhakrishnan et al. [6].1
+
+
+
+
+ Classifier                                             Accuracy                                  Weighted F1
+
+ BOSSVS                                                    0.64                                      0.66
+ TSF                                                       0.92                                      0.93
+ SAXVSM                                                    0.70                                      0.72
+ TSBF                                                      0.72                                      0.73
+ K-Nearest Neighbors                                       0.72                                      0.72
+ Learning Shapelets                                        0.67                                      0.54
+
+
+Table 2.
+Supervised classification results (weighted F1 and accuracy).
+
+
+
+
+ Cluster                            Precision                            Recall                      F1 score
+
+ Stable                               97%                                 93%                          95%
+ Monitor                               71%                                92%                          80%
+ Critical                             100%                                75%                          86%
+
+
+Table 3.
+Precision and recall for the supervised approach with the TSF classifier.
+
+
+
+model never raised a false alarm. Also, there was no cross-class mislabeling at
+opposite ends of the class spectrum (i.e., stable and critical students). The precision
+of the monitor student shows the lowest performance at 71%, in part because a good
+number of critical students were misclassified as monitor students.
+
+8
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+5. Comparison of the two approaches
+
+5.1 Design philosophy
+
+    The two approaches reflect fundamentally different philosophies toward the
+classification task. The unsupervised method treats mental health detection as an
+outlier detection problem: Students whose academic trajectories deviate most
+from the majority are flagged as at risk, without any prior knowledge of what
+such a trajectory should look like. The supervised method, by contrast, frames
+the problem as a classification task, learning from expert-labeled examples what
+distinguishes stable, monitor, and critical students.
+    This philosophical difference has practical implications. The unsupervised
+approach can be deployed at any school without requiring a prior labeling effort:
+Given a set of grade records, it produces a partition of students with no human
+annotation. The supervised approach requires a domain expert – in that case,
+a pediatric psychologist – to label a representative subset of time series before
+training can begin. Obtaining such labels is nontrivial, both in terms of cost and
+privacy considerations involved in sharing student health-related assessments.
+Note that the unsupervised approach does not intrinsically require the five time
+sequences of each student to be aggregated into a single sequence. The same
+analysis is possible with distinct sequences, while using a final aggregation step
+similar to the case of the supervised approach. Figure 3 provides a visual summary
+of the two pipelines.
+
+
+
+
+Figure 3.
+Side-by-side comparison of the unsupervised and supervised pipelines.
+
+
+9
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+5.2 Data representation
+
+   A second important distinction lies in how the two methods represent student
+performance. The unsupervised approach aggregates all subjects into a single time
+series per student, thereby capturing an overall academic trajectory but losing
+subject-level detail. The supervised approach constructs one time series per subject
+per student, preserving information about which specific subjects are declining. This
+richer representation allows the supervised model to detect, for example, a student
+whose math grades are falling steadily while their English grades remain stable –
+a pattern that would be masked in the aggregated single-series representation.
+
+5.3 Missing value handling
+
+    Both approaches handle missing weekly grade values but differ in their strategies.
+The unsupervised method evaluates 248 configurations of the Pandas interpolation
+function and selects the one minimizing mean squared error against a held-out
+ground-truth set, settling on bidirectional linear interpolation. The supervised
+method uses a custom padding strategy that back-fills the start of each series with the
+first observed grade and forward-fills subsequent gaps with the most recent
+observation, motivated by the assumption that a student’s performance in ungraded
+weeks is best approximated by their latest known grade.
+
+5.4 Dimensionality reduction
+
+   Both approaches reduce the dimensionality of their time series before
+classification, but through different mechanisms. The unsupervised method applies
+PCA to project each smoothed time series to two dimensions, exploiting PCA’s
+ability to separate outlier trajectories from the central mass of typical students. The
+supervised method uses a deep convolutional encoder trained end-to-end with
+a contrastive loss, producing embeddings that are optimized specifically to
+distinguish the three student classes rather than maximizing variance.
+
+5.5 Performance comparison
+
+   Table 4 places the key performance figures of both methods side by side, using
+precision and recall for each class. The supervised approach outperforms the
+unsupervised approach across all three classes, with the most pronounced gains in
+the minority classes. The supervised TSF model achieves a weighted F1 of 93%
+
+
+
+                                   Unsupervised                           Supervised (TSF)
+
+ Class                    Precision                  Recall       Precision                  Recall
+ Stable                      91%                      94%           97%                       93%
+ Monitor                     73%                      66%           71%                       92%
+ Critical                    69%                      69%           100%                      75%
+
+
+Table 4.
+Side-by-side comparison of unsupervised and supervised results.
+
+
+10
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+overall, with no cross-class errors between stable and critical students, whereas the
+unsupervised approach reaches only 69% on both precision and recall for critical
+students. For the monitor class, the unsupervised approach reaches 73% precision
+and 66% recall (F1: 69%), compared with 92% recall for monitor students with the
+supervised method.
+   Both methods perform best on the stable class, which constitutes the majority of
+students. The unsupervised approach achieves 91% precision and 94% recall for
+stable students, a result that is competitive with – though still slightly below – the
+97% and 93% stable precision and recall achieved by the supervised model.
+
+5.6 Discussion
+
+    The supervised method’s advantage is not surprising: Access to labeled data
+allows the model to learn directly from expert assessments of student risk, rather
+than relying on the proxy assumption that deviation from the majority implies risk.
+That said, the unsupervised results are noteworthy. Achieving over 90% precision
+and recall on the stable class with no labeled data represents genuine practical utility:
+A school administrator could use the unsupervised method with confidence to
+identify students who are very likely to be stable, focusing manual review on the
+monitor and critical clusters.
+    The performance gap between the two approaches is most pronounced for the
+monitor class, which is perhaps the most clinically important: Monitor students are
+at an early stage where timely intervention is most likely to be effective.
+Improving the identification of this class – particularly in an unsupervised or semi-
+supervised setting – remains the most important open challenge for this line of work.
+    It is also worth noting that both methods target the same 70–20–10 cluster size
+distribution, calibrated against CDC and NAMI statistics. This shared constraint
+ensures that the resulting partitions are epidemiologically meaningful rather than
+artifacts of the learning algorithms and provides a principled basis for comparison
+between the two methods.
+
+
+6. Threats to the validity of this analysis
+
+   Several factors may limit the validity of the results presented in this chapter. We
+organize these threats into four categories: construct validity, internal validity,
+external validity, and conclusion validity.
+
+6.1 Construct validity
+
+    A key limitation of both approaches we studied is that the ultimate ground truth
+regarding a student’s mental state – whether the student indeed suffers from mental
+health issues – is quite elusive. In other words, it is practically impossible on
+a general scale to know whether members of a high-school student population are
+affected by depression and anxiety. This kind of knowledge would require access to
+medical records held by a variety of healthcare establishments (e.g., hospitals,
+clinics, medical offices). To complicate matters further, these records are protected
+by stringent privacy laws. Worse yet, in many cases these conditions are not properly
+
+
+11
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+diagnosed, meaning that one could not get a clear picture of a student’s mental state
+even if the student’s medical records were available.
+    In addition, the key assumption of both approaches we surveyed is that declining
+or fluctuating academic performance is a good indicator of adolescent mental and
+behavioral health issues. While published research supports a correlation between
+the two [3, 4], academic performance is only an indirect measure. Many factors
+unrelated to mental health – such as family disruptions, changes in course difficulty,
+or inconsistent grading practices across teachers – can produce grade trajectories
+resembling those associated with depression or anxiety. Conversely, some students
+experiencing mental health challenges are able to maintain stable grades through
+coping strategies or external support, making their conditions invisible to
+performance-based methods.
+
+6.2 Internal validity
+
+    A notable threat to internal validity in the supervised approach is that the same
+pediatric psychologist who provided the training labels for the classifier also served
+as the ground-truth evaluator of the classification results. This dual role introduces
+the risk of circular validation: The classifier may have learned to replicate the
+labeling patterns of this specific expert rather than capturing objective indicators of
+mental and behavioral health risk. Ideally, training labels and evaluation labels would
+be provided by independent domain experts, or interrater reliability would be
+established using multiple annotators.
+    The two approaches also differ substantially in their data preparation pipelines.
+The unsupervised method aggregates subjects into a single time series, applies
+interpolation optimized over 248 configurations, and smooths with a moving average.
+The supervised method preserves per-subject time series, uses a custom padding
+strategy, and applies no smoothing. These differences make it difficult to attribute
+performance gaps solely to the learning algorithms: Part of the observed difference
+may stem from the data representation and preprocessing choices rather than from the
+supervised versus unsupervised distinction itself. A controlled ablation study varying
+one factor at a time would be needed to disentangle these effects.
+
+6.3 External validity
+
+    Both methods were evaluated on data from a single midsized high school in the
+state of Illinois during a single academic year (2021–22). This limited scope raises
+questions about generalizability along several dimensions. Grading policies, course
+structures, and academic calendars vary widely across schools, districts, and states;
+methods calibrated to one institution’s grading practices may not transfer directly to
+another. The demographic composition of the student body – including
+socioeconomic background, racial and ethnic diversity, and the availability of mental
+health resources – inevitably shapes both academic performance patterns and their
+relationship to mental health and may differ substantially in other settings.
+    The 2021–22 academic year also coincided with the ongoing effects of the COVID-
+19 pandemic, which disrupted schooling in ways that are unlikely to recur. Grade
+patterns during this period may reflect pandemic-specific stressors rather than the
+typical dynamics of adolescent mental health, potentially limiting the applicability of
+these results to more typical academic years.
+
+12
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+   The modest size of the dataset – approximately 500 students – further constrains
+generalizability. In particular, the critical class comprises roughly 50 students, and
+the supervised method’s training set of approximately 300 labeled time series is
+small by deep learning standards. Performance metrics computed on such small
+subgroups are subject to high variance, and it remains unclear whether the observed
+results would hold at larger scales or in populations with different prevalence rates.
+
+6.4 Conclusion validity
+
+   The comparison between the two approaches, while informative, is limited by the
+fact that only two methods are evaluated. The machine learning literature offers
+a broad spectrum of alternative approaches – including semi-supervised methods,
+recurrent neural networks, and transformer-based architectures – that could
+potentially outperform or complement the methods studied here. Comparing only an
+unsupervised and a supervised approach, while useful for establishing the value of
+labeled data, does not position either method relative to the broader landscape of
+available techniques.
+   Finally, the reported precision, recall, and F1 scores should be interpreted with
+caution given the small size of the minority classes. A handful of misclassifications
+can swing F1 by several percentage points when a class contains only 50 students,
+making it difficult to draw firm conclusions about the relative merits of the two
+approaches for the monitor and critical classes without larger-scale replication.
+
+
+7. From research to practice: School software and student interventions
+
+   The methods surveyed in this chapter will benefit adolescents only if they find
+their way from research prototypes into the daily practice of schools. In this section,
+we argue that the natural vehicle for this transition is the school management
+software that most institutions already operate, and we outline how schools might
+respond once a student is flagged as being at risk. Our overall message is that early
+detection based on academic performance is not a replacement for professional
+mental health care; rather, it is a low-cost screening layer that helps schools direct
+their limited counseling resources toward the students who need them most.
+
+7.1 Integrating statistical analysis into school management software
+
+    Virtually all school districts in the USA, and many schools worldwide, record
+grades electronically in a student information system or learning management
+system. Teachers enter assignment scores throughout the academic year, and the
+resulting grade books contain precisely the data that both approaches described in
+this chapter consume: a time-stamped stream of grades for every student in every
+subject. In other words, the data collection infrastructure required for early detection
+already exists in nearly every school; what is missing is an analysis layer on top of it.
+    We therefore advocate that vendors of school management software and the
+districts that procure such software treat statistical analysis of performance
+trajectories as a standard feature rather than a research curiosity. A practical
+integration could take the following form. At a regular cadence – for instance,
+weekly, matching the granularity of the time series used by both methods – the
+
+13
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+system recomputes each student’s performance trajectory and updates its
+classification into the stable, monitor, and critical classes. The results feed
+a dashboard visible only to authorized personnel, such as school counselors and
+designated administrators, who can review the flagged students together with the
+grade trajectories that triggered each flag. Displaying the underlying trajectory
+alongside the flag is important: It makes the system’s reasoning transparent, allows
+staff to recognize obvious false alarms (e.g., a dip caused by a documented family
+relocation), and builds the trust without which school staff are unlikely to act on
+algorithmic output.
+    The two methods compared in this chapter suggest a natural adoption path. The
+unsupervised approach requires no labeled training data, so it can be deployed at any
+school essentially out of the box, providing immediate – if imperfect – screening
+capability. As counselors review flagged students over time, their dispositions
+(confirming or dismissing each flag) accumulate into exactly the kind of expert-
+labeled dataset that the supervised approach needs. A school could thus begin with
+unsupervised screening and gradually transition to a supervised or semi-supervised
+model calibrated to its own grading practices and student population, improving
+accuracy with each academic year.
+    Consider, for instance, a scenario in which a fairly large high school with,
+say, 1,000 students, initially deploys the unsupervised approach within its
+school management system. If 10% of the students are labeled critical, the actual
+status of about 100 students would be verified by counseling staff and school
+officials. The health status of the roughly 200 students in the monitor class
+could also be inferred through communications with the students involved, their
+parents, and – without disclosing individual classifications – their teachers.
+Information about the status of monitor and critical students could then be used
+in subsequent academic years as ground truth to train a tool based on the
+supervised analysis approach.
+    Any such integration of unsupervised and supervised approaches must be designed
+around student privacy from the outset. In the USA, grade data and any derived risk
+assessments are educational records protected by the Family Educational Rights and
+Privacy Act (FERPA), and analogous protections such as the European Union’s
+General Data Protection Regulation (GDPR), apply elsewhere. Several safeguards
+follow naturally. First, all analysis should run within the school’s existing data
+environment; no grade data or risk classifications should be transmitted to third
+parties. Second, access to classifications should be restricted by role to the small set of
+staff members with a legitimate counseling interest, and every access should be logged.
+Third, the classification labels themselves should be treated as sensitive and
+provisional: They are statistical screening signals, not diagnoses, and they should never
+be recorded in a student’s permanent academic record, shared with instructors at
+large, or used for any purpose other than connecting the student with support. Finally,
+districts should adopt clear written policies – developed with input from parents and
+communicated to families – governing how flags are generated, who reviews them,
+how long they are retained, and how parents are notified.
+
+7.2 Interventions for students found to be at risk
+
+   Detection is only valuable insofar as it leads to effective support. The three-class
+taxonomy used by both methods maps naturally onto the Multi-Tiered System of
+
+14
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+Supports (MTSS) framework that many schools already use to organize academic
+and behavioral interventions [18]. In MTSS terms, “stable” students receive Tier 1
+universal supports, “monitor” students are candidates for Tier 2 targeted
+interventions, and “critical” students warrant consideration for Tier 3 intensive,
+individualized services.
+    For students in the monitor class, the goal is early, low-intensity, and
+nonstigmatizing contact. Appropriate first steps include a brief, informal check-
+in with a school counselor, framed around academics rather than mental health;
+administration of a validated screening instrument, such as the Patient
+Health Questionnaire for Adolescents (PHQ-A) for depressive symptoms [19] or
+the GAD-7 for anxiety [20], when the check-in suggests cause for concern; and
+outreach to parents or guardians. Because the flag is triggered by declining
+or fluctuating grades, academic supports – tutoring, homework assistance, or
+temporary workload adjustments – are a natural and nonthreatening entry point
+that simultaneously addresses the visible symptom and opens a channel of
+communication with the student. Monitor students should be reevaluated as
+new grades arrive: Many will return to the stable class without further
+intervention, while a sustained or worsening trajectory signals the need to
+escalate.
+    Classroom teachers also have an essential role to play, even though
+individual risk classifications should not be broadcast to them. Teachers observe
+daily behavior that no grade stream captures – withdrawal from class
+participation, changes in peer interactions, uncharacteristic irritability or
+fatigue – and schools should offer professional development that helps teachers
+recognize such signs and route concerns to counseling staff through established
+referral channels, where they complement the statistical signal. Conversely,
+when a counselor is supporting a flagged student, the counselor may enlist the
+student’s teachers for classroom-level flexibility, such as extended deadlines or
+a temporarily lighter participation load, without disclosing the underlying
+concern. In this division of labor, teachers act both as additional sensors and as
+partners in accommodation, while the sensitive classification itself remains
+confined to counseling staff.
+    For students in the critical class, a prompt and coordinated response is warranted.
+The student should be referred to the school psychologist or social worker for
+a comprehensive evaluation, with referral to external mental health providers when
+the school’s own resources are insufficient. Where an evaluation raises concerns
+about self-harm – a serious consideration given the CDC statistics cited in the
+introduction – the school’s established safety protocols must be followed. In parallel,
+counselors can coordinate academic accommodations, such as deadline extensions or
+a temporarily reduced course load, so that academic pressure does not compound the
+underlying condition while it is being addressed.
+    Three cautions apply across all tiers. First, classification output is a screening
+signal, and all consequential decisions must rest with qualified professionals –
+counselors, psychologists, and clinicians – who evaluate the whole student, not
+a time series. Second, interventions must never take a punitive or disciplinary form;
+a student flagged for declining grades is a student to be supported, not sanctioned,
+and any perception that flags lead to punishment would destroy both the utility of
+the system and students’ trust in their school. Third, schools should track outcomes –
+including false positives identified by counselors and known cases the system
+
+15
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+missed – both to protect individual students and to provide the feedback needed to
+recalibrate the models over time.
+
+7.3 Equity, algorithmic fairness, and cost of adoption
+
+    A screening system that influences which students receive attention must be
+judged not only by its overall accuracy but also by whether its errors fall evenly
+across the student population. Grade trajectories reflect far more than mental health:
+They also reflect family circumstances, language background, caregiving and work
+responsibilities, housing stability, and the resources of the school itself. A student
+whose grades fluctuate because of evening shifts at a job, or because they are still
+acquiring English, may be flagged as potentially experiencing a mental health
+condition when the underlying need is quite different. Conversely, a high-achieving
+student under intense pressure may sustain excellent grades while struggling
+severely. This student would remain invisible to any grade-based method. Both error
+types carry equity implications: The first can misdirect scarce counseling resources
+and risk stigmatizing already disadvantaged students, while the second concentrates
+under-detection among students who are skilled at masking distress.
+    Neither of the two studies surveyed in this chapter evaluated classification
+accuracy across demographic subgroups, in part because the modest cohort size
+makes subgroup estimates statistically fragile. This is an important gap that adopters
+should not inherit uncritically. Before deployment at scale, schools and software
+vendors should disaggregate precision and recall by relevant subgroups – such as
+gender, race and ethnicity, socioeconomic status, and English-learner status – and
+repeat these audits periodically as the models are recalibrated. It is also worth
+remembering that the 70–20–10 class distribution targeted by both methods is
+calibrated to national prevalence statistics; a school whose true local prevalence
+differs will experience systematic overflagging or underflagging until the targets are
+adjusted. Finally, districts should involve parents, students, and community
+stakeholders when adopting and overseeing these systems, both as a matter of
+legitimacy and as a practical check on blind spots that no purely statistical audit will
+reveal.
+    The resource implications of this proposal are modest by design. The data are
+already collected, the computational cost of both methods is small, and the
+unsupervised method eliminates the up-front labeling effort. Compared with
+universal in-person mental health screening, which is costly and difficult to staff,
+grade-based screening offers a way to concentrate scarce counseling time on the 30%
+of students statistically most likely to need it. Given the scale of the adolescent
+mental health crisis, we believe school districts and software vendors alike should
+regard this analysis capability as part of the basic infrastructure of a modern school.
+
+
+8. Conclusions
+
+    We have presented and compared two machine learning approaches to the early
+detection of mental and behavioral health challenges in high-school students using
+academic performance data. Both approaches analyze the temporal patterns in
+student grades to partition students into stable, monitor, and critical classes, whose
+sizes are calibrated to align with national statistics on adolescent mental health.
+
+16
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+    Our main finding is that supervised learning, when labeled training data are
+available, substantially outperforms unsupervised learning on this task, achieving
+a weighted F1 score of 93% compared with precision and recall scores in the 69–72%
+range for the minority classes in the unsupervised setting. At the same time, the
+unsupervised approach offers a compelling practical advantage: It requires no labeled
+data and can therefore be deployed without the time, cost, and privacy burden of
+expert annotation.
+    Several directions remain open for future work. First, both methods currently
+represent each student’s performance as an aggregate across subjects or as a per-
+subject series evaluated independently; a multivariate approach that jointly models
+all subjects for each student may capture interaction effects that are currently
+missed. Second, incorporating additional data streams already available in school
+information systems – such as attendance records and behavioral referrals – could
+improve detection accuracy without imposing additional data collection burdens on
+school staff. Third, expanding the dataset beyond a single midsized Illinois high
+school would allow the methods to be validated across more diverse populations and
+educational contexts. Finally, combining the two approaches in a semi-supervised
+framework – using the unsupervised method to precluster unlabeled data and the
+supervised method to refine clusters where labels are available – may offer a practical
+compromise between labeling cost and classification accuracy.
+    Ultimately, the results presented here demonstrate that routinely collected
+academic performance data carry meaningful signals about adolescent mental and
+behavioral health and that machine learning methods can extract these signals with
+sufficient accuracy to support early intervention by school staff. Given the scale of
+the adolescent mental health crisis documented by the CDC and NAMI, tools of this
+kind have the potential to make a meaningful difference in the lives of young people.
+
+
+
+
+Author details
+
+Ugo Buy
+University of Illinois Chicago, Chicago, USA
+
+*Address all correspondence to: buy@uic.edu
+
+
+
+© 2026 The Author(s). Licensee IntechOpen. This chapter is distributed under the
+terms of the Creative Commons Attribution License (http://creativecommons.org/
+licenses/by/4.0/), which permits unrestricted use, distribution, and reproduction in
+any medium, provided the original work is properly cited.
+17
+
+Secondary Education - Contemporary Issues, Practices, and Future Directions
+
+
+References
+
+
+[1] US Centers for Disease Control and           [7] Guntuku SC, Yaden DB, Kern ML,
+Prevention. Youth Risk Behavior Survey           Ungar LH, Eichstaedt JC. Detecting
+Data Summary and Trends Report:                  depression and mental illness on social
+2013–2023. 2024. https://www.cdc.gov/            media: An integrative review. Current
+yrbs/dstr/pdf/YRBS-2023-Data-                    Opinion in Behavioral Sciences.
+Summary-Trend-Report.pdf                         2017;18:43–49
+
+[2] Sappenfield O, Alberto C,                    [8] Kim J, Lee J, Park E, Han J. A deep
+Minnaert J, Donney J, Lebrun-harris L,           learning model for detecting mental
+Ghandour R. Adolescent mental and                illness from user content on social
+behavioral health. 2023. Available from:         media. Scientific Reports. 2020;10
+https://europepmc.org/article/NBK/NB             (1):11846
+K608531 [Accessed: 2023-July-09]
+                                                 [9] Essex MJ, Kraemer HC, Slattery MJ,
+[3] Feng T, Jia X, Pappas L, Zheng X,            Burk LR, Thomas Boyce W,
+Shao T, Sun L, Weisberg C, Li ML,                Woodward HR, Kupfer DJ. Screening
+Rozelle S, Ma Y. Academic performance            for childhood mental health problems:
+and the link with depressive symptoms            Outcomes and early identification.
+among rural han and minority Chinese             Journal of Child Psychology and
+adolescents. International Journal of            Psychiatry. 2009;50(5):562–570
+Environmental Research and Public
+Health. 2022;19(10):6026                         [10] Ba Krithika L, Lakshmi Priya GG.
+                                                 Student Emotion Recognition System
+[4] Verboom CE, Sijtsema JJ,                     (SERS) for e-learning improvement
+Verhulst FC, Penninx BWJH, Ormel J.              based on learner concentration metric.
+Longitudinal associations between                Procedia Computer Science.
+depressive problems, academic                    2016;85:767–776
+performance, and social functioning in
+adolescent boys and girls.                       [11] Deniz S, Lee D, Kurian G,
+Developmental Psychology. 2014;50                Altamirano L, Yee D, Ferra M,
+(1):247–257                                      Hament B, Zhan J, Gewali L, Oh P.
+                                                 Computer vision for attendance and
+[5] Porello D, Buy U, Boerke KW, Pieta           emotion analysis in school settings. In:
+Keller M. Early detection of mental and          2019 IEEE 9th Annual Computing and
+behavioral health issues from                    Communication Workshop and
+high-school academic performance. In:            Conference (CCWC). 2019. p. 134–139
+2023 International Conference on
+Machine Learning and Applications                [12] Zupan B, Eskritt M. Facial and
+(ICMLA). IEEE; 2023. p. 376–383                  vocal emotion recognition in
+                                                 adolescence: A systematic review.
+[6] Radhakrishnan T, Ingenito E,                 Adolescent Research Review. 2024;9
+Buy U, Pieta Keller M, Boerke KW.                (2):253–277
+Detection of behavioral health
+challenges in high school students. In:          [13] Javed A, Lee BS, Rizzo DM.
+2024 International Conference on                 A benchmark study on time series
+Machine Learning and Applications                clustering. Machine Learning with
+(ICMLA). IEEE; 2024. p. 55–62                    Applications. 2020;1:100001
+18
+
+High-School Student Performance and Adolescent Mental Health
+DOI: http://dx.doi.org/10.5772/intechopen.1017628
+
+[14] Zerveas G, Jayaraman S, Patel D,
+Bhamidipaty A, Eickhoff C. A
+transformer-based framework for
+multivariate time series representation
+learning. In: Proceedings of the 27th
+ACM SIGKDD Conference on
+Knowledge Discovery and Data Mining.
+ACM; 2021. p. 2114–2124
+
+[15] Yue Z, Wang Y, Duan J, Yang T,
+Huang C, Tong Y, Xu B. TS2Vec:
+Towards universal representation of
+time series. In Proceedings of the AAAI
+Conference on Artificial Intelligence.
+2022;36(8):8980–8987
+
+[16] Liu B. Web Data Mining: Exploring
+Hyperlinks, Contents, and Usage Data
+(Data-centric Systems and
+Applications). Berlin, Heidelberg:
+Springer-Verlag; 2007
+
+[17] Emilio Ingenito. Early detection of
+emotional issues in high school students:
+A machine learning approach (Master’s
+thesis). University of Illinois at Chicago;
+2024
+
+[18] Sugai G, Horner RH.
+Responsiveness-to-intervention and
+school-wide positive behavior supports:
+Integration of multi-tiered system
+approaches. Exceptionality. 2009;17
+(4):223–237
+
+[19] Johnson JG, Harris ES, Spitzer RL,
+Williams JBW. The Patient Health
+Questionnaire for Adolescents:
+Validation of an instrument for the
+assessment of mental disorders among
+adolescent primary care patients.
+Journal of Adolescent Health. 2002;30
+(3):196–204
+
+[20] Spitzer RL, Kroenke K,
+Williams JBW, Löwe B. A brief measure
+for assessing generalized anxiety
+disorder: The GAD-7. Archives of
+Internal Medicine. 2006;166(10):
+1092–1097
+19

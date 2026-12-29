@@ -1,0 +1,560 @@
+TYPE Brief Research Report
+                                                                                                               PUBLISHED 11 September 2026
+                                                                                                               DOI 10.3389/feduc.2026.1890233
+
+
+
+
+                                             Design and pilot evaluation of a
+                                             collaborative platform for the
+EDITED BY
+Mevlüt Aydoğ muş ,
+                                             inclusive integration of ICT
+Necmettin Erbakan University, Türkiye
+
+REVIEWED BY
+                                             in Morocco
+Maria Gabriela Espinoza Bravo,
+State University of Milagro, Ecuador
+Tse Guan Tan,                                Mounia Machkour*, Latifa Lamalif, Sophia Faris and
+Universiti Malaysia Kelantan, Malaysia
+Maria Del Carmen Emilia Ancaya               Khalifa Mansouri
+Martínez,
+                                             Laboratory of Modelling and Simulation of Intelligent Industrial Systems, ENSET, Hassan II University of
+Universidad César Vallejo, Peru
+                                             Casablanca, Casablanca, Morocco
+*CORRESPONDENCE
+Mounia Machkour
+  mounia.machkour-etu@etu.univh2c.           ICT-related needs in inclusive education are often reported informally, with
+ma
+                                             limited traceability and weak stakeholder coordination. This study designs and
+RECEIVED 25 May 2026
+REVISED 27 August 2026
+                                             evaluates a socio-technical platform to structure requests, match needs to
+ACCEPTED 31 August 2026                      solutions, and support shared decisions. We developed a collaborative
+PUBLISHED 11 September 2026
+                                             platform combining a request workflow (submission–processing–validation–
+CITATION                                     feedback) and an evolving ICT tools repository based on USAID guidance. An
+Machkour M, Lamalif L, Faris S and
+Mansouri K (2026) Design and pilot           exploratory pilot was conducted with institutional authorization in a primary
+evaluation of a collaborative platform for   school within AREF Casablanca-Settat, followed by semi-structured interviews
+the inclusive integration of ICT in          with five purposively selected participants (school principal, teacher, student
+Morocco.
+Front. Educ. 11:1890233.                     with low vision, teacher-trainer, and NGO representative) under ethical
+doi: 10.3389/feduc.2026.1890233              safeguards. Participants reported clear processes, better role-based
+COPYRIGHT
+                                             coordination, and easier identification of suitable ICT solutions. Main
+© 2026 Machkour, Lamalif, Faris and          limitations were the indirect nature of the usage assessment and constraints
+Mansouri. This is an open-access article     in time and availability. The platform is feasible and promising for
+distributed under the terms of the
+Creative Commons Attribution License         strengthening ICT governance for inclusion through traceable, coordinated
+(CC BY). The use, distribution or            interventions. Future studies should test it in real classrooms and measure
+reproduction in other forums is              usage and pedagogical impact.
+permitted, provided the original author(s)
+and the copyright owner(s) are credited
+and that the original publication in this    KEYWORDS
+journal is cited, in accordance with         collaborative platform, disability, educational technology, ICT, inclusive education,
+accepted academic practice. No use,
+                                             Morocco, multi-stakeholder governance, workflow
+distribution or reproduction is permitted
+which does not comply with these
+terms.
+
+                                             1 Introduction
+                                                  Operational implementation of inclusive education often remains limited, despite a
+                                             growing consensus on its necessity. In the field, this limitation is due less to a lack of
+                                             intentions than to the absence of shared practical reference systems and structured
+                                             mechanisms that make it possible to (i) identify the real needs of learners, (ii) adapt
+                                             the materials, (iii) monitor progress, and (iv) coordinate interventions between actors.
+                                             Training, time, infrastructure and organisational constraints further exacerbate this
+                                             difficulty, making adaptations sporadic and difficult to trace.
+                                                  In this context, the integration of educational technologies (ICTE) cannot be reduced
+                                             to a simple deployment of tools. Work on digital integration shows that success depends
+                                             heavily on the coordination between actors and the alignment of techno-pedagogical
+                                             choices with classroom realities (Foliard, 2021). Sustainable integration therefore
+                                             presupposes a regulatory process based on the organized circulation of information, the
+                                             formalization of decisions and the consideration of feedback from use (Al-Rahmi et al.,
+
+
+
+Frontiers in Education                                              01                                                                frontiersin.org
+
+Machkour et al.                                                                                                    10.3389/feduc.2026.1890233
+
+
+
+
+2020). This requirement becomes critical in inclusive education,           coordination between actors. The study was situated in the
+where the reduction of learning barriers requires continuous,              context of primary education in Morocco, with a particular
+collectively constructed adjustments, not a juxtaposition of               focus on students with special educational needs, including
+individual initiatives.                                                    learners with visual impairments, hearing impairments,
+    Beyond the technical and organisational dimensions, the                motor impairments, intellectual disabilities, and specific
+sustainable success of such digital interventions is also heavily          learning difficulties, at the primary education level. The
+mediated by practitioners’ underlying professional orientations.           article presents (i) the conceptual model of the collaborative
+Educators’ professional values, empathy, and active engagement             and communicational dimension, (ii) the prototyping and
+act as key stabilizers of inclusive learning environments                  design choices of the platform, (iii) the pilot device and its
+(Sardohan-Yıldırım, 2023), which reinforces the rationale for a            results, and (iv) a discussion of the contributions, limits and
+platform that is not merely an administrative tracking utility but         implications for a more inclusive and equitable integration of
+a socio-technical device that actively scaffolds inclusive teacher         ICT.
+values through its role-based, collaborative design.
+    It is with this in mind that digital spaces for exchange appear
+to be a robust lever: they make it possible to support decisions           2 Materials and methods
+related to tools, training needs, the adaptation of materials and
+the choice of effective integration strategies. They also better               This study adopts a qualitative, exploratory and formative
+involve parents and guardians, whose feedback enriches the                 methodology, based on a pilot phase of experimentation of
+relevance of the proposed adjustments (Education, Audiovisual              the platform followed by semi-structured interviews with
+and Culture Executive Agency, 2022). In other words, structured            volunteer participants, in order to assess the feasibility of the
+communication becomes a governance mechanism: it clarifies                 system, its perceived relevance and the conditions of
+priorities, makes choices explicit, and promotes coherence                 its appropriation.
+between identified needs, pedagogical objectives, contextual
+constraints and effective practices (Machkour et al., 2025).
+    Based on this positioning, this article proposes a socio-              2.1 Platform design
+technical device centred on a collaborative platform designed
+as an inter-stakeholder coordination hub. Building on                          The platform organises the work of four user profiles through
+previous work (Bouakka and Chakouk, 2024; Hutchison                        a structured set of activities (Table 1). The ICT tool repository –
+et al., 2020; Langrafe et al., 2020; Mack, 2022), the platform             the resource component of the platform – is structured according
+aims to structure the expression of needs, organize the                    to a two-axis logic: each tool is linked to (i) the type of
+response of partners and support the management of                         educational need or learning difficulty it addresses (e.g.,
+ICT integration in a logic of continuous improvement. It                   reading, writing, mobility, low vision) and (ii) the disability
+includes:                                                                  type or targeted challenge for which it is recommended (e.g.,
+                                                                           visual impairment, motor impairment, hearing impairment,
+    • an explicit workflow (request → processing → validation →            intellectual disability). This allows teachers and administrators
+      feedback) transforming often informal needs into                     to identify suitable tools by starting from a learner’s profile
+      structured and traceable requests;                                   rather than browsing a generic catalogue. The repository was
+    • a repository of ICT tools organized according to a tool logic        built on the basis of internationally recognised USAID
+      → educational need/disability or targeted challenge, in              guidance (USAID, 2018) and is designed to be extended
+      order to reduce arbitrariness in selection, accelerate the           collaboratively as new tools and interventions are validated by
+      identification of adapted solutions and improve coherence            the partner network.
+      between identified needs, available resources, training                  The platform’s user interface is localized in French, the
+      interventions and classroom uses.                                    primary working language of public administration and
+                                                                           education in Morocco; accordingly, the administrator-facing
+The underlying conceptual model formalizes a cycle of exchange             screens (e.g., Figure 1) are presented in French, while other
+from needs analysis to feedback, integrating the technical                 components remain in English. This localization choice is noted
+support and resources necessary for implementation. It sets out            here for transparency and does not affect the underlying data
+four structuring requirements: (1) Accessibility, as a condition           model or workflow logic described below.
+for equitable stakeholder participation and educationally guided               The platform works according to a structured chain of
+choice of tools to reduce learning barriers (Castellano-Beltran            interactions between four user profiles: teachers, administrators,
+et al., 2025); (2) Fluidity, by organizing the flow of information         external partners (NGOs or instructional designers) and
+and the coordination of responsibilities throughout the process            students/parents. The teacher, after authentication, selects and
+(Schmidt and Bannon, 1992); (3) Security, through role-based               identifies—via an interactive whiteboard—the digital tools that
+access control (Osborn, 2007); and (4) Ease of appropriation, by           are not mastered or unavailable, automatically generating
+favouring simple and explicit tasks in order to reduce cognitive           training or acquisition requests addressed to the administrator.
+load (Dwivedi et al., 2019).                                               The latter centralises the needs, assigns them to competent
+    Empirically, a pilot phase was conducted to test the                   external actors and supervises the progress of interventions.
+functional chain of the platform, assess the relevance of the              NGOs and educational designers, with dedicated access, receive
+categories of requests, and assess its ability to support real             these requests, formulate detailed proposals (type of
+
+
+Frontiers in Education                                                02                                                         frontiersin.org
+
+Machkour et al.                                                                                                                           10.3389/feduc.2026.1890233
+
+
+
+
+TABLE 1 Activities available on the platform by user profile.                                   link them. It highlights the core entities of the domain,
+                                                                                                including users, roles and permissions, requests, tools, and
+ User profile               Main activities                     Illustration (pilot)
+                              available                                                         assessments. It explains the relationships of dependence and
+                                                                                                responsibility between these entities, while integrating
+  Teacher                Declare an ICT-related            Selects “low
+                                                                                                constraints guaranteeing the consistency of the data
+                         need; browse the tool             vision” + “classroom reading”        (uniqueness of evaluations per phase, traceability of requests,
+                         repository by disability          in the repository; submits a         separation of roles). One business constraint embedded in the
+                         type/need; track request          request for a Video Magnifier        diagram is presented in French [“Contrainte: un seul
+                         status; receive email                                                  ToolRating par (toolId, raterId) (unique)”]; its English
+                         notifications at each stage                                            equivalent is “Constraint: a single ToolRating per (toolId,
+  Administrator          Create/manage user                Assigns the Video Magnifier          raterId) (unique)”.
+  (school                accounts with role                request to the National
+  principal)             assignment (RBAC);                Mutual Aid representative
+                         centralise and assign                                                  2.2 Functional implementation
+                         requests to partners;
+                         monitor overall request
+                                                                                                     In order to have a stable local execution environment, the
+                         lifecycle
+                                                                                                prototype was deployed on a server base based on Apache and
+                                                                                                MariaDB, administered via phpMyAdmin. This configuration
+  NGO/                   Consult assigned requests;        National Mutual Aid specifies
+                                                                                                ensures the availability of the services essential to the operation
+  Educational            specify intervention type         “technical support/
+                                                                                                of the platform: a web server for application exchanges, and a
+  designer               (training, tool adaptation,       acquisition” with a
+                                                                                                relational database server to persist information (accounts,
+                         technical support); set           provisional timeline                 requests, roles, tools, evaluations). The application was launched
+                         schedule; submit proposal                                              according to a client-server architecture: the web client is served
+                         for validation                                                         via a development server, while the application server exposes
+  Student/Parent         Log in to dedicated learner       Student rates the Video              the services necessary for business operations (request
+                         account; evaluate a tool on       Magnifier after a                    management, assignment, interventions, evaluations, RBAC).
+                         five dimensions                   demonstration video                  Figure 3 illustrates the interface for creating a user account,
+                         (accessibility, motivation,       (indirect perception; see            where the administrator fills in the basic information and
+                         engagement, clarity, ease of      limitations)                         assigns a role.
+                         use) via a graduated 0–5                                                    This interface concretizes the RBAC logic at the operational
+                         scale + qualitative                                                    level: the administrator does not only create an account, they
+                         commentary
+                                                                                                assign it a role that automatically determines the permissions
+                                                                                                and screens accessible. The management interface displays the
+                                                                                                list of users, their roles, their status (active or suspended) and
+                                                                                                their last login. This global visibility facilitates the monitoring of
+intervention, modalities, planning) and submit them for                                         the actors involved in the collaborative system.
+validation. Finally, the student, accompanied by a parent,                                           Clarification on the ToolRating uniqueness constraint and
+evaluates the tools tested in class according to several criteria                               longitudinal feedback. As shown in the class diagram
+(accessibility, motivation, commitment, clarity, ease of use), thus                             (Figure 1), the current implementation enforces a single
+providing essential user feedback to adjust and improve the                                     ToolRating entry per (toolId, raterId) pair. In the present
+integration of ICT. This circular flow promotes coordination                                    pilot, this constraint did not conflict with the empirical
+between actors, the traceability of actions and decision-making                                 protocol, since each rater produced exactly one evaluation of
+based on real usage data.                                                                       the Video Magnifier following the demonstration video.
+    This choice is fully in line with a Human-Computer                                          However, this single-rating design is not yet configured to
+Interaction (HCI) logic, where the effectiveness of a system does                               capture the iterative, longitudinal feedback that the platform’s
+not depend solely on its functions, but on the quality of the                                   broader logic of “continuous, collectively constructed
+interaction it offers to users. The integration of an automatic                                 adjustments” anticipates (e.g., a rating recorded after a video
+notification mechanism reinforces feedback: each action carried                                 demonstration and a subsequent, distinct rating recorded after
+out by an actor triggers explicit feedback that informs other                                   hands-on classroom use). To support such longitudinal
+stakeholders of the state of the process (Wakid et al., 2025).                                  tracking in future deployments, we plan to extend the
+This system also improves the fluidity of the experience by                                     ToolRating entity by moving from the uniqueness constraint
+reducing information gaps and limiting the cognitive load                                       on (toolId, raterId) to a composite key that also incorporates
+related to the follow-up of requests (Wei et al., 2023). By                                     an evaluationPhase attribute (e.g., “video-demonstration”,
+making the evolution of the process visible and readable at the                                 “classroom-use”) together with a timestamp, so that successive
+right time, the notification plays an affordance role: it guides the                            ratings from the same user on the same tool can be logged as
+user on the next expected action without requiring complex                                      distinct, ordered records rather than overwriting one another.
+exploration of the interface (McCarthy et al., 2022).                                           This schema evolution is identified as a priority item for the
+    The class diagram (Figure 2) offers a UML model of the main                                 next development iteration and is reflected in the Future
+business entities of the system, as well as the relationships that                              Directions section below.
+
+
+Frontiers in Education                                                                     03                                                           frontiersin.org
+
+Machkour et al.                                                                                                     10.3389/feduc.2026.1890233
+
+
+
+
+   FIGURE 1
+   Platform access interface.
+
+
+
+
+2.3 Pilot design and ethical framework                                       informed consent. The study was conducted in accordance with
+                                                                             the ethical principles of educational research, guaranteeing
+    The pilot experiment carried out as part of this research is part        confidentiality, anonymity of the data collected and the right to
+of an exploratory and formative approach, aimed at testing the               withdraw at any time. Official authorization was obtained from
+feasibility, functional coherence and organizational relevance of            the Provincial Directorate of Education of Aïn Chok (AREF
+the proposed collaborative system. Five participants were                    Casablanca-Settat) before the start of the experiment. Given the
+recruited, one per stakeholder profile (school principal, teacher,           exploratory, non-interventional and small-scale nature of this
+student with low vision, teacher-trainer, and NGO/institutional              pilot, the study was conducted under the institutional
+representative), in a primary school in Casablanca. The choice               authorization described above rather than a formal university or
+of participants was voluntary: they were informed of the                     hospital-type ethics committee review, in accordance with the
+objectives and modalities of the research before giving free and             applicable national framework for this type of educational field
+
+
+Frontiers in Education                                                  04                                                       frontiersin.org
+
+Machkour et al.                                                                                                    10.3389/feduc.2026.1890233
+
+
+
+
+   FIGURE 2
+   ICT integration platform functional area class diagram.
+
+
+
+
+   FIGURE 3
+   Interface for creating a user account by an administrator.
+
+
+
+
+research; this point is also clarified in the submission metadata.        base, grounded in internationally recognized recommendations
+For the participating student, who was a minor, informed                  (USAID), and an evolving operational tool, capable of adapting
+consent was obtained from the parent/legal guardian, with the             to local contexts, the constraints of institutions and the diversity
+student’s own assent additionally sought, and all data                    of learner profiles.
+concerning the student were anonymized at the point of
+collection and throughout reporting. This pilot was conducted
+with a deliberately small, purposively selected sample,                   2.4 Participants
+comprising one representative of each stakeholder profile
+(administrator, teacher, learner, NGO/instructional-designer                  This experiment involved a primary school principal
+partner) and a single learner; this scope was chosen to test the          (administrator account), in charge of the overall supervision of
+functional and organizational feasibility of the platform rather          the system and access management, as well as a primary school
+than to generate generalizable outcome data, and the resulting            teacher (teacher account), responsible for the pedagogical
+limits on transferability of the findings are discussed                   implementation and monitoring of learning. The experiment
+further below.                                                            also involved a 6th grade primary school student with low
+    The reference framework integrated into the platform is a             vision (student-parent account), as a direct beneficiary of the
+structuring lever for the system: it represents both a scientific         scheme. In addition, a teacher-trainer from the Regional Centre
+
+
+Frontiers in Education                                               05                                                         frontiersin.org
+
+Machkour et al.                                                                                                                                    10.3389/feduc.2026.1890233
+
+
+
+
+for Education and Training Professions (CRMEF) in Casablanca                                       (0 = lowest, 5 = highest) for each dimension, supplemented by
+and a representative of the National Mutual Aid participated                                       qualitative commentary.
+with accounts of educational designers/NGOs, contributing
+respectively to didactic support, validation of pedagogical
+choices and the integration of the social and inclusive                                            2.6 Data collection and analysis
+dimensions of the system.
+                                                                                                       At the end of the platform trial, each of the five participants
+                                                                                                   took part in one individual, semi-structured interview,
+2.5 Conduct of the experiment                                                                      conducted face-to-face in French at their place of work, lasting
+                                                                                                   between 20 and 35 min. The interview guide was organized
+    The teacher connected by email and password to                                                 around four themes common to all profiles (clarity of the
+the platform’s login interface (Figure 3). Once authenticated,                                     process, ease of use, perceived usefulness/coordination, and
+they accessed their teacher dashboard to view and manage                                           limitations encountered), with role-specific probes for each
+requests related to the pedagogical and material needs of                                          profile (e.g., supervision and access management for the
+their students.                                                                                    administrator; needs declaration for the teacher; assignment and
+    The teacher proceeded to declare a request for adapted                                         partnership relevance for the NGO/CRMEF representatives;
+teaching materials for a student with low vision. This request                                     perceived accessibility, motivation, engagement and clarity of the
+specifically concerned the “Video Magnifier” tool, identified as                                   tool for the student, supported by their parent). Sample guiding
+not available in the establishment, and was made by selecting                                      questions included: “How would you describe the process of
+the appropriate type of need in accordance with the options                                        declaring/handling a request on the platform?”, “What did you
+offered by the platform. Once submitted, the request was sent                                      find clear or, on the contrary, confusing?”, and “What would
+by the administrator to the representative of the National                                         make this tool more useful in your daily practice?” Interviews
+Mutual Aid via their dedicated dashboard.                                                          were audio-recorded with participants’ consent, transcribed
+    The representative consulted the details of the request and                                    verbatim, and anonymized.
+proceeded to assign the intervention, specifying the type of                                           All interviews were conducted and transcribed in French;
+intervention envisaged (technical support/acquisition) as well as                                  excerpts reported in the manuscript (Table 2) were translated
+a provisional schedule, which led to the automatic updating of                                     into English by the authors for publication. To limit interpretive
+the request status. The integrated reporting system ensured                                        drift, translation followed a back-translation check: excerpts
+continuous stakeholder notification. The teacher received                                          were first translated into English by one author, then
+successive email notifications informing them of the evolution                                     independently back-translated into French by a second author,
+of the request status through the states: “during the                                              with the two French versions compared and discrepancies
+intervention” and then “validated treatment”.                                                      resolved by discussion; wording was kept close to the
+    After the validation of the processing of the request, and for                                 participants’ phrasing to preserve register and emphasis.
+constraints related to time and procedures, the pedagogical tool                                   Residual semantic nuances that resist direct translation (e.g.,
+was not directly manipulated by the learner in this phase.                                         idiomatic expressions) are flagged as a limitation of the
+Instead, a demonstration video of the tool was presented to                                        qualitative reporting.
+allow them to understand its main functionalities. The student                                         Transcripts were analyzed through an inductive thematic
+then connected to the platform via their learner account to                                        analysis: two of the authors independently coded the transcripts
+evaluate the tool according to several key dimensions:                                             line-by-line, derived an initial coding scheme, and reconciled
+accessibility, motivation, engagement and clarity. The                                             codes into four overarching categories (process clarity,
+evaluations were carried out using a graduated 0–5 scale                                           coordination/role structuring, perceived usefulness, and
+
+
+TABLE 2 Participant profiles, perceived benefits, limitations, and illustrative excerpts.
+
+
+ Participant profile                                     Perceived benefits                             Limitations noted                          Illustrative excerpt
+  Administrator (school principal)               Clearer alignment between internal and        Adoption depends on sustained engagement       “I can finally see, at a glance, who is
+                                                 external actors; centralized visibility of    from external partners                         responsible for what.”
+                                                 requests and roles
+
+  Teacher                                        Structured, formal channel to express         Time required to learn and use a new tool      “Before, this kind of request just got
+                                                 ICT-related needs for students with           alongside daily teaching duties                lost; now it is written down and
+                                                 special educational needs                                                                    tracked.”
+
+  Student with low vision (via                   Tool perceived as potentially accessible      Indirect perception only; no hands-on use,     “It looks like it could really help me
+  demonstration video — indirect                 and motivating, based on the video            so usability and engagement in real            read the board.”
+  perception of accessibility)                   demonstration                                 conditions remain untested
+
+  NGO/CRMEF partners                             Concept seen as innovative compared to        Limited availability for additional measures   “This is not common practice in how
+                                                 current, informal coordination practices      due to existing institutional/training         we currently select and coordinate
+                                                                                               commitments                                    ICT tools.”
+
+
+
+
+Frontiers in Education                                                                        06                                                                       frontiersin.org
+
+Machkour et al.                                                                                                       10.3389/feduc.2026.1890233
+
+
+
+
+limitations/constraints) through discussion until agreement was              than as evidence of its usability or educational effectiveness in
+reached; illustrative excerpts retained for reporting were selected          actual classroom use (Granić, 2022; Haleem et al., 2022).
+to represent each category. Given the small number of                             The representative of the National Mutual Aid expressed a very
+participants, this analysis is presented as an exploratory,                  positive appreciation of the collaborative platform concept,
+formative account rather than a statistically generalizable result.          describing it as innovative and not common in the current
+                                                                             practices of selection and coordination of ICT tools. He stressed
+                                                                             the clarity of the concept and its relevance with regard to the
+                                                                             social and educational missions of his institution. The trainer from
+3 Results                                                                    CRMEF insisted on the strategic importance of in-service teacher
+                                                                             training to ensure effective and sustainable ICT integration, while
+     Table 2 summarizes the main findings by participant profile,            noting that current organisational constraints—particularly
+including perceived benefits, limitations noted, and an                      mobilization for initial training missions—limit availability for
+illustrative anonymized excerpt drawn from the interview                     additional measures (Marikyan and Papagiannidis, 2021).
+transcripts for each profile.                                                     Nevertheless, the pilot experience highlights certain structural
+     The pilot experience highlights an overall positive reception of        and methodological limitations. The dependence on an indirect
+the platform, in particular with regard to the clarity of the needs          evaluation of tools by the student, based on video supports
+declaration process, the structuring of roles and the traceability           rather than manipulation in a real situation, restricts close
+of actions.                                                                  observation of actual uses and authentic interactions with digital
+     The teacher stressed the interest of having such a space to             devices. Added to this is the risk of resistance to change linked
+formally express needs related to ICT tools, especially when it              to a collaborative work culture that is still unevenly developed,
+comes to equipment adapted to students with special                          as well as a strong dependence on institutional support and
+educational needs. This perception is consistent with research               external partnerships whose sustainability is not always
+emphasizing that perceived usefulness is a central determinant               guaranteed. A further limitation concerns the size and
+of the intention to adopt educational technologies (Mustafa and              composition of the sample: the pilot involved only five
+Garcia, 2021).                                                               participants, one per stakeholder profile, and a single learner,
+     From the administrator’s point of view, the collaborative               which restricts the transferability of these findings to other
+dimension strengthens the alignment between institutional and                schools, profiles or disability types, and the results should
+external actors, in line with the co-decision and participatory              accordingly be read as preliminary, formative indications rather
+design approaches recommended in complex educational                         than conclusive evidence.
+contexts (Mourtzis et al., 2023; Ponce and Abdulrazak, 2022).                     Compared with existing systems, three categories are relevant:
+     The evaluation of the tool by the student was carried out on            (i) generic helpdesk and ticketing tools (e.g., Freshdesk, Zendesk)
+the basis of a demonstration video rather than hands-on use, for             handle request routing and status tracking but are not designed
+reasons of time and procedural constraints; consequently, it                 around educational needs, disability profiles, or pedagogical
+should be understood as an indirect perception of the tool’s                 alignment, and provide no link between a request and a curated
+perceived accessibility, motivation, engagement and clarity —                tool repository; (ii) Learning Management Systems (e.g.,
+that is, visual feedback on the video demonstration — rather                 Moodle, Canvas) support content delivery and teacher-student
+
+
+
+
+   FIGURE 4
+   SWOT analysis of the experimental set-up of the ICT platform.
+
+
+
+
+Frontiers in Education                                                  07                                                          frontiersin.org
+
+Machkour et al.                                                                                                           10.3389/feduc.2026.1890233
+
+
+
+
+communication but do not structure the upstream process by                         This study highlights the need to strengthen teacher training. It
+which ICT tools are identified, requested, and validated across                seems relevant to build an initial and continuing training plan
+multiple institutional stakeholders; and (iii) assistive-technology            based on the platform’s ICT tool repository in order to anticipate
+catalogues (e.g., the USAID ICT4E Toolkit, or national AT                      needs, reduce corrective requests in the field and promote a more
+databases) list tools matched to disabilities but provide no                   effective appropriation of ICT from the start of the profession.
+workflow for expressing needs, assigning a request to a
+competent partner, or tracking its resolution. The specific
+contribution of the proposed platform lies in integrating all                  5 Future directions
+three dimensions — a traceable, role-based request workflow; a
+needs-to-tool repository structured by disability type and                          This research suggests that, beyond the technical deployment of
+educational need; and multi-stakeholder coordination — within                  the platform, it would be useful to structure communities of
+a single environment designed for inclusive educational                        practice within and between institutions so that teachers,
+governance. This combination, to our knowledge, has not been                   administrators and partners can share use cases, analyze recurring
+integrated in a single system in the reviewed literature. Its added            requests, and co-develop inclusive educational solutions directly
+value over existing tools, however, remains to be demonstrated                 aligned with the ICT tool reference framework. From a scientific
+empirically in larger-scale, real-classroom conditions.                        perspective, future work would benefit from evaluating the impact
+     Beyond the platform’s technical workflow, the qualitative                 of the system in real-life situations and over a longer period of
+feedback in Table 2 and the SWOT analysis in Figure 4 identify                 time, examining the quality of use, the sustainability of multi-
+“administrative overload”, “time constraints”, and the “workload               stakeholder coordination, and the effects on pedagogical
+perceived by the trainer” as significant operational threats to                adaptations, learner engagement and the reduction of learning
+long-term adoption. These localized concerns echo established                  barriers, particularly in contexts marked by high heterogeneity
+findings on the relationship between digital literacy, professional            and organizational constraints.
+self-efficacy, and baseline technological readiness: low digital                    Building directly on the limitations of the present pilot, priority
+self-efficacy is associated with greater perceived workload and                should be given to (i) a larger-scale implementation involving
+slower technology adoption among practitioners (Öngören,                       multiple schools, several learners per disability type, and a fuller
+2021), which lends empirical support to this study’s concluding                range of ICT tools; (ii) a longitudinal evaluation following
+recommendation that systematic, targeted professional                          requests, tool deployment and stakeholder coordination over at
+development is a necessary precursor to reducing corrective-                   least one full school year; and (iii) the direct, hands-on use of
+request friction and easing role-based workflow adoption.                      assistive tools by learners in real classroom conditions, paired with
+                                                                               the measurement of concrete educational outcomes (e.g., task
+                                                                               completion, engagement indicators, and teacher-rated progress)
+4 Conclusion                                                                   rather than self-reported or video-based perceptions alone.
+                                                                                    On the technical side, and directly building on the
+    This article proposed a collaborative platform aimed at integrating        clarification in Section 2.2, a priority development item is the
+ICT based on the real needs of the field. The system seeks to structure        evolution of the ToolRating data model from a single (toolId,
+exchanges between educational actors and to make decisions clearer,            raterId) uniqueness constraint to a composite key
+more shared and more traceable, according to a simple operational              incorporating an evaluationPhase and a timestamp, so that the
+logic: identify needs, coordinate responses and ensure the follow-up           platform can log and compare successive, phase-tagged ratings
+of actions. The integrated ICT toolkit makes it possible to associate          (e.g., pre-classroom video demonstration vs. post-classroom
+each tool with a specific educational need, in particular for students         hands-on use) from the same rater over time, in direct support
+with special educational needs.                                                of the “continuous, collectively constructed adjustments” the
+    The pilot phase provided initial elements of feasibility. Feedback         platform is designed to enable.
+from the teacher, the administration and external partners is
+generally positive, highlighting the clarity of the process, the
+structuring of responsibilities and the interest of having a single            Data availability statement
+space to express and address ICT-related needs. The evaluation
+carried out by the student underscores the importance of                          The raw data supporting the conclusions of this article will be
+integrating user experience in tool selection and decision adjustment.         made available by the authors, without undue reservation.
+    However, several limitations must be considered. The
+evaluation of the tool was based on a video demonstration
+rather than observation in a real situation, which limits the                  Ethics statement
+analysis of uses and contextual constraints. In addition, the
+perceived workload and the availability of actors can hinder                       The requirement of ethical approval was waived by No formal
+larger-scale deployment. These results indicate that the success               Ethics Committee or Institutional Review Board (IRB) reviewed
+of the system depends as much on the support and organization                  this study for the studies involving humans because the study
+of the actors as on the technical solution. The very small                     involved human participants, including a minor student, and
+number of participants, including a single learner, further limits             required the collection of interview data and user feedback.
+the transferability of these findings and calls for caution in                 Ethical oversight was therefore necessary to ensure informed
+generalizing beyond the present pilot context.                                 consent, parental consent and student assent, confidentiality,
+
+
+Frontiers in Education                                                    08                                                             frontiersin.org
+
+Machkour et al.                                                                                                                                   10.3389/feduc.2026.1890233
+
+
+
+
+voluntary participation, and compliance with institutional                                     Conflict of interest
+regulations. As this was a minimal-risk, non-interventional
+educational pilot study, it was conducted under the official                                       The author(s) declared that this work was conducted in the
+authorization of the Provincial Directorate of Education (AREF                                 absence of any commercial or financial relationships that could be
+Casablanca-Settat), in accordance with the applicable national                                 construed as a potential conflict of interest.
+framework for this type of educational research. The studies
+were conducted in accordance with the local legislation and
+institutional requirements. Written informed consent for                                       Generative AI statement
+participation in this study was provided by the participants’
+legal guardians/next of kin.                                                                        The author(s) declared that generative AI was not used in the
+                                                                                               creation of this manuscript.
+                                                                                                    Any alternative text (alt text) provided alongside figures in this
+Author contributions                                                                           article has been generated by Frontiers with the support of
+                                                                                               artificial intelligence and reasonable efforts have been made to
+    MM: Conceptualization, Data curation, Formal analysis,                                     ensure accuracy, including review by the authors wherever
+Investigation, Methodology, Project administration, Resources,                                 possible. If you identify any issues, please contact us.
+Software, Supervision, Validation, Visualization, Writing – original
+draft, Writing – review & editing. LL: Data curation, Writing –
+original draft. SF: Supervision, Visualization, Writing – original                             Publisher’s note
+draft. KM: Supervision, Writing – original draft.
+                                                                                                   All claims expressed in this article are solely those of
+                                                                                               the authors and do not necessarily represent those of
+Funding                                                                                        their affiliated organizations, or those of the publisher,
+                                                                                               the editors and the reviewers. Any product that may be
+    The author(s) declared that financial support was not received                             evaluated in this article, or claim that may be made by
+for this work and/or its publication.                                                          its manufacturer, is not guaranteed or endorsed by the publisher.
+
+
+
+
+References
+Al-Rahmi, W. M., Alzahrani, A. I., Yahaya, N., Alalwan, N., and Kamin, Y. B. (2020).           Marikyan, D., and Papagiannidis, S. (2021). Unified Theory of Acceptance and Use of
+Digital communication: information and communication technology (ICT) usage for                Technology: A Review. Newcastle upon Tyne: Newcastle University Business School,
+education sustainability. Sustainability 12, 5052. doi: 10.3390/su12125052                     TheoryHub.
+Bouakka, O., and Chakouk, S. (2024). Appropriation du numérique: communication,                McCarthy, S., Rowan, W., Kahma, N., Lynch, L., and Ertiö, T. P. (2022). Open e-
+acceptation et usages — une analyse interdisciplinaire. Rev. Int. Rech. Sci. 2, 04.            learning platforms and the design–reality gap: an affordance theory perspective.
+doi: 10.5281/ZENODO.13386916                                                                   Inf. Technol. People 35, 74–98. doi: 10.1108/ITP-06-2021-0501
+Castellano-Beltran, A., Carballo, R., and Moriña, A. (2025). Benefits and challenges of        Mourtzis, D., Angelopoulos, J., and Panopoulos, N. (2023). The future of the human–
+inclusive emerging technologies in universities: analysis of the voice of students.            machine interface (HMI) in society 5.0. Future Internet 15, 162. doi: 10.3390/
+Educ. Inf. Technol. 30, 14539–14559. doi: 10.1007/s10639-025-13374-2                           fi15050162
+Dwivedi, Y. K., Rana, N. P., Jeyaraj, A., Clement, M., and Williams, M. D. (2019). Re-         Mustafa, A. S., and Garcia, M. B. (2021). “Theories integrated with technology
+examining the unified theory of acceptance and use of technology (UTAUT): towards              acceptance model (TAM) in online learning”, in 2021 1st Conference on Online
+a revised theoretical model. Inf. Syst. Front. 21, 719–734. doi: 10.1007/s10796-017-           Teaching for Mobile Education (OT4ME), 68–72. doi: 10.1109/OT4ME53559.2021.
+9774-y                                                                                         9638934
+Education, Audiovisual and Culture Executive Agency (2022). Towards                            Öngören, S. (2021). Investigation of the relationship between pre-school teachers’
+Equity and Inclusion in Higher Education in Europe. Brussels: Publications Office.             self-efficacy and technology attitude. Int. J. Mod. Educ. Stud. 5 (1), 205–223.
+doi: 10.2797/631280                                                                            doi: 10.51383/ijonmes.2021.90
+Foliard, S. (2021). Apprendre dans les écosystèmes éducatifs entrepreneuriaux. Rev.            Osborn, S. L. (2007). “Role-Based access control”, in Security, Privacy, and Trust in
+Int. PME 34, 118. doi: 10.7202/1084336ar                                                       Modern Data Management, eds. M. Petković, and W. Jonker (Berlin: Springer),
+                                                                                               55–70. doi: 10.1007/978-3-540-69861-6_5
+Granić, A. (2022). Educational technology adoption: a systematic review. Educ. Inf.
+Technol. 27, 9725–9744. doi: 10.1007/s10639-022-10951-7                                        Ponce, V., and Abdulrazak, B. (2022). Context-Aware End-user development review.
+                                                                                               Appl. Sci. 12, 479. doi: 10.3390/app12010479
+Haleem, A., Javaid, M., Qadri, M. A., and Suman, R. (2022). Understanding the role
+of digital technologies in education: a review. Sustain. Oper. Comput. 3, 275–285.             Schmidt, K., and Bannon, L. (1992). Taking CSCW seriously. Comput. Support. Coop.
+doi: 10.1016/j.susoc.2022.05.004                                                               Work 1, 7–40. doi: 10.1007/BF00752449
+Hutchison, K., Paatsch, L., and Cloonan, A. (2020). Reshaping home–school                      Sardohan-Yıldırım, A. E. (2023). Teachers’ professional values and their attitudes
+connections in the digital age: challenges for teachers and parents. E-Learn. Digit.           towards inclusive education. Int. J. Mod. Educ. Stud. 7 (2), 343–360. doi: 10.51383/
+Media 17, 167–182. doi: 10.1177/2042753019899527                                               ijonmes.2023.343
+Langrafe, T. D. F., Barakat, S. R., Stocker, F., and Boaventura, J. M. G. (2020). A            USAID (2018). Information and Communications Technology for Education (ICT4E)
+stakeholder theory approach to creating value in higher education institutions.                Toolkit. Washington, DC: United States Agency for International Development,
+Bottom Line 33, 297–313. doi: 10.1108/BL-03-2020-0021                                          EdTech Hub/Education Links.
+Machkour, M., Lamalif, L., Faris, S., Mansouri, K., and Akef, F. (2025). Rethinking the        Wakid, M., Ilma, A. Z., and Fatin, N. N. (2025). Multimodal system in human-
+integration of ICT in education: towards a communication model to promote                      machine interaction: a systematic review. Multidiscip. Rev. 9, 2026081. doi: 10.
+sustainable development. E3S Web Conf. 601, 00097. doi: 10.1051/e3sconf/202560100097           31893/multirev.2026081
+Mack, K. (2022). “Accessible communication and materials in higher education”, in              Wei, S., Zheng, R., Li, R., Shi, M., and Zhang, J. (2023). Measuring cognitive load of
+Proceedings of the 24th International ACM SIGACCESS Conference on Computers and                digital interface combining event-related potential and BubbleView. Brain Inform. 10,
+Accessibility. doi: 10.1145/3517428.3550408                                                    8. doi: 10.1186/s40708-023-00187-7
+
+
+
+
+Frontiers in Education                                                                    09                                                                        frontiersin.org

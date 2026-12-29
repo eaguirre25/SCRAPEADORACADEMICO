@@ -24,39 +24,50 @@
     }
   },
   "coverage": {
-    "records": 10341,
-    "with_raw_keywords": 10322,
-    "with_clean_keywords": 9564
+    "records": 15417,
+    "with_raw_keywords": 15404,
+    "with_clean_keywords": 14649
   },
   "by_source": {
     "OpenAlex": {
-      "records": 10159,
-      "with_raw_keywords": 10159,
-      "with_clean_keywords": 9407
+      "records": 15227,
+      "with_raw_keywords": 15227,
+      "with_clean_keywords": 14476
     },
     "OpenAlex | CONICET Digital": {
       "records": 24,
       "with_raw_keywords": 24,
-      "with_clean_keywords": 19
+      "with_clean_keywords": 20
     },
     "CONICET Digital": {
-      "records": 156,
-      "with_raw_keywords": 137,
-      "with_clean_keywords": 137
+      "records": 163,
+      "with_raw_keywords": 150,
+      "with_clean_keywords": 150
     },
     "CONICET Digital | OpenAlex": {
       "records": 2,
       "with_raw_keywords": 2,
+      "with_clean_keywords": 2
+    },
+    "RIAA-UNSAM": {
+      "records": 1,
+      "with_raw_keywords": 1,
       "with_clean_keywords": 1
     }
   },
   "provenance": {
-    "OpenAlex · keywords de indexación automática (no de autor)": 6650,
-    "OpenAlex · etiquetas de indexación; campo original no conservado": 3528,
-    "Fuentes combinadas; origen del campo sin trazabilidad": 17,
-    "sin registrar (OpenAlex) | OpenAlex · keywords de indexación automática (no de autor)": 1,
-    "Sin etiquetas en el registro": 19,
-    "Metadatos del proveedor; autoría de las palabras no comprobada": 126
+    "OpenAlex · keywords de indexación automática (no de autor)": 11719,
+    "OpenAlex · etiquetas de indexación; campo original no conservado": 3521,
+    "Fuentes combinadas; origen del campo sin trazabilidad": 14,
+    "sin registrar (OpenAlex) | OpenAlex · keywords de indexación automática (no de autor)": 4,
+    "sin registrar (OpenAlex | CONICET Digital) | CONICET Digital · dc:subject del repositorio (autor y catalogación sin distinguir)": 2,
+    "OpenAlex · keywords de indexación automática (no de autor) | sin registrar (OpenAlex)": 2,
+    "CONICET Digital · dc:subject del repositorio (autor y catalogación sin distinguir)": 13,
+    "Sin etiquetas en el registro": 13,
+    "Metadatos del proveedor; autoría de las palabras no comprobada": 126,
+    "OpenAlex · keywords de indexación automática (no de autor) | CONICET Digital · dc:subject del repositorio (autor y catalogación sin distinguir)": 1,
+    "sin registrar (CONICET Digital | OpenAlex) | CONICET Digital · dc:subject del repositorio (autor y catalogación sin distinguir)": 1,
+    "RIAA-UNSAM · dc:subject del repositorio (autor y catalogación sin distinguir)": 1
   },
   "limitations": [
     "La procedencia exacta de las etiquetas históricas no quedó registrada; la fuente del registro solo permite una inferencia.",
@@ -115,12 +126,12 @@
       "documents": 265
     },
     {
-      "term": "Geography",
-      "documents": 225
+      "term": "teachers",
+      "documents": 261
     },
     {
-      "term": "teachers",
-      "documents": 204
+      "term": "Geography",
+      "documents": 225
     },
     {
       "term": "Engineering",
@@ -135,8 +146,16 @@
       "documents": 155
     },
     {
+      "term": "principals",
+      "documents": 118
+    },
+    {
       "term": "Law",
       "documents": 101
+    },
+    {
+      "term": "leadership",
+      "documents": 90
     },
     {
       "term": "Management",
@@ -145,10 +164,6 @@
     {
       "term": "Principal (computer security)",
       "documents": 82
-    },
-    {
-      "term": "leadership",
-      "documents": 78
     },
     {
       "term": "Mathematics",
@@ -161,10 +176,6 @@
     {
       "term": "Economics",
       "documents": 69
-    },
-    {
-      "term": "principals",
-      "documents": 68
     },
     {
       "term": "Perspective (graphical)",
@@ -207,6 +218,14 @@
       "documents": 22
     },
     {
+      "term": "students",
+      "documents": 9
+    },
+    {
+      "term": "learning",
+      "documents": 7
+    },
+    {
       "term": "Component (thermodynamics)",
       "documents": 7
     },
@@ -223,19 +242,15 @@
       "documents": 6
     },
     {
-      "term": "students",
-      "documents": 6
-    },
-    {
       "term": "ESCUELA",
       "documents": 6
     },
     {
-      "term": "Focus (optics)",
-      "documents": 4
+      "term": "mathematics",
+      "documents": 5
     },
     {
-      "term": "learning",
+      "term": "Focus (optics)",
       "documents": 4
     },
     {
@@ -243,12 +258,12 @@
       "documents": 4
     },
     {
-      "term": "DOCENTES",
+      "term": "education",
       "documents": 3
     },
     {
-      "term": "mathematics",
-      "documents": 2
+      "term": "DOCENTES",
+      "documents": 3
     },
     {
       "term": "Educación",
@@ -263,7 +278,7 @@
       "documents": 1
     },
     {
-      "term": "education",
+      "term": "GESTIÓN",
       "documents": 1
     },
     {
@@ -280,6 +295,14 @@
     },
     {
       "term": "LIDERAZGO",
+      "documents": 1
+    },
+    {
+      "term": "Docentes",
+      "documents": 1
+    },
+    {
+      "term": "Teachers",
       "documents": 1
     },
     {
@@ -303,37 +326,47 @@
     {
       "original": "school leadership",
       "canonical": "liderazgo escolar",
-      "documents": 2844
+      "documents": 4035
     },
     {
       "original": "school management",
       "canonical": "gestión escolar",
-      "documents": 2022
+      "documents": 2903
     },
     {
       "original": "educational leadership",
       "canonical": "liderazgo educativo",
-      "documents": 1408
+      "documents": 1907
     },
     {
       "original": "instructional leadership",
       "canonical": "liderazgo instruccional",
-      "documents": 864
+      "documents": 1479
     },
     {
       "original": "educational management",
       "canonical": "gestión educativa",
-      "documents": 857
+      "documents": 1061
     },
     {
       "original": "inclusive education",
       "canonical": "educación inclusiva",
-      "documents": 466
+      "documents": 811
     },
     {
       "original": "transformational leadership",
       "canonical": "liderazgo transformacional",
-      "documents": 338
+      "documents": 608
+    },
+    {
+      "original": "distributed leadership",
+      "canonical": "liderazgo distribuido",
+      "documents": 360
+    },
+    {
+      "original": "professional development",
+      "canonical": "desarrollo profesional",
+      "documents": 334
     },
     {
       "original": "Educational leadership",
@@ -341,19 +374,24 @@
       "documents": 317
     },
     {
-      "original": "distributed leadership",
-      "canonical": "liderazgo distribuido",
-      "documents": 221
-    },
-    {
       "original": "pedagogical leadership",
       "canonical": "liderazgo pedagógico",
-      "documents": 211
+      "documents": 275
     },
     {
       "original": "leadership styles",
       "canonical": "estilo de liderazgo",
-      "documents": 207
+      "documents": 267
+    },
+    {
+      "original": "parental involvement",
+      "canonical": "participación familiar",
+      "documents": 245
+    },
+    {
+      "original": "secondary education",
+      "canonical": "educación secundaria",
+      "documents": 186
     },
     {
       "original": "Qualitative research",
@@ -361,29 +399,19 @@
       "documents": 171
     },
     {
-      "original": "professional development",
-      "canonical": "desarrollo profesional",
-      "documents": 167
-    },
-    {
-      "original": "secondary education",
-      "canonical": "educación secundaria",
-      "documents": 125
-    },
-    {
       "original": "Leadership style",
       "canonical": "estilo de liderazgo",
       "documents": 109
     },
     {
-      "original": "parental involvement",
-      "canonical": "participación familiar",
-      "documents": 104
-    },
-    {
       "original": "Instructional leadership",
       "canonical": "liderazgo instruccional",
       "documents": 85
+    },
+    {
+      "original": "inclusive leadership",
+      "canonical": "liderazgo inclusivo",
+      "documents": 72
     },
     {
       "original": "Coronavirus disease 2019 (COVID-19)",
@@ -396,9 +424,9 @@
       "documents": 59
     },
     {
-      "original": "inclusive leadership",
-      "canonical": "liderazgo inclusivo",
-      "documents": 43
+      "original": "artificial intelligence",
+      "canonical": "inteligencia artificial",
+      "documents": 40
     },
     {
       "original": "Focus group",
@@ -431,14 +459,9 @@
       "documents": 27
     },
     {
-      "original": "artificial intelligence",
-      "canonical": "inteligencia artificial",
-      "documents": 25
-    },
-    {
       "original": "gender equity",
       "canonical": "equidad de género",
-      "documents": 11
+      "documents": 17
     },
     {
       "original": "Educational management",
@@ -451,14 +474,14 @@
       "documents": 7
     },
     {
+      "original": "machine learning",
+      "canonical": "aprendizaje automático",
+      "documents": 5
+    },
+    {
       "original": "School administration",
       "canonical": "administración escolar",
       "documents": 4
-    },
-    {
-      "original": "machine learning",
-      "canonical": "aprendizaje automático",
-      "documents": 3
     },
     {
       "original": "Machine learning",
@@ -476,6 +499,11 @@
       "documents": 2
     },
     {
+      "original": "Educational Management",
+      "canonical": "gestión educativa",
+      "documents": 2
+    },
+    {
       "original": "ethnography",
       "canonical": "etnografía",
       "documents": 1
@@ -483,6 +511,16 @@
     {
       "original": "thematic analysis",
       "canonical": "análisis temático",
+      "documents": 1
+    },
+    {
+      "original": "GESTION ESCOLAR",
+      "canonical": "gestión escolar",
+      "documents": 1
+    },
+    {
+      "original": "Secondary Education",
+      "canonical": "educación secundaria",
       "documents": 1
     },
     {
@@ -499,413 +537,413 @@
   "top_clean_terms": [
     {
       "term": "liderazgo escolar",
-      "documents": 2844,
-      "idf": 2.212548
+      "documents": 4036,
+      "idf": 2.288938
     },
     {
       "term": "school principals",
-      "documents": 2358,
-      "idf": 2.399873
+      "documents": 3540,
+      "idf": 2.420031
     },
     {
       "term": "gestión escolar",
-      "documents": 2028,
-      "idf": 2.550568
+      "documents": 2912,
+      "idf": 2.615257
     },
     {
       "term": "liderazgo educativo",
-      "documents": 1722,
-      "idf": 2.714044
-    },
-    {
-      "term": "liderazgo instruccional",
-      "documents": 949,
-      "idf": 3.309404
-    },
-    {
-      "term": "gestión educativa",
-      "documents": 870,
-      "idf": 3.396224
+      "documents": 2219,
+      "idf": 2.886933
     },
     {
       "term": "teacher professional development",
-      "documents": 833,
-      "idf": 3.439632
+      "documents": 1743,
+      "idf": 3.128259
     },
     {
-      "term": "pedagogy",
-      "documents": 645,
-      "idf": 3.695066
+      "term": "liderazgo instruccional",
+      "documents": 1564,
+      "idf": 3.236555
     },
     {
-      "term": "public schools",
-      "documents": 515,
-      "idf": 3.919759
+      "term": "gestión educativa",
+      "documents": 1077,
+      "idf": 3.609333
     },
     {
       "term": "educación inclusiva",
-      "documents": 466,
-      "idf": 4.019537
+      "documents": 811,
+      "idf": 3.892695
     },
     {
-      "term": "educational quality",
-      "documents": 459,
-      "idf": 4.034639
+      "term": "public schools",
+      "documents": 727,
+      "idf": 4.001895
+    },
+    {
+      "term": "pedagogy",
+      "documents": 647,
+      "idf": 4.118305
     },
     {
       "term": "teacher perceptions",
-      "documents": 424,
-      "idf": 4.113777
-    },
-    {
-      "term": "education policy",
-      "documents": 405,
-      "idf": 4.159513
-    },
-    {
-      "term": "academic performance",
-      "documents": 384,
-      "idf": 4.212623
+      "documents": 639,
+      "idf": 4.130727
     },
     {
       "term": "liderazgo transformacional",
-      "documents": 365,
-      "idf": 4.263233
+      "documents": 635,
+      "idf": 4.136997
+    },
+    {
+      "term": "educational quality",
+      "documents": 590,
+      "idf": 4.21038
+    },
+    {
+      "term": "academic performance",
+      "documents": 587,
+      "idf": 4.215469
+    },
+    {
+      "term": "education policy",
+      "documents": 565,
+      "idf": 4.253602
+    },
+    {
+      "term": "elementary school",
+      "documents": 548,
+      "idf": 4.284097
     },
     {
       "term": "democratic school management",
-      "documents": 363,
-      "idf": 4.268712
-    },
-    {
-      "term": "covid-19 pandemic",
-      "documents": 343,
-      "idf": 4.325224
-    },
-    {
-      "term": "public relations",
-      "documents": 337,
-      "idf": 4.34282
-    },
-    {
-      "term": "school administrators",
-      "documents": 319,
-      "idf": 4.397545
-    },
-    {
-      "term": "estilo de liderazgo",
-      "documents": 315,
-      "idf": 4.410124
+      "documents": 505,
+      "idf": 4.365659
     },
     {
       "term": "teacher performance",
-      "documents": 302,
-      "idf": 4.452133
-    },
-    {
-      "term": "mathematics education",
-      "documents": 299,
-      "idf": 4.462083
+      "documents": 489,
+      "idf": 4.39779
     },
     {
       "term": "school governance",
-      "documents": 290,
-      "idf": 4.492543
+      "documents": 461,
+      "idf": 4.456631
     },
     {
       "term": "educational equity",
-      "documents": 286,
-      "idf": 4.506384
+      "documents": 455,
+      "idf": 4.469703
+    },
+    {
+      "term": "school administrators",
+      "documents": 443,
+      "idf": 4.496371
+    },
+    {
+      "term": "principal leadership",
+      "documents": 421,
+      "idf": 4.54719
+    },
+    {
+      "term": "covid-19 pandemic",
+      "documents": 409,
+      "idf": 4.576038
+    },
+    {
+      "term": "school improvement",
+      "documents": 407,
+      "idf": 4.580928
+    },
+    {
+      "term": "desarrollo profesional",
+      "documents": 393,
+      "idf": 4.615845
+    },
+    {
+      "term": "school culture",
+      "documents": 379,
+      "idf": 4.652024
+    },
+    {
+      "term": "school climate",
+      "documents": 377,
+      "idf": 4.657301
+    },
+    {
+      "term": "estilo de liderazgo",
+      "documents": 375,
+      "idf": 4.662606
+    },
+    {
+      "term": "liderazgo distribuido",
+      "documents": 367,
+      "idf": 4.684113
+    },
+    {
+      "term": "public relations",
+      "documents": 344,
+      "idf": 4.748651
+    },
+    {
+      "term": "secondary schools",
+      "documents": 337,
+      "idf": 4.76915
+    },
+    {
+      "term": "mathematics education",
+      "documents": 320,
+      "idf": 4.820754
+    },
+    {
+      "term": "teacher motivation",
+      "documents": 305,
+      "idf": 4.868611
+    },
+    {
+      "term": "educational innovation",
+      "documents": 304,
+      "idf": 4.871884
+    },
+    {
+      "term": "educational technology",
+      "documents": 288,
+      "idf": 4.925769
+    },
+    {
+      "term": "liderazgo pedagógico",
+      "documents": 275,
+      "idf": 4.971795
+    },
+    {
+      "term": "principal training",
+      "documents": 272,
+      "idf": 4.982724
     },
     {
       "term": "medical education",
       "documents": 264,
-      "idf": 4.586136
+      "idf": 5.012466
     },
     {
-      "term": "school improvement",
-      "documents": 262,
-      "idf": 4.593712
-    },
-    {
-      "term": "school climate",
-      "documents": 233,
-      "idf": 4.710545
-    },
-    {
-      "term": "liderazgo distribuido",
-      "documents": 228,
-      "idf": 4.732144
-    },
-    {
-      "term": "desarrollo profesional",
-      "documents": 226,
-      "idf": 4.740916
-    },
-    {
-      "term": "elementary school",
-      "documents": 215,
-      "idf": 4.790587
-    },
-    {
-      "term": "liderazgo pedagógico",
-      "documents": 211,
-      "idf": 4.80928
-    },
-    {
-      "term": "principal leadership",
-      "documents": 207,
-      "idf": 4.828328
-    },
-    {
-      "term": "educational innovation",
-      "documents": 207,
-      "idf": 4.828328
-    },
-    {
-      "term": "educational technology",
-      "documents": 192,
-      "idf": 4.903176
-    },
-    {
-      "term": "principal training",
-      "documents": 187,
-      "idf": 4.929424
-    },
-    {
-      "term": "school culture",
-      "documents": 187,
-      "idf": 4.929424
-    },
-    {
-      "term": "educational institutions",
-      "documents": 186,
-      "idf": 4.934757
-    },
-    {
-      "term": "investigación cualitativa",
-      "documents": 173,
-      "idf": 5.006811
-    },
-    {
-      "term": "teacher motivation",
-      "documents": 172,
-      "idf": 5.012574
+      "term": "artificial intelligence in education",
+      "documents": 258,
+      "idf": 5.035368
     },
     {
       "term": "primary education",
-      "documents": 170,
-      "idf": 5.024202
+      "documents": 254,
+      "idf": 5.050932
     }
   ],
   "sensitivity": {
     "exploratory": {
       "label": "Exploratoria · ≥ 0,10",
-      "edges": 427433,
-      "connected_records": 8717,
-      "isolated_records": 1624,
-      "components_with_links": 36,
-      "largest_component": 8589,
-      "density": 0.00799493556007083
+      "edges": 658510,
+      "connected_records": 13565,
+      "isolated_records": 1852,
+      "components_with_links": 39,
+      "largest_component": 13430,
+      "density": 0.005541416532521823
     },
     "balanced": {
       "label": "Intermedia · ≥ 0,20",
-      "edges": 49201,
-      "connected_records": 5448,
-      "isolated_records": 4893,
-      "components_with_links": 195,
-      "largest_component": 4880,
-      "density": 0.0009202818324533785
+      "edges": 62429,
+      "connected_records": 7662,
+      "isolated_records": 7755,
+      "components_with_links": 328,
+      "largest_component": 6815,
+      "density": 0.0005253452380507583
     },
     "strict": {
       "label": "Estricta · ≥ 0,30",
-      "edges": 11934,
-      "connected_records": 2800,
-      "isolated_records": 7541,
-      "components_with_links": 301,
-      "largest_component": 2047,
-      "density": 0.00022321992212553848
+      "edges": 14018,
+      "connected_records": 3440,
+      "isolated_records": 11977,
+      "components_with_links": 399,
+      "largest_component": 2429,
+      "density": 0.00011796263830904757
     },
     "jaccard_control": {
       "label": "Jaccard simple · ≥ 0,20",
-      "edges": 353498,
-      "connected_records": 7614,
-      "isolated_records": 2727,
-      "components_with_links": 68,
-      "largest_component": 7397,
-      "density": 0.006612015755952204
+      "edges": 483404,
+      "connected_records": 11269,
+      "isolated_records": 4148,
+      "components_with_links": 119,
+      "largest_component": 10931,
+      "density": 0.0040678849485766035
     }
   },
   "topic_comparison": {
     "bertopic-macros": {
       "exploratory": {
-        "eligible_edges": 132747,
-        "same_topic_edges": 32598,
-        "same_topic_share": 0.2455648715225203,
-        "all_assigned_pair_same_topic_share": 0.04610162211526591,
+        "eligible_edges": 197652,
+        "same_topic_edges": 42039,
+        "same_topic_share": 0.21269200412846823,
+        "all_assigned_pair_same_topic_share": 0.036782882530731933,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 17205,
-        "same_topic_edges": 6370,
-        "same_topic_share": 0.37024120895088636,
-        "all_assigned_pair_same_topic_share": 0.04610162211526591,
+        "eligible_edges": 22260,
+        "same_topic_edges": 7214,
+        "same_topic_share": 0.3240790655884995,
+        "all_assigned_pair_same_topic_share": 0.036782882530731933,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 4295,
-        "same_topic_edges": 1956,
-        "same_topic_share": 0.45541327124563447,
-        "all_assigned_pair_same_topic_share": 0.04610162211526591,
+        "eligible_edges": 5236,
+        "same_topic_edges": 2159,
+        "same_topic_share": 0.41233766233766234,
+        "all_assigned_pair_same_topic_share": 0.036782882530731933,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "jaccard_control": {
-        "eligible_edges": 109119,
-        "same_topic_edges": 21659,
-        "same_topic_share": 0.19848972222985914,
-        "all_assigned_pair_same_topic_share": 0.04610162211526591,
+        "eligible_edges": 144537,
+        "same_topic_edges": 23958,
+        "same_topic_share": 0.16575686502418066,
+        "all_assigned_pair_same_topic_share": 0.036782882530731933,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       }
     },
     "bertopic-subtopics": {
       "exploratory": {
-        "eligible_edges": 52771,
-        "same_topic_edges": 8702,
-        "same_topic_share": 0.1649011767827026,
-        "all_assigned_pair_same_topic_share": 0.0294227294718154,
+        "eligible_edges": 88777,
+        "same_topic_edges": 15894,
+        "same_topic_share": 0.17903285760951598,
+        "all_assigned_pair_same_topic_share": 0.037371244252368714,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 7261,
-        "same_topic_edges": 2055,
-        "same_topic_share": 0.2830188679245283,
-        "all_assigned_pair_same_topic_share": 0.0294227294718154,
+        "eligible_edges": 10693,
+        "same_topic_edges": 3005,
+        "same_topic_share": 0.2810249696062845,
+        "all_assigned_pair_same_topic_share": 0.037371244252368714,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 1986,
-        "same_topic_edges": 751,
-        "same_topic_share": 0.378147029204431,
-        "all_assigned_pair_same_topic_share": 0.0294227294718154,
+        "eligible_edges": 2547,
+        "same_topic_edges": 996,
+        "same_topic_share": 0.3910482921083628,
+        "all_assigned_pair_same_topic_share": 0.037371244252368714,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "jaccard_control": {
-        "eligible_edges": 39607,
-        "same_topic_edges": 5421,
-        "same_topic_share": 0.13686974524705228,
-        "all_assigned_pair_same_topic_share": 0.0294227294718154,
+        "eligible_edges": 62904,
+        "same_topic_edges": 9424,
+        "same_topic_share": 0.1498155920132265,
+        "all_assigned_pair_same_topic_share": 0.037371244252368714,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       }
     },
     "stm-es": {
       "exploratory": {
-        "eligible_edges": 43609,
-        "same_topic_edges": 15652,
-        "same_topic_share": 0.3589167373707262,
-        "all_assigned_pair_same_topic_share": 0.07609271374793175,
+        "eligible_edges": 48623,
+        "same_topic_edges": 17064,
+        "same_topic_share": 0.35094502601649424,
+        "all_assigned_pair_same_topic_share": 0.07768604305238384,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 4585,
-        "same_topic_edges": 2844,
-        "same_topic_share": 0.6202835332606325,
-        "all_assigned_pair_same_topic_share": 0.07609271374793175,
+        "eligible_edges": 4918,
+        "same_topic_edges": 2978,
+        "same_topic_share": 0.6055307035380236,
+        "all_assigned_pair_same_topic_share": 0.07768604305238384,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 1126,
-        "same_topic_edges": 801,
-        "same_topic_share": 0.7113676731793961,
-        "all_assigned_pair_same_topic_share": 0.07609271374793175,
+        "eligible_edges": 1164,
+        "same_topic_edges": 809,
+        "same_topic_share": 0.6950171821305842,
+        "all_assigned_pair_same_topic_share": 0.07768604305238384,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "jaccard_control": {
-        "eligible_edges": 25296,
-        "same_topic_edges": 10219,
-        "same_topic_share": 0.40397691334598357,
-        "all_assigned_pair_same_topic_share": 0.07609271374793175,
+        "eligible_edges": 27433,
+        "same_topic_edges": 10837,
+        "same_topic_share": 0.3950351766121095,
+        "all_assigned_pair_same_topic_share": 0.07768604305238384,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       }
     },
     "stm-en": {
       "exploratory": {
-        "eligible_edges": 158232,
-        "same_topic_edges": 29062,
-        "same_topic_share": 0.18366702057738005,
-        "all_assigned_pair_same_topic_share": 0.06307547135398418,
+        "eligible_edges": 228887,
+        "same_topic_edges": 52523,
+        "same_topic_share": 0.22947131117101452,
+        "all_assigned_pair_same_topic_share": 0.07287984378485027,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 25278,
-        "same_topic_edges": 5762,
-        "same_topic_share": 0.2279452488329773,
-        "all_assigned_pair_same_topic_share": 0.06307547135398418,
+        "eligible_edges": 30586,
+        "same_topic_edges": 9695,
+        "same_topic_share": 0.3169750866409468,
+        "all_assigned_pair_same_topic_share": 0.07287984378485027,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 6848,
-        "same_topic_edges": 1728,
-        "same_topic_share": 0.2523364485981308,
-        "all_assigned_pair_same_topic_share": 0.06307547135398418,
+        "eligible_edges": 7861,
+        "same_topic_edges": 2767,
+        "same_topic_share": 0.3519908408599415,
+        "all_assigned_pair_same_topic_share": 0.07287984378485027,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "jaccard_control": {
-        "eligible_edges": 143447,
-        "same_topic_edges": 24334,
-        "same_topic_share": 0.16963756648797118,
-        "all_assigned_pair_same_topic_share": 0.06307547135398418,
+        "eligible_edges": 192533,
+        "same_topic_edges": 36088,
+        "same_topic_share": 0.18743799764196267,
+        "all_assigned_pair_same_topic_share": 0.07287984378485027,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       }
     },
     "stm-pt": {
       "exploratory": {
-        "eligible_edges": 29875,
-        "same_topic_edges": 14348,
-        "same_topic_share": 0.48026778242677826,
-        "all_assigned_pair_same_topic_share": 0.301952784870809,
+        "eligible_edges": 50131,
+        "same_topic_edges": 22528,
+        "same_topic_share": 0.44938261754203984,
+        "all_assigned_pair_same_topic_share": 0.24311265817242436,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 3808,
-        "same_topic_edges": 2297,
-        "same_topic_share": 0.603203781512605,
-        "all_assigned_pair_same_topic_share": 0.301952784870809,
+        "eligible_edges": 5172,
+        "same_topic_edges": 3115,
+        "same_topic_share": 0.6022815158546017,
+        "all_assigned_pair_same_topic_share": 0.24311265817242436,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 977,
-        "same_topic_edges": 652,
-        "same_topic_share": 0.6673490276356192,
-        "all_assigned_pair_same_topic_share": 0.301952784870809,
+        "eligible_edges": 1201,
+        "same_topic_edges": 817,
+        "same_topic_share": 0.6802664446294754,
+        "all_assigned_pair_same_topic_share": 0.24311265817242436,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "jaccard_control": {
-        "eligible_edges": 19408,
-        "same_topic_edges": 9063,
-        "same_topic_share": 0.46697238252267104,
-        "all_assigned_pair_same_topic_share": 0.301952784870809,
+        "eligible_edges": 28988,
+        "same_topic_edges": 12894,
+        "same_topic_share": 0.4448047467917759,
+        "all_assigned_pair_same_topic_share": 0.24311265817242436,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       }
     },
     "legacy-stm": {
       "exploratory": {
-        "eligible_edges": 4762,
-        "same_topic_edges": 859,
-        "same_topic_share": 0.18038639227215456,
+        "eligible_edges": 5004,
+        "same_topic_edges": 888,
+        "same_topic_share": 0.1774580335731415,
         "all_assigned_pair_same_topic_share": 0.08663640409434802,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "balanced": {
-        "eligible_edges": 1124,
-        "same_topic_edges": 248,
-        "same_topic_share": 0.2206405693950178,
+        "eligible_edges": 1185,
+        "same_topic_edges": 255,
+        "same_topic_share": 0.21518987341772153,
         "all_assigned_pair_same_topic_share": 0.08663640409434802,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
       "strict": {
-        "eligible_edges": 354,
-        "same_topic_edges": 100,
-        "same_topic_share": 0.2824858757062147,
+        "eligible_edges": 385,
+        "same_topic_edges": 107,
+        "same_topic_share": 0.2779220779220779,
         "all_assigned_pair_same_topic_share": 0.08663640409434802,
         "note": "Comparación descriptiva; universos distintos y datos relacionados. No es prueba de validez ni causalidad."
       },
@@ -920,9 +958,9 @@
   },
   "legacy": {
     "label": "Criterio anterior de coincidencias exactas",
-    "edges": 4801,
-    "connected_records": 3093,
-    "isolated_records": 7248,
+    "edges": 6763,
+    "connected_records": 4435,
+    "isolated_records": 10982,
     "keyword_limit": 12,
     "max_document_frequency": 40,
     "min_shared": 2

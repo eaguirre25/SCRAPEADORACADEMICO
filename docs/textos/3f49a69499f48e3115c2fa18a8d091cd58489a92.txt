@@ -1,0 +1,414 @@
+ISSN: 2321-9939 | ©IJEDR 2026                                    September 2026, Volume 14, Issue 3 |
+                                                                                  www.ijedr.org
+
+
+      Smart School Management System: A Digital
+           Transformation Approach Using
+                   PHP and MySQL
+ Mukesh Muni Raj (M.tech-CS,B.tech-IT , M.sc-IT,BLIS,MLIS, FDP-IIT Kanpur(Cyber Security/ PHP & Mysql)
+  ,FDP-IIT Roorkee (Data Science using Python /Machine Learning Techniques for Deepfake Detections), Member
+                                       ISCA ,UGC-NET (Qualified) Patna, India
+                                              mukeshmuniraj11@gmail.com
+
+
+
+
+ABSTRACT: SMART SCHOOL MANAGEMENT SYSTEM: A DIGITAL TRANSFORMATION APPROACH USING PHP
+AND MYSQL
+
+
+
+In today's era, a Smart School Management System is considered a vital tool, as the need for streamlined administration
+has become increasingly significant. Previously, managing school data manually was a difficult and time-consuming
+process. It required substantial human and stationery resources, as well as dedicated administrators to oversee the entire
+operation. Consolidating data from various school departments into a centralized, interconnected database was a major
+challenge. Furthermore, securely preserving data over long periods, retrieving specific information when needed, and
+analyzing historical records were complex processes. Consequently, the adoption of Smart School Management
+Systems has become crucial in the modern age. The Smart School Management System is a dynamic, web-based
+application built using PHP that facilitates real-time data monitoring. The system features two types of logins: Super
+Admin and Sub-Admin. The Super Admin has the authority to grant specific permissions to Sub-Admins, ensuring they
+can only perform tasks for which they are authorized. Key features of the system include student registration, profile
+updates, ID card generation, leave management, attendance tracking, fee management, assignment handling, staff
+registration, and reporting. It also incorporates online class management and an examination management system. A
+distinctive feature of this platform is the generation of parent ID cards linked directly to the student. These cards contain
+information about authorized guardians or individuals permitted to pick up the child, which is essential for security and
+verification purposes. Additionally, the system includes a smart student login portal where students can view homework,
+submit assignments, apply for leave online, and check their attendance records. Teachers and administrators can also
+send comments or important messages directly to students through this portal. Overall, this paperless system offers an
+excellent way to track student activities in real-time, enabling parents or guardians to stay fully informed about their
+child's daily progress. From another perspective, this system assists teachers and administrators in managing attendance
+and promoting students to the next grade. This approach not only reduces the need for manpower and stationery but
+also makes the entire process paperless, thereby easing the financial burden on school management. The system
+simplifies tasks such as assigning class-specific homework, holiday assignments, and remarks, as well as sending
+essential alert messages. Consequently, managing a large number of students and their academic records becomes much
+easier. This setup significantly reduces the teachers' workload, allowing them more time to focus on both academics
+and extracurricular activities—which is crucial for the holistic development of students. The third component of the
+school management system incorporates specialized functions for staff and fee management. This system not only
+
+      IJEDR2603452         International Journal of Engineering Development and Research (www.ijedr.org)          189
+
+            ISSN: 2321-9939 | ©IJEDR 2026                                  September 2026, Volume 14, Issue 3 |
+                                                                                www.ijedr.org
+
+handles staff administration but also ensures transparency in student fee management. It offers financial flexibility,
+thereby strengthening the school's economic position and helping to prevent financial irregularities. This smart
+management system not only digitizes operations in real-time but is also considered environmentally friendly, as it
+enables paperless processes. This approach strengthens the management financially while promoting sustainability. A
+standout feature is the exam management system; complex tasks—such as generating and displaying mark sheets and
+issuing admit cards—are easily handled by this smart system. Consequently, it is proving to be highly beneficial for the
+modern era.
+
+
+KEYWORDS: Academic Performance Tracking, Digital Assignment Management, Student/Parent Mobile App
+Portal, Fee Management, Student / Teacher Leave Management, Student Smart dairy, Student Security, Online Class
+facility, Digital Attendance for student, etc.
+
+
+INTRODUCTION
+
+
+Smart School Management System
+
+
+This smart school management system portal is a dynamic, real-time system built using PHP. Manual management
+systems have become cumbersome and time-consuming; they not only compromise data security but also pose
+significant challenges for long-term data preservation. Consequently, there is a modern need for a smart school
+management system that saves time and facilitates real-time data reporting and management. This system operates
+efficiently with minimal resources and requires no external API support, making it an excellent solution for managing
+and reporting real-time data.
+
+
+The system supports three user roles: Super Admin, Sub-Admin, and Student/Parent Admin. The Super Admin has the
+authority to create Sub-Admin and Student Admin accounts. The portal features a dashboard that displays real-time
+data regarding total registered students, active and inactive students, school branches, school vehicles, new admissions,
+current-year statistics, and outstanding fees. It includes a 'Student' menu with features such as new admissions, student
+lists, student promotion, ID card generation, leave management, and school leaving certificates. The 'New Admission'
+section enables paperless enrollment. The ID card feature allows for the generation of digital ID cards for registered
+and active students. Additionally, the leave management system allows students to view their leave requests directly
+through their login portals.
+
+
+It also includes a 'Teacher Admin' menu offering options to mark attendance, generate attendance reports, assign
+homework and assignments, view homework lists, manage holidays and class periods, conduct online classes, and
+manage parent ID cards. The attendance section facilitates class-wise attendance tracking and report generation.
+Through the assignment menu, teachers can assign class-specific homework and assignments, which students can view
+via their login portals. The Parent ID Card feature is designed with student safety in mind; authorized individuals or
+guardians can use these cards when picking up the children. Additionally, class teachers can schedule online classes for
+specific situations, allowing students to join sessions directly through their own login accounts.
+
+
+
+      IJEDR2603452         International Journal of Engineering Development and Research (www.ijedr.org)       190
+
+           ISSN: 2321-9939 | ©IJEDR 2026                                   September 2026, Volume 14, Issue 3 |
+                                                                                www.ijedr.org
+
+It also includes an 'Employee' menu featuring sub-menus for adding employees, viewing the employee list, generating
+ID cards, managing leave, and issuing experience or NOC certificates. Staff members can be added and their ID cards
+created using the 'Add New Employee' option. This menu also facilitates the generation of experience certificates and
+NOCs. The leave management system is a robust feature that tracks and manages employee leave, simplifying the
+process of accounting for leave details when calculating salaries.
+
+
+A 'Payment' menu is provided, containing sub-menus for fee collection, fee structures, payment reports, and fee cards.
+The system enables admins and sub-admins to collect fees and view real-time fee reports for students. A major
+advantage is that students can easily view their fee payment reports through their own login portals.
+
+
+It also includes a 'Reports' menu, offering various reporting features such as student reports, employee reports, fee
+reports, and details regarding outstanding student fees. The implemented reporting system not only provides real-time
+digital reports to students and administrators but also greatly simplifies monitoring and management.
+
+
+This smart school portal provides login facilities for teachers and sub-admins, allowing sub-admins to generate class-
+wise mark sheets. It also facilitates the assignment of daily homework, holiday homework, and class assignments, as
+well as the conduct of online classes. Essentially, this system functions like a digital student diary, where every update
+appears in the student's login account. This setup allows parents and guardians to monitor the student's daily routine in
+real-time. Additionally, teachers can provide feedback regarding the student's dietary habits, which parents can view
+through the student login.
+
+
+The portal features a student login that enables children and their guardians to review daily routines, the digital diary,
+and information on healthy eating habits. This login facilitates the tracking of daily activities and helps identify the
+child's strengths and areas for improvement, thereby aiding in the enhancement of their academic performance and
+moral development.
+
+
+METHODOLOGY
+
+
+The PHP-based Smart School Management System is an online platform designed for real-time data analysis and
+management. It operates independently, without relying on external sensor devices or third-party APIs. The system is
+built using HTML, JavaScript, jQuery, CSS, and Bootstrap for the frontend; PHP for server-side scripting; and MySQL
+for the backend database. It has been developed with modern requirements and current standards in mind. We recognize
+that the number of schools has increased significantly in recent times, and managing a school is a complex task. Under
+manual systems, aligning student and teacher schedules with educational activities—and effectively managing and
+analyzing these activities—is extremely difficult. Such shortcomings can hinder academic performance and make it
+challenging for teachers and parents to track students' daily activities. Traditional manual processes—such as taking
+attendance, assigning tasks to teachers and students, and organizing extracurricular activities—consume excessive time
+and resources; this system is designed to largely eliminate these issues. Beyond managing administrative tasks, the
+system simplifies the process for teachers to report daily assignments and activities, enabling parents to monitor their
+children's academic progress and participation in extracurricular activities in real-time. Designed with a paperless
+
+      IJEDR2603452           International Journal of Engineering Development and Research (www.ijedr.org)     191
+
+              ISSN: 2321-9939 | ©IJEDR 2026                               September 2026, Volume 14, Issue 3 |
+                                                                               www.ijedr.org
+
+approach, the system reduces the financial burden on both parents and the school administration. It also facilitates
+remote classes during disruptions such as a pandemic. Importantly, the system not only streamlines monitoring but also
+simplifies the creation of mark sheets and the preparation or distribution of assignments for teachers. Teachers utilize
+their spare time to provide extra attention to students who are academically weak, helping them improve in challenging
+subjects. The system facilitates virtual interactions between parents, students, principals, and teachers; this enables
+parents to attend virtual parent-teacher meetings, thereby saving time and allowing them to stay informed about their
+children's activities amidst their busy lives—a feature that has benefited a large number of parents. A key facility
+provided for parents is the "Smart Diary" system, integrated into the student login, which allows parents to view daily
+homework and assignments. Parents can also submit leave applications through this portal—subject to approval by the
+principal or administrator—ensuring easy access to all relevant information. Furthermore, the system significantly
+assists the school administration in managing daily operations and optimizing the use of stationery and resources,
+thereby reducing financial burdens. In essence, various routine tasks—such as generating student ID cards, recording
+online attendance, processing annual student promotions, defining fee structures, and assigning subjects and classes to
+teachers—can all be efficiently handled by this smart system. Thus, in today's modern era, the smart school management
+system not only ensures transparency in operations but also greatly facilitates the smooth and easy execution of tasks.
+
+
+Software Requirements:
+The front-end of this system uses HTML5, CSS, JavaScript, Bootstrap, and jQuery, while the server-side language used
+is PHP. The backend database used is MySQL.
+
+
+Operating System: The system is use Ubuntu (Linux-based) Red Hat Enterprise Linux (RHEL) (Linux-based) With
+Cpanel.
+
+
+Programming language:
+
+
+o         HTML – Front-end web pages.
+
+
+o         PHP – Server-side scripting and database Connection.
+
+
+o         PHPMYADMIN (MySQL) – Database for storing SMART SCHOOL MANAGEMENT SYSTEMdata and
+leave data.
+
+
+o         CSS – Styling the user interface.
+
+
+o         JavaScript – Client-side validation.
+
+
+o         jQuery – Simplifies JavaScript and AJAX usage for smoother interactions.
+
+
+o         Bootstrap – Front-end framework for responsive design
+
+
+
+      IJEDR2603452          International Journal of Engineering Development and Research (www.ijedr.org)     192
+
+           ISSN: 2321-9939 | ©IJEDR 2026                                   September 2026, Volume 14, Issue 3 |
+                                                                                www.ijedr.org
+
+HTML (Hypertext Markup Language ) -:
+
+
+HTML is the standard language used to create and structure content on the web. It defines the layout of a webpage by
+using elements such as headings, paragraphs, images, links, tables, and forms. HTML works by using tags to mark up
+text so that web browsers know how to display the content. It forms the basic building block of all websites and is
+commonly used together with CSS for styling and JavaScript for interactivity.
+
+
+CSS (Cascading Style Sheets) -:
+
+Cascading Style Sheets (CSS) is a style sheet language used to describe the presentation and visual styling of a document
+written in HTML or XML. CSS controls how web pages look — including layout, colors, fonts, spacing, and other
+design aspects — separate from the document’s structure. It is one of the core technologies of the World Wide Web
+alongside HTML and JavaScript, and it is standardized across web browsers according to W3C specifications.
+
+
+JSS (JavaScript) -:
+
+JSS (JavaScript) is a lightweight, interpreted (or just-in-time compiled) programming language that is best known as
+the scripting language for web pages. It is a cross-platform, object-oriented scripting language that enables developers
+to make WebPages interactive — for example, adding dynamic behaviour such as animations, responding to user events,
+and updating content without reloading the page. JavaScript can run inside web browsers and also in non-browser
+environments like servers (e.g., Node.js) and other platforms. It supports multiple programming paradigms including
+object-oriented, functional, and imperative styles.
+
+
+jQuery-:
+jQuery is a fast, small, and feature-rich JavaScript library that simplifies many common tasks in web development. It
+provides an easy-to-use API for things like HTML document traversal and manipulation, event handling, animations,
+and Ajax interactions, and it works across many different browsers. jQuery’s simple syntax helps developers “write
+less, do more” by reducing the amount of code needed to accomplish complex tasks in JavaScript.
+
+
+Bootstrap-:
+Bootstrap is a free and open-source front-end framework for building responsive, mobile-first websites and web
+applications. It provides a collection of pre-designed HTML, CSS, and optional JavaScript components — such as grids,
+forms, buttons, navigation bars, and modals — that help developers create consistent, modern user interfaces quickly
+without writing all styles from scratch. Bootstrap is built on HTML, CSS and JavaScript and is widely used to simplify
+and accelerate front-end web development.
+
+
+PHP (Hypertext Preprocessor)-:
+PHP stands for Hypertext Preprocessor. It is an open-source, widely used language for web development. Developers
+can create dynamic and interactive websites by embedding PHP code into HTML. PHP can handle data processing,
+session management, form handling, and database integration. The latest version of PHP is PHP 8.4.8, released on June
+5, 2025.
+
+      IJEDR2603452        International Journal of Engineering Development and Research (www.ijedr.org)       193
+
+            ISSN: 2321-9939 | ©IJEDR 2026                                September 2026, Volume 14, Issue 3 |
+                                                                              www.ijedr.org
+
+Mysql (Backend Database)-: -:
+MySQL is an open-source relational database management system (RDBMS) that uses Structured Query Language
+(SQL) to store, manage, and manipulate data. It is one of the most widely used database systems in web applications
+because of its speed, reliability, and ease of use.
+
+
+Hardware Requirements -:
+
+The hardware requirements for a Smart School MANAGEMENT System using PHP include a Linux web server with
+at least 8GB RAM, a 2-core CPU, and 100GB storage for hosting the PHP application and database. Server: • RAM:
+8GB of RAM is typically sufficient to handle the PHP application, database queries, and basic real-time processing. •
+Storage: 100GB to 500GB of storage may be sufficient to store SMART SCHOOL MANAGEMENT SYSTEM records,
+user data, Admin reports, and system.
+
+
+
+Interface of Application:
+
+
+Landing page & Super- Admin Page
+
+
+
+
+      IJEDR2603452         International Journal of Engineering Development and Research (www.ijedr.org)   194
+
+    ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                    www.ijedr.org
+
+
+
+
+IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   195
+
+    ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                    www.ijedr.org
+
+
+
+
+IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   196
+
+    ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                    www.ijedr.org
+
+
+
+
+IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   197
+
+    ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                    www.ijedr.org
+
+
+
+
+IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   198
+
+    ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                    www.ijedr.org
+
+
+
+
+IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   199
+
+         ISSN: 2321-9939 | ©IJEDR 2026                               September 2026, Volume 14, Issue 3 |
+                                                                          www.ijedr.org
+
+
+
+
+Sub- Admin Interface
+
+
+
+
+     IJEDR2603452      International Journal of Engineering Development and Research (www.ijedr.org)   200
+
+         ISSN: 2321-9939 | ©IJEDR 2026                              September 2026, Volume 14, Issue 3 |
+                                                                         www.ijedr.org
+
+
+
+
+Student Login Page
+
+
+
+
+     IJEDR2603452     International Journal of Engineering Development and Research (www.ijedr.org)   201
+
+              ISSN: 2321-9939 | ©IJEDR 2026                                September 2026, Volume 14, Issue 3 |
+                                                                                www.ijedr.org
+
+
+
+
+NEED OF THE STUDY
+Smart School Management System is essential because traditional methods are time-consuming, error-prone, and
+difficult to manage. An online system improves the accuracy, efficiency, and transparency of School management. The
+following points explain the need for the study:
+          Reduces Manual Work: Eliminates paper-based work and reduces the workload of teachers and administrators.
+          Improves Accuracy: Minimizes human errors in recording, calculating, and maintaining School Data records.
+          Saves Time: Smart School Management System can be processed quickly, allowing more time for teaching and
+administrative activities.
+          Attendance & Grading: Record daily attendance and manage exam Marks quickly.
+          Financial Dashboards: Monitor all type income, fee dues, and general school expenses.
+          Direct Messaging: virtual Communicate easily with parents regarding student development.
+          Digital Access: View daily timetables, homework assignments, and study materials on mobile apps or
+computers.
+          Real-Time Monitoring: Enables administrators and management to monitor attendance and Student daily
+Activity instantly from any location.
+          Easy Record Management: Stores data securely in a database, making it easy to search, update, and retrieve
+records.
+
+
+Conclusion:
+A Smart School Management System is a Important Use Modern Era because it has become an absolute necessity for
+modern educational System. By replacing manual paperwork with a centralized, cloud-based platform, it bridges the
+gap between students, parents, teachers, and school administrators, creating a highly efficient and collaborative
+learning environment.
+
+
+
+
+      IJEDR2603452           International Journal of Engineering Development and Research (www.ijedr.org)   202
+
+           ISSN: 2321-9939 | ©IJEDR 2026                                September 2026, Volume 14, Issue 3 |
+                                                                             www.ijedr.org
+
+REFERENCES
+1.   MDN Web Docs (Mozilla) – HTML: HyperText Markup Language
+https://developer.mozilla.org/en-US/docs/Web/HTMLBall
+2.   W3C (World Wide Web Consortium) – HTML Specification https://www.w3.org/TR/html/
+3.   WHATWG–HTML Living Standardhttps://html.spec.whatwg.org/
+4.   MDN Web Docs — JavaScript Language Overview &
+https://developer.mozilla.org/docs/Web/JavaScript/Guide/Introduction.
+5.   MDN Web Docs — CSS: Cascading Style Sheets — https://developer.mozilla.org/en-US/docs/Web/CSS
+6.   What is Bootstrap? —TechTarget: https://www.techtarget.com/whatis/definition/bootstrap
+7.   PHP - https://www.geeksforgeeks.org/php/php-introduction/
+8.   MYSQL - https://www.geeksforgeeks.org/mysql/what-is-mysql/
+
+
+
+
+      IJEDR2603452       International Journal of Engineering Development and Research (www.ijedr.org)    203

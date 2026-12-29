@@ -1,0 +1,1044 @@
+DOES SCHOOL MANAGEMENT
+AND LEADERSHIP PREDICT
+STUDENT ACHIEVEMENT?
+EVIDENCE FROM ELEMENTARY
+SCHOOLS IN BRAZIL
+                     Larissa da Silva Marioni
+            National Institute of Economic and Social Research
+
+
+                 Ricardo da Silva Freguglia
+                      Federal University of Juiz de Fora, Brazil
+
+
+               Ana Beatriz Monteiro Costa
+                     Federal University of Juiz de Fora, Brazil
+
+
+
+
+                      NIESR Discussion Paper No. 557
+                                 24 September 2024
+
+About the National Institute of Economic and Social Research
+
+The National Institute of Economic and Social Research is Britain's longest established
+independent research institute, founded in 1938. The vision of our founders was to carry out
+research to improve understanding of the economic and social forces that affect people’s lives,
+and the ways in which policy can bring about change. Over eighty years later, this remains
+central to NIESR’s ethos. We continue to apply our expertise in both quantitative and qualitative
+methods and our understanding of economic and social issues to current debates and to
+influence policy. The Institute is independent of all party-political interests.
+
+
+
+National Institute of Economic and Social Research
+2 Dean Trench St
+London SW1P 3HE
+T: +44 (0)20 7222 7665
+E: enquiries@niesr.ac.uk
+www.niesr.ac.uk
+Registered charity no. 306083
+
+
+
+This paper was first published in September 2024
+
+
+
+
+Competing Interest Statement: The views expressed in this paper are based on research and
+are not attributed to the organizations to which the researchers are affiliated. There are no
+conflicts of interest. The usual disclaimer applies.
+
+
+© National Institute of Economic and Social Research 2024
+
+Does School Management and Leadership
+Predict Student Achievement? Evidence From
+Elementary Schools in Brazil
+Larissa da Silva Marioni¹ , Ricardo da Silva Freguglia², and Ana Beatriz Monteiro
+Costa²
+
+
+
+Abstract
+This paper investigates the effects of school management on the academic performance of
+Brazilian students. Using a unique longitudinal dataset that follows pupils from elementary
+schools from 2005 until 2008, we study the effect of school management on students’
+achievement in the subjects of Portuguese language and mathematics. By controlling for
+student, teacher, and school fixed effects, we provide empirical evidence that school
+management has a positive impact on Portuguese learning, but there is no significant effect on
+mathematics. We also investigate separately the variables that comprise the school
+management index and find heterogeneous effects. Our results indicate that differences in
+managerial practices may be a contributing factor to dissimilarities in test scores among schools.
+
+
+
+
+Classification: I21, I25, I29
+
+Keywords: school management, student achievement, principals, managerial practices
+
+
+
+¹National Institute of Economic and Social Research
+
+² Federal University of Juiz de Fora, Brazil
+
+
+
+
+Acknowledgments
+The authors are grateful to CAED/UFJF for providing us with the GERES database, and data
+technical support of ECONS - Economics Research Laboratory from UFJF. Any errors are our
+own.
+
+1. Introduction
+
+Education benefits society as a whole, and governments are often concerned about the
+expansion of educational institutions. However, expanding the educational system does not
+always reflect better educational performance. Particularly in developing countries,
+educational results are persistently below average (World Bank, 2022). Therefore, it is relevant
+to understand which inputs affect students’ learning in order to implement more effective public
+policies. One of the hypotheses that justifies the differences in students’ learning relates to
+school principals and management practices (Bloom et al., 2013; 2015). The heterogeneity in
+leadership and managerial practices can potentially intensify the existing differences in
+student’s test scores among schools (Masci et al., 2018).
+
+
+School principals may affect student results in various ways (Coelli and Green, 2012; Miller,
+2013; Grissom et al., 2018). As leaders in schools, principals influence aspects such as the
+supervision and retention of teachers, the introduction and development of pedagogic projects
+and students’ curricula, and the allocation of students and teachers in classes. Hence, the effect
+of principals on student’s learning is potentially substantial. This paper investigates the effects
+of school principal management and leadership practices on students’ learning. Using
+longitudinal data from Brazilian public and private schools, we first construct a school
+management component based on teachers’ perception of school leadership using the principal
+component analysis. Then, in the second step, we estimate the impact of the school management
+component on students’ test scores. Our results indicate a positive impact of school
+management on student proficiency in the Portuguese language, but no significant impact on
+mathematics. However, when we look separately at the variables that comprise the
+management index, we find heterogeneous effects. For example, students whose teachers feel
+respected by the principal have on average higher performance in Portuguese language and
+mathematics. Additionally, students perform worse than their peers both in Portuguese and
+mathematics when teachers perceive that the principal does not give special attention to
+aspects linked to administrative norms. Furthermore, students whose teachers disagree that
+the principal stimulates innovative activities also presented lower test scores in maths.
+
+
+This paper contributes to our understanding of the impact of a school’s principal management
+and leadership practices on students’ performance and it relates to the existing literature in
+several ways. First, much of the literature has been focused on the effects of principals’
+characteristics on school performance, but little is known about the effects of school leadership.
+For instance, Eberts and Stone (1988) found a positive effect of principals’ experience on
+
+students’ test scores, but a negative correlation between principal’s university degree and
+student performance. This can be explained by the fact that the most qualified principals were
+being allocated to worse-quality schools. Moreover, they find that when principals are engaged
+in instructional leadership and conflict resolution activities, students’ test scores are higher.
+Similarly, Ballou and Podgursky (1995) also found a negative relationship between principals’
+university degrees and students’ performance. However, the principal role should be analysed
+in terms of their responsibilities, which include not only organisational tasks but also personnel
+management and supervising the school pedagogical programme (Brauckmann and Schwarz,
+2015). This paper focuses on the principal’s management practices, or school management,
+rather than focusing on the principal’s characteristics. In research related to education, few
+studies focus on school management in explaining students’ proficiency (e.g. Willms, 2003;
+Soares and Teixeira, 2006; Clark et al., 2009; Azoulay et al., 2010; Beteille et al., 2012; Coelli and
+Green, 2012; Bloom et al., 2015; Tavares, 2015; Crawfurd, 2017; Naidoo, 2019; Garcia-Moreno
+et al., 2020; Bryson et al., 2020, 2023). That is because finding variables that define the quality
+of school management is difficult, and the lack of high-quality data contributes to the scarcity of
+the literature on school management studies.
+
+
+According to Bloom et al. (2013), management is a broad term that includes standardised
+procedures for controlling production and elements related to the administrator
+characteristics. This complexity causes difficulties in measuring management and assessing how
+the administration influences the results. Therefore, past research has sought to determine
+whether management practices can be universal or whether efficiency is derived from the
+specificities of each organisation and its surrounding environment. Lück (2000, 2009) pointed
+out that school management is a dimension that aims to promote the organisation, mobilisation
+and articulation of both human and material conditions essential to school educational
+processes that stimulate students learning. Additionally, it encompasses not only the principal
+but also includes the active participation of teachers in co-leadership pedagogical
+responsibilities. Additionally, Day et al. (2009) found a positive association between principals’
+educational values, qualities, and strategic actions and improvements in school conditions,
+leading to better pupil outcomes. The authors also observed that there is no single model of
+effective leadership practice; rather, a particular combination of strategies tailored to the
+specific needs of schools at different phases of performance development is crucial in promoting
+improved student outcomes. School management and leadership are distinct yet closely related
+concepts and often overlap. While school management refers to the processes of a school to
+achieve its educational objectives, school leadership is the practice of inspiring teachers, staff
+and students to work towards a shared vision of success. These two concepts complement each
+
+other and are essential for a school’s overall success. Studies of school leadership have typically
+focused on the principal. For instance, Ahn and Vigdor (2014) found that in the US, schools
+forced to change their management and leadership due to underperformance subsequently saw
+improvements in pupil achievement. Similarly, Eyles and Machin (2018) found that in England,
+one key factor driving improvements in student performance was a change in the principal.
+Stokes et. al (2019) explored the role of other leaders within schools and found that
+decentralising leadership within schools may only lead to benefits when leaders have sufficient
+autonomy. In this paper, school management and leadership are defined based on teachers’
+perceptions of the quality of principals and their actions when running the school.
+
+
+Second, it relates to the literature that investigates the relationship between governance and
+pedagogy practices and school quality (Blimpo et al., 2015; Bloom et al., 2015; Duflo et al., 2015;
+Tavares, 2015; Glewwe and Muralidharan, 2016; Fryer, 2014, 2017; Blimpo and Pugatch, 2021).
+Much of the attention on governance started after the apparent success of Charter Schools in
+the United States, which operate independently under a charter, deviating from the
+conventional governance structures of public schools and allowing principals and governing
+boards to explore new managerial approaches. For instance, Fryer (2014) found that adopting
+five managerial practices commonly used by high-achieving Charter Schools led to an increase
+in the value-added outcomes in public schools. Bloom et al. (2015) analysed management
+practices across eight countries, including Brazil, and found that higher management quality is
+positively associated with better student outcomes. This paper provides new empirical evidence
+on the principal’s managerial practices on students’ outcomes.
+
+
+Third, it also relates to the literature that links management and productivity. Firms that
+implemented better management practices have increased their productivity (Bloom et al.,
+2013, 2015, 2019). Despite the management practices in Bloom et al. (2015) study having been
+tailored to a school setting, they roughly coincide with management practices that have been
+found to be positively correlated to labour productivity (Bloom, 2019). Similarly, Bryson et al.
+(2020) found that human resources management intensity is positively associated with
+managers’ perceptions of school performance, mirroring the influence human resources
+management has on their perceptions of performance in comparable workplaces outside the
+educational sector.
+
+
+Finally, this paper also contributes to the literature on school management and leadership on
+student learning by providing new empirical evidence in a developing country. For instance,
+Ortega et al. (2018a) investigated school effects on primary school students’ language and
+
+mathematics performance in Chile and found that the effects are more prominent in maths
+compared to language. Furthermore, effective principals with strong leadership skills foster a
+positive school culture, enhancing teacher motivation and job satisfaction through collaborative
+decision-making, professional development, and recognition. This leads to better teaching
+practices which in turn inspire students, improving engagement and learning outcomes, and
+achievement (Ortega et al. 2018b; Marioni et al., 2020). Therefore, principals' leadership and
+management practices are crucial in shaping the educational experiences and success of both
+teachers and students (Liebowitz and Porter, 2019). Although the literature points out that
+school management is an important school input, few studies have focused on the Brazilian
+context (e.g. Bloom et al., 2015; Tavares, 2015; Leaver et al., 2019; Pereda et al., 2019).
+
+
+The rest of this paper is organised as follows: Section 2 discusses the Brazilian context. Section
+3 describes the data and descriptive statistics. Section 4 presents the empirical strategy. Section
+5 shows the results, and Section 6 concludes.
+
+
+2. Brazilian context
+
+Since the 1980s, the relationship between school management and educational performance
+has been greatly emphasised in Brazil, in response to the educational re-democratisation
+process. As a result, new and innovative school management practices have been introduced,
+with varying degrees of implementation across different states' educational systems. These
+practices involve providing schools with direct resource allocation, selecting principals, and
+establishing collegiate implementation.
+
+
+The Federal Constitution of 1988 institutionalised the democratic management of public
+education in Brazil. As a result, the school system underwent structural changes, shifting from
+an administrative-based system to one based on management principles that prioritise
+democratic characteristics.
+
+
+Over the past few years, there have been changes in school management, both at the municipal
+and state levels. The states have the responsibility of developing and implementing educational
+policies, taking into account the national plans and with a focus on high school education. On the
+other hand, municipalities are in charge of early childhood education and adapting the education
+system to the national and state plans. However, the implementation of these management
+changes varies across states, with different methods and speeds, making it challenging to
+evaluate their effects on school performance.
+
+Following the implementation of the new constitution, experts and policymakers turned their
+attention to the topic of school management and its impact on student’s academic performance.
+Xavier et al. (1995) emphasised that effective management starts at the highest ranks of the
+school system and requires strategic cultural and technical changes to be successful. Barros and
+Mendonça (1997) highlighted the crucial role played by the school board, which consists of the
+principal, representatives of teachers and school staff, and representatives of parents and
+students. The board ensures that the school's objectives are aligned with the needs of the
+community it serves. Additionally, it participates in developing the school's plans and monitors
+their implementation by the principal. The involvement of parents and community members in
+school decisions strengthens the school's relationship with families. Furthermore, the
+participation of faculty members and staff increases their motivation and engagement in school
+activities. A more democratic management approach, where principals listen to suggestions
+from the school community and place greater importance on teacher participation in the
+pedagogical plan, can have a positive impact on students' academic performance.
+
+
+Effective management of educational systems relies heavily on educational leaders who are
+responsible for implementing practices that can transform a system that merely promotes grade
+repetition into one that promotes educational excellence. The commitment of these leaders is
+vital in improving management programs. To achieve this, school principals need to undergo
+leadership training, while teachers and supervisors require training in development plans,
+teamwork techniques, daily routine management, methodology, and problem-solving.
+
+
+Soares (2004) indirectly analysed the impact of school management and found that the
+teacher's relationship with the principal and their perceptions of internal school issues are
+factors that positively affect the average proficiency level of students. The author considers
+such factors to be crucial in defining a good teacher, plus these are closely linked to the quality
+of principals as well, and therefore, also define the quality of principals.
+
+
+In a study conducted by Tavares (2015), the focus was on implementing effective management
+practices in state schools in São Paulo through a pilot program. The author found evidence that
+the program had a positive and significant impact on the grades of students in Mathematics. The
+positive effects were particularly notable for students who had significant learning deficiencies.
+It was found that monitoring performance, setting goals, and implementing a bonus policy for
+school teams were management practices that positively impacted student results.
+
+
+Leaver et al. (2019) used publicly available data covering almost all public schools in Brazil to
+create an index of school management and establish a framework for examining the importance
+
+of management in schools. The authors found a strong positive correlation between school
+management scores and students’ outcomes. They contend that effective management
+approaches are improving students' performance through a combination of teacher selection
+and incentive effects.
+
+
+Pereda et al. (2019) investigated the impact of the selection process of principals on students’
+achievement in public state schools in Brazil and found that principals who have time to
+implement changes, who adopt management practices to encourage teachers and who have
+experience being the leader of the school show better results in terms of students’ outcomes.
+
+
+In Brazil, the selection process for school principals varies based on specific qualifications and
+prerequisites. These typically include educational background, administrative experience, and
+previous teaching experience. It is essential for teachers to participate in school management
+and be invited to attend managerial meetings. Restricting teachers to teaching duties alone is
+not ideal. The staff and faculty should be involved in school decisions to foster motivation and
+engagement in school activities. Unfortunately, many schools fail to include teachers in
+managerial contexts, which may cause future issues. Including them later on requires more
+investment and effort on the school's part, making it more challenging than if they were involved
+from the start.
+
+
+3. Data
+
+The data used in this paper stems from the Longitudinal Study of School Generation project –
+GERES. The project followed students who started elementary school in 2005, in a sample of
+public and private schools, over the first four years of elementary education until 2008. Over
+the period, students took annual tests to estimate their proficiency levels in Mathematics and
+Portuguese language. Note, however, that the tests were low-stakes and not used to evaluate
+teacher or school performance. Moreover, professors and principals did not have access to the
+tests before the application. To participate in the project, schools had to sign a formal
+declaration stating their participation, and after each wave, they received a report with
+students’ performance. In addition to the exams, questionnaires were administered to teachers,
+principals, parents and students to evaluate the effects of family and school factors on learning.
+Overall, the project evaluated 303 public and private schools in five major Brazilian cities: Belo
+Horizonte (MG), Rio de Janeiro (RJ), Campo Grande (MS), Salvador (BA) and Campinas (SP). i In
+each city, a probabilistic sample of schools was selected based on the 2003 School Census.
+Schools that had only multi-grade classes for the first grade, private schools with less than 10
+
+students enrolled in the second grade and schools with less than 20 students were excluded.
+Additionally, schools in rural zones which only had first-grade students in evening classes were
+also excluded. Thus, schools were selected based on their average socioeconomic level and their
+average size. Thus, students attending the first grade of elementary school in these schools, in
+March 2005, form the sample of students (Brooke and Bonamino, 2011). In this paper, we used
+data only from students who participated in all five waves and because no school in Salvador
+participated in the last wave, we did not consider students in that city. Overall, 5,792 and 5,813
+students took part in all 5 waves of Portuguese and Mathematics, respectively.
+
+
+Specialists developed the tests using multiple-choice questions. A pre-test was conducted on
+students in the schools in the cities of Rio de Janeiro (RJ) and Juiz de Fora (MG)ii and the most
+suitable items, defined based on the item response theory (IRT), were included in the final
+version of the exam.iii Specialists constructed two versions of the test to minimize the possibility
+of measurement error estimated for students with different profiles. However, different
+versions of the test (within and between waves) had similar items, enabling equalized scores
+from the IRT.
+
+
+To determine which version of the test a student would take, the project took into account
+previous information about the schools. From the second wave onwards, the version of the test
+was determined based on results from the previous year. Each test lasted one hour each
+(Portuguese and Mathematics). The GERES scale of proficiency was constructed based on the
+IRT and the levels are cumulative, so students at the highest level, master skills at that level but
+also skills from lower levels (Brooke and Bonamino, 2011). After each wave, students’
+proficiencies are recalculated using the same methodology, allowing the comparison of the
+different waves and guaranteeing the reliability of the cognitive results obtained. The tests were
+also standardized across schools (Franco, Brooke, and Alves 2008).
+
+
+The first wave was carried out as a diagnostic assessment and took place at the beginning of the
+academic year, in March 2005. The second wave was conducted at the end of the academic year,
+in November 2005, and the remaining waves in November 2006, 2007 and 2008. The project
+aimed to distinguish “added school value” and the “selection effect”; that is, students who do not
+pass continue to be part of the sample if they remain in the same school or transfer to a school
+that is also part of the sample, whereas students who transfer to a school that is not part of the
+sample are lost. This situation may involve a selection bias because the school may exhibit better
+performance not because it improved but because students with low performance were
+excluded.
+
+Note that only teachers answered questionnaires every wave during the GERES project, the
+other questionnaires were not applied every year. Thus, as Ballou and Podgursky (1995), we use
+questions answered by teachers about the quality of principals to evaluate school
+management.iv Table 1 describes the variables answered by the teachers. All variables are
+categorical and are grouped in “Disagree”, “Neutral” and “Agree”. As students may change
+teachers from wave to wave, we can capture the variation in the responses of different teachers
+describing the principal over time. Additionally, for those students who did not change teachers
+from one year to another (due to failing that grade and/or teachers teaching consecutive
+grades), we can also identify the variation in the responses of the same teacher describing the
+principal over time.
+
+Table 1: Questions answered by teachers about the principal and their frequency
+
+                                                                                                               Percentage
+
+     Original variables                                                                    Short form          Disagree Neutral Agree
+
+     The principal encourages and motivates me to work                                     Encouragement       8.28     17.89   73.83
+
+     I have full confidence in the principal                                               Confidence          6.18     10.79   83.03
+
+     The principal gets teachers to commit to the school                                   Commitment          7.22     14.49   78.29
+
+                                                                                           Innovative
+     The principal stimulates innovative activities.                                                           7.04     12.87
+                                                                                           activities                           80.09
+
+     The principal gives special attention to aspects linked to students' learning         Students learning   7.62     13.87   78.51
+
+                                                                                           Administrative
+     The principal gives special attention to aspects linked to administrative norms                           2.39     6.48
+                                                                                           rules                                91.13
+
+                                                                                           School
+     The principal gives special attention to aspects linked to school maintenance                             3.00     8.21
+                                                                                           maintenance                          88.78
+
+     I feel respected by the principal                                                     Feels respected     4.03     5.60    90.38
+
+     Principals, teachers and other faculty members collaborate for the wellbeing of the
+                                                                                                               2.54     8.61
+     school                                                                                Collaboration                        88.85
+
+
+    Source: GERES (2005-2008).
+
+Figure 1 presents the histogram for both proficiencies. The distribution for Portuguese is
+relatively symmetric around the mean, approximating a normal distribution. On the other hand,
+the distribution for Mathematics is left-skewed, with a higher concentration of normalised test
+scores below the average.
+
+
+Figure 1: Histogram test scores (standardised)
+
+
+
+
+                              Source: GERES (2005-2008).
+
+
+4. Methodology
+
+4.1 School Management Component
+
+
+Before estimating the impact of school management on students’ learning, we construct the
+management component based on teachers’ answers about the principal using the principal
+component analysis. The principal component analysis effectively reduces the dimensionality of
+a large set of variables while keeping most of the information. This technique maximises the
+variance explained in the original variables, ensuring that the index captures as much as
+information as possible from the original data. Formally, it aims to describe the original
+variability of a vector X in a smaller number of random variables m. According to Mingoti (2007),
+one can transform the random vector 𝑋 ∈ 𝑅 𝑛 into another vector 𝑌 ∈ 𝑅 𝑛 , with 𝑚 ≤
+𝑛 projecting X in m orthogonal directions of the greatest variance, the so-called principal
+
+components. Such components are individually responsible for the variance of the observations.
+Some of the variance of the data is explained by a reduced number of components, allowing
+omission of what remains without loss of information. The two random vectors, X and Y, have
+the same variance, but vector Y is composed of non-correlated random variables. After
+identifying the core components, we can calculate the scores (numeric values) for each sample
+element to perform the analysis using the usual statistical techniques. The number of
+components can be determined according to Henry Kaiser’s rule, which stipulates that
+eigenvalues must be greater than 1.
+
+
+Table 2 presents the composition of the school management index. Overall, the component
+explains 62.09% of the total variance, which is considered high (Mingoti, 2007). Hence, the
+component can be considered a good index. While the index is referred to as a school
+management index, the items capture a combination of teachers’ perceptions of the principal’s
+leadership and management abilities rather than strictly managerial practices.
+
+
+                          Table 2: Management Components
+
+                                             Management
+                        Variables
+                                             Components
+                        Encouragement        0.3528
+                        Confidence           0.3670
+                        Commitment           0.3605
+                        Innovative
+                        activities           0.3654
+                        Students learning    0.3598
+                        Administrative
+                        rules                0.2716
+                        School
+                        maintenance          0.2994
+                        Feels respected      0.3238
+                        Collaboration        0.2822
+                        Eigenvalue           5.58844
+                        Explained
+                                             0.6209
+                        variance
+
+
+                       Source: GERES (2005-2008).
+
+Since the management index is based on teacher perceptions, which can vary across different
+teachers assessing the same principal over time, the analysis is able to capture this multiplicity.
+This approach is a methodological novelty compared to studies that rely solely on principal self-
+assessments. By incorporating diverse teacher perspectives, the study provides a more nuanced
+and comprehensive measure of school management practices and their impact on student
+outcomes.
+
+
+4.1 Student’s achievement
+
+
+We consider a base simple educational production function (Hanushek, 1979). In the context of
+this paper, school management practices can be considered a critical component of the school
+inputs in Hanushek's model. Our school management index represents a measure of this input.
+Specifically, this index captures several aspects of principal leadership and management
+practices as perceived by teachers. In the context of educational production function, these
+practices can be seen as influencing the efficiency with which other school resources are
+utilised. For example, effective leadership may lead to better allocation of teacher resources or
+more efficient use of time, which can impact student learning outcomes. To measure the effect
+of management practices on students’ performance, we first estimate the following ordinary
+least squared (OLS) equation:
+
+
+        𝑌𝑖𝑤 = 𝛼 + 𝛽1 𝑀𝑖𝑤 + 𝜎𝑠 + 𝛾𝑡 + 𝜏𝑤 + 𝑢𝑖𝑤                      (1)
+
+
+where 𝑌𝑖𝑡 is the proficiency of student i in either Portuguese language or Mathematics in wave
+w, 𝑀𝑖𝑤 is the school management component, 𝜎𝑠 , 𝛾𝑡 and 𝜏𝑤 are dummies for schools, teachers
+and waves, respectively, and 𝑢𝑖𝑤 is an idiosyncratic error term. Note that the variables
+proficiency in Portuguese and Mathematics and the school management component are
+standardised to facilitate the interpretation and comparability.
+
+
+An issue of greater concern is the identification of the school management component. Even
+controlling for observable characteristics, students’ outcomes may be correlated to unobserved
+heterogeneity. The OLS model does not separate the error variance from the specific effect of
+management variance. Therefore, if some school management effects are unobserved, then
+endogeneity may occur because there are omitted variables that the researcher cannot observe
+and the estimates become inconsistent and skewed (Wooldridge, 2010).
+
+
+To overcome this issue and account for students’ heterogeneity, we re-estimate equation (1)
+with a fixed effect estimator, 𝑐𝑖 :
+
+       𝑌𝑖𝑤 = 𝛼 + 𝛽1 𝑀𝑖𝑤 + 𝜎𝑠 + 𝛾𝑡 + 𝜏𝑤 + 𝑐𝑖 + 𝑢𝑖𝑤                          (2)
+
+
+where 𝑐𝑖 is the unobserved characteristics term. The feasibility of the fixed effects (FE) model is
+assured by the fact that the questions used in the school management component are answered
+by teachers and may change over time. Additionally, given that students are our main unit of
+analysis and they change teachers over the years, teachers’ responses also change.
+
+
+Most prior studies on school management have relied on cross-sectional data or data
+aggregated at the school level. A strength of this study is the use of a rich longitudinal student-
+level dataset tracking students over four years. This approach allows for better accounting for
+student unobserved heterogeneity through fixed effects, providing a more accurate assessment
+of the impact of school management and leadership practices on students outcomes.
+
+
+5. Results
+
+5.1 Main results – School management index
+
+
+Table 3 presents the results for the Portuguese language (columns 1-3) and Mathematics
+(columns 4-6).
+
+
+Starting with column (1), an increase of one standard deviation on the school management
+component increases Portuguese test scores by 0.04 standard deviations on average. When
+students’ and teachers' fixed effects are controlled for, the coefficient drops to 0.02 (column 2),
+but when schools' fixed effects are also taken into account, the school management coefficient
+is around 0.03 (column 3). That means that if the school management component increases by 1
+standard deviation, Portuguese test scores increase by 0.03 standard deviations. Switching to
+Mathematics, column 4 shows a positive and significant coefficient. The impact of increasing
+school management by 1 standard deviation is an increase in Mathematics proficiency by 0.05
+standard deviations, on average. Note, however, that when students’, teachers’ and schools’
+fixed effects are taken into account, school management does not have a significant impact on
+Mathematics test scores. Nonetheless, the coefficient is still positive.
+
+               Table 3: The effects of school management component on test scores
+
+                         Portuguese                          Mathematics
+                         (1)          (2)         (3)        (4)          (5)         (6)
+   Variables             OLS          FE          FE         OLS          FE          FE
+   School
+   management            0.0398***    0.0249*     0.0316** 0.0465***      0.0154      0.0178
+                         (0.00540)    (0.0143) (0.0142)      (0.00548)    (0.0211) (0.0216)
+   Student FE            No           Yes         Yes        No           Yes         Yes
+   Teacher FE            No           Yes         Yes        No           Yes         Yes
+   School FE             No           No          Yes        No           No          Yes
+   Adjusted R-squared 0.468           0.873       0.833      0.541        0.880       0.880
+   Observations          18,763       18,763      18,763     16,671       16,671      16,671
+
+
+   Dependent variable: test score. ***p<0.01, **p<0.05, *p<0.1. Notes: Robust standard
+   errors in parenthesis clustered by students.
+
+
+As per previous expectations, the fixed effects coefficients are smaller in magnitude compared
+to the OLS ones. Thus, part of the change in proficiency that was attributed to school
+management was due to unobserved characteristics. Hence, controlling for students’, teachers’
+and schools’ fixed effects plays a big role in this context, as other factors such as students’
+abilities, and teachers’ motivation can also affect students’ achievement. The results indicate a
+positive and significant impact of school management on student proficiency in the Portuguese
+language, but the findings reveal no statistically significant impact on mathematics. Overall, the
+findings are consistent with the literature that finds a positive relationship between school
+management and students’ learning (e.g. Leaver et al., 2019).
+
+
+School management can positively influence students' performance through several key
+channels. Effective leadership creates a positive school culture and provides a strong
+educational vision that motivates teachers and students alike. Adequately allocating resources,
+such as textbooks, and classroom materials, ensures that teachers have the necessary tools to
+deliver quality education. Engaging students in meaningful and relevant learning experiences
+can increase motivation and enhance academic outcomes. Continuously assessing and
+improving teaching practices, school policies, and administrative procedures can create positive
+changes that benefit student performance. Encouraging innovative activities may increase
+students’ engagement with their studies. Promoting collaboration among teachers, staff, and
+administrators can foster a shared commitment to student success and can lead to creative
+
+solutions to educational challenges. Focusing on these strategies can significantly enhance
+student performance and overall educational outcomes.
+
+
+It is important to highlight, however, that this work presents some limitations. The management
+component is restricted because of the difficulty of measuring school management. Coelli and
+Green (2012) focus on endogeneity and measurement errors in studies that base their analyses
+on teachers’ perceptions of leadership and school conditions. It is crucial to note that the
+relationship between school management and students’ achievement is complex and not easily
+captured in the data.
+
+
+5.2 Secondary results – Multidimensional school management
+
+
+In this section, we go beyond merely analysing the overall school management index and delve
+into the individual effects of the different variables that comprise our index. By disaggregating
+the index, we aim to identify which specific aspects of school management practices have the
+most significant impact on students’ outcomes.
+
+
+To check the effects of different variables that comprise the school management on students'
+learning, we estimate our preferred specification, including fixed effects, to see their impact on
+students' learning. Table 4 presents the results for Portuguese in column (1) and mathematics
+in column (2), and the omitted reference category is “neutral”.
+
+
+Interestingly, we find heterogeneous effects for the different proficiencies. Starting with
+encouragement from the principal, we find that students whose teachers agree with the
+statement “the principal encourages and motivates me to work” have 0.11 standard deviations
+higher test scores in Portuguese, on average, than those students whose teachers were neutral
+to the statement (column 1). On the other hand, test scores in mathematics are on average, 0.75
+standard deviations lower for those students whose teachers disagree with the statement
+(column 2). Motivating teaching staff can create a positive and supportive school environment
+that enhances students’ overall learning experiences. Note, however, that we also find a positive
+effect in Portuguese for students whose teachers do not feel encouraged and motivated to work
+by the principal and a negative effect in maths for students whose teachers agree with the
+statement, although the statistical significance is smaller in both cases.
+
+
+Having full confidence in the principal is also important for Portuguese and students whose
+teachers do not have full confidence in the principal show, on average, test scores 0.29 standard
+deviations lower than their peers. Teachers with confidence in the principal may feel more
+
+supported, resulting in a more positive teaching environment that benefits student learning.
+Surprisingly, students whose teachers do not have full confidence in the principal present a
+positive effect in maths by 0.5 standard deviations, on average. One potential explanation may
+be that if teachers do not have full confidence in the principal, they may be more willing to hold
+them accountable for their performance, which could lead to an increase in effort from the
+principal, impacting students positively.
+
+
+Additionally, the results show that students whose teachers feel respected by the principal have
+higher test scores by 0.13 and 0.15, on average, in Portuguese and mathematics compared to
+their peers. Furthermore, not giving special attention to aspects linked to administrative norms
+is negatively associated with test scores, with students showing 0.35 and 1.29 standard
+deviations lower scores than their peers in Portuguese and mathematics, respectively. It is
+worth noting that there is a correlation between innovative activities and academic
+performance. Students whose teachers do not believe that the principal stimulates innovative
+activities tend to score lower in maths tests by approximately 0.33 standard deviations. When
+the principal stimulates innovative activities, students may become more engaged in their
+studies, which can lead to better comprehension and test performance.
+
+
+Contrary to previous expectations, we find that the test scores for those students whose
+teachers disagree with the statement “the principal gets teachers to commit to the school” are
+on average 0.25 standard deviations higher in maths compared to pupils whose teachers are
+neutral towards the statement. However, their Portuguese scores are lower by 0.16 standard
+deviations when teachers agree with the statement. We suspect that this outcome may be due
+to a narrowed curriculum resulting from a limited focus on the school's objectives, which could
+potentially hinder students' overall learning experiences. Likewise, students whose teachers
+disagree with the statement that “principals, teachers and other faculty members collaborate
+for the wellbeing of the school” have higher maths test scores by 0.26 standard deviations on
+average. Conversely, those whose teachers agree have lower math test scores by 0.12 standard
+deviations on average. As for Portuguese, collaboration is not statistically significant at the
+usual levels. This may be due to ineffective collaboration efforts, which may not in meaningful
+improvements in instruction or student support, potentially having no impact or a negative one
+on test scores. Furthermore, students whose teachers think that the principal does not give
+special attention to aspects linked to school maintenance show higher test scores in maths by
+1.4 standard deviations compared to students whose teachers do not have a strong opinion on
+whether the principal pays attention to school maintenance. Overemphasising maintenance
+
+over education runs the risk of drawing resources and focus away from instructional quality,
+potentially leading to a detrimental effect on test scores.
+
+
+There is a great deal of discussion in the literature surrounding how school management affects
+student achievement. Various studies have found conflicting results, possibly due to differences
+in controls, sample characteristics, or methodologies (Clark et al., 2009). For instance, some
+studies have found a negative relationship between variables related to principals and student
+proficiency (Eberts and Stone, 1988; Ballou and Podgursky, 1995; Clark et al., 2009). In Brazil,
+Biondi and Felício (2007) found that the method by which the principal assumes responsibility
+for the direction of the school has a detrimental effect on the average performance of students
+in mathematics.
+
+Table 4: The effects of school management variables on test score
+                               Portuguese       Mathematics                                Portuguese   Mathematics
+                               (1)              (2)                                        (3)          (4)
+    Variables                  FE               FE                  Variables              FE           FE
+    Encouragement                                                   Administrative rules
+    Disagree                   0.216*           -0.744***           Disagree               -0.353**     -1.288***
+                               (0.130)          (0.178)                                    (0.143)      (0.344)
+    Agree                      0.107**          -0.123**            Agree                  -0.0519      0.0969
+                               (0.0502)         (0.0608)                                   (0.0561)     (0.0646)
+    Confidence                                                      School maintenance
+    Disagree                   -0.286*          0.476**             Disagree               0.312        1.419***
+                               (0.154)          (0.185)                                    (0.202)      (0.392)
+    Agree                      -0.0836          0.0670              Agree                  0.0592       -0.0806
+                               (0.0770)         (0.104)                                    (0.0515)     (0.0560)
+    Commitment                                                      Feels respected
+    Disagree                   0.164            0.253***            Disagree               -0.109       -0.0178
+                               (0.107)          (0.0969)                                   (0.105)      (0.127)
+    Agree                      -0.163***        0.0629              Agree                  0.133**      0.157*
+                               (0.0443)         (0.0631)                                   (0.0621)     (0.0884)
+    Innovative activities                                           Collaboration
+    Disagree                   -0.0792          -0.326***           Disagree               0.00867      0.263**
+                               (0.0841)         (0.0932)                                   (0.103)      (0.125)
+    Agree                      0.0803           0.0178              Agree                  0.0197       -0.115*
+                               (0.0667)         (0.0827)                                   (0.0509)     (0.0587)
+
+ Students learning
+ Disagree                    0.0382             0.228**            Student FE                  Yes              Yes
+                             (0.0795)           (0.111)            Teacher FE                  Yes              Yes
+ Agree                       -0.0367            -0.0411            School FE                   Yes              Yes
+                             (0.0539)           (0.0701)
+ Adjusted R-squared                                                                            0.874            0.881
+ Observations                                                                                  18,763           16,671
+
+
+Dependent variable: test score. *** p<0.01, ** p<0.05, * p<0.1. Notes: Robust standard errors in parenthesis clustered by students.
+Omitted category: Neutral.
+
+6. Conclusions
+
+This paper provides evidence of the impact of school management on educational performance.
+Using a unique dataset from the GERES project, we proceed in two steps: first, we create a
+school management index using questions answered by teachers about the quality of principals.
+Second, we estimate the effect of the school management component on students’ test scores
+for Portuguese language and Mathematics controlling for individual, teacher, and school fixed
+effects.
+
+
+The findings indicate that the variable of school management has a positive impact on test
+scores for the Portuguese language, but it does not have a significant effect on Mathematics.
+However, when examining the individual variables in the component, the results are
+heterogeneous. For example, students performed better in both subjects when their teachers
+felt respected by the principal. Paying attention to administrative norms and encouraging
+innovative activities are also crucial as neglecting them can have a negative impact on test
+scores. Interestingly, despite expectations, disagreement among teachers about the principal's
+role in fostering commitment and collaboration among staff sometimes leads to higher math
+scores but does not have a significant effect on Portuguese proficiency.
+
+
+It is worth noting that the index we used in our study captures crucial aspects of school
+leadership and management based on teachers' perceptions, and it may not fully encompass all
+dimensions of school management practices. Despite this, we found that our school
+management variable is a significant factor in explaining student proficiency in Portuguese. Our
+results are particularly important because previous research, both nationally and
+internationally, has shown that school management-related variables can have a mixed impact
+on student performance. This study contributes to the field by utilising a longitudinal database
+to analyse the impact of school managers who participated in the GERES project on student
+proficiency. Obtaining management information can be challenging, which has limited the
+number of studies in this area. However, studies focused on this topic are highly relevant,
+especially in developing countries such as Brazil where performance is poor in elementary
+school.
+
+
+From the policy perspective, to understand the role of school principals on student
+performance, we must identify the management practices that can be implemented in schools
+with poor academic performance. The level of confidence teachers have in their principal can
+have a significant impact on students' test scores. When teachers feel respected and valued,
+
+they are more likely to positively influence their students' performance. Additionally, adhering
+to administrative norms and promoting innovative activities can lead to higher test scores.
+Therefore, conversations on education should centre around management strategies that can
+maximise students learning.
+
+Disclosure statement
+
+
+The authors report there are no competing interests to declare.
+
+
+Funding
+
+
+This work was supported by Fapemig under Grant number 00703-17; and CNPq under Grant
+number 312319/2022-3.
+
+
+Data availability statement
+
+
+The data that support the findings of this study are available from the CAED/UFJF. Restrictions
+apply to the availability of these data, which were used under license for this study. Data are
+available from the members of the project at https://laedpucrio.wordpress.com/projetos/o-
+projeto-geres/.
+
+
+ORCID
+
+
+Larissa da Silva Marioni https://orcid.org/0000-0003-2510-1492
+
+
+Ricardo da Silva Freguglia http://orcid.org/0000-0002-1355-2272
+
+References
+
+Ahn, T., & Vigdor, J. (2014). The impact of No Child Left Behind's accountabilitysanctions on
+      school performance: Regression discontinuity evidence from North Carolina (No.
+      w20511). National Bureau of Economic Research, NBER Working Paper No. 20511.
+
+
+Azoulay, P., Graff Zivin, J. S., & Wang, J. (2010). Superstar extinction. The Quarterly Journal of
+      Economics, 125(2), 549-589.
+
+
+Ballou, D., & Podgursky, M. (1995). What makes a good principal? How teachers assess the
+      performance of principals. Economics of Education Review, 14(3), 243-252.
+
+
+Barros, R. P. de, Mendonça, R.S.P. (1997). O impacto de gestão escolar sobre o desempenho
+      educacional. Working Paper 39. Washington: BID.
+
+
+Béteille, T., Kalogrides, D., & Loeb, S. (2012). Stepping stones: Principal career paths and school
+      outcomes. Social Science Research, 41(4), 904-919.
+
+
+Biondi, R. L.; Felicio, F. (2007). Atributos escolares e o desempenho dos estudantes: uma análise
+      em painel dos dados do SAEB. Brasília, MEC/SEF.
+
+
+Blimpo, M. P., Blimpo, M., Evans, D., & Lahire, N. (2015). Parental Human Capital and Effective
+      School Management: Evidence from the Gambia. World Bank Policy Research Working
+      Paper, (7238).
+
+
+Blimpo, M. P., & Pugatch, T. (2021). Entrepreneurship education and teacher training in Rwanda.
+      Journal of Development Economics, 149, 102583.
+
+
+Bloom, N., Eifert, B., Mahajan, A., McKenzie, D., & Roberts, J. (2013). Does management matter?
+      Evidence from India. The Quarterly Journal of Economics, 128(1), 1-51.
+
+
+Bloom, N., Lemos, R., Sadun, R., & Van Reenen, J. (2015). Does management matter in schools?.
+      The Economic Journal, 125(584), 647-674.
+
+
+Bloom, N., Brynjolfsson, E., Foster, L., Jarmin, R., Patnaik, M., Saporta-Eksten, I., & Van Reenen,
+      J. (2019). What drives differences in management practices?. American Economic Review,
+      109(5), 1648-1683.
+
+Brauckmann, S., & Schwarz, A. (2015). No time to manage? The trade-off between relevant tasks
+      and actual priorities of school leaders in Germany. International Journal of Educational
+      Management, 29(6), 749-765.
+
+
+Brooke, N., & A. Bonamino (2011). GERES 2005: razões e resultados de uma pesquisa
+      longitudinal sobre eficácia escolar. Rio de Janeiro: Walprint gráfica e editora.
+
+
+Bryson, A., Stokes, L., & Wilkinson, D. (2020). Can Human Resource Management Improve
+      Schools' Performance?. Labour: Review of Labour Economics and Industrial Relations, 34(4),
+      427-440.
+
+
+Bryson, A., Stokes, L., & Wilkinson, D. (2023). Is pupil attainment higher in well-managed
+      schools?. Education Economics, 31(1), 129-144.
+
+
+Clark, D., Martorell, P., & Rockoff, J. (2009). School Principals and School Performance. Working
+      Paper 38. National Center for Analysis of longitudinal data in Education research.
+
+
+Crawfurd, L. (2017). School management and public-private partnerships in Uganda. Journal of
+      African Economies, 26(5), 539-560.
+
+
+Coelli, M., & Green, D. A. (2012). Leadership effects: School principals and student
+      outcomes. Economics of Education Review, 31(1), 92-109.
+
+
+Day, C., Sammons, P., Hopkins, D., Harris, A., Leithwood, K., Gu, Q., ... & Kington, A. (2009). The
+      impact of school leadership on pupil outcomes. Final report.
+
+
+DeMars, C. (2010). Item response theory. Oxford University Press.
+
+
+Duflo, E., Dupas, P., & Kremer, M. (2015). School governance, teacher incentives, and pupil-
+      teacher ratios: Experimental evidence from Kenyan primary schools. Journal of Public
+      Economics, 123, 92-110.
+
+
+Eberts, R. W., & Stone, J. A. (1988). Student achievement in public schools: Do principals make a
+      difference?. Economics of Education Review, 7(3), 291-299.
+
+
+Eyles, A., & Machin, S. (2019). The introduction of academy schools to England's education.
+      Journal of the European Economic Association, 17(4), 1107-1146.
+
+Franco, C., Brooke, N., & Alves, F. (2008). Longitudinal study of quality and equity in the Brazilian
+      Elementary Education: GERES 2005. Ensaio: Avaliação e Políticas Públicas em
+      Educação, 16(61), 625-637.
+
+
+Fryer, R. G. (2014). Injecting charter school best practices into traditional public schools:
+      Evidence from field experiments. The Quarterly Journal of Economics, 129(3), 1355-1407.
+
+
+Fryer, R. G. (2017). Management and Student Achievement: Evidence from a Randomized Field
+      Experiment. NBER Working Paper, (w23437).
+
+
+Garcia-Moreno, V. A., Gertler, P., & Patrinos, H. A. (2020). School-based management and
+      learning outcomes: Experimental evidence. In Community Participation with Schools in
+      Developing Countries (pp. 211-229). Routledge.
+
+
+Glewwe, P., & Muralidharan, K. (2016). Improving education outcomes in developing countries:
+      Evidence, knowledge gaps, and policy implications. In Handbook of the Economics of
+      Education (Vol. 5, pp. 653-743). Elsevier.
+
+
+Grissom, J.A., Blissett, R.S.L., Mitani, H. (2018). Evaluating School Principals: Supervisor Ratings
+      of Principal Practice and Principal Job Performance. Educational Evaluation and Policy
+      Analysis, 40(3), 446-472.
+
+
+Hanushek, E. A. (1979). Conceptual and Empirical Issues in the Estimation of Educational
+      Production Functions, Journal of Human Resources, University of Wisconsin Press, vol.
+      14(3), pages 351-388.
+
+
+Leaver, C., Lemos, R. F., & Scur, D. (2019). Measuring and explaining management in schools:
+      New approaches using public data. World Bank Policy Research Working Paper, (9053).
+
+
+Liebowitz, D. D., & Porter, L. (2019). The effect of principal behaviors on student, teacher, and
+      school outcomes: A systematic review and meta-analysis of the empirical literature.
+      Review of Educational Research, 89(5), 785-827.
+
+
+Lück, H. (2000). Perspectivas da gestão escolar e implicações quanto à formação de seus
+      gestores. Em Aberto, 17(72).
+
+
+Lück, H. (2009). Dimensões da gestão escolar e suas competências. Curitiba: Editora Positivo, 47-
+69.Marioni, L. D. S., Freguglia, R. D. S., & Menezes-Filho, N. A. (2020). The impacts of teacher
+
+working conditions and human capital on student achievement: evidence from Brazilian
+longitudinal data. Applied Economics, 52(6), 568-582.
+
+
+Masci, C., De Witte, K., & Agasisti, T. (2018). The influence of school size, principal
+      characteristics and school management practices on educational performance: An
+      efficiency analysis of Italian students attending middle schools. Socio-Economic Planning
+      Sciences, 61, 52-69.
+
+
+Miller, A. (2013). Principal turnover and student achievement. Economics of Education
+      Review, 36, 60-72.
+
+
+Mingoti, S.A. (2007). Análise de dados através de métodos de estatística multivariada - uma
+      abordagem aplicada. UFMG: Belo Horizonte.
+
+
+Naidoo, P. (2019). Perceptions of teachers and school management teams of the leadership
+      roles of public school principals. South African Journal of Education, 39(2).
+
+
+Ortega, L., Malmberg, L. E., & Sammons, P. (2018a). School effects on Chilean children’s
+      achievement growth in language and mathematics: An accelerated growth curve model.
+      School Effectiveness and School Improvement, 29(2), 308-337.
+
+
+Ortega, L., Malmberg, L. E., & Sammons, P. (2018b). Teacher effects on Chilean children’s
+      achievement growth: A cross-classified multiple membership accelerated growth curve
+      model. Educational Evaluation and Policy Analysis, 40(3), 473-501.
+
+
+Pereda, P., Lucchesi, A., Mendes, K., & Bresolin, A. (2019). Evaluating the impact of the selection
+      process of principal in Brazilian public schools. Nova Economia, 29(2), 591-621.
+
+
+Soares, J. F. (2005). Qualidade e equidade na educação básica brasileira: fatos e
+      possibilidades. Os desafios da educação no Brasil. Rio de Janeiro: Nova Fronteira, 91-117.
+
+
+Soares, T. M., & Teixeira, L. H. G. (2006). Efeito do perfil do diretor na gestão escolar sobre a
+      proficiência do aluno. Estudos em Avaliação Educacional, 17(34), 155-186.
+
+
+Stokes, Bryson & Wilkinson (2019). What does leadership look like in schools and does it matter
+      for school performance? National Institute of Economic and Social Research. NIESR
+      Discussion Paper No.511.
+
+Tavares, P. A. (2015). The impact of school management practices on educational performance:
+      Evidence from public schools in São Paulo. Economics of Education Review, 48, 1-15.
+
+
+Willms, J. D. (2003). Monitoring school performance: A guide for educators. Routledge. London, UK.
+
+
+Wooldridge, J. M. (2010). Econometric analysis of cross section and panel data. MIT Press.
+
+
+World Bank. (2022). The state of global learning poverty: 2022 update. Washington, DC: World
+      Bank.
+
+
+Xavier, A. C. D. R., Sobrinho, J. A., Marra, F., & Médici, A. C. (1995). Gestão escolar: desafios e
+      tendências (No. 145). Instituto de Pesquisa Econômica Aplicada.
+
+Notes
+i
+     The cities were selected based on the proximity to the universities that took part in the study (Brooke
+and Bonamino, 2011).
+ii
+      Note that students in Juiz de Fora (MG) only participated in the project during the pre-test.
+iii
+      For details about the IRT see DeMars (2010).
+iv
+      Ballou and Podgursky (1995) examined the association between principals’ characteristics and their
+performance at work, and the latter was evaluated by teachers and other school staff.

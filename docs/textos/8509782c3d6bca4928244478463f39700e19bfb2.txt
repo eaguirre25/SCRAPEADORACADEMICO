@@ -1,0 +1,758 @@
+Published by :                                                         International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                        ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                    Vol. 15 Issue 09 , September - 2026
+
+
+
+   Coverage Is Not Capability: What UDISE+ 2025–26
+    Can and Cannot Establish About Digital Teaching
+   Capacity in India’s Four-Management School System
+                                                             Rounak Panda
+                                                   Independent Researcher
+                                         B.Tech., Computer Science and Engineering
+                       Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal, India
+                                            Kolkata, West Bengal 700091, India
+
+
+     Abstract—India measures school digital infrastructure with                                I. INTRODUCTION
+ binary presence flags and plans against them as though they
+ described a child’s chance of using a machine. This paper asks               In July 2026 the Ministry of Education published the
+ what can and cannot be established about instructional digital           UDISE+ report for 2025–26. Two figures from it circulated
+ capacity from what the Ministry of Education actually publishes.         widely. Sixty-nine point nine per cent of Indian schools have a
+ Using UDISE+ 2025–26, covering 14,66,682 schools and 24.72               computer; sixty-seven point four per cent have internet. Both
+ crore students, and disaggregating by the four school-                   were sharply up on the previous year, and both were read as
+ management types, it reports five results. First, the government–        progress towards the technology-enabled classroom that the
+ private gap widens monotonically as the indicator is tightened:          National Education Policy 2020 describes [13].
+ 13.1 percentage points on computer facility, 14.6 on computers               The figures are correct. The reading is looser than the
+ usable for teaching, and 37.7 on functional desktop/PCs (25.5%
+                                                                          figures support. A UDISE+ facility flag records that a school
+ against 63.2%), so the headline understates the device gap almost
+ threefold. Second, government connectivity is growing at 8.45            answered yes to a question about a category of equipment.
+ points a year against 1.76 for government desktops; the binding          Between that and a child learning at a working machine sit
+ input has changed, and between 33% and 43% of enrolment sits             several assumptions, and the published tables are not arranged
+ in device-limited rather than bandwidth-limited states. Third, the       to let anyone check them.
+ conjunction that programmes depend on is a joint UDISE+ does                 This paper checks them, and tries to keep separate three
+ not publish. Fréchet–Hoeffding bounds place it in [30.50%,               claims that are easy to conflate: what the data shows, what the
+ 63.06%], falling to 24.02% once functional electricity is required;      data permits, and what is merely plausible. A planning
+ indexing the joint on an explicit dependence parameter gives             decision that treats them alike will be wrong in a predictable
+ 42.53% under independence and 53.84% under moderate
+                                                                          direction. The framing is borrowed from the partial-
+ positive dependence, and the 21-point government–private gap
+ survives every admissible assumption. Nearly half of India’s             identification literature [21]: where a parameter is not point-
+ school children are in states whose guaranteed floor is 20% or           identified, the honest output is a set together with the
+ below. Fourth, a regression test shows the digital-library               assumptions that would shrink it.
+ indicator is not measuring the same construct across states: one             The four-management structure of Indian schooling is
+ state’s residual is 5.0 standard deviations, against a maximum of        central rather than incidental. UDISE+ classifies every school
+ 3.2 for any hard indicator. Fifth, and against the paper’s own           as Government, Government Aided, Private Unaided
+ convenience, no indicator in this family — headline or strict — is       Recognised, or Others, the last comprising mainly
+ detectably associated with independently measured state learning         unrecognised schools and recognised madrasas. These four
+ outcomes. That null is not a measurement failure: the same
+                                                                          differ in funding, size, accountability and intake. They also
+ capability measure explains 58% of the variance in an
+ independently constructed infrastructure index (r = 0.76) while          differ in digital infrastructure, and — as Section IV-A shows
+ explaining 5% of learning outcomes (r = 0.23), a difference              — they differ by different amounts depending on which
+ significant at p = 0.0001, and none of 96 analytic specifications        indicator is used, which is itself the finding.
+ reaches significance. A large association is formally excluded; a            Contributions. (i) A three-level indicator cascade showing
+ moderate one is not. The case for better measurement therefore           that the government–private gap almost triples as the
+ rests on deployment targeting and accountability for spend, not          definition of “computer” is tightened, with a bound on how
+ on predicting learning. Set against all this, the record is strong:      much of the middle level rests on devices that are neither
+ government schools produced 85.5% of the national connectivity           desktops nor laptops. (ii) A partial-identification treatment of
+ gain since 2023–24. Three reporting changes are proposed, all
+                                                                          joint capability, including a three-requirement extension and a
+ using data the Data Capture Format already collects.
+                                                                          dependence-parameterised interpolation that separates what
+     Keywords—educational technology; education management                the data guarantees from what an assumption buys. (iii) A
+ information systems; UDISE+; partial identification; Fréchet–            binding-constraint classification with threshold sensitivity,
+ Hoeffding bounds; measurement validity; digital divide; school           showing the input that limits deployment has changed. (iv) A
+ infrastructure indicators; India; NEP 2020
+                                                                          regression test of cross-state comparability that converts an
+                                                                          eyeballed anomaly into a measured one. (v) A concurrent-
+                                                                          validity test against independently measured learning
+
+
+
+IJERTV15IS090379                                                                                                                      Page 1
+                         (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                      International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                     ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                 Vol. 15 Issue 09 , September - 2026
+
+
+ outcomes, which returns a null and is reported as such, and           effectiveness estimate applied to a mismeasured population is
+ which changes what this paper claims better measurement is            misapplied twice over.
+ for. (vi) A convergent–discriminant check establishing that the
+ null is not a measurement failure, hardened with a 96-                C. Measurement of school connectivity
+ specification multiverse and an equivalence test.                         Internationally, the ITU–UNICEF Giga initiative has
+     The paper is deliberately two-sided. Section V-A sets out         argued that school-connectivity statistics built on
+ what the system is getting right, including a decomposition           administrative self-report overstate usable access, and has
+ showing government schools produced 85.5% of the national             moved towards measured throughput [5]. India has no
+ connectivity gain since 2023–24, and treats the Fréchet lower         equivalent measured layer. UDISE+ is a self-reported census:
+ bound as the conservative quantity it is rather than as a             school heads complete a Data Capture Format, and block,
+ forecast. The argument is not that the statistics are bad. It is      district and state officers validate it, with the Ministry stating
+ that they answer a narrower question than the one asked of            explicitly where responsibility for accuracy sits [6]. That is the
+ them, and that the Ministry already collects what would close         standard design for a national education management
+ the gap.                                                              information system, and by the standards of such systems
+                                                                       UDISE+ is unusually thorough; it remains a census of answers
+        II. BACKGROUND AND RELATED WORK                                rather than of measurements.
+ A. What the policy architecture assumes                                              III. DATA AND DEFINITIONS
+     NEP 2020 treats digital infrastructure as a precondition
+ rather than an enhancement [13], and the curricular framework         A. Sources
+ built on it assumes the same [14]. PM e-Vidya runs 48                     Primary figures are from the Report on UDISE+ 2025–26,
+ SWAYAM Prabha DTH channels and a DIKSHA platform                      Department of School Education and Literacy, Ministry of
+ with two crore registered users as of March 2026 [15]. Under          Education, reference year 2025–26 with a cut-off of 31 March
+ Samagra Shiksha, 1,76,728 smart classrooms had been                   2026 [6], [7]. Device-class counts are from the same report’s
+ approved by 10 November 2025, funded at Rs. 2.40 lakh non-            Section 9 tables as compiled in [22]. Item definitions are from
+ recurring per school for two rooms and Rs. 38,000 recurring           the UDISE+ Data Capture Format 2025–26 [23]. Learning-
+ [16]. The Union Budget 2025 committed broadband to every              outcome scores are the Learning Outcomes and Quality
+ rural government secondary school through BharatNet, with             domain of the Performance Grading Index 2.0 for States and
+ BSNL identifying 16,071 schools within 500 metres of                  UTs, reference year 2024–25, Annexure-2 [26]. PARAKH
+ existing fibre for the first phase [17].                              Rashtriya Sarvekshan 2024 figures, administered on 4
+     Each of these programmes is sized, targeted and evaluated         December 2024 to 21,15,022 students in 74,229 schools across
+ against school counts. A state reporting 80% connectivity is          781 districts and released on 8 July 2025, are used for the
+ treated as 80% ready. Where the flag and the capability               management-type comparison and the school-questionnaire
+ diverge, each of those calculations inherits the divergence. The      item [8], [25]. Household digital-access figures are from
+ exposure grew in 2026: CBSE is extending artificial                   ASER 2024 [9].
+ intelligence into the curriculum from Class 3 in the 2026–27              One source choice needs stating explicitly. PGI 2.0 also
+ session, beyond the 15-hour skill module already offered from         carries an Infrastructure and Facilities domain, and that
+ Class 6 in over 18,000 affiliated schools [18]. That is a             domain draws on UDISE+ ICT-lab and smart-class indicators.
+ syllabus commitment resting on an infrastructure assumption.          Using it as an outcome against this paper’s infrastructure
+                                                                       measures would be circular. Only the Learning Outcomes and
+ B. What the evidence on educational technology says                   Quality domain, which is built from learning assessment, is
+     The experimental literature is settled on one point:              used as an outcome anywhere in this paper.
+ hardware alone does not move learning. Banerjee et al. found
+ computer-assisted learning in Vadodara raised mathematics             B. What UDISE+ collects and what it publishes
+ scores while the programme ran, with gains fading afterwards              The distinction matters more than it might appear, and it is
+ [1]. Muralidharan et al. found large effects from a personalised      the basis of the recommendations. The Data Capture Format is
+ after-school programme in Delhi, attributable to adaptive             considerably richer than the published tables. Item 2.24
+ instruction rather than to the machines [2]. Escueta et al.           collects, separately for desktops, laptops, tablets, PCs with
+ conclude that technology helps when it changes instruction            integrated teaching-learning devices, digital boards, projectors,
+ and does little when it merely arrives [3]. UNESCO’s 2023             smart classrooms and mobile phones used for teaching, both
+ Global Education Monitoring Report reaches the same                   the “total number of functional units available” and the
+ position from the policy side and adds that most countries            “number of functional units for pedagogical purpose (out of
+ measure the arrival and not the change [4]. Section IV-I of this      total)”. Item 2.25 collects ICT-lab presence together with lab
+ paper is consistent with that literature at the level of Indian       and device counts. Item 2.26 collects internet presence,
+ states.                                                               connection type and a pedagogical-use verification. Item 2.28
+     This paper sits upstream of the effectiveness question. It        collects digital-library presence and a count of e-content [23].
+ asks whether the statistics used to decide where to send                  What reaches the published tables is, in almost every case,
+ technology describe what they are taken to describe. That             the presence flag alone. Device counts become a yes or no; the
+ measurement question has received much less attention in the          pedagogical-use verification on internet is not published; the
+ Indian context, and the two are not substitutes: an                   e-content count is not published. The quantity this paper
+                                                                       spends most of its length bounding — the joint distribution of
+
+
+
+IJERTV15IS090379                                                                                                                   Page 2
+                        (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                 International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                            Vol. 15 Issue 09 , September - 2026
+
+
+ device and connectivity — exists in the collected microdata by                   For two binary variables the joint is a one-parameter family
+ construction, because both items are answered by the same                        indexed by the phi coefficient [12], [24]:
+ school on the same form. It is lost at the publication step, not                         j(φ) = p·i + φ · √(p(1−p)·i(1−i))                   (2)
+ at the collection step. Table I lists every indicator used here
+ with its source table, its underlying form item and its national                     with φ = 0 corresponding to independence and the
+ value.                                                                           admissible range of φ fixed by (1). Reporting j at φ = 0, 0.3,
+                                                                                  0.5 and 0.7 alongside the bounds makes the assumption
+             TABLE I. INDICATORS USED, WITH SOURCE AND DEFINITION                 explicit and separable from the result.
+       Indicator (short name)      UDISE+       DCF        All-India
+                                    table       item       2025–26
+                                                                                      Weighting-selection difference. School-weighted national
+ Computer facility                   7.9        2.24        69.94%                coverage is the sum over the four management types of each
+ Usable for teaching                7.10        2.24        63.06%                type’s share of schools times its coverage; enrolment-weighted
+ Functional desktop/PC               9.1       2.24(a)   — (see IV-A)             coverage substitutes each type’s share of enrolment. Coverage
+ Functional laptop                   9.2       2.24(b)   — (see IV-A)             for Others is not published separately and is recovered as the
+ Internet facility                  7.11        2.26        67.44%                residual that makes the school-weighted blend reproduce the
+ Functional electricity              7.1         2.1        93.52%
+                                                                                  published national figure; Section VI-B bounds the influence
+ Smart classroom                     9.6       2.24(l)      33.90%
+                                                                                  of that step.
+ Digital library                  9.8 / 8.11    2.28        7.14%
+                                                                                      Binding-constraint index. For each state, BCI = p − i.
+     “Usable for teaching” is the UDISE+ indicator for a functional computer
+                                                                                  Negative means teaching devices are scarcer than connections,
+      available for pedagogical purposes. Device-class rows are reported by
+        management in Section IV-A. DCF item numbers are from [23].               so the state is device-bound; positive means the reverse; a
+                                                                                  threshold band is treated as balanced, and Section IV-F reports
+ C. Reconciliation and exclusions                                                 the classification across thresholds from 0 to 10 points.
+     Every indicator was reconciled against the report’s national                     Comparability test. Each indicator’s state-level rate is
+ highlights table before use. Computer facility computes to                       regressed on the other hard indicators across the 36 states and
+ 69.94% against a published 69.9%; internet to 67.44% against                     union territories, and standardised residuals are examined. An
+ 67.4%; digital library to 7.14% against 7.1%; electricity to                     indicator measuring one construct consistently should produce
+ 94.99% against 95.0%. State counts sum exactly to the                            residuals of similar magnitude to its peers; a much larger
+ national row for all five indicators used at state level.                        outlier is evidence of definitional rather than physical
+ Management totals close exactly: 10,05,245 + 79,261 +                            variation.
+ 3,41,689 + 40,487 = 14,66,682 schools.                                               Convergent and discriminant validity. Each infrastructure
+     Two indicators in the same table — boys’ and girls’ toilets                  indicator is correlated with two PGI 2.0 domains across the
+ — did not reconcile with the published national percentages                      same 36 units: the Infrastructure and Facilities domain, which
+ and were excluded rather than reported. Device-class counts in                   it should track if it measures what it claims to, and the
+ [22] were checked against the management and state                               Learning Outcomes domain, which is a separate question.
+ denominators in Tables 1, 3.3 and 3.5 and match exactly,                         Reporting both is what distinguishes a measure that fails from
+ which is why they are used. Figures before 2021–22 are shown                     a relationship that is absent. The two correlations share a
+ where useful but used in no calculation, because the Ministry                    variable, so the difference between them is tested with
+ states that indicators up to 2021–22 are not strictly comparable                 Williams’ modification of the Hotelling test [30]. These are
+ with 2022–23 onwards following the introduction of the                           validity tests, not causal estimates.
+ student registry [6].                                                                Multiverse and equivalence. Because a null invites the
+                                                                                  suspicion that some other analytic choice would have
+ D. Estimators                                                                    produced a result, the outcome association is recomputed
+     Indicator cascade. The ordered sequence of coverage                          across every combination of six indicators, four samples, three
+ values as the indicator is tightened from any computer facility,                 weightings and two statistics. A null is also not the same as
+ to one usable for teaching, to a functional desktop/PC. The                      evidence of absence, so two one-sided tests on the Fisher
+ quantity of interest is not each level but the gap between strata                transform are used to ask which effect sizes can actually be
+ at each level, and whether that gap is stable across levels.                     excluded [31]. Bootstrap intervals follow [27]; family-wise
+     Capability bounds. A school is digitally capable if it has                   error across the six indicators is checked with Bonferroni and
+ both a teaching-usable device and internet. UDISE+ gives the                     Holm adjustments.
+ marginals p and i but not the joint j. The Fréchet–Hoeffding                         Rank agreement is measured with Spearman’s ρ [12] and
+ inequalities [10], [11] bound any joint by its marginals:                        Kendall’s τ, with 10,000-replicate bootstrap intervals. All
+              max(0, p + i − 100) ≤ j ≤ min(p, i)                        (1)      computations are on published counts and are reproducible
+                                                                                  from the cited tables.
+     Both bounds are attainable, so the interval cannot be
+ narrowed without additional information; its width is a                                                   IV. RESULTS
+ property of the reporting instrument, not of the estimator. For
+ a conjunction of                                                                 A. The gap widens as the indicator is tightened
+ k requirements with marginals x1, …, xk, the same argument                           UDISE+ supports three progressively stricter readings of
+ gives a floor of max(0, Σ xj − 100(k − 1)), which Section IV-C                   “this school has a computer”. Nationally, 10,25,842 schools
+ uses to add functional electricity as a third requirement.                       (69.94%) report a computer facility and 9,24,831 (63.06%)
+     Dependence-parameterised joint. Reporting only the                           report one usable for teaching — a gap of 6.89 points,
+ extremes is conservative to the point of being uninformative.
+
+
+
+IJERTV15IS090379                                                                                                                              Page 3
+                                (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                   International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                  ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                              Vol. 15 Issue 09 , September - 2026
+
+
+ meaning 9.85% of computer-equipped schools have nothing a                          availability reaches 50% in about 13.9 years. Whatever the
+ teacher can use.                                                                   true trajectories, the ordering is unambiguous, and it means the
+     The third reading changes the picture. Functional                              constraint that was binding when these programmes were
+ desktop/PCs are present in 2,56,165 of 10,05,245 government                        designed is no longer the constraint that binds.
+ schools (25.48%) and 2,15,889 of 3,41,689 private unaided
+ schools (63.18%). Laptops are in 11.7% of government                               C. What the published marginals leave undetermined
+ schools. Across the three levels the government–private gap is                         Applying (1) nationally with p = 63.06 and i = 67.44 gives
+ 13.1 points, then 14.6, then 37.7: the headline understates the                    a floor of 30.50% and a ceiling of 63.06%. The band is 32.56
+ device gap by a factor of 2.9. This is the paper’s central                         points wide, which on 14,66,682 schools is exactly 4,77,491
+ empirical result and it is not a modelling artefact — all three                    schools — the number without internet — whose joint status
+ are published counts with published denominators.                                  the published tables do not settle. This is not sampling
+                                                                                    uncertainty that a larger census would shrink; it is a structural
+                                                                                    consequence of publishing marginals.
+                                                                                        Most classroom software also needs power. Adding
+                                                                                    functional electricity (93.52%) as a third requirement lowers
+                                                                                    the guaranteed national floor from 30.50% to 24.02%. Under
+                                                                                    the three-way requirement, seven states and union territories
+                                                                                    have a floor of exactly zero — Madhya Pradesh, West Bengal,
+                                                                                    Jammu and Kashmir, Meghalaya, Tripura, Manipur and
+                                                                                    Arunachal Pradesh — holding 2,61,316 schools (17.8%) and
+                                                                                    3,84,25,971 students (15.5%). Meghalaya is the limiting case,
+                                                                                    with functional electricity in 28.7% of its schools.
+                                                                                        By management, the two-way floors are 22.5% for
+                                                                                    government schools, 53.4% for aided and 53.2% for private
+                                                                                    unaided. On the only figure the data guarantees, the
+                                                                                    government sector sits at less than half the private sector,
+                                                                                    against a headline connectivity gap of 16.1 points.
+   Fig. 1. The government–private gap at three levels of strictness. Each step          Weighting states by enrolment turns the floor into an
+  tightens what counts as a computer; the gap almost triples between the first      equity statistic. The median Indian school student is in a state
+                              level and the third.                                  whose guaranteed floor is 29.4%. Nearly half — 49.4% — are
+     The composition question follows immediately. If 59.4%                         in states with a floor of 20% or below, 20.3% in states at 10%
+ of government schools have a teaching-usable computer while                        or below, and 9.1% in the five states where the floor is exactly
+ at most 25.5% have a desktop and 11.7% a laptop, then by (1)                       zero.
+ the share with either device is at most 37.2%. At least 22.2                       D. Narrowing the bounds with a stated assumption
+ points of the 59.4% — between 37.4% and 57.1% of teaching-                             A reviewer is entitled to object that a 32-point interval is
+ usable government schools — must rest on something that is                         too wide to act on, and the objection is fair. The bounds
+ neither a desktop nor a laptop. Item 2.24 offers the candidates:                   assume nothing about the correlation between device
+ tablets, PCs with integrated teaching-learning devices, smart                      availability and connectivity, and that correlation is almost
+ classrooms, or mobile phones used for teaching [23]. Those                         certainly positive, since the two are typically procured,
+ are legitimate instructional devices and the paper takes no                        powered and maintained together. Equation (2) lets the
+ position on their merits. The point is that the published                          assumption be stated rather than smuggled in.
+ indicator does not distinguish a thirty-seat computer laboratory                       Nationally the admissible range of φ is [−0.532, +0.908].
+ from a single teacher-held handset, and a programme specified                      Under independence the joint is 42.53%; under weak positive
+ against it cannot know which it is provisioning for.                               dependence (φ = 0.3) 49.31%, under moderate (φ = 0.5)
+     State dispersion within the government sector is extreme.                      53.84%, under strong (φ = 0.7) 58.36%. A reader who believes
+ Functional desktop/PCs reach 6.4% of government schools in                         procurement is strongly correlated should read the national
+ Uttar Pradesh, 7.6% in Madhya Pradesh and in Meghalaya,                            figure as being in the middle fifties, not at the floor. The paper
+ and 9.5% in Bihar, against 95.2% in Punjab, 85.8% in Tamil                         reports the floor as the guaranteed quantity and this curve as
+ Nadu and 71.9% in Sikkim. A near fifteen-fold range inside a                       the plausible range, and keeps the two labelled.
+ single management type is not a rounding difference.
+ B. The binding input has changed; the reporting has not
+     Government connectivity rose from 46.2% in 2023–24 to
+ 63.1% in 2025–26, a pace of 8.45 points a year. Government
+ desktop availability rose from 20.2% in 2022–23 to 25.5% in
+ 2025–26, a pace of 1.76 points a year. Connectivity is
+ expanding 4.8 times faster than devices.
+     Extrapolating either rate is naive, and the paper does so
+ only to fix magnitudes. At its observed pace government
+ connectivity saturates in about 4.4 years; government desktop
+
+
+
+IJERTV15IS090379                                                                                                                                Page 4
+                            (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                     International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                    ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                                Vol. 15 Issue 09 , September - 2026
+
+
+                                                                                      An external check points the same way: PARAKH’s own
+                                                                                      school questionnaire, which samples schools with Grade 3, 6
+                                                                                      or 9 sections and so skews large, reported 72% internet access
+                                                                                      against the UDISE+ census figure of 63.5% for the same year
+                                                                                      [8].
+                                                                                         TABLE III. SCHOOL-WEIGHTED AND ENROLMENT-WEIGHTED NATIONAL
+                                                                                                                         COVERAGE
+                                                                                             Indicator         School-         Enrolment-      Difference
+                                                                                                             weighted (%)     weighted (%)        (pp)
+                                                                                      Computer facility          69.94              72.73        +2.78
+                                                                                      Usable for teaching        63.06              66.30        +3.24
+                                                                                      Internet                   67.44              70.98        +3.53
+                                                                                      Smart classroom            33.90              35.75        +1.85
+                                                                                      Digital library             7.14              8.30         +1.16
+                                                                                       Weights from UDISE+ Table 1. Coverage for the Others stratum is recovered
+                                                                                                as a residual; Section VI-B bounds its influence at 1.17 pp.
+ Fig. 2. The joint as a function of assumed dependence. Filled endpoints are the
+  Fréchet bounds; hollow markers are independence. The government line lies           F. Which input binds, and how robust the split is
+   below the private line across the entire admissible range, so the sector gap
+                        does not depend on the assumption.
+                                                                                          The binding-constraint index splits the country into groups
+                                                                                      that call for different spending. At a one-point band, twelve
+     The important property of Fig. 2 is what does not change.                        states and union territories are device-bound, holding 5,80,305
+ The private-minus-government difference in the joint is 30.7                         schools (39.6%) and 9.03 crore students (36.5%); sixteen are
+ points at the respective floors and 21.1 points at independence,                     connectivity-bound, holding 6,43,154 schools (43.9%) and
+ and remains positive and large at every admissible φ. The                            10.69 crore students (43.2%); eight are balanced.
+ conclusion about the sector gap is therefore robust to the                               The one-point band is a choice, so the classification is
+ dependence assumption in a way that the level of the national                        reported across thresholds. At a zero band, sixteen units are
+ figure is not, and the two claims should be granted different                        device-bound and they hold 43.2% of enrolment; at two
+ confidence. Table II gives the four strata under each                                points, twelve and 36.5%; at five points, ten and 33.2%; at ten
+ assumption.                                                                          points, eight and 25.1%. For any threshold up to five points,
+                                                                                      between a third and 43% of Indian school enrolment is in
+ TABLE II. CAPABILITY UNDER ALTERNATIVE ASSUMPTIONS (% OF SCHOOLS)
+                                                                                      device-limited states, as Table IV shows. The substantive
+             Stratum       Fréchet     Independ-     φ = 0.5     Fréchet              claim does not depend on where the line is drawn.
+                            floor         ence                   ceiling                  Bihar is the extreme device-bound case, with 91.0%
+ All India                  30.50        42.53        53.84       63.06               internet and 38.4% teaching-usable computers, a spread of
+ Government                 22.50        37.48        49.33       59.40
+                                                                                      52.6 points; among its government schools only 9.5% have a
+ Government Aided           53.40        58.74        67.59       73.70
+                                                                                      functional desktop. Goa follows at 42.0 points and
+ Private Unaided Recog.     53.20        58.61        67.51       74.00
+                                                                                      Chhattisgarh at 39.7. At the other end Sikkim has 90.7%
+  Joint availability of a teaching-usable device and internet, from (1) and (2).      teaching-usable computers and 53.3% internet, a spread of
+ Only the first and last columns are guaranteed by the data; the middle two are
+                conditional on the stated dependence assumption.                      37.3 points the other way.
+
+ E. School weight against student weight
+     Government schools are 68.54% of schools and 48.10% of
+ enrolment; private unaided schools are 23.30% of schools and
+ 39.99% of enrolment. The cause is size: 118 students and 5.1
+ teachers per government school against 289 students and 12.0
+ teachers per private unaided school, and 311 students per aided
+ school. Aided schools carry the only pupil-teacher ratio above
+ the NEP benchmark, at 32.4.
+     Re-weighting national coverage by enrolment raises every
+ digital indicator, because the better-equipped sectors run larger
+ schools. Internet moves from 67.44% to 70.98%, a difference
+ of 3.53 points; teaching-usable computers move 3.24 points,
+ computer facility 2.78, smart classrooms 1.85 and digital
+ libraries 1.16, as Table III sets out. The published figure
+ understates the share of children in a connected school, and
+ does so precisely because access is concentrated in the private
+ sector. The same arithmetic that lifts the national average also
+ means 48.10% of India’s school children sit in the sector with
+ the lowest capability floor. One percentage cannot carry both
+                                                                                          Fig. 3. Which input binds, by state and union territory. Marker area is
+ facts, and the one published carries the less useful of the two.                     proportional to enrolment. Points below the dashed diagonal are device-bound,
+
+
+
+
+IJERTV15IS090379                                                                                                                                            Page 5
+                             (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                   International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                  ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                              Vol. 15 Issue 09 , September - 2026
+
+
+  above it connectivity-bound. Below the dotted line the two marginals sum to       standardised residual anywhere in that model is 1.4. Applying
+               less than 100, so the guaranteed joint floor is zero.
+                                                                                    the same procedure to the hard indicators produces maximum
+    This bears directly on the BharatNet school commitment.                         absolute residuals of 2.1 for internet (West Bengal), 3.0 for
+ Extending fibre to a device-bound school adds nothing until a                      computer facility (Jharkhand) and 3.2 for teaching-usable
+ machine arrives, and roughly four in ten Indian schools are                        computers (Chhattisgarh). A five-sigma outlier on the
+ currently in that position. The commitment is sound;                               indicator with no published definition, against a worst case of
+ sequencing it uniformly is not, and the index that would                           3.2 on the indicators that do have one, is what would be
+ sequence it is a one-line calculation on data already published.                   expected if the difference were definitional rather than
+                                                                                    physical.
+          TABLE IV. BINDING CONSTRAINT BY THRESHOLD, 2025–26
+  Threshold     Device-     Connectivity-   Balanced     Device-bound               I. Do any of these indicators track learning outcomes?
+    (pp)        bound          bound                   share of enrol. (%)              The preceding sections argue that the strict indicators are
+      0           16             18             2             43.2                  better measures of instructional capacity than the headline. A
+      1           12             16             8             36.5                  natural further question is whether they also track learning.
+      2           12             16             8             36.5
+                                                                                    Across the 36 states and union territories, using the PGI 2.0
+      5           10             14            12             33.2
+                                                                                    Learning Outcomes domain as the outcome, they do not, and
+     10            8             10            18             25.1
+                                                                                    neither does the headline.
+   Counts are states and union territories out of 36. Device-bound states have          The correlations are 0.204 for computer facility, 0.242 for
+          fewer teaching-usable computers than internet connections.
+                                                                                    teaching-usable computers, 0.186 for headline internet, 0.225
+ G. Rank orderings disagree on cases                                                for the capability floor and 0.233 for capability at φ = 0.5.
+     Spearman’s ρ between the headline internet ranking and                         None reaches conventional significance (smallest p = 0.155)
+ the capability-floor ranking is 0.910 (p = 1.5 × 10⁻¹⁴, bootstrap                  and none explains more than 6% of the variance. Nothing
+ 95% CI [0.795, 0.967]); against the teaching-usable ranking it                     survives a Bonferroni or Holm adjustment across the six.
+ is 0.707 (p = 1.4 × 10⁻⁶, CI [0.441, 0.885]). A high rank                          Weighting by school count pushes every correlation towards
+ correlation is compatible with disagreement on individual                          zero.
+ cases, and the concordance statistics make that concrete.                              A null of this kind has two possible causes, and separating
+ Kendall’s τ is 0.778 against the floor and 0.544 against the                       them is the point of this section. Either the capability measure
+ teaching-usable indicator, so 11.1% of all state pairs are                         is poor, or the relationship is genuinely weak. The test is
+ ordered differently by the first comparison and 22.8% —                            whether the same measure tracks something it ought to track.
+ nearly one pair in four — by the second.                                           It does, strongly: the capability floor correlates with the PGI
+     Goa is the clearest single case: internet coverage of                          Infrastructure and Facilities domain at r = 0.762 (p = 7 × 10⁻⁸),
+ 100.0%, the only full State to reach it, ranking joint-first with                  explaining 58% of its variance, against r = 0.225 and 5% for
+ the four union territories that also do; teaching-usable                           Learning Outcomes. Williams’ test that these two correlations
+ coverage of 58.0%, so a capability floor of 58.0% and a rank                       differ gives t = 4.38, p = 0.0001 [30]. The pattern holds for
+ of sixteenth. Bihar drops eleven places and Chhattisgarh                           every indicator in Table V, and extends across the other PGI
+ eleven; Sikkim rises seven and Telangana six. Bihar alone has                      domains: the capability floor correlates at 0.726 with Access,
+ 95,285 schools and 2.07 crore students, so this is not a                           0.687 with Teacher Education and Training and 0.578 with
+ reshuffling of small cases.                                                        Equity, but at 0.248 with Governance and 0.225 with Learning
+                                                                                    Outcomes. These measures track the provisioning side of the
+ H. A comparability test on the soft indicators                                     school system closely and the learning side not at all.
+     Facility flags without an operational threshold are
+ vulnerable to differing interpretation across reporting units.
+ Nationally 7.14% of schools report a digital library; Telangana
+ reports 92.4%, supplying 36.8% of all reported digital libraries
+ from 2.8% of India’s schools. Kerala, the next-highest state
+ with a substantial school base, reports 18.0%. Excluding
+ Telangana the national figure falls from 7.14% to 4.64%.
+     Two tests turn that observation into a measurement. First,
+ concentration: the Herfindahl index of the digital-library count
+ across the 36 units is 0.1757 against 0.0734 for the school
+ count itself, so the indicator is 2.4 times more concentrated
+ than schools are. The same index is 0.0647 for internet, 0.0733
+ for computer facility and 0.0721 for teaching-usable
+ computers — all within a factor of 1.0 of the school
+ benchmark.
+     Second, and more directly, regressing each state’s digital-
+ library rate on its computer, teaching-usable, internet and
+ electricity rates gives R² = 0.12 and a residual standard
+ deviation of 16.0 points. Telangana’s residual is +80.0 points,
+ or 5.0 standard deviations. The next largest absolute
+
+
+
+IJERTV15IS090379                                                                                                                                Page 6
+                             (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                  International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                 ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                             Vol. 15 Issue 09 , September - 2026
+
+
+                                                                                   this family predicts them and a large association has been
+                                                                                   excluded. It is justified by the two things Sections IV-A to IV-
+                                                                                   F establish: knowing what has actually been bought, and
+                                                                                   knowing where the next rupee buys the most. Those are
+                                                                                   procurement and targeting arguments and they stand on their
+                                                                                   own. The caution runs the other way too — a programme
+                                                                                   document projecting learning gains from device coverage
+                                                                                   alone is not supported by this data, which is also the
+                                                                                   conclusion of [1]–[3].
+                                                                                          TABLE V. CONVERGENT AND DISCRIMINANT VALIDITY (N = 36)
+
+                                                                                               Indicator             r vs PGI         r vs PGI        Differ-
+                                                                                                                  Infrastructure    Learning Out.      ence
+                                                                                      Computer facility               0.681             0.204          0.476
+                                                                                      Usable for teaching             0.741             0.242          0.499
+                                                                                      Internet (headline)             0.601             0.186          0.415
+                                                                                      Capability floor                0.762             0.225          0.537
+                                                                                      Capability at φ = 0.5           0.754             0.233          0.522
+                                                                                      Three-way floor                 0.764             0.230          0.533
+
+                                                                                     Every correlation in the first column is significant at p < 0.001; none in the
+                                                                                   second reaches p < 0.05. The two PGI domains correlate with each other at r =
+                                                                                                                         0.428.
+
+                                                                                                               V. DISCUSSION
+                                                                                   A. What the system is getting right
+      Fig. 4. (a) The capability floor against an independently constructed
+   infrastructure index and (b) against learning outcomes, on identical axes;
+                                                                                       A paper built on the limits of an indicator owes an account
+     marker area is proportional to enrolment. (c) The outcome association         of its strengths. UDISE+ is a near-census of 14.67 lakh
+                   recomputed across 96 analytic specifications.                   schools with block, district and state validation layers. Since
+                                                                                   2022–23 it has carried individual student records rather than
+     The individual cases show why. Punjab pairs a capability                      school aggregates, which is what makes dropout and transition
+ floor of 88.9% with the highest learning-outcome score in the                     rates computable at all. It publishes full state tables and an
+ country and Kerala 91.7% with the second highest. But Tamil                       explicit disclaimer about self-report. Very few countries run
+ Nadu pairs a floor of 93.0% — among the best — with one of                        anything comparable, and this analysis was possible only
+ the three lowest outcome scores, while Rajasthan pairs a floor                    because the underlying tables are public and internally
+ of 19.2% with an outcome score above Maharashtra’s.                               consistent.
+ Meghalaya is low on both.                                                             The substantive record is also strong. Government schools
+     Two further checks guard against the obvious objections.                      raised internet coverage by 16.9 points in two years and smart
+ The first is that some other analytic choice would have                           classroom coverage from 21.2% to 32.2%. Decomposing the
+ produced a result. Recomputing the association across every                       national internet gain of 13.54 points since 2023–24 by
+ combination of six indicators, four samples (all units;                           management, government schools contributed 11.58 points, or
+ excluding those under 1,000 and under 5,000 schools;                              85.5% of the total, against 8.4% from private unaided and
+ excluding West Bengal), three weightings and two statistics                       2.6% from aided schools. The gap between the best non-
+ gives 96 specifications. The median correlation is 0.090, the                     government sector and government schools narrowed from
+ range is 0.012 to 0.370, and none reaches p < 0.05. The most                      28.1 points to 16.6. On the axis the system chose to push, it
+ favourable specification obtainable — teaching-usable                             has delivered, and quickly.
+ computers, large states only, unweighted, Pearson — is r =                            The Fréchet floor should be read in that light. It is the
+ 0.370 at p = 0.082. There is no path through these data to a                      worst case consistent with the data, not a description of the
+ significant positive result.                                                      world, and Section IV-D gives the more plausible range. What
+     The second is that absence of evidence is not evidence of                     the floor establishes is narrower and still useful: no
+ absence. Two one-sided tests on the Fisher transform put this                     programme can currently justify an assumption above it from
+ precisely. A large association, r ≥ 0.6, is rejected (p = 0.004); r               published evidence alone.
+ ≥ 0.5 is rejected (p = 0.033); r ≥ 0.4 is not (p = 0.132). The
+ 95% interval on the correlation is [−0.112, 0.515]. The                           B. For deployment planning
+ defensible statement is therefore that a large state-level                            Plan against the floor, and state the assumption if you plan
+ association between digital infrastructure and learning                           above it. For any programme needing a device and a
+ outcomes can be ruled out and a moderate one cannot, and that                     connection in the same room — DIKSHA in class, the Class 3
+ this is a state-level result which does not license conclusions                   artificial-intelligence syllabus, adaptive practice — 30.50%
+ about individual schools [29].                                                    nationally and 22.5% for government schools are the figures
+     What the null does is change what better measurement is                       the data supports. A planner working from 53.84% is
+ for. It cannot be justified as a route to predicting learning
+ outcomes, because at this level of aggregation no indicator in
+
+
+
+IJERTV15IS090379                                                                                                                                               Page 7
+                            (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                        International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                       ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                   Vol. 15 Issue 09 , September - 2026
+
+
+ assuming φ = 0.5, which may well be right and should be                 laboratory [18]. The Digital Personal Data Protection Rules,
+ written down.                                                           notified on 14 November 2025 with an eighteen-month phased
+     Sequence by binding constraint. Bandwidth into Bihar,               compliance window, will require verifiable parental consent
+ where 91.0% of schools are connected and 9.5% of                        for processing children’s data, raising the operational bar for
+ government schools have a desktop, buys less than devices               every classroom platform [19]. And ASER 2024 found that
+ would; devices into Sikkim buy less than bandwidth would.               82.2% of rural 14–16 year-olds can use a smartphone while
+ The relevant index is computable from published tables, and             only 57% use one for study, with a gender gap of 85.5%
+ Section IV-F shows the split is robust to where the line is             against 79.4% [9]; household access is no longer the binding
+ drawn.                                                                  constraint on exposure, but school-mediated educational use
+     Specify the device class. A procurement written against             still is.
+ “computer availability” can be satisfied by a handset. Between               All three assume a school that can run a session reliably.
+ 37.4% and 57.1% of teaching-usable government schools                   On published evidence between 30.50% and 63.06% of Indian
+ currently depend on something other than a desktop or laptop,           schools can, with the middle fifties the most plausible figure,
+ and a syllabus assuming a laboratory will not run on that base.         and no published table says which schools they are.
+ Offline-first delivery, shared-device rotation and low-
+                                                                                   VI. ROBUSTNESS AND LIMITATIONS
+ bandwidth content are not fallbacks for the government sector;
+ on these numbers they are the primary case.                             A. Self-report and provenance
+     Do not justify the spend by projected learning gains.                   UDISE+ is self-reported, and nothing here can separate a
+ Section IV-I finds no detectable state-level association                misreported flag from a real facility. Section IV-H indicates
+ between any of these indicators and measured outcomes, and              the reporting layer contributes real variance, at least for
+ rules out a large one. The defensible justifications are equity of      indicators without an operational definition.
+ access, curricular obligation, and knowing what was bought.                 One provenance issue affects the largest outlier in the
+ C. For the reporting instrument                                         dataset. The UDISE+ 2025–26 report notes that all states and
+                                                                         union territories except West Bengal feed data directly into the
+     Three changes would let UDISE+ answer the question
+                                                                         national portal, and that West Bengal maintains its own
+ already asked of it, and none requires new fieldwork, because
+                                                                         management information system and supplies a bulk data link
+ items 2.24 and 2.26 already collect what is needed.
+                                                                         [6]. West Bengal is also lowest on internet (19.7%) and on
+     Publish the cross-tabulation. The same school answers the
+                                                                         teaching-usable computers (24.3%), and accounts for 4,133 of
+ device item and the internet item on the same form. Releasing
+                                                                         India’s 5,663 zero-enrolment schools (73.0%) and 19,502 of
+ the two-by-two table instead of two marginals would collapse
+                                                                         the 20,667 teachers posted to them (94.4%). A pipeline
+ a 32.56-point indeterminacy to a point estimate at zero
+                                                                         difference of that kind can produce systematic under-reporting
+ collection cost. This is the single highest-value change
+                                                                         of facility flags. The West Bengal figures are reported as
+ available and the paper’s main recommendation.
+                                                                         published and should not be read as a clean measurement of
+     Publish device counts and the pedagogical-use flag, not
+                                                                         the state’s physical stock. Excluding West Bengal, the two-
+ just presence. Item 2.24 already records functional units and
+                                                                         way zero-floor group falls from five states to four and from
+ functional units for pedagogical purpose by device class; item
+                                                                         9.3% of schools to 3.0%; the three-way group falls from seven
+ 2.26 already records a pedagogical-use verification for
+                                                                         states to six and from 17.8% to 11.5%.
+ internet. Publishing device-to-student ratios by class would
+ make the distinction between a laboratory and a handset                 B. Sensitivity of the Others residual
+ visible, which no current published indicator does.                         Coverage for the Others stratum is derived, not published.
+     The same gap runs through the district instrument. The              Varying it by ±30 points around the fitted value of 52.1%
+ Performance Grading Index for Districts 2025–26 scores 784              moves enrolment-weighted national internet coverage by at
+ districts on a Digital Learning category worth 50 points across         most 1.17 points in total, because the stratum carries 2.76% of
+ five indicators, and publishes the category score but not the           the school weight and 1.95% of the enrolment weight. No
+ indicator values behind it [32]. District scores on it run from         conclusion turns on it. The fitted values — 47.6% computer
+ three or four points to forty-two and vary widely inside single         facility, 40.6% teaching-usable, 52.1% internet — are
+ states. Publishing the underlying values would let this analysis        plausible for a stratum of mainly unrecognised schools and
+ be repeated at the unit at which deployment actually happens.           madrasas and inherit the rounding of the three published strata.
+     Give the soft indicators operational definitions. Section IV-
+ H shows a five-sigma cross-state outlier on an indicator                C. What the estimators do and do not assume
+ published without a threshold, against a worst case of 3.2                  The Fréchet–Hoeffding bounds are sharp given the
+ sigma on indicators that have one. A minimum specification              marginals, which is both their strength and their limit: they
+ — device count, catalogue size, functional state — would                establish what is certain, not what is likely. Section IV-D
+ make cross-state comparison defensible. Reporting enrolment-            indexes the joint on a stated dependence parameter, and Fig. 2
+ weighted coverage beside school-weighted coverage, both                 shows which conclusions survive every admissible value. The
+ computable from existing tables, would cost a column.                   sector gap survives; the level of the national figure does not.
+                                                                             The enrolment-weighted estimator assumes that within a
+ D. Why the timing matters                                               management stratum, facility presence is independent of
+    Three deadlines converge. The artificial-intelligence                school size. If larger schools within a stratum are better
+ curriculum reaches Class 3 in 2026–27 and will need a                   equipped, which is likely, the estimator understates enrolment-
+ working device in an ordinary classroom, not in a locked
+
+
+
+IJERTV15IS090379                                                                                                                     Page 8
+                        (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                         International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                        ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                    Vol. 15 Issue 09 , September - 2026
+
+
+ weighted coverage, so the reported differences are                       India’s school children are in states whose guaranteed floor is
+ conservative. The contribution decomposition in Section V-A              20% or below.
+ holds management school shares fixed at 2025–26 values; it is                What better measurement is for changed in the course of
+ a contribution accounting, not a shift-share, and does not               writing this. No indicator in this family is detectably
+ separate composition change from within-sector improvement.              associated with independently measured state learning
+                                                                          outcomes, and a large association is formally excluded. That is
+ D. Limits on the validity test                                           not a failure of the measure: the same capability floor explains
+     Section IV-I carries the most caveats. The outcome is                58% of the variance in an independent infrastructure index and
+ measured for 2024–25 and the infrastructure for 2025–26; the             5% of learning outcomes, and none of 96 analytic
+ test is concurrent validity under an assumption that state               specifications closes the gap. So the case for fixing the
+ infrastructure is persistent year to year, and it is not a causal        statistics cannot rest on outcome prediction. It rests on
+ estimate in either direction. The equivalence tests establish            knowing what has been bought and where the next rupee buys
+ that a large association is excluded and a moderate one is not,          most, which is enough. And the investment is working on its
+ which is the strongest statement 36 units support; the smallest          own terms: government schools produced 85.5% of the
+ correlation this sample could detect at 80% power is about               national connectivity gain since 2023–24.
+ 0.33 [28]. The PGI Learning Outcomes domain is a composite                   The instrument measuring that investment should be asked
+ with its own construction choices, and one large state scores            to publish two more things it already collects — the device-
+ implausibly low on it relative to its reputation, which the paper        by-internet cross-tabulation, and device counts by class. The
+ notes rather than adjusts. The convergent comparison uses a              first would replace the largest single source of uncertainty in
+ second domain of the same instrument, so the two share a                 this paper with a number. That is an unusually cheap fix for an
+ respondent; that is a reason to read r = 0.762 as an upper               unusually consequential statistic.
+ estimate of convergent validity, not a reason to doubt the
+ contrast, which is a within-instrument difference.                                            ACKNOWLEDGMENT
+     The analysis is at state level throughout, and states are not            The author thanks the Department of School Education and
+ the unit at which deployment happens. Within-state dispersion            Literacy, Ministry of Education, Government of India, for
+ is large: on the district digital-learning score, districts inside       publishing UDISE+ data, the Performance Grading Index
+ Kerala span 22 to 37 of 50 while districts inside Meghalaya              annexures and the Data Capture Format in a form that permits
+ span 2 to 11 [32]. A district-level replication would be the             independent reanalysis. All computations, interpretations and
+ natural next step and is not possible from published sources,            errors are the author’s own.
+ because neither UDISE+ nor PGI-D publishes district
+ indicator values — which is itself one of this paper’s                                              REFERENCES
+ recommendations.                                                         [1] A. Banerjee, S. Cole, E. Duflo, and L. Linden, “Remedying education:
+                                                                               Evidence from two randomized experiments in India,” Quarterly Journal
+ E. Compiled figures and descriptive juxtapositions                            of Economics, vol. 122, no. 3, pp. 1235–1264, 2007.
+                                                                          [2] K. Muralidharan, A. Singh, and A. J. Ganimian, “Disrupting education?
+     Device-class figures are compiled counts checked against                  Experimental evidence on technology-aided instruction in India,”
+ published denominators rather than figures extracted from the                 American Economic Review, vol. 109, no. 4, pp. 1426–1460, 2019.
+ primary tables directly, and a reader with access to the source          [3] M. Escueta, A. J. Nickow, P. Oreopoulos, and V. Quan, “Upgrading
+ tables should verify them. The laptop figure for private                      education with technology: Insights from experimental research,”
+ unaided schools was unavailable, so the composition bound in                  Journal of Economic Literature, vol. 58, no. 4, pp. 897–996, 2020.
+                                                                          [4] UNESCO, Global Education Monitoring Report 2023: Technology in
+ Section IV-A is computed only for the government sector. The                  Education — A Tool on Whose Terms? Paris: UNESCO, 2023.
+ PARAKH school-questionnaire comparison noted in Section                  [5] International Telecommunication Union and UNICEF, Giga: Connecting
+ IV-E is descriptive and no main result depends on it.                         Every School to the Internet — Connectivity Mapping and
+                                                                               Measurement. Geneva: ITU, 2023.
+                      VII. CONCLUSION                                     [6] Department of School Education and Literacy, Report on Unified
+     India’s school digital statistics are accurate and are read for           District Information System for Education Plus (UDISE+) 2025–26.
+                                                                               New Delhi: Ministry of Education, Government of India, 2026.
+ more than they say. Tightening the indicator from any
+                                                                          [7] Press Information Bureau, “Beyond the numbers: Decoding India’s
+ computer, to one usable for teaching, to a functional desktop                 school education progress — UDISE+ 2025–26 report (NEP structure),”
+ moves the government–private gap from 13.1 to 14.6 to 37.7                    Government of India, Release ID 2300408, 17 Aug. 2026.
+ points, so the headline understates the device gap almost                [8] PARAKH, National Council of Educational Research and Training,
+ threefold. Government connectivity is growing 4.8 times faster                PARAKH Rashtriya Sarvekshan 2024: National Report. New Delhi:
+                                                                               NCERT, 2025.
+ than government devices, which has already flipped the
+                                                                          [9] ASER Centre, Annual Status of Education Report (Rural) 2024. New
+ binding constraint for a third to two-fifths of Indian school                 Delhi: Pratham and ASER Centre, 2025.
+ enrolment without changing what is reported.                             [10] M. Fréchet, “Sur les tableaux de corrélation dont les marges sont
+     The conjunction that programmes depend on is not                          données,” Annales de l’Université de Lyon, Section A, vol. 14, pp. 53–
+ published and is bounded only to [30.50%, 63.06%]                             77, 1951.
+ nationally, or [24.02%, 63.06%] once electricity is required;            [11] W. Hoeffding, “Maßstabinvariante Korrelationstheorie,” Schriften des
+                                                                               Mathematischen Instituts und des Instituts für Angewandte Mathematik
+ under moderate positive dependence the likeliest value is near
+                                                                               der Universität Berlin, vol. 5, pp. 179–233, 1940.
+ 53.84%. The government sector’s floor is 22.5% against                   [12] C. Spearman, “The proof and measurement of association between two
+ 53.2% for private unaided schools, and that gap holds under                   things,” American Journal of Psychology, vol. 15, no. 1, pp. 72–101,
+ every admissible dependence assumption. Nearly half of                        1904.
+
+
+
+
+IJERTV15IS090379                                                                                                                              Page 9
+                         (This work is licensed under a Creative Commons Attribution 4.0 International License.)
+
+Published by :                                                                       International Journal of Engineering Research & Technology (IJERT)
+https://www.ijert.org/                                                                                                                      ISSN: 2278-0181
+An International Peer-Reviewed Journal                                                                                  Vol. 15 Issue 09 , September - 2026
+
+
+ [13] Ministry of Human Resource Development, National Education Policy
+      2020. New Delhi: Government of India, 2020.
+ [14] National Council of Educational Research and Training, National
+      Curriculum Framework for School Education 2023. New Delhi: NCERT,
+      2023.
+ [15] Press Information Bureau, “PM e-Vidya: Empowering every learner,
+      everywhere,” Ministry of Education, Government of India, 10 Mar.
+      2026.
+ [16] Ministry of Education, “Smart classrooms sanctioned under Samagra
+      Shiksha,” Unstarred Question, Lok Sabha, Government of India, Nov.
+      2025.
+ [17] Ministry of Communications, BharatNet: Extending Internet Access,
+      Expanding Rural Progress. New Delhi: Government of India, 2025.
+ [18] Central Board of Secondary Education, Curriculum for Artificial
+      Intelligence (Subject Code 417), Session 2026–27. New Delhi: CBSE,
+      2026.
+ [19] Ministry of Electronics and Information Technology, Digital Personal
+      Data Protection Rules, 2025. New Delhi: Government of India, notified
+      14 Nov. 2025.
+ [20] Department of School Education and Literacy, Report on Unified
+      District Information System for Education Plus (UDISE+) 2024–25.
+      New Delhi: Ministry of Education, Government of India, 2025.
+ [21] C. F. Manski, Partial Identification of Probability Distributions. New
+      York: Springer, 2003.
+ [22] Newslaundry, “Years after NEP spoke of digital literacy, 3 of 4 govt
+      schools still don’t have a functional desktop,” data analysis of UDISE+
+      2025–26 Section 9 tables, 24 Aug. 2026.
+ [23] Department of School Education and Literacy, UDISE+ Data Capture
+      Format, Academic Year 2025–26. New Delhi: Ministry of Education,
+      Government of India, 2025.
+ [24] G. U. Yule, “On the methods of measuring association between two
+      attributes,” Journal of the Royal Statistical Society, vol. 75, no. 6, pp.
+      579–652, 1912.
+ [25] PARAKH, National Council of Educational Research and Training,
+      “PARAKH Rashtriya Sarvekshan 2024,” NCERT, New Delhi. [Online].
+      Available: https://parakh.ncert.gov.in
+ [26] Department of School Education and Literacy, Performance Grading
+      Index 2.0 for States/UTs, Annexure-2. New Delhi: Ministry of
+      Education, Government of India, 2026.
+ [27] B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New
+      York: Chapman and Hall, 1993.
+ [28] J. Cohen, Statistical Power Analysis for the Behavioral Sciences, 2nd ed.
+      Hillsdale, NJ: Lawrence Erlbaum, 1988.
+ [29] W. S. Robinson, “Ecological correlations and the behavior of
+      individuals,” American Sociological Review, vol. 15, no. 3, pp. 351–357,
+      1950.
+ [30] E. J. Williams, “The comparison of regression variables,” Journal of the
+      Royal Statistical Society, Series B, vol. 21, no. 2, pp. 396–399, 1959.
+ [31] D. Lakens, “Equivalence tests: A practical primer for t tests, correlations,
+      and meta-analyses,” Social Psychological and Personality Science, vol.
+      8, no. 4, pp. 355–362, 2017.
+ [32] Department of School Education and Literacy, Performance Grading
+      Index for Districts of India (PGI-D) Report for 2025–26. New Delhi:
+      Ministry of Education, Government of India, 2026.
+
+
+
+
+IJERTV15IS090379                                                                                                                                   Page 10
+                              (This work is licensed under a Creative Commons Attribution 4.0 International License.)
