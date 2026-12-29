@@ -1,111 +1,254 @@
 {
-  "generado": "2026-12-28T23:24:48Z",
-  "fin": "2026-12-28T23:30:20Z",
+  "generado": "2026-12-29T16:28:36Z",
+  "fin": "2026-12-29T16:58:25Z",
   "completa": false,
-  "nuevos": 87,
-  "total_antes_del_filtro": 10466,
+  "nuevos": 5647,
+  "total_antes_del_filtro": 16534,
   "fuentes": {
     "OpenAlex": {
-      "consultados": 1064,
-      "nuevos": 87,
-      "reingresados": 117,
-      "ya_en_maestro": 852,
+      "consultados": 15900,
+      "nuevos": 5462,
+      "reingresados": 546,
+      "ya_en_maestro": 9146,
       "omitidos": 0,
-      "completa": false,
+      "completa": true,
       "truncada": false,
-      "errores": [
-        "«school management»: HTTP 401",
-        "«educational leadership»: HTTP 401",
-        "«school leadership»: HTTP 401",
-        "fuente abandonada en esta corrida; se retoma en la próxima"
+      "errores": [],
+      "avisos": [
+        "«school management»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«educational leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«school leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«school principal»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«instructional leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«gestão escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«gestión escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«dirección escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«gestión educativa»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«liderazgo escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«liderazgo directivo»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«equipo directivo»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«director escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«school management»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«educational leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«school leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«school principal»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«instructional leadership»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«principalship»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«gestão escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY.",
+        "«diretor escolar»: HTTP 401 al seguir el cursor. Se continúa por página 2. Revisar OPENALEX_API_KEY."
       ],
-      "avisos": [],
-      "desde": "2026-08-30",
-      "ultima_corrida_exitosa": "",
+      "desde": "2026-08-31",
+      "ultima_corrida_exitosa": "2026-12-29T16:28:36Z",
       "terminos": {
         "gestión escolar": {
           "novedades": {
             "disponibles": 108,
             "descargados": 108
+          },
+          "relevancia": {
+            "disponibles": 11243,
+            "descargados": 600
           }
         },
         "dirección escolar": {
           "novedades": {
             "disponibles": 15,
             "descargados": 15
+          },
+          "relevancia": {
+            "disponibles": 2779,
+            "descargados": 600
           }
         },
         "gestión educativa": {
           "novedades": {
-            "disponibles": 169,
-            "descargados": 169
+            "disponibles": 172,
+            "descargados": 172
+          },
+          "relevancia": {
+            "disponibles": 24849,
+            "descargados": 600
           }
         },
         "liderazgo escolar": {
           "novedades": {
             "disponibles": 33,
             "descargados": 33
+          },
+          "relevancia": {
+            "disponibles": 3433,
+            "descargados": 600
           }
         },
         "liderazgo directivo": {
           "novedades": {
-            "disponibles": 48,
-            "descargados": 48
+            "disponibles": 49,
+            "descargados": 49
+          },
+          "relevancia": {
+            "disponibles": 5105,
+            "descargados": 600
           }
         },
         "equipo directivo": {
           "novedades": {
-            "disponibles": 85,
-            "descargados": 85
+            "disponibles": 88,
+            "descargados": 88
+          },
+          "relevancia": {
+            "disponibles": 16777,
+            "descargados": 600
           }
         },
         "director escolar": {
           "novedades": {
             "disponibles": 6,
             "descargados": 6
+          },
+          "relevancia": {
+            "disponibles": 869,
+            "descargados": 600
           }
         },
         "school management": {
           "novedades": {
-            "disponibles": 1007,
-            "descargados": 200
+            "disponibles": 1010,
+            "descargados": 1010
+          },
+          "relevancia": {
+            "disponibles": 105792,
+            "descargados": 600
           }
         },
         "educational leadership": {
           "novedades": {
-            "disponibles": 1047,
-            "descargados": 200
+            "disponibles": 1039,
+            "descargados": 1039
+          },
+          "relevancia": {
+            "disponibles": 107532,
+            "descargados": 600
           }
         },
         "school leadership": {
           "novedades": {
-            "disponibles": 1282,
-            "descargados": 200
+            "disponibles": 1285,
+            "descargados": 1285
+          },
+          "relevancia": {
+            "disponibles": 112329,
+            "descargados": 600
+          }
+        },
+        "school principal": {
+          "novedades": {
+            "disponibles": 1894,
+            "descargados": 1894
+          },
+          "relevancia": {
+            "disponibles": 152550,
+            "descargados": 600
+          }
+        },
+        "instructional leadership": {
+          "novedades": {
+            "disponibles": 639,
+            "descargados": 639
+          },
+          "relevancia": {
+            "disponibles": 29122,
+            "descargados": 600
+          }
+        },
+        "principalship": {
+          "novedades": {
+            "disponibles": 46,
+            "descargados": 46
+          },
+          "relevancia": {
+            "disponibles": 5579,
+            "descargados": 600
+          }
+        },
+        "gestão escolar": {
+          "novedades": {
+            "disponibles": 500,
+            "descargados": 500
+          },
+          "relevancia": {
+            "disponibles": 41034,
+            "descargados": 600
+          }
+        },
+        "diretor escolar": {
+          "novedades": {
+            "disponibles": 15,
+            "descargados": 15
+          },
+          "relevancia": {
+            "disponibles": 3010,
+            "descargados": 600
+          }
+        },
+        "dirección escolar Argentina": {
+          "novedades": {
+            "disponibles": 0,
+            "descargados": 0
+          },
+          "relevancia": {
+            "disponibles": 0,
+            "descargados": 0
+          }
+        },
+        "gestión escolar Argentina": {
+          "novedades": {
+            "disponibles": 0,
+            "descargados": 0
+          },
+          "relevancia": {
+            "disponibles": 1,
+            "descargados": 1
+          }
+        },
+        "liderazgo escolar Argentina": {
+          "novedades": {
+            "disponibles": 0,
+            "descargados": 0
+          },
+          "relevancia": {
+            "disponibles": 0,
+            "descargados": 0
+          }
+        },
+        "equipo directivo escuela Argentina": {
+          "novedades": {
+            "disponibles": 0,
+            "descargados": 0
+          },
+          "relevancia": {
+            "disponibles": 0,
+            "descargados": 0
           }
         }
       }
     },
     "CONICET Digital": {
-      "consultados": 0,
-      "nuevos": 0,
+      "consultados": 507,
+      "nuevos": 183,
       "reingresados": 0,
-      "ya_en_maestro": 0,
+      "ya_en_maestro": 72,
       "omitidos": 0,
-      "completa": false,
+      "completa": true,
       "truncada": false,
-      "errores": [
-        "«gestión escolar»: ParseError",
-        "«gestion escolar»: ParseError",
-        "«dirección escolar»: ParseError",
-        "fuente abandonada en esta corrida; se retoma en la próxima",
-        "REST: «gestión escolar»: HTTP 404",
-        "REST: «gestion escolar»: HTTP 404",
-        "REST: «dirección escolar»: HTTP 404",
-        "REST: fuente abandonada en esta corrida; se retoma en la próxima"
+      "errores": [],
+      "avisos": [
+        "OpenSearch: «gestión escolar»: ParseError",
+        "OpenSearch: «gestion escolar»: ParseError",
+        "OpenSearch: «dirección escolar»: ParseError",
+        "OpenSearch: fuente abandonada en esta corrida; se retoma en la próxima"
       ],
-      "avisos": [],
       "desde": "",
-      "ultima_corrida_exitosa": "",
+      "ultima_corrida_exitosa": "2026-12-29T16:28:36Z",
       "terminos": {
         "gestión escolar": {
           "disponibles": null,
@@ -116,38 +259,6 @@
           "descargados": 0
         },
         "dirección escolar": {
-          "disponibles": null,
-          "descargados": 0
-        }
-      }
-    },
-    "SEDICI-UNLP (OpenSearch)": {
-      "consultados": 0,
-      "nuevos": 0,
-      "reingresados": 0,
-      "ya_en_maestro": 0,
-      "omitidos": 0,
-      "completa": false,
-      "truncada": false,
-      "errores": [
-        "«gestión escolar»: HTTP 418",
-        "«dirección escolar»: HTTP 418",
-        "«gestión educativa»: HTTP 418",
-        "fuente abandonada en esta corrida; se retoma en la próxima"
-      ],
-      "avisos": [],
-      "desde": "",
-      "ultima_corrida_exitosa": "",
-      "terminos": {
-        "gestión escolar": {
-          "disponibles": null,
-          "descargados": 0
-        },
-        "dirección escolar": {
-          "disponibles": null,
-          "descargados": 0
-        },
-        "gestión educativa": {
           "disponibles": null,
           "descargados": 0
         }
@@ -166,57 +277,36 @@
       "desde": "2020-01-01",
       "ultima_corrida_exitosa": "",
       "pendiente": {
-        "token": "oai_dc/2020-01-01T00:00:00Z///18000",
+        "token": "oai_dc/2020-01-01T00:00:00Z///24000",
         "iniciada": "2026-12-22T17:20:40Z",
         "desde": "2020-01-01"
       }
     },
-    "RIAA-UNSAM (OpenSearch)": {
-      "consultados": 0,
-      "nuevos": 0,
-      "reingresados": 0,
-      "ya_en_maestro": 0,
-      "omitidos": 0,
-      "completa": false,
-      "truncada": false,
-      "errores": [
-        "«gestión escolar»: sin conexión (ConnectionError) tras 4 intentos",
-        "«dirección escolar»: sin conexión (ConnectionError) tras 4 intentos",
-        "«gestión educativa»: sin conexión (ConnectionError) tras 4 intentos",
-        "fuente abandonada en esta corrida; se retoma en la próxima"
-      ],
-      "avisos": [],
-      "desde": "",
-      "ultima_corrida_exitosa": "",
-      "terminos": {
-        "gestión escolar": {
-          "disponibles": null,
-          "descargados": 0
-        },
-        "dirección escolar": {
-          "disponibles": null,
-          "descargados": 0
-        },
-        "gestión educativa": {
-          "disponibles": null,
-          "descargados": 0
-        }
-      }
-    },
     "RIAA-UNSAM (OAI-PMH)": {
-      "consultados": 0,
-      "nuevos": 0,
+      "consultados": 2880,
+      "nuevos": 2,
       "reingresados": 0,
       "ya_en_maestro": 0,
       "omitidos": 0,
-      "completa": false,
+      "completa": true,
       "truncada": false,
-      "errores": [
-        "OAI-PMH página 0: sin conexión (ConnectionError) tras 4 intentos"
-      ],
+      "errores": [],
       "avisos": [],
       "desde": "2020-01-01",
-      "ultima_corrida_exitosa": ""
+      "ultima_corrida_exitosa": "2026-12-29T16:28:36Z"
+    },
+    "SEDICI-UNLP novedades (OAI-PMH)": {
+      "consultados": 118,
+      "nuevos": 0,
+      "reingresados": 0,
+      "ya_en_maestro": 0,
+      "omitidos": 0,
+      "completa": true,
+      "truncada": false,
+      "errores": [],
+      "avisos": [],
+      "desde": "2026-12-22",
+      "ultima_corrida_exitosa": "2026-12-29T16:28:36Z"
     }
   }
 }
