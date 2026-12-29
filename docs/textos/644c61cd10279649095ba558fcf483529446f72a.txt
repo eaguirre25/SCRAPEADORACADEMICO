@@ -1,0 +1,1584 @@
+https://helda.helsinki.fi
+
+
+
+
+   School Principals' Burnout Trajectories: Nature,
+   Predictors, and Outcomes
+   Gillet, Nicolas; Morin, Alexandre JS; Hietajärvi, Lauri VO; Oksanen, Pihka;
+   Toyama, Hiroyuki ...
+   2026-11
+   Elsevier Ltd.
+   http://hdl.handle.net/10138/642757
+   Gillet, N, Morin, A JS, Hietajärvi, L VO, Oksanen, P, Toyama, H, Upadyaya, K & Salmela-
+   Aro, K 2026, 'School Principals' Burnout Trajectories: Nature, Predictors, and Outcomes',
+   Journal of School Psychology. https://doi.org/10.1016/j.jsp.2026.101551
+
+
+
+
+Downloaded from Helda, University of Helsinki institutional repository. https://helda.helsinki.fi
+This is an electronic reprint of the original article.
+This reprint may differ in pagination and typographic detail and slightly in content from the
+original.
+Please find the original article from the DOI above.
+Please cite the original version.
+
+                                                      Journal of School Psychology 118 (2026) 101551
+
+
+                                                          Contents lists available at ScienceDirect
+
+
+                                                  Journal of School Psychology
+                                              journal homepage: www.elsevier.com/locate/jschpsyc
+
+
+
+
+School principals' burnout trajectories: Nature, predictors,
+and outcomes
+Nicolas Gillet a,b,c,1 , Alexandre J.S. Morin d,e,*,1 , Lauri V.O. Hietajärvi f,
+Pihka Oksanen f, Hiroyuki Toyama f, Katja Upadyaya f, Katariina Salmela-Aro f,2
+a
+  Université de Tours, QualiPsy UR, 1901, Tours, France
+b
+  Institut Universitaire de France (IUF), Paris, France
+c
+  Oxford Business College, Oxford, United Kingdom
+d
+  Substantive-Methodological Synergy Research Laboratory, Concordia University, Canada
+e
+  Optentia Research Unit, North-West University, Vanderbijlpark, South Africa
+f
+  Faculty of Educational Sciences, University of Helsinki, Finland
+
+
+
+
+A R T I C L E I N F O                                   A B S T R A C T
+
+Editor: Andy Garbacz                                    This study seeks to achieve a dynamic person-centered understanding of the distinct burnout
+                                                        trajectories observed among 1574 Finnish school principals measured five times over a period of
+Keywords:                                               four years. Our results revealed that burnout trajectories corresponded to five main profiles: Low
+Burnout                                                 and Primarily Stable, Moderate and Primarily Stable, High and Increasing, Moderate and
+Trajectories
+                                                        Increasing, and High and Stable. Perceptions of recognition, role clarity, role conflict, physical
+School principals
+                                                        violence, and psychological violence were associated with these trajectories in a way that mainly
+Profiles
+Growth mixture modeling (GMM)                           supported our expectations. More precisely, initial levels (but not change in these levels) of these
+Job demands and resources                               predictors were primary drivers of these trajectories, thereby reinforcing the importance of early
+Violence                                                intervention. Trajectories characterized by higher levels of burnout were also associated with
+Health                                                  lower levels of healthy lifestyle, sleep quality, work performance, and team efficacy, and with
+Performance                                             more difficulties regulating one's alcohol consumption and turnover intention. Conversely, tra­
+Sleep                                                   jectories characterized by lower levels of burnout were associated with better outcomes.
+
+
+
+
+1. School principals’ burnout trajectories: nature, predictors, and outcomes
+
+    Burnout is a syndrome describing employees' reactions to chronic exposure to work-related stress characterized by exhaustion (i.e.,
+a sense of loss of energy and fatigue), cynicism (i.e., a sense of irritability and withdrawal from work), and feelings of inadequacy (i.e.,
+a sense of incompetence, inability to cope with job demands, and failure; Leiter & Maslach, 2024). Burnout represents a serious
+problem for many employees and organizations worldwide (Clarke et al., 2024; De Beer et al., 2025; Giménez-Bertomeu et al., 2024;
+World Health Organization [WHO], 2019). School principals, the focus of this study, are no exception and display a particularly high
+risk of burnout (Horwood et al., 2021; Marsh et al., 2023). For instance, a national study of 1214 US principals working in early
+
+
+
+ * Corresponding author at: Substantive-Methodological Synergy Research Laboratory, Department of Psychology, Concordia University, 7141
+Sherbrooke W, Montreal, QC H3B 1R6, Canada.
+ 1
+   The first two authors (NG & AJSM) contributed equally to this article and their order was determined at random. Both should be considered first
+authors.
+ 2
+   With important contributions (Katariina Salmela-Aro, In Memoriam).
+
+https://doi.org/10.1016/j.jsp.2026.101551
+Received 7 May 2025; Received in revised form 19 January 2026; Accepted 21 January 2026
+Available online 19 September 2026
+0022-4405/© 2026 The Authors. Published by Elsevier Ltd on behalf of Society for the Study of School Psychology. This is an open access article
+under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+N. Gillet et al.                                                                                       Journal of School Psychology 118 (2026) 101551
+
+
+childhood centers or primary schools revealed that they displayed, on average, moderate signs of burnout (Ford et al., 2025). The
+various consequences of burnout, which have led to its formal recognition as a psychological illness in the International Classification
+of Diseases (WHO, 2019), are likely to interfere with principals' functioning at work (Madigan & Kim, 2021) and in their daily life
+(Beames et al., 2023).
+    Although burnout entails an evolving dynamic process (Carstensen et al., 2024; Parviainen et al., 2021) likely to unfold differently
+across individuals (Cece et al., 2022; Gillet, Morin, Sandrin, & Fernet, 2022), no study has yet investigated this dynamic person-
+centered nature among school principals. Yet, school principals are known to be exposed to particularly heavy and challenging
+workloads requiring sometimes drastic changes in lifestyle (Ford et al., 2025), and likely to negatively impact their psychological and
+physical health, in turn leading to turnover and decreases in performance (Fernet et al., 2015). Principals also need to provide support
+for their staff, children, and parents while themselves receiving little support (Marsh et al., 2023).
+    To address this relative dearth of research on the burnout trajectories of school principals, the current longitudinal study relies on
+growth mixture analyses (Morin & Litalien, 2019) to identify the different types, or profiles, of burnout trajectories found among a
+large sample of school principals. Moreover, to better understand what drives these trajectories, we analyze their dynamic time-
+structured relations with predictors (i.e., perceptions of exposure to physical and psychological violence, recognition, role clarity,
+and role conflict) and outcomes related to health (i.e., healthy lifestyle, control over one's alcohol consumption, and sleep quality) and
+work-related attitudes and behaviors (i.e., work performance, turnover intention, and team efficacy). In doing so, we seek to improve
+our understanding of how burnout unfolds among school principals, as well as of the outcomes and predictors of these trajectories,
+with a specific focus on work-related predictors potentially falling under the control of educational institutions so as to help us provide
+guidance to support the development of interventions aiming at decreasing school principals' burnout.
+
+1.1. A person-centered approach on burnout trajectories
+
+    Despite the well-established dynamic nature of burnout, which is known to evolve differently across distinct types (or profiles) of
+employees (Cece et al., 2022; Gillet, Morin, Sandrin, & Fernet, 2022; Mäkikangas & Kinnunen, 2016), most research on burnout has so
+far relied on cross-sectional designs (i.e., a single time point; e.g., Gillet et al., 2023) or limited longitudinal designs (i.e., only two time
+points; Drouin-Rousseau et al., 2024). These designs make it impossible to achieve a complete understanding of the dynamicity and
+shape of burnout trajectories as they unfold over time (Olivier et al., 2023; Widlund et al., 2021). Addressing this problem, a primary
+aim of the present study, requires more complete longitudinal designs (i.e., at least three time points), making it possible to examine
+how these trajectories evolve over time (i.e., stable, increasing, or decreasing levels of burnout; Ployhart & Vandenberg, 2010).
+Moreover, a person-centered perspective makes it possible to identify different types of trajectories within a sample of school prin­
+cipals, each of which characterizes only a subset of principals (Bentzen et al., 2016; Cece et al., 2022). For instance, some principals
+may experience increasing levels of burnout over time, while others may experience a decrease in their burnout levels, and still others
+may maintain the same levels of burnout throughout the study (e.g., Morin et al., 2018; Morin & Litalien, 2019). Correspondence to
+each of these types (or profiles of trajectories), as well as variability over time within each specific type of trajectories, may even be
+influenced by different sets of predictors and lead to heterogeneous outcomes. As such, this approach allows us to achieve a more in
+depth and comprehensive understanding of burnout trajectories.
+    Although some studies have relied on extensive longitudinal designs to study burnout trajectories among other populations of
+students (e.g., Carstensen et al., 2024; Olivier et al., 2023; Parviainen et al., 2021), fewer studies have explicitly focused on working
+adults (e.g., Ahola et al., 2014; Bentzen et al., 2016; Cece et al., 2022; Gillet, Morin, Sandrin, & Fernet, 2022; Hätinen et al., 2009,
+2013; Hultell et al., 2013; Kanayama et al., 2016; Mäkikangas et al., 2012; Rudman & Gustavsson, 2011; Wu et al., 2024) and, among
+those none has specifically considered school principals. These previous investigations are summarized in Table 1. We first note the
+wide range of time periods considered in these studies, ranging from very short periods of time (e.g., five days in Mäkikangas et al.,
+2014; two months in Wu et al., 2024) to much longer timeframes (e.g., seven years in Gillet, Morin, Sandrin, & Fernet, 2022 and Ahola
+et al., 2014). Whereas the former type of designs is very useful to capture short term fluctuations in burnout levels, longer time periods
+are required to understand how burnout truly evolves, stabilizes, and changes over time beyond state-like fluctuations (e.g., Gillet,
+Morin, Sandrin, & Fernet, 2022). For this reason, the present study seeks to assess the shape of the various types of burnout trajec­
+tories (e.g., stable, increasing, or decreasing) identified among a sample of school principals followed annually for a period of four
+years, encompassing five measurement occasions. This timeframe is in line with time intervals deemed adequate in prior investigations
+of burnout trajectories (e.g., Gillet, Morin, Sandrin, & Fernet, 2022), and includes enough time points to detect nonlinearity (Grimm
+et al., 2016).
+
+1.2. Predictors of burnout trajectories
+
+    From the theoretical perspective of the job demands-resources model, job demands (i.e., job characteristics demanding adaptation
+efforts from employees) are expected to play a role in the emergence and evolution of burnout, whereas job resources (i.e., job
+characteristics likely to help employees achieve their objectives) are expected to protect them against the development and mainte­
+nance of burnout (Bakker & Demerouti, 2024). From a dynamic perspective, this theoretical model thus suggests that burnout tra­
+jectories should demonstrate some level of reactivity to aspects of any employee's professional setting likely to act as job demands or
+resources, and to changes occurring over time in these characteristics (Drouin-Rousseau et al., 2024; Huyghebaert et al., 2018).
+    Longitudinal designs are required to fully understand the dynamic nature of the time-structured associations between school
+principals' burnout trajectories and their job characteristics, an understanding that forms a key prerequisite to the development of
+
+                                                                       2
+
+N. Gillet et al.                                                                                              Journal of School Psychology 118 (2026) 101551
+
+
+Table 1
+Number and characteristics of profiles in prior research.
+  Study             Sample                             Countries   Design                               Indicators           Profiles
+
+  Ahola et al.      1964 dentists                      Finland     Three waves of data collection;      Global burnout       (1) Low levels of burnout
+     (2014)                                                        Wave 1: Baseline; Wave 2: Three                           (66.6%)
+                                                                   years later; and Wave 3: Seven                            (2) High levels of burnout
+                                                                   years later                                               (5.7%)
+                                                                                                                             (3) Increasing burnout
+                                                                                                                             (11.3%)
+                                                                                                                             (4) Decreasing burnout
+                                                                                                                             (16.5%)
+  Bentzen et al.    299 high-performance coaches       Norway      Three waves of data collection;      Exhaustion           (1) High (9.7%)
+      (2016)                                           and         Wave 1: Three weeks before the                            (2) Increase (14.7%)
+                                                       Sweden      start of a competitive season;                            (3) Decrease (4.3%)
+                                                                   Wave 2: Mid-season; and Wave 3:                           (4) Low (71.2%)
+                                                                   Three weeks before the end
+  Cece et al.       311 secondary school teachers      France      Three waves of data collection;      Physical fatigue,    (1) Moderate and Stable
+      (2022)                                                       Wave 1: October or November;         cognitive            (Physical fatigue: 45.3%;
+                                                                   Wave 2: January or February; and     weariness, and       Cognitive weariness: 43.4%;
+                                                                   Wave 3: May or June                  emotional            and Emotional exhaustion:
+                                                                                                        exhaustion           52.1%)
+                                                                                                                             (2) High and Decreasing
+                                                                                                                             (Physical fatigue: 30.2%) or
+                                                                                                                             High and Stable (Cognitive
+                                                                                                                             weariness: 28.3%; and
+                                                                                                                             Emotional exhaustion:
+                                                                                                                             24.1%)
+                                                                                                                             (3) Low and Stable (Physical
+                                                                                                                             fatigue: 24.4%; Cognitive
+                                                                                                                             weariness: 28.3%; and
+                                                                                                                             Emotional exhaustion:
+                                                                                                                             23.8%)
+  Gillet, Morin,    951 public school teachers         Canada      Four waves of data collection;       Global burnout       (1) Moderate Burnout
+       Sandrin,                                                    Wave 1: Baseline; Wave 2: Four                            (46.1%)
+       and Fernet                                                  months later; Wave 3: Eight                               (2) Low Burnout (39.9%)
+       (2022)                                                      months later; and Wave 4: Seven                           (3) High Burnout (14.1%)
+                                                                   years later
+  Hätinen et al.   85 clients accepted for            Finland     Four waves of data collection;       Exhaustion,          (1) High Burnout-Benefited
+       (2009)       rehabilitation following                       Wave 1: Before starting the          cynicism, and        (34.1%)
+                    physician-diagnosed job-related                rehabilitation; Wave 2: Four         reduced              (2) High Burnout-Not
+                    psychological health problems.                 months later; Wave 3: 12 months      professional         Benefited (20.0%)
+                    Participants had to be employed                later (end of the rehabilitation);   efficacy             (3) Low Burnout (45.9%)
+                    but could be on medical leave.                 and Wave 4: 18 months later
+  Hätinen et al.   85 clients who had been            Finland     Four waves of data collection;       Exhaustion,          (1) Serious Exhaustion -
+       (2013)       accepted for rehabilitation                    Wave 1: Before starting the          cynicism, and        Recovered (15.3%)
+                    following physician-diagnosed                  rehabilitation; Wave 2: Four         reduced              (2) Mild Exhaustion –
+                    job-related psychological health               months later; Wave 3: 12 months      professional         Recovered (35.3%) or No
+                    problems. Participants had to be               later (end of the rehabilitation);   efficacy             Cynicism - Stable (49.4%) or
+                    employed but could be on                       and Wave 4: 18 months later                               No Reduced Professional
+                    medical leave.                                                                                           Efficacy - Stable (50.6%)
+                                                                                                                             (3) Serious Exhaustion –
+                                                                                                                             Decreased (37.6%) or Mild
+                                                                                                                             Cynicism - Stable (35.3%) or
+                                                                                                                             Mild Reduced Professional
+                                                                                                                             Efficacy - Stable (37.6%)
+                                                                                                                             (4) Serious Exhaustion –
+                                                                                                                             Stable (11.8%) or Serious
+                                                                                                                             Cynicism - Stable (15.3%) or
+                                                                                                                             Serious Reduced Professional
+                                                                                                                             Efficacy - Increased (11.8%)
+  Hultell et al.    816 beginning teachers             Sweden      Four waves of data collection        Global burnout       (1) Increase (13%)
+      (2013)                                                       starting one semester left of                             (2) Decrease (11%)
+                                                                   teachers' education, and then                             (3) Increase Followed by
+                                                                   annually after the teachers had                           Decrease (10%)
+                                                                   graduated and entered                                     (4) Decrease Followed by
+                                                                   employment                                                Increase (9%)
+                                                                                                                             (5) Stable Low (25%)
+                                                                                                                             (6) Stable High (5%)
+                                                                                                                             (7) Stable Moderate (27%)
+                                                                                                                                  (continued on next page)
+
+
+
+
+                                                                            3
+
+N. Gillet et al.                                                                                                Journal of School Psychology 118 (2026) 101551
+
+
+Table 1 (continued )
+  Study              Sample                             Countries   Design                                Indicators           Profiles
+
+  Kanayama et al.    396 academic teachers, yogo        Japan       Three data collections based on       Global burnout       (1) Moderate Unstable
+     (2016)          teachers, and registered nurses                the academic terms: The end of                             (16.2%)
+                     in special needs schools                       the first, second, and third terms                         (2) Low Stable (64.1%)
+                                                                                                                               (3) High Decreasing (4.5%)
+                                                                                                                               (4) High Unstable (15.2%)
+  Mäkikangas        433 young managers (35 years       Finland     Two data collections over a two-      Exhaustion           (1) Low Exhaustion (46.5%)
+      et al.         or younger)                                    year period                                                (2) Moderate Exhaustion
+      (2012)                                                                                                                   (43.2%)
+                                                                                                                               (3) Decreased Exhaustion
+                                                                                                                               (7.9%)
+                                                                                                                               (4) Increased Exhaustion
+                                                                                                                               (2.4%)
+  Mäkikangas        252 members of two labor           Finland     Participants filled in a diary        Exhaustion           (1) Constantly vigorous
+      et al.         unions representing health,                    questionnaire during five                                  (71.0%)
+      (2014)         social care, and service workers               consecutive workdays                                       (2) Concurrently vigorous
+                                                                                                                               and exhausted (11.9%)
+                                                                                                                               (3) Constantly exhausted
+                                                                                                                               (17.1%).
+  Rudman and         997 new graduate nurses            Sweden      Four waves of data collection         Global burnout       (1) Unaffected (15%)
+     Gustavsson                                                     annually: Final year of nursing                            (2) Changing from Moderate
+     (2011)                                                         education and three times post-                            to Low Levels (13%)
+                                                                    graduation (after one, two, and                            (3) Developing from Low to
+                                                                    three years)                                               Moderate Levels of Burnout
+                                                                                                                               (19%)
+                                                                                                                               (4) Moderate and Rather
+                                                                                                                               Stable Levels of Burnout
+                                                                                                                               (16%)
+                                                                                                                               (5) Increasing to Moderate
+                                                                                                                               Levels of Burnout, Followed
+                                                                                                                               by Recovery (7%)
+                                                                                                                               (6) Moderate Levels,
+                                                                                                                               Becoming Higher Across
+                                                                                                                               Time (11%)
+                                                                                                                               (7) Initially High Values of
+                                                                                                                               Burnout, Recovering Across
+                                                                                                                               Time (10%)
+                                                                                                                               (8) High and Increasing
+                                                                                                                               Levels of Burnout (9%)
+  Wu et al. (2024)   358 clinical nurses                China       Three data collections with a two-    Emotional            (1) High-Level and
+                                                                    week interval: The first week after   exhaustion           Continuously Rising
+                                                                    the relaxation of COVID-19                                 Emotional Exhaustion
+                                                                    control policies (Wave 1), the                             (9.8%)
+                                                                    third week after the relaxation of                         (2) Moderate-Level and
+                                                                    COVID-control policies (Wave 2),                           Continuously Decreasing
+                                                                    and the fifth week after the                               Emotional Exhaustion
+                                                                    relaxation of COVID-19 control                             (83.5%)
+                                                                    policies (Wave 3).                                         (3) Low-Level and
+                                                                                                                               Continuous-Decreasing
+                                                                                                                               Emotional Exhaustion
+                                                                                                                               (6.7%)
+
+
+
+preventive interventions against burnout in this vulnerable population. Unfortunately, to the best of our knowledge, little research has
+considered the role of work-related characteristics as predictors of burnout trajectories, fewer have done so dynamically (e.g., Gillet,
+Morin, Sandrin, & Fernet, 2022), and none have involved school principals. In this research, we address this limitation by considering
+the role of three job demands (i.e., perceptions of role conflict and of exposure to physical and psychological violence at work) and two
+job resources (i.e., perception of recognition and role clarity) which appear highly relevant to the unique reality of school principals
+and whose variable-centered effects on burnout are well documented (e.g., Abraham et al., 2022; Chowdhury et al., 2022; Fei et al.,
+2023; Jawahar et al., 2012; Park & Nam, 2020; Sandrin et al., 2019, 2022; Vullinghs et al., 2020). Importantly, the dynamic
+perspective adopted in this study allows us to consider multiple components of the longitudinal associations between these predictors
+and school principals' burnout trajectories. Thus, we will first assess whether school principals' initial levels on the predictors, and
+changes over time in these levels, are differentially linked to their burnout trajectories profile and to within-profile changes in initial
+levels and variations over time in these trajectories. We will also assess how time-specific (state-like) fluctuations in these predictors
+relate to time-specific fluctuations in school principals' burnout levels.
+
+
+
+
+                                                                             4
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+1.3. Job demands
+
+    All employees exposed to role conflict have to perform multiple roles that are contradictory or incompatible (Schmidt et al., 2014)
+in a way that is likely to hinder their ability to attain their personal and professional goals (Gillet et al., 2024). For instance, school
+principals often lack the human, financial, and physical resources (e.g., lack of community support and parental involvement) to carry
+out their work efficiently, and often face political interference in school activities that makes it difficult for them to maintain a suitable
+learning atmosphere for students (Khanal & Ghimire, 2024). They often need to consult various stakeholders (e.g., teachers, parents,
+and community leaders) with highly divergent expectations and requirements that sometimes stand in stark contrast with the rules and
+expectations of their school system (Service & Thornton, 2020). Role conflict is hard to overcome without expanding more personal
+resources (Hobfoll, 2011) than one can reasonably expect to be able to fully replenish as part of a normal job routine (Bakker &
+Demerouti, 2024). School principals exposed to role conflict may thus struggle to achieve a healthy distance from their work to
+protect themselves against the depletion of their personal resources (Gillet, Morin, Ndiaye, et al., 2022).
+    School principals are also likely to experience a lack of respect or even violence (e.g., sexual harassment, bullying, unpleasant
+teasing, conflicts and quarrels, gossip and slander) in the performance of their duties (Longmuir et al., 2025). While many of these
+incidents come from students, parents and even teachers can also express disrespect or threats (e.g., persistent threats on social media,
+threats of harm and property damage). School principals experiencing physical and psychological violence at work might come to
+believe that no reasonable level of effort will be adequate to allow them to resolve these issues, thereby also forcing them to expand
+more of their personal resources than they should (Hobfoll, 2011), in turn interfering with their ability to rely on these resources to
+meet more stimulating or important job challenges (LePine et al., 2005). As a result of this exposure to violence, they may come to
+operate in a state of increased negative activation (Sonnentag & Fritz, 2015), leading them to experience negative emotions (e.g.,
+stress, frustration). This negative activation makes it difficult for them to recover from work even after having physically left the
+workplace (Hobfoll, 2011), leading them to remain concerned with their work when at home.
+
+1.4. Job resources
+
+    Work recognition, which can take the form of personal attention, encouragements, acknowledgement of efforts and successes, and
+behavioral or emotional support (Stajkovic & Luthans, 2001) is likely to help generate positive emotions and well-being among school
+principals (Chuang et al., 2022; Xu et al., 2021), in addition to helping them better meet their work objectives (Sandrin et al., 2019).
+Feeling appreciated, school principals become less likely to feel the need to over-invest themselves in their work to meet some un­
+realistic standards of performance, which in turns helps them properly disconnect from work at the end of the workday (Mazzetti et al.,
+2019), thereby reducing their risk of burnout (e.g., Kelly & Lefton, 2017; Sandrin et al., 2022). Role clarity is another job resource
+reflecting school principals' degree of certainty about the expectations of their workplace, allocation of time, and job duties (Rizzo
+et al., 1970). Although school principals' roles and responsibilities are officially specified by regulations, they may have difficulty
+perceiving their roles clearly due to other roles developed outside of the framework of their main duties (Tabancali & Su, 2021). They
+may also have multiple roles to play (e.g., managing the school, managing staff, guiding students and parents, momentary political
+roles). Yet, having clear guidance about expected work roles lead them to experience a greater sense of control over their work, in turn
+leading them to experience lower levels of strain and burnout (Frögli et al., 2019; Vullinghs et al., 2020; Zettna et al., 2025).
+
+1.5. Outcomes of burnout trajectories
+
+    Many theoretical rationales have been proposed to explain the harmful effects of burnout on physical and psychological func­
+tioning. Leiter and Maslach (2024) argued that burnout interferes with the mobilization of resources to achieve one's goals, and results
+in negative (e.g., resignation, procrastination), rather than positive (e.g., perseverance), reactions when facing obstacles. It is also
+linked to negative affective states (Zhao et al., 2019) that can facilitate ego depletion, leading to negative physical and psychological
+outcomes (Baumeister et al., 2024; Liu et al., 2021).
+    Although it is well established that burnout is associated with multiple indicators of impaired functioning (Clarke et al., 2024;
+Gillet, Morin, Sandrin, & Fernet, 2022), we expand upon previous longitudinal studies by considering time-structured relations be­
+tween a range of outcomes pertaining to health (i.e., healthy lifestyle, having control over one's alcohol consumption, and sleep
+quality) and work-related attitudes and behaviors (i.e., work performance, turnover intention, and team efficacy). These outcomes
+were retained because of their dynamic nature (Brown & Papp, 2024; Jeong & Lee, 2023) and relevance to principals' ability to
+accomplish their work in a way that ensures school effectiveness (Marchant et al., 2024; Shen et al., 2021). School principals are tasked
+with supporting their teachers, fostering the development of professional norms and collegiality, building a culture of healthy
+workplace practices, and limiting job demands to ensure that teachers are able to efficiently focus on teaching (Ray et al., 2020).
+Moreover, principals' leadership and management practices also influence students' learning and experiences, both directly, and
+indirectly via their impact on teachers (Lower & Cassidy, 2007). Yet, it is hard to successfully complete all aspects of this demanding
+role when one's health is impaired (Ford et al., 2025). For instance, burnout is known to interfere with sleep by modifying the natural
+homeostatic balance of neurotransmitter systems involved in wake-sleep regulation (Pelin et al., 2023). As a result, principals facing
+burnout are more likely to experience suboptimal sleep quality. The negative emotional states typically associated with burnout (Leiter
+& Maslach, 2024) are also likely to interfere with principals' control over their alcohol consumption (Pedersen et al., 2016). Moreover,
+impaired health also acts as a direct predictor of school principals' turnover, which is critical social issue in the current context
+characterized by a shortage of suitable replacements (Bartanen et al., 2019; Darmody & Smyth, 2016; Kruger et al., 2005; Rangel,
+
+                                                                      5
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+2018).
+
+1.6. Current study
+
+    Burnout has always been conceptualized as a dynamic phenomenon (e.g., Maslach et al., 2001; Schaufeli & Taris, 2005) likely to
+unfold differently over time for different individuals (Mäkikangas & Kinnunen, 2016). Unfortunately, with few exceptions (e.g., Cece
+et al., 2022; Gillet, Morin, Sandrin, & Fernet, 2022), the bulk of research conducted on working adults has ignored the person-centered
+dynamic nature of this severe mental health condition (WHO, 2019). This lack of attention is particularly worrisome among school
+principals as this psychological illness is likely to interfere with their ability to properly manage their schools, thereby also impacting
+teachers and students (Bartanen et al., 2019; Lower & Cassidy, 2007). The present research sought to address this limitation by
+focusing on the heterogenous trajectories of school principals' burnout over a four-year period.
+    When we consider the results from the studies described in Table 1, although not all profiles (or types of trajectories) generalize to
+all studies, most studies converge on at least six most typical similar profiles, irrespective of sample characteristics (e.g., job, country),
+duration of the study, and indicators (e.g., specific facets of burnout, global levels): Low and Stable, Moderate and Stable, High and Stable,
+Moderate and Increasing, High and Increasing, and Moderate-to-High and Decreasing. However, it is also important to acknowledge that
+the number of profiles identified showed more variability across studies, encompassing solutions including three (Cece et al., 2022;
+Gillet, Morin, Sandrin, & Fernet, 2022; Hätinen et al., 2009; Mäkikangas et al., 2014; Wu et al., 2024), four (Ahola et al., 2014; Bentzen
+et al., 2016; Hätinen et al., 2013; Kanayama et al., 2016; Mäkikangas et al., 2012), seven (Hultell et al., 2013), and eight (Rudman &
+Gustavsson, 2011) profiles. Excluding the most extreme set of results (Hultell et al., 2013; Rudman & Gustavsson, 2011), which come
+from slightly older studies relying on cluster analytic procedures that are generally recognized as suboptimal for modeling longitudinal
+data (Morin et al., 2013), we propose the following hypotheses:
+Hypothesis 1. At least three to four profiles will be required to adequately capture the heterogeneity of burnout trajectories,
+although we leave open the possibility that more profiles will be identified.
+Hypothesis 2. These profiles will correspond to a subset of the following configurations: (a) low initial levels with a stable trajectory
+(Low and Stable); (b) moderate initial levels with a stable trajectory (Moderate and Stable); (c) high initial levels with a stable trajectory
+(High and Stable); (d) moderate initial levels with an increasing trajectory (Moderate and Increasing); (e) high initial levels with an
+increasing trajectory (High and Increasing); and (f) moderate-to-high initial levels with a decreasing trajectory (Moderate-to-High and
+Decreasing).
+    To better understand what drives these trajectories, we considered the role of principals' perceptions of exposure to physical and
+psychological violence, role conflict, recognition, and role clarity as dynamic determinants of their burnout trajectories. School
+principals facing job demands such as role conflict and/or violence are prevented from allocating their resources, time, and energy
+across domains in a balanced way, forcing them to allocate a disproportionate place to work in their life (Gillet et al., 2017), in turn
+increasing their risk of burnout. In contrast, a clear understanding of one's responsibilities, functions, and tasks (Abraham et al., 2022;
+Liu & Ci, 2025; Vullinghs et al., 2020), coupled with the experience of recognition for a job well done (Sandrin et al., 2019, 2022), has
+been found to generate positive work attitudes, thereby decreasing the risk of burnout. Previous variable-centered studies have shown
+positive associations between role conflict (Jawahar et al., 2012; Park & Nam, 2020) or violence (Chowdhury et al., 2022; Fei et al.,
+2023) and burnout, as well as negative associations between role clarity (Abraham et al., 2022; Frögli et al., 2019) or recognition
+(Sandrin et al., 2019, 2022) and burnout. Yet, and despite the documented dynamic nature of these job demands and resources (e.g.,
+Radey & Wilke, 2024; Rantanen et al., 2012), we are unaware of any longitudinal research dynamically examining the time-structured
+effects of these demands and resources on burnout trajectories. Based on theory and empirical findings, we propose:
+Hypothesis 3. Initial levels of role conflict and of exposure to physical and psychological violence will predict: (a) membership into
+profiles characterized by higher and increasing levels of burnout, (b) higher within-profile initial levels of burnout, and (c) within-
+profile increases in burnout levels.
+Hypothesis 4. Increasing trajectories of role conflict and of exposure to physical and psychological violence will predict: (a)
+membership into profiles characterized by increasing levels of burnout and (b) within-profile increases in burnout levels.
+Hypothesis 5. Time-specific fluctuations in role conflict and in exposure to physical and psychological violence (i.e., state-like) will
+positively predict within-profile time-specific fluctuations in burnout levels.
+Hypothesis 6. Initial levels of recognition and role clarity will predict: (a) membership into profiles characterized by lower and
+decreasing levels of burnout, (b) lower within-profile initial levels of burnout, and (c) within-profile decreases in burnout levels.
+Hypothesis 7. Increasing trajectories of recognition and role clarity will predict: (a) membership into profiles characterized by
+decreasing levels of burnout and (b) within-profile decreases in burnout levels.
+Hypothesis 8. Time-specific fluctuations in recognition and role clarity (i.e., state-like) will negatively predict within-profile time-
+specific fluctuations in burnout levels.
+   Finally, to help organizations target which profiles should be prioritized for intervention, we assessed the relations between
+burnout trajectories and principals' healthy lifestyle, control over their alcohol consumption, sleep quality, work performance,
+turnover intention, and team efficacy. Although prior studies have rarely examined the dynamic outcomes of burnout trajectories,
+
+                                                                      6
+
+N. Gillet et al.                                                                                         Journal of School Psychology 118 (2026) 101551
+
+
+most studies have shown a positive relation between burnout and turnover intention, and a negative relation between burnout and
+healthy lifestyle, control over one's alcohol consumption, sleep quality, work performance, and team efficacy (e.g., Clarke et al., 2024;
+Leiter & Maslach, 2024). We thus suggest:
+Hypothesis 9. Within each profile, evolving levels of burnout will be associated with matching levels of turnover intention, and
+inversely related to levels of healthy lifestyle, control over alcohol consumption, sleep quality, work performance, and team efficacy.
+
+2. Method
+
+2.1. Sample and procedure
+
+   This study relies on data from the Finnish Principal Barometer (University of Helsinki, 2025), in which 1574 school principals
+(60.4% of women) recruited in Finland within 1381 educational institutions. Seventy-eight participants were 35 years old or younger,
+145 were aged between 36 and 40, 283 between 41 and 45, 333 between 46 and 50, 376 between 51 and 55, 265 between 56 and 60,
+67 were older than 60, and 27 did not indicate their age. In terms of tenure, 186 participants have been in a leadership position two
+years or less, 225 between three and five years, 306 between six and ten years, 240 between 11 and 15 years, 201 between 16 and 20
+years, 105 between 21 and 25 years, 72 more than 25 years, and 239 did not indicate their tenure. Most participants were in a couple
+(85.4%).
+   Participation was voluntary at all time points, school principals received no incentives for participating in this study, and all
+participants were invited to complete a self-report questionnaire in 2019 (Time 1, T1: n = 421), and then one (Time 2, T2: n = 631),
+two (Time 3, T3: n = 484), three (Time 4, T4: n = 648), and four (Time 5, T5: n = 487) years later. More precisely, 937 participants
+completed a single time point, 337 completed two time points, 179 completed three time points, 82 completed four time points, and 39
+completed all time points. There were very little missing responses at the item levels for participants who completed a time point (i.e.,
+out of the 421 participants who completed T1, less than 1% had missing data at the item level, and so on for all time points).
+   The survey was opened each year (from 2019 to 2023) from the end of March to the end of June and could be completed in roughly
+one hour, across any number of sessions. With the cooperation of the Finnish Association of Principals, at each time point all Finnish
+school principals associated with one of those institutions received an email describing the goals of the study, the voluntary nature of
+their participation, the confidentiality of their responses, and the fact that they were free to agree or not to participate at each time
+point. Principals who freely agreed to participate were able to access and complete our questionnaire online. Responses were linked
+over time using participants names and email addresses, which were removed from the dataset after linkage was completed. This study
+was conducted in compliance with the Finnish Advisory Board on Research Integrity guidelines and those of the Declaration of Helsinki
+(World Medical Association, 2013) and approved by the Ethical Review Board of the University of Helsinki.
+
+2.2. Measures
+
+    Most measures were already validated in the original language of the participants (i.e., burnout, heathy lifestyle, alcohol, sleep, and
+team efficacy). Other measures were adapted from the original English (turnover intention, and work performance) or Danish
+(recognition, role clarity, role conflict, physical violence, and psychological violence) versions using a classical translation back-
+translation procedure by independent bilingual experts. Discrepancies were resolved by consensus among the experts involved in
+the translation procedure and bilingual members of the research team. Psychometric properties (i.e., factor structure, longitudinal
+invariance, and correlations) of scores obtained on these measures in the present study are presented in the online supplements.
+
+2.2.1. Burnout
+    The Bergen Burnout Indicator (Näätänen et al., 2003) was used to assess participants global levels of burnout (ω = 0.9393) based on
+items related to exhaustion (five items; e.g., “I am snowed under with work”), cynicism (five items; e.g., “I feel that I have gradually less
+to give”), and sense of inadequacy (five items; e.g., “I often have feelings of inadequacy at work”). Items were rated on a 1 (completely
+disagree) to 5 (completely agree) response scale and can be used together to assess global levels of burnout (De Beer et al., 2025; Gillet,
+Morin, Sandrin, & Fernet, 2022; Tóth-Király et al., 2021).
+
+2.2.2. Physical and psychological violence
+    Two items from the Copenhagen Psychosocial Questionnaire (Pejtersen et al., 2010) were used to assess perceptions of exposure to
+physical violence (i.e., “Have you been exposed to [threats of violence] [physical violence] at your workplace during the last 12
+months?”; ω = 0.893). Four items from the same questionnaire (Pejtersen et al., 2010) were used to assess perceptions of exposure to
+psychological violence (e.g., “Have you been exposed to [bullying] [unpleasant teasing] [conflicts and quarrels] [gossip and slander]
+at your workplace during the last 12 months?”; ω = 0.777). Items were rated on a five-point response scale (“1-Yes-daily” to “5-No”)
+and recoded for higher scores to reflect higher levels of exposure.
+
+
+
+
+ 3
+    Omega (ω) coefficients of composite reliability are invariant (equivalent) over time and were calculated in preliminary analyses reported in the
+online supplements.
+
+                                                                         7
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+2.3. Recognition, role clarity, and role conflict
+
+    Perceptions of recognition (three items; e.g., “Is your work recognized and appreciated by the management?”; ω = 0.924), role
+clarity (three items; “Do you know exactly which areas are your responsibility?”; ω = 0.872), and role conflict (four items; “Are
+contradictory demands placed on you at work?”; ω = 0.822) were assessed with the Copenhagen Psychosocial Questionnaire (Pejtersen
+et al., 2010). All items were rated on a 1 (to a very large extent) to 5 (to a very small extent) response scale, and were recoded for higher
+scores to reflect higher recognition, role clarity, and role conflict.
+
+2.4. Healthy lifestyle, alcohol, and sleep
+
+   Items developed specifically for purposes of this study were used to assess healthy lifestyle (three items; e.g., “I maintain a healthy
+diet”; ω = 0.845), having control over one's alcohol consumption (one item: “My alcohol consumption is under control”), and sleep
+quality (one item: “Overall I sleep well”). Items were rated on a 10-point scale (“1-Strongly disagree” to “10-Strongly agree”). Alcohol
+control and sleep quality were not assessed at T1.
+
+2.5. Work performance, turnover intention, and team efficacy
+
+   Single items were used to assess work performance (“How would you rate your work in the last month?”; Kessler et al., 2003),
+turnover intention (“I have thought about leaving my current job”; Fernet et al., 2017), and team efficacy (“Overall, how effective is
+your team at achieving its purpose?”; Bruton et al., 2016). Work performance was rated on a 10-point scale (“1-The worst perfor­
+mance” to “10-The best performance”). Turnover intention (“1-Completely disagree” to “5-Completely agree”) and team efficacy (“1-
+Not at all effective” to “5-Extremely effective”) were rated on a five-point scale. Work performance was not assessed at T1.
+
+3. Analyses
+
+3.1. Preliminary measurement models
+
+    With the exception of single-item measures (i.e., control over one's alcohol consumption, sleep quality, work performance, turnover
+intention, and team efficacy), our main analyses relied on factor scores (to achieve a partial correction for unreliability) obtained in
+preliminary measurement models. Burnout factor scores were taken from a bifactor measurement model, allowing us to obtain a global
+estimate of participants' global levels of burnout across items and dimensions while controlling for subscale specificity. This approach
+is consistent with current recommendations regarding the optimal operationalization of burnout (e.g., De Beer et al., 2025; Gillet,
+Morin, Sandrin, & Fernet, 2022; Tóth-Király et al., 2021). However, as our objective specifically focuses on global levels of burnout
+(rather than on the unique role of its various components), only scores on this global burnout factor will be used.
+    For predictors and outcomes, factor scores were obtained following a two-step procedure advocated by Morin et al. (2011; also see
+Sandrin et al., 2022). First, longitudinal correlated factor models were estimated and used to test the measurement invariance of
+participants' ratings on the multi-item predictor and outcome measures (i.e., recognition, role clarity, role conflict, physical violence,
+psychological violence, and healthy lifestyle). Factor scores were saved from the most invariant of these models to ensure compara­
+bility over time (Millsap, 2011) and estimated in standardized units in relation to the first time point (M = 0, SD = 1).
+    Second, longitudinally invariant scores on these factors as well as scores on single-item variables (i.e., alcohol control, sleep quality,
+work performance, turnover intention, and team efficacy) were used to estimate linear latent curve models4 reflecting participants'
+individual trajectories (Bollen & Curran, 2006; Grimm et al., 2016). Linear trajectories are represented by a random intercept factor
+reflecting the initial level of the trajectories (the occasion-specific measures are linked to this factor by loadings of 1, which means that
+effects involving the intercept can also be interpreted as involving the average level of the trajectories over time) and a random linear
+slope factor reflecting the rate of change in these trajectories over time (the occasion-specific measures are linked to this factor by
+loadings reflecting the passage of time). In this study, the loadings on the slope factor were set in yearly units to a value of 0 at T1
+(initial level), 1 at T2 (one year after T1), 2 at T3 (two years after T1), 3 at T4 (three years after T1), and 4 at T5 (four years after T1).
+    Details on all preliminary analyses (factor solutions, longitudinal invariance, correlations, means and SD, reliability, and latent
+curve analyses) are described in the online supplements. Results support the adequacy of the a priori bifactor solution underlying the
+burnout measure and of the correlated factor models underlying the multi-item predictor and outcome measures (i.e., recognition, role
+clarity, role conflict, physical violence, psychological violence, and healthy lifestyle).
+
+3.2. Model estimation and missing data
+
+    The measurement models were estimated using the robust Weighted Least Squares with Mean and Variance adjustment (WLSMV)
+estimator implemented in Mplus 8.10 (Muthén & Muthén, 2023) to account for the ordinal nature of the response scales following
+asymmetric response thresholds used in the present study (Finney & DiStefano, 2013). However, as the missing data procedures
+
+
+ 4
+   In preliminary analyses, we contrasted linear and nonlinear (quadratic and latent basis) parameterizations but found no evidence of
+nonlinearity.
+
+                                                                      8
+
+N. Gillet et al.                                                                                              Journal of School Psychology 118 (2026) 101551
+
+
+implemented with WLSMV are not as efficient as those used with other estimators (e.g., Asparouhov & Muthén, 2010; Enders, 2022),
+time-specific factor scores were only saved for participants who completed that specific measurement point (i.e., not used to impute for
+attrition). More precisely, although WLSMV does create factor scores at all time points for all participants, we only retained the factor
+scores corresponding to the specific time points completed by each participant (i.e., if a participant completed the questionnaires at T1,
+T2, and T4, only factor scores obtained at T1, T2, and T4 were retained for this participant). This procedure allowed us to handle
+attrition through the more efficient algorithm used in our main analyses. Indeed, given that factor scores are true continuous variables
+following normal distributions, we were able to rely on the Maximum Likelihood Robust (MLR) estimator for our main analyses. This
+estimator made it possible to rely on Full Information Maximum Likelihood (FIML) procedures (e.g., Enders, 2022) to handle missing
+responses due to attrition. FIML allows missing responses to be conditioned on all variables included in the model (including par­
+ticipants' scores at the other time points), making it very robust to attrition.
+    Attrition analyses, in which scores on all variables used in our analyses were used to predict the number of completed measurement
+occasions revealed that younger participants (b = − 0.167, s.e. = 0.055; β = − 0.190; p < .01), those with higher tenure in a leadership
+position (b = 0.121, s.e. = 0.051; β = 0.152; p < .05), women (b = 0.312, s.e. = 0.136; β = 0.116; p < .05), and participants with lower
+levels of turnover intention (b = − 0.128, s.e. = 0.053; β = − 0.126; p < .05) tended to participate in slightly more measurement
+occasions, supporting the value of considering the inclusion of these variables as possible controls in our analyses. All analyses relied
+on Mplus design-based correction procedures (type = complex; Asparouhov, 2005) to control for the nesting of principals within
+schools.
+
+3.3. Growth mixture models (GMM)
+
+     Linear GMM including one to six global burnout trajectories5 were estimated using the MLR estimator, 12000 random start values,
+2000 s stage optimizations, 200 final optimizations, and 2000 iterations (Hipp & Bauer, 2006). In linear GMM, repeated measures are
+summarized via random intercepts and random linear slopes, defined as in the preliminary latent curve analyses. As recommended in
+statistical research on GMM, all model parameters (intercept and linear slope means, variances, and covariances, as well as time
+specific residuals) were freely estimated in all profiles (Diallo et al., 2016; Morin et al., 2011; Morin & Litalien, 2019).
+     The optimal number of profiles was determined by considering the theoretical conformity, heuristic meaning, and statistical ad­
+equacy of each solution (Morin & Litalien, 2019; Muthén, 2003). This selection of the range of model to more specifically contrast was
+informed by statistical indicators, including the Akaïke Information Criterion (AIC) and its consistent version (CAIC), the Bayesian
+Information Criterion (BIC) and its sample-size adjusted version (ABIC), and two types of likelihood ratio tests (LRT): (1) the Lo et al.'s
+(2001) adjusted LRT (aLMR), and (2) the Bootstrap LRT (BLRT). When statistically significant, the aLMR or BLRT support the addition
+of a profile relative to the previous solution, whereas lower values on the AIC, CAIC, BIC, and ABIC suggest a superior model fit.
+According to statistical simulation studies, the CAIC, BIC, ABIC, and BLRT are effective guides of the optimal number of profiles,
+whereas the AIC and aLMR are not and are reported only to ensure transparency (e.g., Diallo et al., 2016, 2017; Henson et al., 2007;
+Nylund et al., 2007; Tein et al., 2013). However, due to their sample-size dependency, these often fail to converge on a specific solution
+(Marsh et al., 2009). Diallo et al. (2017) also noted that the CAIC and BIC should be favored in conditions of high entropy (entropy
+values approaching 0.800 or higher), whereas the remaining indicators should be favored in conditions of low entropy (0.600 or
+lower). The entropy itself is a rough indicator of classification accuracy (0-no accuracy to 1-perfect accuracy), that should not in itself
+be used to help guide the selection of an optimal solution (Lubke & Muthén, 2007). In addition, we also report two effect size indicators
+reflecting the relative improvement in model fit (Grimm et al., 2021): The global likelihood increment percentage (LIP) and a rescaling
+of this indicator to highlight the likelihood increment percentage per parameter (LIPpp).6 Although research on these new indicators is
+still scarce, they seem efficient at capturing in an effect size metric the relative improvement in model fit. Tentative guidelines suggest
+that LIPpp values approaching 0.020 or higher suggest a valuable increase (small: 0.020 to 0.10; medium: 0.10 to 0.30; large: 0.30 and
+over).
+
+3.4. Demographics, predictors, and outcomes
+
+    Once the optimal number of profiles was identified, we first estimated associations between participants' demographic charac­
+teristics [age (coded 1 to 7); sex (0: males; 1: females); conjugal situation (0: single; 1: in a couple); tenure in a leadership position
+(coded 1 to 7)] and their burnout trajectories to verify the relevance of retaining these variables as controls in our main predictive
+models. These variables were directly included into the optimal solution as predictors of profile membership (via a multinomial logistic
+regression link) and of within-profile variations in the intercepts and linear slopes of the burnout trajectories (via a multiple regression
+link). Their effects were assessed following a sequential strategy recommended by Diallo et al. (2017). In a first (null; model 0) model,
+associations between the demographics and profile membership and within-profile variations in the intercepts and slopes of the
+
+
+  5
+    In preliminary analyses, we contrasted linear and nonlinear (quadratic and latent basis) parameterizations but found no evidence of nonline­
+arity. Models including more than six profiles systematically failed to converge, suggesting overparameterization.
+                                                                                                                (                 )
+  6                                                                                                                       2LLk
+    The LIP associated with a specific model (m) relative to a comparison model (c) is calculated as LIPk = 100* 1 − − − 2LL k− 1
+                                                                                                                                    where LLk refers to the
+
+model loglikelihood of the target model including k profiles whereas LLk-1 refers to the loglikelihood of a comparison model including one fewer
+profiles. The LIPpp is obtained by dividing the LIP by the differences in free parameters estimated in both models.
+
+                                                                            9
+
+N. Gillet et al.                                                                                         Journal of School Psychology 118 (2026) 101551
+
+
+trajectories were all constrained to be 0. Comparing the fit of this first model with that of the other models provided an omnibus test of
+the relevance of these variables as controls. In a second model (model 1), we freely estimated the effects of these demographic variables
+on profile membership. In a third and fourth models, we freely estimated the effects of these variables on within-profile variations in
+the intercepts of the trajectories in a way that did not differ (model 2, invariant effects) or that was allowed to differ (model 3, varying
+effects) across profiles. In a fifth and sixth models, we freely estimated their effects on within-profile variations in the linear slope of the
+trajectories in a way that did not differ (model 4, invariant effects) or that was allowed to differ (model 5, varying effects) across
+profiles. Models 1 to 5 were built upon the results from the previous steps. These models and the next ones were contrasted using
+information criteria (CAIC, BIC, and ABIC), where a lower value on two indicators suggests a better model (Diallo et al., 2017; Morin
+et al., 2015).
+    Second, the factor scores representing participants' predictor trajectories (intercept and linear slope) were integrated to the final
+solution retained in the previous analyses. Associations involving the intercepts of the predictor trajectories were first assessed in the
+same sequence (models 1 to 5) used for the demographic variables, starting with an assessment of their effects on profile membership,
+then on within-profile variations in the intercepts of burnout trajectories (invariant and varying) and then on within-profile variations
+in the slopes of burnout trajectories (invariant and varying). Second, building upon the solution retained in the previous steps a similar
+sequence was used to assess associations between the slope of the predictor trajectories and within-profile variations in the slopes of
+the burnout trajectories (invariant and varying; models 6 and 7).
+    Third, we estimated time-varying associations between the time-specific residuals of the predictor trajectories (i.e., reflecting the
+extent to which observed scores deviated from model-implied predictor trajectories at each time point) and those of the burnout
+trajectories to assess state-level associations (i.e., whether a short-term boost or drop in predictors resulted in short-term boosts or
+drops in burnout). Four models were contrasted (Morin & Litalien, 2019) in which these effects were set to be equal over time points
+and profiles (model 1), equal over time but not profiles (model 2), free to vary over time but not profiles (model 3), and free to vary
+across time and profiles (model 4).
+    All predictor effects were tested in two different series of models (series 1: recognition, role clarity and role conflict; series 2:
+physical and psychological violence). Due to the complexity of our analyses, it was not possible to test predictions while simulta­
+neously including all predictors in the model (these models failed to converge and when they did converge, were associated with
+instability in profile definition; Diallo et al., 2017; Morin & Litalien, 2019). The decision was thus taken to group those representing
+classical types of job demands and resources often studied together in organizational research based on the job demands-resources
+model (e.g., Bakker & Demerouti, 2024; recognition, role clarity and role conflict) relative to those related to violence exposure,
+which are not as typical in this field of research but more frequently investigated in educational research.
+    Finally, outcome levels (i.e., participants' scores on the intercepts and slopes of their outcome trajectories) were contrasted across
+profiles using Mplus' Auxiliary (BCH) function (Asparouhov & Muthén, 2014; Bolck et al., 2004; Vermunt, 2010). This approach makes
+it possible to compare the profiles, defined in a probabilistic manner, in relation to a variety of outcomes.
+
+4. Results
+
+4.1. Selection of the optimal number of profiles
+
+   The fit of the alternative unconditional GMM solutions is reported in the top section of Table S9, in the online supplements. First,
+the relatively low levels of entropy (approaching or exceeding 0.5 only in solutions including four, five, or seven profiles), suggested
+
+
+
+
+                                            Fig. 1. Final five-profile solution: burnout trajectories.
+
+                                                                       10
+
+N. Gillet et al.                                                                                             Journal of School Psychology 118 (2026) 101551
+
+
+that priority should be given to the ABIC and BLRT. The CAIC and BIC supported a single-profile solution, the ABIC reached its lowest
+point at two profiles, the BLRT supported a five-profile solution, while the LIPpp tentatively supported a 4 or 5 profile solution.
+Considering these results, solutions including two (ABIC) to five (BLRT and LIPpp) profiles were more thoroughly inspected.
+Considering the final solution depicted in Fig. 1, Profiles 3 and 4 were already present in the two-profile solution, Profile 2 was added
+in the three-profile solution, Profile 1 was added in the four-profile solution, and Profile 5 was added in the five-profile solution. The
+six-profile solution resulted in the arbitrary division of Profile 2 into two smaller profiles with a similar and overlapping shape. Given
+that all profiles from in the five-profile solution were meaningfully distinct and allowed us to systematically compare increasing versus
+stable levels of burnout, this solution was retained for interpretation. These results support Hypothesis 1.
+    The retained five-profile solution is illustrated in Fig. 1, and detailed parameter estimates are reported in Table S10 of the online
+supplements. This solution has a reasonable, albeit low, levels of classification accuracy as indicated by its entropy of 0.464 (which
+could reflect the missing data pattern of this study as well as the fact that profiles displaying crossing trajectories are sometimes harder
+to differentiate). More precise classification accuracy information is reported in Table S11 of the online supplements and indicates that
+participants' average probability of membership into their most likely profile ranges from 50.4% to 69.8% across profiles. Profile 1
+characterizes 5.5% of the principals reporting initially low levels of burnout following relatively stable trajectories displaying a sta­
+tistically significant small increasing trend over time (Low and Primarily Stable). Profile 2 characterizes a higher proportion of prin­
+cipals (49.1%) reporting initially moderate levels of burnout following relatively stable trajectories displaying a statistically significant
+small increasing trend over time (Moderate and Primarily Stable). Profile 3 characterizes 14.7% of the principals reporting initially
+moderately high levels of burnout following a statistically significant increasing trajectory (High and Increasing). Profile 4 characterizes
+20.3% of the principals reporting initially moderately low levels of burnout and following an increasing trajectory (Moderate and
+Increasing). Finally, Profile 5 characterizes 10.3% of the principals reporting initially high levels of burnout and following stable
+trajectories over time (High and Stable). These profiles are all consistent with Hypothesis 2.
+
+
+4.2. Prediction of profile membership and within-profile trajectories
+
+   The fit of the models including the demographic variables are reported in the second section of Table S8 in the online supplements.
+The null model was associated with the lowest values on all information criteria, suggesting a lack of associations between burnout
+
+Table 2
+Results from the growth mixture analyses: predictive models.
+  Model                                        LL                 #fp     Scaling      AIC        CAIC          BIC             ABIC            Entropy
+
+  Physical and psychological violence: trajectories
+  Model 1: Ip predicting C                   − 2248.765           30      1.845        4557.530   4748.372      4718.372        4623.068        0.483
+  Model 2: Ip predicting C, I (inv.)         − 2247.165           32      1.780        4558.329   4761.893      4729.893        4628.236        0.483
+  Model 3: Ip predicting C, I (var.)         − 2242.616           40      1.628        4565.232   4819.687      4779.687        4652.616        0.485
+  Model 4: Ip predicting C, S (inv.)         − 2247.438           32      1.811        4558.876   4762.440      4730.440        4628.783        0.482
+  Model 5: Ip predicting C, S (var.)         − 2242.667           40      1.676        4565.334   4819.789      4779.789        4652.718        0.483
+  Model 6: Sp predicting C, S (inv.)         − 2247.875           32      1.840        4559.751   4763.315      4731.315        4629.657        0.483
+  Model 7: Sp predicting C, S (var.)         − 2239.570           40      1.652        4559.141   4813.596      4773.596        4646.524        0.483
+
+
+  Recognition, role clarity, and role conflict: trajectories
+  Model 1: Ip predicting C                      − 2677.769        51      1.940        5457.537   5781.967      5730.967        5568.951        0.506
+  Model 2: Ip predicting C, I (inv.)            − 2676.359        54      1.917        5460.718   5804.232      5750.232        5578.686        0.506
+  Model 3: Ip predicting C, I (var.)            − 2663.473        66      1.762        5458.946   5878.797      5812.797        5603.129        0.507
+  Model 4: Ip predicting C, S (inv.)            − 2675.371        54      1.935        5458.743   5802.257      5748.257        5576.710        0.503
+  Model 5: Ip predicting C, S (var.)            − 2668.043        66      1.788        5468.086   5887.937      5821.937        5612.269        0.497
+  Model 6: Sp predicting C, S (inv.)            − 2674.923        54      1.910        5457.846   5801.360      5747.360        5575.814        0.505
+  Model 7: Sp predicting C, S (var.)            − 2663.154        66      1.819        5458.308   5878.159      5812.159        5602.492        0.502
+
+
+  Physical and psychological violence: time-specific residuals
+  Model 1. Inv. time and inv. profiles       − 2790.916           27      0.9018       5635.832   5802.258      5775.258        5689.493        0.478
+  Model 2. Inv. time and var. profiles       − 2783.176           35      0.9232       5636.352   5852.090      5817.090        5705.912        0.476
+  Model 3. Var. time and inv. profiles       − 2778.095           35      0.9599       5626.189   5841.927      5806.927        5695.750        0.480
+  Model 4. Var. time and var. profiles       − 2743.858           75      1.0418       5637.715   6100.011      6025.011        5786.773        0.494
+
+
+  Recognition, role clarity, and role conflict: time-specific residuals
+  Model 1. Inv. time and inv. profiles          − 2786.858         28     0.9738       5629.717   5802.307      5774.307        5685.365        0.479
+  Model 2. Inv. time and var. profiles          − 2767.668         40     0.9924       5615.336   5861.894      5821.894        5694.833        0.480
+  Model 3. Var. time and inv. profiles          − 2739.703         40     1.0475       5559.405   5805.963      5765.963        5638.903        0.477
+  Model 4. Var. time and var. profiles          − 2683.090         100    1.0252       5566.179   6182.574      6082.574        5764.923        0.501
+
+Note. LL Model loglikelihood; #fp: Number of free parameters; Scaling: Scaling factor; AIC: Akaïke Information Criteria; CAIC: Constant AIC; BIC:
+Bayesian Information Criteria; ABIC: Sample-Size adjusted BIC; C: Profile membership; Ip: Intercept of the predictor trajectories; Sp: Linear slope of
+the predictor trajectories; I: Within-profile intercepts of the burnout trajectories; S: Within-profile linear slope of the burnout trajectories; inv.:
+Prediction invariant (equal) across profiles; var.: Prediction that varies across profiles.
+
+                                                                                  11
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+trajectories and demographic characteristics, an interpretation that was consistent with the parameter estimates from the alternative
+predictive models. These characteristics were thus excluded from further analyses.
+    The fit of the models including the intercepts and linear slopes of the predictors are reported in the top two sections of Table 2. For
+both sets of predictors, the parameter estimates from the first model including associations between the initial level of the predictors
+and participants' likelihood of profile membership revealed multiple statistically significant associations, supporting the relevance of
+this model. However, none of the subsequent models resulted in a decrease in the value of any of the information criteria, suggesting a
+lack of within-profile effects of the predictors' trajectories, an interpretation that was consistent with an examination of the parameter
+estimates from these models. This lack of associations involving changes in the predictor trajectories and within-profile burnout
+trajectories fail to support Hypotheses 3b, 3c, 4, 6b, 6c, and 7. Model 1 was thus retained for interpretation for both sets of predictors.
+    The results of these associations are reported in Table 3. In relation to job demands, these results first revealed that initial levels of
+exposure to physical violence were associated with a higher likelihood of membership in Profiles 2 (Moderate and Primarily Stable), 3
+(High and Increasing), and 5 (High and Stable) relative to Profile 1 (Low and Primarily Stable). Similarly, initial levels of exposure to
+psychological violence were associated with a higher likelihood of membership in Profile 5 (High and Stable) relative to all other
+profiles, and in Profile 2 (Moderate and Primarily Stable) relative to Profile 4 (Moderate and Increasing). Moreover, initial levels of role
+conflict were associated with a higher likelihood of membership in Profile 5 (High and Stable) relative to all other profiles, and in Profile
+2 (Moderate and Primarily Stable) relative to Profile 4 (Moderate and Increasing). These results are generally consistent with Hypothesis
+3a.
+    In relation to job resources, initial levels of recognition were associated with a higher likelihood of membership in Profiles 2
+(Moderate and Primarily Stable) and 4 (Moderate and Increasing) relative to Profile 5 (High and Stable), and in Profile 4 (Moderate and
+Increasing) relative to Profile 3 (High and Increasing). However, initial levels of recognition were also unexpectedly associated with a
+higher likelihood of membership in Profile 4 (Moderate and Increasing) relative to Profile 1 (Low and Primarily Stable). Finally, initial
+levels of role clarity were associated with a higher likelihood of membership in Profile 1 (Low and Primarily Stable) relative to Profiles 2
+(Moderate and Primarily Stable) and 5 (High and Stable). These results partially support Hypothesis 6a.
+
+4.3. Time-specific residual predictions
+
+    The fit of the models testing time-varying relations associations between the time-specific residuals of the predictor trajectories and
+those of the burnout trajectories are reported in the bottom two sections of Table 2. For the first set of predictors, the model in which
+these associations were constrained to equivalence across time and profiles resulted in the lowest value on the CAIC, BIC, and ABIC,
+and was retained for interpretation. For the second set of predictors, the model in which these associations were constrained to
+equivalence across profiles but free to vary over time resulted in the lowest value on the BIC and ABIC, and was retained for
+interpreation.
+    For job demands, time-specific increases in exposure to physical violence were associated with time-specific increases in burnout
+levels similarly across time points and profiles (b = 0.103; s.e. = 0.050; p = .039; β = 0.034). In contrast, time-specific increases in
+exposure to psychological violence were not related to time-specific increases in burnout levels (b = 0.059; s.e. = 0.046; p = .198; β =
+0.024). Moroever, time-specific increases in role conflict were associated with a time-specific increase in burnout levels at T5 (b =
+2.527; s.e. = 0.516; p ≤ .001 β = 0.193), but not at T1 (b = 0.132; s.e. = 0.135; p = .326; β = 0.078), T2 (b = − 0.075; s.e. = 0.117; p =
+.518; β = − 0.054), T3 (b = − 0.110; s.e. = 0.102; p = .279; β = − 0.044), and T4 (b = 0.100; s.e. = 0.070; p = .153; β = 0.066). These
+results partially support Hypothesis 5.
+    For job ressources, time-specific increases in recognition were associated with time-specific decreases in burnout levels at T3 (b =
+− 0.504; s.e. = 0.109; p ≤ .001; β = − 0.198), T4 (b = − 0.118; s.e. = 0.060; p = .049; β = − 0.092), and T5 (b = − 2.404; s.e. = 0.517; p ≤
+.001; β = − 0.207), but not at T1 (b = − 0.004; s.e. = 0.135; p = .975; β = − 0.002) and T2 (b = − 0.017; s.e. = 0.123; p = .891; β =
+− 0.012). Unexpectedly, time-specific increases in role clarity were associated with a time-specific increase in burnout levels at T3 (b =
+0.307; s.e. = 0.114; p = .007; β = 0.116), but not at T1 (b = 0.240; s.e. = 0.129; p = .064; β = 0.116), T2 (b = 0.046; s.e. = 0.131; p =
+.724; β = 0.033), T4 (b = − 0.094; s.e. = 0.066; p = .153; β = − 0.075), and T5 (b = 1.668; s.e. = 0.903; p = .065; β = 0.080). These
+results partially support Hypothesis 8.
+
+4.4. Outcomes of profile membership
+
+    The results from the associations between profile membership and the outcome trajectories reported in Table 4 and illustrated in
+Fig. 2. These results revealed that the burnout profiles are well differentiated on the outcome trajectories in a way that varies across
+outcomes. Levels of healthy lifestyle are lowest in Profiles 3 (High and Increasing) and 5 (High and Stable), relative to all other profiles
+(which do not differ from one another), but slightly increase over time in Profile 5 (High and Stable), while they remain stable in the
+other profiles. Levels of control over one's alcohol consumption are highest in Profile 1 (Low and Primarily Stable) relative to all other
+profiles (which do not differ from one another) but increase slightly more over time in Profiles 2 (Moderate and Primarily Stable) and 3
+(High and Increasing) relative to all other profiles. Levels of sleep quality are highest in Profile 1 (Low and Primarily Stable), followed by
+Profile 2 (Moderate and Primarily Stable), then by Profile 4 (Moderate and Increasing), and are equally lowest in Profiles 3 (High and
+Increasing) and 5 (High and Stable). These levels increase slightly over time in Profile 5 (High and Stable), are stable in Profiles 2
+(Moderate and Primarily Stable), 3 (High and Increasing) and 4 (Moderate and Increasing), and decrease slightly in Profile 1 (Low and
+Primarily Stable).
+    Levels of turnover intention follow trajectories that closely correspond to profile-specific burnout trajectories. Indeed, these levels
+
+                                                                     12
+
+                                                                                                                                                                                                                          N. Gillet et al.
+
+
+
+
+     Table 3
+     Results from the predictive analyses: predicting profile membership.
+                                           Profile 1 vs. Profile 5             Profile 2 vs. Profile 5           Profile 3 vs. Profile 5           Profile 4 vs. Profile 5            Profile 1 vs. Profile 4
+
+                                           Coef.        S.E.         OR        Coef.        S.E.         OR      Coef.        S.E.         OR      Coef.        S.E.         OR       Coef.        S.E.         OR
+
+      Physical Violence (Intercept)        − 2.113      1.061*       0.121     0.378        0.646        1.459   0.079        1.214        1.082   − 0.245      1.071        0.783    − 1.868      1.322        0.154
+      Psychological Violence (Intercept)   − 3.154      0.836**      0.043     − 1.862      0.466**      0.155   − 3.185      0.875*       0.041   − 3.473      0.822**      0.031    0.319        0.973        1.376
+      Role Conflict (Intercept)            − 2.348      0.876**      0.096     − 0.869      0.433*       0.419   − 1.161      0.540*       0.313   − 3.115      1.109**      0.044    0.768        1.216        2.155
+      Recognition (Intercept)              0.665        0.829        1.944     1.654        0.615**      5.228   0.978        0.794        2.659   3.801        1.174**      44.746   − 3.137      1.285*       0.043
+      Role Clarity (Intercept)             2.795        0.752**      16.363    0.371        0.508        1.449   1.816        1.292        6.147   0.707        1.068        2.028    2.088        1.055        8.069
+
+13
+                                           Profile 2 vs. Profile 4             Profile 3 vs. Profile 4           Profile 1 vs Profile 3            Profile 2 vs Profile 3             Profile 1 vs. Profile 2
+                                           Coef.         S.E.        OR        Coef.         S.E.        OR      Coef.        S.E.         OR      Coef.        S.E.         OR       Coef.         S.E.        OR
+      Physical Violence (Intercept)        0.623         1.123       1.865     0.324         1.142       1.383   − 2.192      1.045*       0.112   0.299        1.106        1.349    − 2.491       1.024*      0.083
+      Psychological Violence (Intercept)   1.611         0.810*      5.008     0.288         0.972       1.334   0.031        0.935        1.031   1.323        0.754        3.755    − 1.292       0.777       0.275
+      Role Conflict (Intercept)            2.246         2.027*      9.450     1.954         1.112       7.057   − 1.186      0.889        0.305   0.292        0.611        1.339    − 1.479       0.854       0.228
+      Recognition (Intercept)              − 2.148       1.282       0.117     − 2.823       1.236*      0.059   − 0.314      0.809        0.731   0.675        0.687        1.964    − 0.989       0.753       0.372
+      Role Clarity (Intercept)             − 0.335       1.146       0.715     1.109         1.575       3.031   0.979        1.121        2.662   − 1.444      1.234        0.236    2.424         0.676**     11.291
+
+     Note. Coef: Logistic regression coefficients; S.E.: Standard error of the coefficient; OR: Odds ratio; the multinomial logistic regression coefficients and OR reflect the predictor effects on the likelihood of
+     membership in the bottom listed profile relative to the top listed profile; Profile 1: Low and Primarily Stable; Profile 2: Moderate and Primarily Stable; Profile 3: High and Increasing; Profile 4: Moderate and
+     Increasing; Profile 5: High and Stable.
+     **: p < .01; *: p < .05.
+
+
+
+
+                                                                                                                                                                                                                          Journal of School Psychology 118 (2026) 101551
+
+                                                                                                                                                                                                                      N. Gillet et al.
+
+
+
+
+     Table 4
+     Associations between profile membership and the outcome trajectories.
+                          Profile 1                       Profile 2                       Profile 3                       Profile 4                       Profile 5                       Statistically significant
+                                                                                                                                                                                          differences
+                          M           CI-L      CI-U      M           CI-L      CI-U      M           CI-L      CI-U      M           CI-L      CI-U      M           CI-L      CI-U
+
+      Healthy Lifestyle   0.407       0.109     0.705     0.121       − 0.001   0.243     ¡0.609      − 0.960   − 0.258   0.100       − 0.145   0.345     ¡0.497      − 0.734   − 0.260   1=2=4>3=5
+          (I)
+      Healthy Lifestyle   ¡0.008      − 0.022   0.006     ¡0.001      − 0.007   0.005     0.009       − 0.007   0.025     ¡0.001      − 0.017   0.015     0.022       0.008     0.036     5 > 1 = 2 = 4; 3 = 5; 1
+          (S)                                                                                                                                                                             =2=3=4
+      Alcohol Control     0.589       0.054     1.124     ¡0.091      − 0.346   0.164     ¡0.266      − 0.799   0.267     ¡0.235      − 0.651   0.181     ¡0.186      − 0.733   0.361     1>2=3=4=5
+          (I)
+      Alcohol Control     0.013       − 0.003   0.029     0.032       0.022     0.042     0.037       0.021     0.053     0.024       0.006     0.042     0.024       0.006     0.042     2 = 3 > 1; 1 = 4 = 5; 2
+          (S)                                                                                                                                                                             =3=4=5
+      Sleep Quality (I)   2.119       1.433     2.805     0.521       0.245     0.797     ¡0.938      − 1.410   − 0.466   ¡0.242      − 0.707   0.223     ¡1.214      − 1.757   − 0.671   1>2>4>3=5
+14    Sleep Quality (S)   ¡0.040      − 0.060   − 0.020   ¡0.004      − 0.016   0.008     ¡0.005      − 0.025   0.015     ¡0.006      − 0.031   0.019     0.044       0.019     0.069     5 > 2 = 3 = 4; 1 = 4; 5
+                                                                                                                                                                                          >2=3>1
+      Turnover            ¡0.808      − 1.106   − 0.510   ¡0.067      − 0.234   0.100     0.700       0.214     1.186     ¡0.474      − 0.774   − 0.174   1.554       1.264     1.844     5>3>2>1=4
+          Intention (I)
+      Turnover            0.079       0.026     0.132     0.074       0.037     0.111     0.391       0.248     0.534     0.308       0.245     0.371     ¡0.039      − 0.090   0.012     3=4>1=2>5
+          Intention (S)
+      Performance (I)     1.006       0.643     1.369     0.088       − 0.075   0.251     ¡0.519      − 0.821   − 0.217   0.356       0.013     0.699     ¡0.991      − 1.414   − 0.568   1>2=4>3=5
+      Performance (S)     ¡0.213      − 0.293   − 0.133   ¡0.154      − 0.195   − 0.113   ¡0.417      − 0.497   − 0.337   ¡0.318      − 0.402   − 0.234   ¡0.070      − 0.154   0.014     2 = 5 > 3 = 4; 5 > 1 >
+                                                                                                                                                                                          3; 1 = 2; 1 = 4
+      Team Efficacy (I)   0.390       0.196     0.584     ¡0.001      − 0.099   0.097     ¡0.285      − 0.559   − 0.011   0.181       − 0.027   0.389     ¡0.303      − 0.472   − 0.134   1 > 2 > 3 = 5; 1 = 4 > 3
+                                                                                                                                                                                          = 5; 2 = 4
+      Team Efficacy (S)   ¡0.034      − 0.063   − 0.005   ¡0.081      − 0.095   − 0.067   ¡0.136      − 0.181   − 0.091   ¡0.078      − 0.107   − 0.049   ¡0.115      − 0.139   − 0.091   1 > 2 > 3 = 5; 1 = 4 > 3
+                                                                                                                                                                                          = 5; 2 = 4
+
+
+
+
+                                                                                                                                                                                                                      Journal of School Psychology 118 (2026) 101551
+     Note. M: Mean (marked in bold); CI-L: Lower bound of the 95% confidence interval; CI-U: Upper bound of the 95% confidence interval; I: Intercept; S: Linear slope; Profile 1: Low and Primarily Stable;
+     Profile 2: Moderate and Primarily Stable; Profile 3: High and Increasing; Profile 4: Moderate and Increasing; Profile 5: High and Stable.
+
+                                                                                                                                                                                                                N. Gillet et al.
+
+
+
+
+15
+
+
+
+
+                                                                                                                                                                                                                Journal of School Psychology 118 (2026) 101551
+     Fig. 2. Profile-specific outcome trajectories. Note. For all variables, the Y-Axis is expressed in standardized units (M = 0, SD = 1), while the X-Axis reflects the passage of time. Profile 1: Low and
+     Primarily Stable; Profile 2: Moderate and Primarily Stable; Profile 3: High and Increasing; Profile 4: Moderate and Increasing; and Profile 5: High and Stable.
+
+N. Gillet et al.                                                                                    Journal of School Psychology 118 (2026) 101551
+
+
+are highest in Profile 5 (High and Stable), followed by Profile 3 (High and Increasing), then by Profile 2 (Moderate and Primarily Stable),
+and are equally lowest in Profiles 1 (Low and Primarily Stable) and 4 (Moderate and Increasing), which displayed the lowest initial levels
+of burnout. These levels increase over time in Profiles 3 (High and Increasing) and 4 (Moderate and Increasing), increase slightly over
+time in Profiles 1 (Low and Primarily Stable) and 2 (Moderate and Primarily Stable), and decrease slightly over time in Profile 5 (High and
+Stable). Levels of performance show the opposite pattern of associations, being highest in Profile 1 (Low and Primarily Stable), followed
+equally by Profiles 2 (Moderate and Primarily Stable) and 4 (Moderate and Increasing), and are equally lowest in Profiles 3 (High and
+Increasing) and 5 (High and Stable). These levels decrease slightly over time in all profiles, but this decreasing tendency is most pro­
+nounced in Profiles 3 (High and Increasing) and 4 (Moderate and Increasing), followed by Profile 1 (Low and Primarily Stable), and least
+pronounced in Profiles 2 (Moderate and Primarily Stable) and 5 (High and Stable). Finally, levels of team efficacy are highest in Profile 1
+(Low and Primarily Stable), followed by Profiles 2 (Moderate and Primarily Stable) and 4 (Moderate and Increasing), although Profile 4
+does not differ significantly from Profiles 1 and 2, and are lowest in Profiles 3 (High and Increasing) and 5 (High and Stable). These levels
+decrease over time in all profiles, although this decrease is less pronounced in Profile 1 (Low and Primarily Stable), followed by Profiles
+2 (Moderate and Primarily Stable) and 4 (Moderate and Increasing; once again, Profile 4 does not differ significantly from Profiles 1 and
+2), and most pronounced in Profiles 3 (High and Increasing) and 5 (High and Stable). Taken together, these results partially support
+Hypothesis 9.
+
+5. Discussion
+
+    We identified five burnout profiles among the current sample of school principals: (1) Low and Primarily Stable; (2) Moderate and
+Primarily Stable; (3) High and Increasing; (4) Moderate and Increasing; and (5) High and Stable. Furthermore, by showing that initial levels
+of exposure to physical violence and role conflict were associated with a higher likelihood of membership into profiles with higher
+levels of burnout, our results are in line with prior findings showing positive links between employees' perceptions of role conflict and
+of exposure to physical and psychological violence at work and their burnout levels (e.g., Chowdhury et al., 2022; Fei et al., 2023). By
+showing that initial levels of recognition and role clarity were associated with a lower likelihood of membership into profiles with
+higher levels of burnout, our results also support prior findings demonstrating the negative effects of recognition and role clarity on
+burnout (e.g., Liu & Ci, 2025; Sandrin et al., 2019). Finally, our results showed that, contrary to burnout trajectories with lower levels
+of burnout, trajectories with higher levels of burnout were associated with more detrimental outcomes (e.g., lower levels of healthy
+lifestyle and sleep quality, higher levels of alcohol consumption and turnover intention).
+
+5.1. School principals' burnout trajectories
+
+    Most prior longitudinal investigations of the profiles of burnout trajectories identified among working adults, summarized in
+Table 1, converge on the identification of six main types of profiles: Low and Stable, Moderate and Stable, High and Stable, Moderate and
+Increasing, High and Increasing, and Moderate-to-High and Decreasing. In the present study, we identified five profiles, all of whom seem
+consistent with the profiles identified in these previous studies. Beyond providing evidence of generalizability to school principals, our
+results have important implications.
+    First, most of our sample (94.5%) displayed moderate to high levels of burnout that remained stable or increased over time,
+whereas only 5.5% displayed a Low and Primarily Stable burnout trajectory. Observing that more than nine out 10 principals faced
+moderate to high levels of burnout suggests that normative difficulties encountered by school principals seem to severely interfere with
+their psychological health and functioning, thereby jeopardizing the future of an entire profession and more generally of educational
+institutions and of the upcoming generation of citizens (Darmody & Smyth, 2016; Rangel, 2018). Observing that only 5 % of them
+manage to avoid experiencing some level of burnout serves as a stark reminder that this burnout represents a serious problem for
+working adults (De Beer et al., 2025; Giménez-Bertomeu et al., 2024) and school principals more specifically (Horwood et al., 2021;
+Marsh et al., 2023). Experiencing at least some manifestations of burnout means that these principals may be forced to tap into their
+personal resources to achieve the motivation and energy they need to face work challenges and difficulties, as their work-related
+resources seem insufficient to do so (Bakker & Demerouti, 2024). This drain on their personal resources is, in turn, likely to inter­
+fere with their ability to sufficiently recover from their work, leading them to maintain their moderate to high levels of burnout over
+time (Moderate and Primarily Stable and High and Stable profiles), or worse to embark in a downward spiral of increasing burnout
+(Moderate and Increasing and High and Increasing profiles; Sonnentag, 2018; Sonnentag & Fritz, 2015). Yet, this situation remains
+avoidable, as demonstrated by the 5.5% of school principals who managed to escape this situation. For these principals, these low
+levels of burnout should help them achieve work objectives and well-being (Leiter & Maslach, 2024). It would seem important, for
+future studies, to specifically investigate what personal or work-related resources, demands, or characteristics contribute to help them
+maintain these low levels of burnout over time.
+    Second, most of the sample (close to 60%) displayed stable burnout trajectories (i.e., Moderate and Primarily Stable and High and
+Stable) over the four-year period covered in this study. This observation is consistent with previous results showing that once one starts
+to experience manifestations of burnout, these manifestations tend to become chronic (Gillet, Morin, Sandrin, & Fernet, 2022; Hultell
+et al., 2013). These results suggest that these principals persistently face a work environment that does not meet their expectations,
+that fails to provide them with the resources required to properly do their work, that overloads them to too many job demands, or any
+combination of these situations (e.g., Bakker & Demerouti, 2024; Huyghebaert et al., 2018). Beyond the psychological costs of this
+exposure to problematic work environments for the principals themselves, these results indicate that educational institutions are
+unable to provide their leaders with the work conditions necessary to allow them to properly support the teachers and students placed
+
+                                                                     16
+
+N. Gillet et al.                                                                                   Journal of School Psychology 118 (2026) 101551
+
+
+under their responsibility (Ford et al., 2025; Marsh et al., 2023).
+    Third, it should be noted that the situation is not as stark as our previous observations may suggest. Close to 50% of our sample
+(49.1%) displayed a Moderate and Primarily Stable profile of burnout trajectories. Although this profile remains worrisome, as even
+some manifestations of burnout are likely to interfere with principals' personal and professional functioning (Horwood et al., 2021;
+Marsh et al., 2023), it is encouraging to see that so many of them have been able to face their work in a way that has prevented them
+from experiencing increasing or chronically severe levels of burnout. Moreover, our results suggest that decreasing exposure to
+physical violence and increasing role clarity (to be discussed more thoroughly in the next section) may be worth considering as in­
+terventions to help those principals adopt the most desirable Low and Primarily Stable burnout trajectory profile. Yet, it would be
+important, for future research, to specifically investigate how these principals cope with their moderate levels of burnout to avoid a
+further deterioration of their condition, as well as what personal or work-related characteristics help maintain their current levels of
+burnout.
+    Fourth, the remaining profiles both displayed a marked increase (Moderate and Increasing and High and Increasing) in their burnout
+trajectories. These profiles reinforce the idea that burnout tends to be reactive to the work context such that exposure to persistently
+problematic work conditions is likely to lead these employees suffering from moderate to high levels of burnout to embark on a
+problematic downward spiral of increasing burnout (Leiter & Maslach, 2024; Maslach et al., 2001). Perhaps even more worrisome is
+the fact that these two profiles are consistent with previous reports of increases in burnout levels over time among affected individuals
+(Mäkikangas et al., 2012; Wu et al., 2024). For these principals, when this downward spiral starts, it seems very difficult to stop it,
+suggesting that burnout itself may interfere with work recovery, leading to a progressive decrease in the personal resources they are
+able to bring to bear at work. In any case, as our results are very clear in showing that, at least among the current sample of school
+principals, burnout trajectories are either stable or increasing, thereby highlighting the need for early intervention to break down the
+vicious cycle whereby burnout perpetuates itself (Gillet, Morin, Sandrin, & Fernet, 2022). In any case, further studies should examine
+burnout trajectories over longer periods to investigate whether and how the trends found here persist over time, and whether decreases
+in burnout levels occur naturally, and in which conditions.
+
+5.2. Predictors of school principals' burnout trajectories
+
+    Job demands such as principals' perceptions of role conflict and of exposure to physical and psychological violence at work can be
+expected to contribute negatively to their work experiences because they are associated with a resource loss spiral (Bakker &
+Demerouti, 2024). Consequently, role conflict is often considered as a theoretically important predictor of burnout (e.g., Jawahar
+et al., 2012; Park & Nam, 2020). Likewise, employees experiencing physical and psychological violence at work might experience
+difficulties in replenishing their resources as a result of the feelings of defenselessness typically associated with this exposure (Nielsen
+et al., 2022; Rosander & Nielsen, 2023), thereby also increasing their likelihood of experiencing burnout (Hobfoll, 2011).
+    Our results generally supported these theoretical expectations as well as prior findings (e.g., Chowdhury et al., 2022; Fei et al.,
+2023). More precisely, we found that initial levels of exposure to physical violence were linked to a higher likelihood of member­
+ship into the Moderate and Primarily Stable, High and Increasing, and High and Stable profiles relative to the Low and Primarily Stable
+profile. Similarly, initial levels of exposure to psychological violence and role conflict were associated with a higher likelihood of
+membership into the High and Stable profile in comparison to all other profiles, and into the Moderate and Primarily Stable profile
+relative to the Moderate and Increasing profile. These results suggest that these predictors may act as core drivers of burnout (e.g.,
+Bakker & Demerouti, 2024; Leiter & Maslach, 2024). However, it is important to note that initial levels of exposure to physical and
+psychological violence and role conflict did not differentiate pairs of profiles displaying similarly high (High and Increasing and High
+and Stable profiles) and moderate (Moderate and Increasing and Moderate and Primarily Stable profiles) initial levels of burnout. This
+indicates that the harm associated with physical and psychological violence and role conflict may be limited to supporting the
+emergence of higher, relative to lower, levels of burnout without extending to influencing the shape of burnout trajectories over time.
+In other words, although these problematic types of job demands seem to be associated with one's likelihood of experiencing different
+severity of burnout, they seem unable to influence changes in these trajectories over time. This observation further highlights the
+importance of early intervention, as well as the importance of contemplating other targets of intervention to help school principals
+recover from high to moderate levels of burnout.
+    However, although changes over time in these job demands did not share associations with the shape of principals' burnout tra­
+jectories, time-specific increases in exposure to physical violence were associated with time-specific increases in burnout levels.
+Similar effects were found for role conflict, but only at T5, suggesting a less relevant type of associations. Such results suggest that
+temporary increases in exposure physical violence should not be neglected and need to be prioritized to avoid short term inflations in
+burnout levels. However, it remains that associations with profile membership suggest that early universal interventions seeking to
+eliminate role conflict and all forms of violence represent important targets for interventions seeking to prevent school principals'
+burnout.
+    In relation to job resources, theory and research suggest that work recognition should help school principals experience positive
+emotions, build up personal resources, recover more efficiently from work due to feelings of having done of a good job, and in turn
+better meet their work objectives (Chuang et al., 2022; Mazzetti et al., 2019; Sandrin et al., 2019), thereby reducing their risk of
+burnout (Sandrin et al., 2022). Similarly, when school principals have clear guidance about their expected work roles and behaviors,
+they are likely to experience a greater sense of control over their work, leading them to experience lower levels of strain and burnout
+(Vullinghs et al., 2020; Zettna et al., 2025). Our findings confirm these theoretical expectations, while also supporting previous
+research highlighting the benefits of recognition and role clarity (e.g., Liu & Ci, 2025; Sandrin et al., 2019). More precisely, initial
+
+                                                                    17
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+levels of recognition were associated with a higher likelihood of membership into the Moderate and Primarily Stable and Moderate and
+Increasing profiles relative to the High and Stable profile, and into the Moderate and Increasing profile relative to the High and Increasing
+profile. Similarly, initial levels of role clarity were associated with a higher likelihood of membership into the Low and Primarily Stable
+profile relative to the Moderate and Primarily Stable and High and Stable profiles. These results suggest that recognition may play a key
+role in helping people avoid experiencing high, relative to moderate, levels of burnout, whereas role clarity seemed to play a key role in
+helping them experience low, relative to persistently moderate or high, levels of burnout. Both resources thus likely to play com­
+plementary roles in burnout prevention.
+    Unfortunately, neither of those resources, or change in these resources over time, seemed to play a role at differentiating profiles
+displaying stable versus increasing levels of burnout from an initially similar initial level. In other words, once burnout levels start to
+increase, neither role clarity nor recognition seems sufficient to curb this increase. Moreover, time-specific fluctuations in these job
+resources were also found to share unexpected associations with time-specific fluctuations in burnout levels: Time-specific fluctuations
+in role clarify were associated with time-specific increases in burnout levels at T3 only, whereas time-specific increases in recognition
+were associated with time-specific decreases in burnout levels at T3, T4, and T5. While these results warn against temporary efforts at
+clarifying one's work role, they do support the value of temporary boosts in recognition to help a principal who may be struggling with
+burnout. In any case, the lack of generalizability of these effects over time suggests that more research is needed to better understand
+their boundary conditions.
+    Moreover, additional unexpected results also suggest caution about the effects of recognition on burnout. More specifically, initial
+levels of recognition were associated with a higher likelihood of membership into the Moderate and Increasing profile relative to the Low
+and Primarily Stable profile. This result should be considered within the global pattern of results, showing that recognition seemed to be
+strongly associated with membership into this Moderate and Increasing profile relative to the High and Stable, High and Increasing, and
+Low and Primarily Stable profiles. Within this global picture of desirable and undesirable effects, the unexpected association of
+recognition with membership into the Moderate and Increasing profile relative to the Low and Primarily Stable profile suggests that too
+much recognition may put undue pressure on principals with low levels of burnout to increase their level of performance beyond what
+they can manage, thereby increasing their risk of embarking on an increasing burnout trajectory. Although this hypothesis should be
+more thoroughly investigated in future research, it tentatively suggests that principals able to manage a proper sense of balance be­
+tween their work contributions and their levels of personal resources (Bakker & Demerouti, 2024) may come to feel guilty of not
+experiencing the same level of exhaustion as their colleagues, a feeling that may be inflated when they are recognized for their work (e.
+g., the so-called “impostor syndrome”; Feenstra et al., 2020; Price et al., 2024). As a result, they may come to feel unworthy of that
+recognition, and pushed to invest more in their work to reciprocate (Gillet et al., 2017; Sandrin et al., 2022). This, in turn, should lead
+them to progressively expand more of their personal resources than they should, resulting in higher levels of burnout (Sonnentag &
+Fritz, 2015). Future research needs to more extensively look at positive workplace characteristics that might curb burnout, and try
+to unpack the mechanisms underlying the relation between recognition and burnout.
+
+5.3. Outcomes of school principals' burnout trajectories
+
+    Our results finally highlighted the relevance of burnout trajectories for outcomes linked to school principals' health (i.e., healthy
+lifestyle, control over one's alcohol consumption, and sleep quality) and work-related attitudes and behaviors (i.e., work performance,
+turnover intention, and team efficacy). More precisely, with few exceptions, initial levels of sleep quality, performance, and team
+efficacy were highest, and initial levels of turnover intentions lowest, in the Low and Primarily Stable profile, followed by the Moderate
+and Primarily Stable and Moderate and Increasing profiles, and finally by the High and Stable and High and Increasing profiles. However,
+levels of control over one's alcohol consumption were highest in the Low and Primarily Stable profile relative to all other profiles, which
+do not differ from one another, suggesting that burnout, no matter how severe, does interfere with one's ability to control one's alcohol
+consumption. In contrast, levels of healthy lifestyle were also lowest in the High and Increasing and High and Stable profiles relative to all
+other profiles, which did not differ from one another, suggesting that only severe levels of burnout come to interfere with one's ability
+to adopt a healthy lifestyle. Finally, levels of turnover intention also increased over time in the High and Increasing and Moderate and
+Increasing profiles. Taken together, these results match previous results highlighting the multiple detrimental effects of burnout (Clarke
+et al., 2024; Leiter & Maslach, 2024), and that these drawbacks are likely to differ across outcomes (Gillet, Morin, Sandrin, & Fernet,
+2022; Hätinen et al., 2009). These findings are also in line with prior investigations showing that burnout interferes with sleep directly
+(Pelin et al., 2023) and indirectly by forcing employees to invest more efforts in their work at the expense of their lifestyle and control
+over alcohol consumption (Bruno et al., 2022; Pedersen et al., 2016). In addition, poor sleep quality may limit one's ability to face job
+demands (Sonnentag, 2018), thereby resulting in a further increase in turnover intention and reduction in work performance and
+efficacy (Gillet et al., 2024).
+    Although levels of healthy lifestyle and sleep quality slightly increased over time in the High and Stable profile, this profile, together
+with the High and Increasing profile, remained the most problematic in terms of healthy lifestyle, sleep quality, and team efficacy at the
+end of the investigation. Conversely, although we found a slight decrease in sleep quality and a slight increase in turnover intention in
+the Low and Primarily Stable profile, this profile remained the most adaptive profile across the six outcomes at the end of the inves­
+tigation. Interestingly, although levels of control over one's alcohol consumption increased slightly more over time in the Moderate and
+Primarily Stable and High and Increasing profiles relative to all other profiles, the differences initially found in this outcome remained the
+same at the end of the study, with significantly higher levels of control over one's alcohol consumption in the Low and Primarily Stable
+profile compared to all other profiles. Similarly, the most pronounced decrease in team efficacy for the High and Increasing and High and
+Stable profiles does not seem to be too detrimental since these two profiles were already the ones that initially had the lowest levels on
+
+                                                                     18
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+this dimension. In other words, while longer-term outcomes of burnout should be addressed (Ahola et al., 2014; Gillet, Morin, Sandrin,
+& Fernet, 2022), these slight changes do not appear to have a major impact on school principals' perceptions of team efficacy and
+control over their alcohol consumption over at least a four-year period.
+    However, this is not the case for turnover intention, for which the increase observed in the High and Increasing profile resulted in the
+highest levels of turnover intention by the end of the study, whereas this was not the case initially. This pattern was reversed in the High
+and Stable profile, which initially had the highest levels of turnover intention. More generally, this confirms the value of a longitudinal
+person-centered perspective allowing us to consider that various profiles of school principals may experience qualitatively and
+quantitatively different burnout trajectories, which may lead to heterogeneous outcomes over time (Morin et al., 2018; Morin &
+Litalien, 2019).
+    Performance levels also decreased slightly over time in all profiles, but this decreasing tendency was most pronounced in the High
+and Increasing and Moderate and Increasing profiles relative to profiles with more stable levels of burnout over time (Low and Primarily
+Stable, Moderate and Primarily Stable, and High and Stable), thereby matching the increasing burnout levels observed in these profiles.
+These results confirm that changes in burnout can lead to matching changes in performance (Sandrin et al., 2019). Moreover, although
+the two profiles with higher burnout levels (High and Stable and High and Increasing) did not initially differ in terms of performance
+(equally displaying the lowest levels of performance), the High and Increasing profile displayed the lowest levels of performance at the
+end of the study. These findings suggest that increases over time in burnout may be particularly detrimental for performance, thus
+reinforcing prior evidence to that effect (Clarke et al., 2024; Leiter & Maslach, 2024). From a practical perspective, this reinforces the
+importance of limiting increases in burnout to help school principals maintain performance.
+
+5.4. Limitations and future directions
+
+    The present research offers the first dynamic investigation of the nature, outcomes, and predictors of school principals' burnout
+trajectories over a four-year period. However, this study also has limitations. First, we relied on self-reported data, which can increase
+the risk of self-report and social desirability biases. Further research could address this limitation by incorporating objective measures
+(e.g., turnover, absenteeism) and multi-source data (e.g., supervisors, colleagues). Second, we followed a sample of Finnish school
+principals for four years. Additional studies should confirm the generalizability of results across different countries, cultures, and
+occupational groups, as well as the extent to which findings generalize to other covariates.
+    Third, it is important to acknowledge the high level of missing data present in this dataset, as many participants completed a single
+time point (n = 937) and few completed all of them (n = 39). Although far from ideal, concerns are somehow alleviated by our reliance
+on FIML to handle missing data, which has been shown to resulted in unbiased estimates even under very high rates of missing data and
+allows missingness to be conditioned on all variables included in the analyses rather than assuming that it is completely random in
+nature (Collins et al., 2001; Enders, 2001, 2022; Enders & Bandalos, 2001; Graham, 2012; Larsen, 2011; Shin et al., 2009). Moreover,
+GMM (just like latent curve models and multilevel growth modeling) does not rely on the assumptions that everyone should answer all
+time points, as the trajectories (i.e., intercept and slope factors) are specified as predictors of the time-specific scores rather than being
+predicted by them (e.g., Bollen & Curran, 2006; Grimm et al., 2016). Obviously, FIML is not a magical procedure, and it does not create
+information where there is none. This means that, when we consider participants with a single time point, their information will not be
+used to help us better capture the trajectories themselves, but rather to anchor them in a better estimate of time-specific values. More
+importantly, retaining all participants also contributes to power and convergence, and helps to achieve a more robust estimation of
+each time point. Thus, although participants with a single time point are unlikely to play an important role in longitudinal results, they
+contribute to providing a stronger foundation for the measurement models, which serve as one of the bases for the whole model.
+Moreover, given the long-term nature and procedure of this study, it is possible that some attrition could have been caused by de­
+parture from the profession or that some ongoing participants might have changed schools and even districts along the way. Similarly,
+some of the school principals presenting high levels of burnout might have withdrawn from then study before the end, although
+various verifications conducted as part of preliminary analyses suggest that this is not the case. Finally, it remains true that only a small
+number of school principals participated in all data collections, which serves to further limit the generalizability of our findings. In any
+case, replications and longer-term investigations are needed to examine how unfolding trajectories of burnout persist, evolve, change,
+or are reset over time.
+    Fourth, although the lower than ideal level of entropy associated with our final solutions (≤ 0.5) is unlikely to have induced any
+biases in our results given that latent profiles are naturally corrected for classification error (Morin et al., 2018), it raises concerns
+about attempts to formally classify principals into their most likely profile (e.g., for purposes of intervention) – at least those with lower
+probability of membership into their most likely profile (in this regard, Profile 3 seems to be the hardest one). Although this
+consideration applies to all similar studies, as latent profiles reflect latent prototypes located at the population level to which anyone
+has some probability of membership (Morin et al., 2018), this further reinforces the importance of replication prior to using the current
+results as a guide for intervention. In the present study, it is most likely that lower entropy levels are simply the result of high attrition
+(i.e., it is harder to classify someone based on a trajectory when parts of that trajectory are absent).
+    Fifth, though we assessed some potential determinants (i.e., perceptions of exposure to physical and psychological violence,
+recognition, role clarity, and role conflict) of burnout trajectories, future research could include additional personal (e.g., work
+motivation, harmonious and obsessive passion, self-efficacy) and contextual (e.g., perceptions of justice, workload, conflict with school
+personnel, support from the school board) determinants of these trajectories. It should also consider a broader range of outcomes (e.g.,
+actual dropout, physical health, objective performance). Moreover, it would also be important to assess whether and how the effects of
+exposure to physical and psychological violence, recognition, role clarity, and role conflict on burnout trajectories could be explained,
+
+                                                                     19
+
+N. Gillet et al.                                                                                     Journal of School Psychology 118 (2026) 101551
+
+
+or even moderated, by contextual and personal factors (e.g., depressive symptoms, conscientiousness, perceived organizational sup­
+port; Caesens et al., 2020; Olivier et al., 2023). Likewise, further studies could investigate whether and how these effects generalize to
+other job demands (e.g., workload, unfairness) while also considering the potential positive effects of job resources (e.g., social support
+from colleagues, formal recognition). Importantly, it was not possible, in this study, to group all predictors in the same models, leading
+us to separate them in two distinct sets of models (role clarity, role conflict, and recognition vs physical and psychological violence).
+Although this decision did not interfere with our ability to assess the role of these predictors, it did interfere with our ability to properly
+assess their unique, or complementary role. More precisely, multivariate analyses are designed to assess the unique role of each
+predictor net of what it shares with the other predictors. This was not the case in our study across groups of predictors, so that future
+research will be needed to verify whether each set of predictors truly explains unique variance in burnout beyond the other set.
+
+
+5.5. Practical implications
+
+    The present findings should encourage educational organizations to work at preventing the emergence of burnout among school
+principals. School principals with persistently low levels of burnout have better health (i.e., higher sleep quality, control over one's
+alcohol consumption, and healthy lifestyle) and functioning (i.e., higher performance and team efficacy, and lower turnover intention)
+than other school principals, and tend to maintain these low levels over time. Such findings support the importance of early in­
+terventions, as well as early identification of school principals likely to experience burnout. In this regard, the present findings
+highlight that it might be useful to monitor school principals who report experiences of physical and psychological violence, or who
+seem to be exposed to low levels of recognition and role clarity, and to high levels of role conflict. Particularly worrisome is the
+suggestion that experiencing some levels of burnout might have become so normative (characterizing close to 95% of school prin­
+cipals) that the experience of recognition may lead the few principals not reporting burnout symptoms to experience an impostor
+syndrome. Clearly, these results and tentative hypotheses combine to highlight the urgency of acting to adress burnout among this
+highly vulnerable population.
+    For purposes of early intervention, research suggests that mindfulness-based interventions aiming at encouraging the self-
+regulation of attention to the present moment could help reduce school principals' burnout (Hidajat et al., 2023). New school prin­
+cipals may also be assigned a mentor to help them navigate the early stages of their job, acting as a significant source of information
+and support (Burger et al., 2021). Importantly, such actions could not only help school principals adopt and maintain a Low and
+Primarily Stable profile, but are also likely to help those displaying initially high levels of burnout to engage in a decreasing trajectory.
+Although research suggests many possible levers of intervention (Beames et al., 2023), our results highlight the value of interventions
+seeking to decrease physical and psychological violence and to prevent role conflict. To prevent violence, it may be helpful to promote
+inclusive, healthier, and less competitive educational climates (Burns et al., 2020). Prevention and education programs for violence,
+policies prohibiting violence on campus, and procedures for dealing with exposure to violence may also prove useful (Schultes et al.,
+2014). Likewise, role conflict could be limited by clarifying and structuring roles and expectations (Rizzo et al., 1970). School prin­
+cipals could also be helped to sort out the role requirements and objectively analyze the importance of these requirements, so as to
+strengthen their ability to cope with these requirements (Liao et al., 2022). Educational administrators could also facilitate the
+development of a caring atmosphere to encourage school principals to communicate actively to further decrease role conflict (Li et al.,
+2023).
+
+CRediT authorship contribution statement
+
+    Nicolas Gillet: Writing – review & editing, Writing – original draft, Visualization, Validation, Supervision, Methodology, Inves­
+tigation, Formal analysis, Data curation, Conceptualization. Alexandre J.S. Morin: Writing – review & editing, Writing – original
+draft, Visualization, Validation, Supervision, Software, Resources, Methodology, Investigation, Funding acquisition, Formal analysis,
+Data curation, Conceptualization. Lauri V.O. Hietajärvi: Writing – review & editing, Writing – original draft, Validation, Supervision,
+Resources, Project administration, Methodology, Investigation, Funding acquisition, Formal analysis, Data curation. Pihka Oksanen:
+Writing – review & editing, Writing – original draft, Validation, Resources, Project administration, Methodology, Data curation.
+Hiroyuki Toyama: Writing – review & editing, Writing – original draft, Validation, Supervision, Resources, Project administration,
+Methodology, Investigation, Funding acquisition. Katja Upadyaya: Writing – review & editing, Writing – original draft, Validation,
+Supervision, Resources, Project administration, Methodology, Investigation, Funding acquisition. Katariina Salmela-Aro: Writing –
+review & editing, Writing – original draft, Validation, Supervision, Resources, Project administration, Methodology, Investigation,
+Funding acquisition, Conceptualization.
+
+
+Acknowledgements
+
+    The second author was supported by grants from the Social Sciences and Humanities Research Council of Canada (435-2018-0368;
+435-2023-1363) and the Fonds de Recherche du Québec – Société et Culture (2024-SE3-332198) in the preparation of this paper. The
+last author was supported by the Research Council of Finland (#336138 and #345117) and EDUCA Flagship (#358924 and #358945)
+in the preparation of this paper. This study was supported by grants from the Research Council of Finland (#320241, #358945) and
+Strategic Research Council of Finland (#345264) awarded to the last author, and by the Finnish Work Environment Fund
+(Työsuojelurahasto; #200215) awarded to the fifth author.
+
+                                                                      20
+
+N. Gillet et al.                                                                                                         Journal of School Psychology 118 (2026) 101551
+
+
+Appendix A. Supplementary data
+
+    Supplementary data to this article can be found online at https://doi.org/10.1016/j.jsp.2026.101551.
+
+
+
+
+References
+
+Abraham, K. M., Erickson, P. S., Sata, M. J., & Lewis, S. B. (2022). Job satisfaction and burnout among peer support specialists: The contributions of supervisory
+     mentorship, recovery-oriented workplaces, and role clarity. Advances in Mental Health, 20(1), 38–50. https://doi.org/10.1080/18387357.2021.1977667.
+Ahola, K., Hakanen, J., Perhoniemi, R., & Mutanen, P. (2014). Relationship between burnout and depressive symptoms: A study using the person-centred approach.
+     Burnout Research, 1(1), 29–37. https://doi.org/10.1016/j.burn.2014.03.003
+Asparouhov, T. (2005). Sampling weights in latent variable modeling. Structural Equation Modeling, 12(3), 411–434. https://doi.org/10.1207/s15328007sem1203_4.
+Asparouhov, T., & Muthén, B. (2010). Mplus technical appendix: Weighted least squares estimation with missing data. Muthén & Muthén.
+Asparouhov, T., & Muthén, B. O. (2014). Auxiliary variables in mixture modeling: Three-step approaches using Mplus. Structural Equation Modeling, 21(3), 329–341.
+     https://doi.org/10.1080/10705511.2014.915181.
+Bakker, A. B., & Demerouti, E. (2024). Job demands–resources theory: Frequently asked questions. Journal of Occupational Health Psychology, 29(3), 188–200. https://
+     doi.org/10.1037/ocp0000376.
+Bartanen, B., Grissom, J. A., & Rogers, L. K. (2019). The impacts of principal turnover. Educational Evaluation and Policy Analysis, 41(3), 350–374. https://doi.org/10.
+     3102/0162373719855044.
+Baumeister, R. F., André, N., Southwick, D. A., & Tice, D. M. (2024). Self-control and limited willpower: Current status of ego depletion theory and research. Current
+     Opinion in Psychology, 60, Article 101882. https://doi.org/10.1016/j.copsyc.2024.101882.
+Beames, J. R., Spanos, S., Roberts, A., McGillivray, L., Li, S., Newby, J. M., O'Dea, B., & Werner-Seidler, A. (2023). Intervention programs targeting the mental health,
+     professional burnout, and/or wellbeing of school teachers: Systematic review and meta-analyses. Educational Psychology Review, 35, Article 26. https://doi.org/
+     10.1007/s10648-023-09720-w.
+Bentzen, M., Lemyre, P.-N., & Kenttä, G. (2016). Development of exhaustion for high-performance coaches in association with workload and motivation: A person-
+     centered approach. Psychology of Sport and Exercise, 22, 10–19. https://doi.org/10.1016/j.psychsport.2015.06.004.
+Bolck, A., Croon, M., & Hagenaars, J. (2004). Estimating latent structure models with categorical variables: One-step versus three-step estimators. Political Analysis, 12
+     (1), 3–27. https://doi.org/10.1093/pan/mph001.
+Bollen, K. A., & Curran, P. J. (2006). Latent Curve Models. Wiley.
+Brown, J. K., & Papp, L. M. (2024). COVID-19 pandemic effects on trajectories of college students' stress, coping, and sleep quality: A four-year longitudinal analysis.
+     Stress and Health, 40(2), Article e3320. https://doi.org/10.1002/smi.3320.
+Bruno, S., Bazzani, A., Marantonio, S., Cruz-Sanabria, F., Benedetti, D., Frumento, P., Turchetti, G., & Faraguna, U. (2022). Poor sleep quality and unhealthy lifestyle
+     during the lockdown: An Italian study. Sleep Medicine, 90, 53–64. https://doi.org/10.1016/j.sleep.2022.01.002.
+Bruton, A. M., Mellalieu, S. D., & Shearer, D. A. (2016). Validation of a single-item stem for collective efficacy measurement in sports teams. International Journal of
+     Sport and Exercise Psychology, 14(4), 383–401. https://doi.org/10.1080/1612197X.2015.1054853.
+Burger, J., Bellhäuser, H., & Imhof, M. (2021). Mentoring styles and novice teachers’ well-being: The role of basic need satisfaction. Teaching and Teacher Education,
+     103, Article 103345. https://doi.org/10.1016/j.tate.2021.103345.
+Burns, E. A., Fogelgarn, R., & Billett, P. (2020). Teacher-targeted bullying and harassment in Australian schools: A challenge to teacher wellbeing. British Journal of
+     Sociology of Education, 41(4), 523–538. https://doi.org/10.1080/01425692.2020.1755227.
+Caesens, G., Gillet, N., Morin, A. J. S., Houle, S. A., & Stinglhamber, F. (2020). A person-centred perspective on social support in the workplace. Applied Psychology: An
+     International Review, 69(3), 686–714. https://doi.org/10.1111/apps.12196.
+Carstensen, B., Aldrup, K., Lüdtke, O., & Klusmann, U. (2024). How stable is student teachers’ emotional exhaustion? Disentangling different components of stability
+     and change using the STARTS model. Journal of Educational Psychology, 116(3), 703–718. https://doi.org/10.1037/edu0000852.
+Cece, V., Guillet-Descas, E., & Lentillon-Kaestner, V. (2022). The longitudinal trajectories of teacher burnout and vigour across the scholar year: The predictive role of
+     emotional intelligence. Psychology in the Schools, 59(3), 589–606. https://doi.org/10.1002/pits.22633.
+Chowdhury, S. R., Kabir, H., Chowdhury, M. R., & Hossain, A. (2022). Workplace bullying and violence on burnout among Bangladeshi registered nurses: A survey
+     following a year of the COVID-19 pandemic. International Journal of Public Health, 67, Article 1604769. https://doi.org/10.3389/ijph.2022.1604769.
+Chuang, Y.-T., Chiang, H.-L., Lin, A.-P., & Lien, Y.-C. (2022). Dual crossover mechanisms of benevolent supervision on followers' contextual performance and
+     emotional exhaustion alleviation. Leadership & Organization Development Journal, 43(1), 111–132. https://doi.org/10.1108/LODJ-10-2020-0431.
+Clarke, M., Frecklington, M., & Stewart, S. (2024). Prevalence and severity of burnout risk among musculoskeletal allied health practitioners: A systematic literature
+     review and meta-analysis. Occupational Health Science, 8, 857–882. https://doi.org/10.1007/s41542-024-00189-9.
+Collins, L. M., Schafer, J. L., & Kam, C.-M. (2001). A comparison of inclusive and restrictive strategies in modern missing data procedures. Psychological Methods, 6(4),
+     330–351. https://doi.org/10.1037/1082-989X.6.4.330.
+Darmody, M., & Smyth, E. (2016). Primary school principals' job satisfaction and occupational stress. International Journal of Educational Management, 30(1), 115–128.
+     https://doi.org/10.1108/IJEM-12-2014-0162.
+De Beer, L. T., Hakanen, J. J., Schaufeli, W. B., De Witte, H., Glaser, J., Kaltianen, J., Seubert, C., & Morin, A. J. S. (2025). The burnout-depression conundrum:
+     Investigating construct-relevant multidimensionality across four countries and four patient samples. Stress & Health, 40(8), 1358–1385. https://doi.org/10.1080/
+     08870446.2024.2321358.
+Diallo, T. M. O., Morin, A. J. S., & Lu, H. (2016). Impact of misspecifications of the latent variance-covariance and residual matrices on the class enumeration accuracy
+     of growth mixture models. Structural Equation Modeling, 23(4), 507–531. https://doi.org/10.1080/10705511.2016.1169188.
+Diallo, T. M. O., Morin, A. J. S., & Lu, H. (2017). The impact of total and partial inclusion or exclusion of active and inactive time invariant covariates in growth
+     mixture models. Psychological Methods, 22(1), 166–190. https://doi.org/10.1037/met0000084.
+Drouin-Rousseau, S., Morin, A. J. S., Fernet, C., Blechman, Y., & Gillet, N. (2024). Teachers' profiles of work engagement and burnout over the course of a school year.
+     Applied Psychology: An International Review, 73(1), 57–92. https://doi.org/10.1111/apps.12465.
+Enders, C. K. (2001). The impact of nonnormality on full information maximum-likelihood estimation for structural equation models with missing data. Psychological
+     Methods, 6(4), 352–370. https://doi.org/10.1037/1082-989X.6.4.352.
+Enders, C. K. (2022). Applied Missing Data Analysis. Guilford: Second Edition.
+Enders, C. K., & Bandalos, D. L. (2001). The relative performance of full information maximum likelihood estimation for missing data in structural equation models.
+     Structural Equation Modeling, 8(4), 430–457. https://doi.org/10.1207/S15328007SEM0803_5.
+Feenstra, S., Begeny, C. T., Ryan, M. K., Rink, F. A., Stoker, J. I., & Jordan, J. (2020). Contextualizing the impostor «syndrome». Frontiers in Psychology, 11, Article
+     575024. https://doi.org/10.3389/fpsyg.2020.575024.
+Fei, Y., Yang, S., Zhu, Z., Lv, M., Yin, Y., Zuo, M., Chen, Y., Sheng, H., Zhang, S., & Zhang, M. (2023). Workplace violence and burnout among Chinese nurses during
+     the COVID-19 pandemic: Does the sense of coherence mediate the relationship? BMC Psychiatry, 23, Article 573. https://doi.org/10.1186/s12888-023-05060-9.
+Fernet, C., Trépanier, S.-G., Austin, S., Gagné, M., & Forest, J. (2015). Transformational leadership and optimal functioning at work: On the mediating role of
+     employees' perceived job characteristics and motivation. Work & Stress, 29(4), 11–31. https://doi.org/10.1080/02678373.2014.1003998.
+
+
+                                                                                   21
+
+N. Gillet et al.                                                                                                           Journal of School Psychology 118 (2026) 101551
+
+Fernet, C., Trépanier, S.-G., Demers, M., & Austin, S. (2017). Motivational pathways of occupational and organizational turnover intention among newly registered
+     nurses in Canada. Nursing Outlook, 65(4), 444–454. https://doi.org/10.1016/j.outlook.2017.05.008.
+Finney, S. J., & DiStefano, C. (2013). Non-normal and categorical data in structural equation modeling. In G. R. Hancock, & R. O. Mueller (Eds.), Structural equation
+     modeling: A second course (2nd ed., pp. 439–492). Information Age.
+Ford, T. G., Kwon, K.-A., Lavigne, A. L., & McHugh, T. (2025). The working conditions and well-being of early childhood leaders in the united states. Early Childhood
+     Education Journal, 53, 1435–1450. https://doi.org/10.1007/s10643-024-01677-x.
+Frögli, E., Rudman, A., Lövgren, M., & Gustavsson, P. (2019). Problems with task mastery, social acceptance, and role clarity explain nurses’ symptoms of burnout
+     during the first professional years: A longitudinal study. Work: Journal of Prevention, Assessment & Rehabilitation, 62(4), 573–584. https://doi.org/10.3233/WOR-
+     192892.
+Gillet, N., Morin, A. J. S., Colombat, P., Ndiaye, A., & Fouquereau, E. (2023). Burnout profiles: Dimensionality, replicability, and associations with predictors and
+     outcomes. Current Psychology, 42, 4504–4522. https://doi.org/10.1007/s12144-021-01807-3.
+Gillet, N., Morin, A. J. S., Cougot, B., & Gagné, M. (2017). Workaholism profiles: Associations with determinants, correlates, and outcomes. Journal of Occupational and
+     Organizational Psychology, 90(4), 559–586. https://doi.org/10.1111/joop.12185.
+Gillet, N., Morin, A. J. S., Fernet, C., Austin, S., & Huyghebaert-Zouaghi, T. (2024). A longitudinal person-centered investigation of the multidimensional nature of
+     employees’ perceptions of challenge and hindrance demands at work. Anxiety, Stress, & Coping, 37(5), 558–586. https://doi.org/10.1080/10615806.2024.
+     2324252.
+Gillet, N., Morin, A. J. S., Ndiaye, A., Colombat, P., Sandrin, É., & Fouquereau, E. (2022). Complementary variable- and person-centred approaches to the
+     dimensionality of workaholism. Applied Psychology: An International Review, 71(1), 312–355. https://doi.org/10.1111/apps.12323.
+Gillet, N., Morin, A. J. S., Sandrin, É., & Fernet, C. (2022). Predictors and outcomes of teachers’ burnout trajectories over a seven-year period. Teaching and Teacher
+     Education, 117, Article 103781. https://doi.org/10.1016/j.tate.2022.103781.
+Giménez-Bertomeu, V. M., Caravaca-Sánchez, F., de Alfonseti-Hartmann, N., & Ricoy-Cano, A. J. (2024). Burnout among social workers in social services: A systematic
+     review and meta-analysis of prevalence. Journal of Social Service Research, 50(4), 664–683. https://doi.org/10.1080/01488376.2024.2371847.
+Graham, J. W. (2012). Missing data: Analysis and design. Springer.
+Grimm, K. J., Houpt, R., & Rodgers, D. (2021). Model fit and comparison in finite mixture models: A review and a novel approach. Frontiers in Education, 6, Article
+     613645. https://doi.org/10.3389/feduc.2021.613645.
+Grimm, K. J., Ram, N., & Estabrook, R. (2016). Growth Modeling. Guilford.
+Hätinen, M., Kinnunen, U., Mäkikangas, A., Kalimo, R., Tolvanen, A., & Pekkonen, M. (2009). Burnout during a long-term rehabilitation: Comparing low burnout,
+     high burnout—benefited, and high burnout—not benefited trajectories. Anxiety, Stress & Coping, 22(3), 341–360. https://doi.org/10.1080/10615800802567023.
+Hätinen, M., Mäkikangas, A., Kinnunen, U., & Pekkonen, M. (2013). Recovery from burnout during a one-year rehabilitation intervention with six-month follow-up:
+     Associations with coping strategies. International Journal of Stress Management, 20(4), 364–390. https://doi.org/10.1037/a0034286.
+Henson, J. M., Reise, S. P., & Kim, K. H. (2007). Detecting mixtures from structural model differences using latent variable mixture modeling: A comparison of relative
+     model fit statistics. Structural Equation Modeling, 14(2), 202–226. https://doi.org/10.1080/10705510709336744.
+Hidajat, T. J., Edwards, E. J., Wood, R., & Campbell, M. (2023). Mindfulness-based interventions for stress and burnout in teachers: A systematic review. Teaching and
+     Teacher Education, 134, Article 104303. https://doi.org/10.1016/j.tate.2023.104303.
+Hipp, J. R., & Bauer, D. J. (2006). Local solutions in the estimation of growth mixture models. Psychological Methods, 11(1), 36–53. https://doi.org/10.1037/1082-
+     989X.11.1.36.
+Hobfoll, S. E. (2011). Conservation of resource caravans and engaged settings. Journal of Occupational and Organizational Psychology, 84(1), 116–122. https://doi.org/
+     10.1111/j.2044-8325.2010.02016.x.
+Horwood, M., Marsh, H. W., Parker, P. D., Riley, P., Guo, J., & Dicke, T. (2021). Burning passion, burning out: The passionate school principal, burnout, job
+     satisfaction, and extending the dualistic model of passion. Journal of Educational Psychology, 113(8), 1668–1688. https://doi.org/10.1037/edu0000664.
+Hultell, D., Melin, B., & Gustavsson, J. P. (2013). Getting personal with teacher burnout: A longitudinal study on the development of burnout using a person-based
+     approach. Teaching and Teacher Education, 32, Article 75e86. https://doi.org/10.1016/j.tate.2013.01.007.
+Huyghebaert, T., Gillet, N., Fernet, C., Lahiani, F.-J., & Fouquereau, E. (2018). Leveraging psychosocial safety climate to prevent ill-being: The mediating role of
+     psychological need thwarting. Journal of Vocational Behavior, 107, 111–125. https://doi.org/10.1016/j.jvb.2018.03.010.
+Jawahar, I. M., Kisamore, J. L., Stone, T. H., & Rahn, D. L. (2012). Differential effect of inter-role conflict on proactive individual’s experience of burnout. Journal of
+     Business and Psychology, 27, 243–254. https://doi.org/10.1007/s10869-011-9234-5.
+Jeong, S., & Lee, Y. (2023). Is turnover intention static or dynamic? The impacts of inter-role conflicts and psychological workplace strain on turnover intention
+     trajectories. Human Resource Development Quarterly, 34(3), 289–308. https://doi.org/10.1002/hrdq.21484.
+Kanayama, M., Suzuki, M., & Yuma, Y. (2016). Longitudinal burnout-collaboration patterns in Japanese medical care workers at special needs schools: A latent class
+     growth analysis. Psychology Research and Behavior Management, 9, 139–146. https://doi.org/10.2147/PRBM.S93846.
+Kelly, L. A., & Lefton, C. (2017). Effect of meaningful recognition on critical care nurses’ compassion fatigue. American Journal of Critical Care, 26(6), 438–444.
+     https://doi.org/10.4037/ajcc2017471.
+Kessler, R. C., Barber, C., Beck, A., Berglund, P., Cleary, P. D., McKenas, D., Pronk, N., Simon, G., Stang, P., Ustun, T. B., & Wang, P. (2003). The world health
+     organization health and work performance questionnaire (HPQ). Journal of Occupational and Environmental Medicine, 45(2), 156–174. https://doi.org/10.1097/
+     01.jom.0000052967.43131.51.
+Khanal, J., & Ghimire, S. (2024). Understanding role conflict and role ambiguity of school principals in Nepal. Educational Management Administration & Leadership, 52
+     (2), 359–377. https://doi.org/10.1177/17411432211073410.
+Kruger, M. L., Van Eck, E., & Vermeulen, A. (2005). Why principals leave: Risk factors for premature departure in the Netherlands compared for women and men.
+     School Leadership and Management, 25(3), 241–261. https://doi.org/10.1080/13634230500116322.
+Larsen, R. (2011). Missing data imputation versus full information maximum likelihood with second level dependencies. Structural Equation Modeling, 18(4), 649–662.
+     https://doi.org/10.1080/10705511.2011.607721.
+Leiter, M. P., & Maslach, C. (2024). Job burnout. In L. E. Tetrick, G. G. Fisher, M. T. Ford, & J. C. Quick (Eds.), Handbook of Occupational Health Psychology (3rd ed., pp.
+     291–307). American Psychological Association https://doi.org/10.1037/0000331-015.
+LePine, J. A., Podsakoff, N. P., & LePine, M. A. (2005). A meta-analytic test of the challenge stressor-hindrance stressor framework: An explanation for inconsistent
+     relationships among stressors and performance. Academy of Management Journal, 48(5), 764–775. https://doi.org/10.5465/AMJ.2005.18803921.
+Li, H., Shi, W., Qian, Y., & Mo, J. (2023). Role conflict and turnover intention among Chinese social workers: The roles of emotional exhaustion and job autonomy.
+     Journal of Social Service Research, 49(5), 607–617. https://doi.org/10.1080/01488376.2023.2254805.
+Liao, K., Liu, Z., & Li, B. (2022). The effect of psychological capital and role conflict on the academic entrepreneurial intents of Chinese teachers in higher education: A
+     study based on the theory of planned behavior. Frontiers in Psychology, 13, Article 793408. https://doi.org/10.3389/fpsyg.2022.793408.
+Liu, M., Wang, N., Wang, P., Wu, H., Ding, X., & Zhao, F. (2021). Negative emotions and job burnout in news media workers: A moderated mediation model of
+     rumination and empathy. Journal of Affective Disorders, 279, 75–82. https://doi.org/10.1016/j.jad.2020.09.123.
+Liu, X., & Ci, Q. (2025). Work-family conflict, role clarity, and psychological depression among female social workers: The moderating role of social support. Health
+     Care for Women International, 46(4), 401–416. https://doi.org/10.1080/07399332.2024.2425935.
+Lo, Y., Mendell, N., & Rubin, D. (2001). Testing the number of components in a normal mixture. Biometrika, 88(3), 767–778. https://doi.org/10.1093/biomet/88.3.
+     767.
+Longmuir, F., McKay, A., Gallo Cordoba, B., Allen, K.-A., & Phillips, M. (2025). Australian teachers’ perceptions of safety, violence and limited support in their
+     workplaces. Journal of School Violence, 24(1), 1–20. https://doi.org/10.1080/15388220.2024.2385893.
+Lower, J. K., & Cassidy, D. J. (2007). Child care work environments: The relationship with learning environments. Journal of Research in Childhood Education, 22(2),
+     189–204. https://doi.org/10.1080/02568540709594621.
+
+
+
+                                                                                    22
+
+N. Gillet et al.                                                                                                           Journal of School Psychology 118 (2026) 101551
+
+Lubke, G., & Muthén, B. O. (2007). Performance of factor mixture models as a function of model size, covariate effects, and class-specific parameters. Structural
+     Equation Modeling, 14(1), 26–47. https://doi.org/10.1207/s15328007sem1401_2.
+Madigan, D. J., & Kim, L. E. (2021). Towards an understanding of teacher attrition: A meta-analysis of burnout, job satisfaction, and teachers’ intentions to quit.
+     Teaching and Teacher Education, 105, Article 103425. https://doi.org/10.1016/j.tate.2021.103425.
+Mäkikangas, A., Feldt, T., Kinnunen, U., & Tolvanen, A. (2012). Do low burnout and high work engagement always go hand in hand? Investigation of the energy and
+     identification dimensions in longitudinal data. Anxiety, Stress & Coping, 25(1), 93–116. https://doi.org/10.1080/10615806.2011.565411.
+Mäkikangas, A., & Kinnunen, U. (2016). The person-oriented approach to burnout: A systematic review. Burnout Research, 3(1), 11–23. https://doi.org/10.1016/j.
+     burn.2015.12.002.
+Marchant, E., Dowd, J., Bray, L., Rowlands, G., Miles, N., Crick, T., … Okan, O. (2024). The well-being and work-related stress of senior school leaders in Wales and
+     Northern Ireland during COVID-19 “educational leadership crisis”: A cross-sectional descriptive study. PLoS One, 19, Article e0291278. https://doi.org/10.1371/
+     journal.pone.0291278.
+Marsh, H. W., Dicke, T., Riley, P., Parker, P. D., Guo, J., Basarkod, G., & Martin, A. J. (2023). School principals' mental health and well-being under threat: A
+     longitudinal analysis of workplace demands, resources, burnout, and well-being. Applied Psychology: Health and Well-Being, 15(3), 999–1027. https://doi.org/10.
+     1111/aphw.12423.
+Marsh, H. W., Lüdtke, O., Trautwein, U., & Morin, A. J. S. (2009). Latent profile analysis of academic self-concept dimensions: Synergy of person- and variable-
+     centered approaches to the internal/external frame of reference model. Structural Equation Modeling, 16(2), 191–225. https://doi.org/10.1080/
+     10705510902751010.
+Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. Annual Review of Psychology, 52, 397–422. https://doi.org/10.1146/annurev.psych.52.1.397.
+Mazzetti, G., Vignoli, M., Schaufeli, W. B., & Guglielmi, D. (2019). Work addiction and presenteeism: The buffering role of managerial support. International Journal of
+     Psychology, 54(2), 174–179. https://doi.org/10.1002/ijop.12449.
+Millsap, R. (2011). Statistical Approaches to Measurement Invariance. Taylor & Francis.
+Morin, A. J. S., Bujacz, A., & Gagné, M. (2018). Person-centered methodologies in the organizational sciences. Organizational Research Methods, 21(4), 803–813.
+     https://doi.org/10.1177/1094428118773856.
+Morin, A. J. S., & Litalien, D. (2019). Mixture modeling for lifespan developmental research. In Oxford research encyclopedia of psychology. Oxford University Press.
+     https://doi.org/10.1093/acrefore/9780190236557.013.364.
+Morin, A. J. S., Maïano, C., Marsh, H. W., Nagengast, B., & Janosz, M. (2013). School life and adolescents’ self-esteem trajectories. Child Development, 84(6),
+     1967–1988. https://doi.org/10.1111/cdev.12089.
+Morin, A. J. S., Maïano, C., Nagengast, B., Marsh, H. W., Morizot, J., & Janosz, M. (2011). General growth mixture analysis of adolescents' developmental trajectories
+     of anxiety: The impact of untested invariance assumptions on substantive interpretations. Structural Equation Modeling, 18(4), 613–648. https://doi.org/10.1080/
+     10705511.2011.607714.
+Morin, A. J. S., Meyer, J. P., Creusier, J., & Biétry, F. (2015). Multiple-Group Analysis of Similarity in Latent Profile Solutions. Organizational Research Methods, 19(2),
+     231–254. https://doi.org/10.1177/1094428115621148
+Muthén, B. O. (2003). Statistical and substantive checking in growth mixture modeling. Psychological Methods, 8(3), 369–377. https://doi.org/10.1037/1082-989X.8.
+     3.369.
+Muthén, L. K., & Muthén, B. O. (2023). Mplus User’s Guide, Version 8.10. Muthén & Muthén.
+Näätänen, P., Aro, A., Matthiesen, S., & Salmela-Aro, K. (2003). Bergen Burnout Indicator-15. Edita.
+Nielsen, M. B., Finne, L. B., Parveen, S., & Einarsen, S. V. (2022). Assessing workplace bullying and its outcomes: The paradoxical role of perceived power imbalance
+     between target and perpetrator. Frontiers in Psychology, 13, Article 907204. https://doi.org/10.3389/fpsyg.2022.907204.
+Nylund, K. L., Asparouhov, T., & Muthén, B. O. (2007). Deciding on the number of classes in latent class analysis and growth mixture modeling: A Monte Carlo
+     simulation study. Structural Equation Modeling, 14(4), 535–569. https://doi.org/10.1080/10705510701575396.
+Olivier, E., Morin, A. J. S., Leo, V., & Salmela-Aro, K. (2023). The interconnected development of depressive symptoms and school functioning from mid-adolescence
+     to early adulthood: A piecewise growth mixture analysis. Journal of Educational Psychology, 115(3), 427–445. https://doi.org/10.1037/edu0000761.
+Park, H. I., & Nam, S. K. (2020). From role conflict to job burnout: A mediation model moderated by mindfulness. Career Development Quarterly, 68(2), 129–144.
+     https://doi.org/10.1002/cdq.12218.
+Parviainen, M., Aunola, K., Torppa, M., Lerkkanen, M.-K., Poikkeus, A.-M., & Vasalampi, K. (2021). Early antecedents of school burnout in upper secondary education:
+     A five-year longitudinal study. Journal of Youth & Adolescence, 50, 231–245. https://doi.org/10.1007/s10964-020-01331-w.
+Pedersen, A. F., Sørensen, J. K., Bruun, N. H., Christensen, B., & Vedsted, P. (2016). Risky alcohol use in Danish physicians: Associated with alexithymia and burnout?
+     Drug and Alcohol Dependence, 160, 119–126. https://doi.org/10.1016/j.drugalcdep.2015.12.038.
+Pejtersen, J. H., Kristensen, T. S., Borg, V., & Bjorner, J. B. (2010). The second version of the Copenhagen Psychosocial Questionnaire. Scandinavian Journal of Public
+     Health, 38(3), 8–24. https://doi.org/10.1177/1403494809349858.
+Pelin, M., Sert, H., Horzum, M. B., & Randler, C. (2023). Relationship between burnout levels of nurses and their circadian preference, sleep quality, and personality
+     traits. Chronobiology International, 40(7), 885–895. https://doi.org/10.1080/07420528.2023.2222814.
+Ployhart, R. E., & Vandenberg, R. J. (2010). Longitudinal research: The theory, design, and analysis of change. Journal of Management, 36(1), 94–120. https://doi.org/
+     10.1177/0149206309352110.
+Price, P. C., Holcomb, B., & Payne, M. B. (2024). Gender differences in impostor phenomenon: A meta-analytic review. Current Research in Behavioral Sciences, 7,
+     Article 100155. https://doi.org/10.1016/j.crbeha.2024.100155.
+Radey, M., & Wilke, D. J. (2024). Trajectories and predictors of client violence among child protection services workers. Psychology of Violence, 14(5), 291–301.
+     https://doi.org/10.1037/vio0000500.
+Rangel, V. S. (2018). A review of the literature on principal turnover. Review of Educational Research, 88(1), 87–112. https://doi.org/10.3102/0034654317743197.
+Rantanen, J., Kinnunen, U., Pulkkinen, L., & Kokko, K. (2012). Developmental trajectories of work–family conflict for Finnish workers in midlife. Journal of
+     Occupational Health Psychology, 17(3), 290–303. https://doi.org/10.1037/a0028153.
+Ray, J., Pijanowski, J., & Lasater, K. (2020). The self-care practices of school principals. Journal of Educational Administration, 58(4), 435–451. https://doi.org/10.
+     1108/JEA-04-2019-0073.
+Rizzo, J. R., House, R. J., & Lirtzman, S. I. (1970). Role conflict and role ambiguity in complex organization. Administrative Science Quarterly, 15(2), 150–163. https://
+     doi.org/10.2307/2391486.
+Rosander, M., & Nielsen, M. B. (2023). Perceived ability to defend oneself against negative treatment at work: Gender differences and different types of bullying
+     behaviours. Applied Psychology: An International Review, 72(4), 1430–1448. https://doi.org/10.1111/apps.12443.
+Rudman, A., & Gustavsson, J. P. (2011). Early-career burnout among new graduate nurses: A prospective observational study of intra-individual change trajectories.
+     International Journal of Nursing Studies, 48(3), 292–306. https://doi.org/10.1016/j.ijnurstu.2010.07.012.
+Sandrin, É., Gillet, N., Fernet, C., Depint-Rouault, C., Leloup, M., & Portenard, D. (2019). Effects of workaholism on volunteer firefighters’ performance: A moderated
+     mediation model including supervisor recognition and emotional exhaustion. Anxiety, Stress & Coping, 32(5), 568–580. https://doi.org/10.1080/10615806.2019.
+     1638683.
+Sandrin, É., Morin, A. J. S., Fernet, C., & Gillet, N. (2022). Complementary variable- and person-centered approaches to the dimensionality of burnout among fire
+     station workers. Anxiety, Stress & Coping, 35(4), 440–457. https://doi.org/10.1080/10615806.2021.1959917.
+Schaufeli, W. B., & Taris, T. W. (2005). The conceptualization and measurement of burnout: Common ground and worlds apart. Work & Stress, 19(3), 256–262.
+     https://doi.org/10.1080/02678370500385913.
+Schmidt, S., Roesler, U., Kusserow, T., & Rau, R. (2014). Uncertainty in the workplace: Examining role ambiguity and role conflict, and their link to depression—A
+     meta-analysis. European Journal of Work and Organizational Psychology, 23(1), 91–106. https://doi.org/10.1080/1359432X.2012.711523.
+
+
+
+
+                                                                                     23
+
+N. Gillet et al.                                                                                                         Journal of School Psychology 118 (2026) 101551
+
+Schultes, M.-T., Stefanek, E., van de Schoot, R., Strohmeier, D., & Spiel, C. (2014). Measuring implementation of a school-based violence prevention program: Fidelity
+     and teachers’ responsiveness as predictors of proximal outcomes. Zeitschrift für Psychologie, 222(1), 49–57. https://doi.org/10.1027/2151-2604/a000165.
+Service, B., & Thornton, K. (2020). Beginning as a principal in New Zealand: Learning from the sector. School Leadership & Management, 40(4), 303–320. https://doi.
+     org/10.1080/13632434.2019.1666264.
+Shen, Y., Li, X., Dong, S., & Fu, J. (2021). Work stress and turnover intention among Chinese rural school principals: A mediated moderation study. PsyCh Journal, 10
+     (6), 926–933. https://doi.org/10.1002/pchj.491.
+Shin, T., Davidson, M. L., & Long, J. D. (2009). Effects of missing data methods in structural equation modeling with nonnormal data. Structural Equation Modeling, 16
+     (1), 70–98. https://doi.org/10.1080/10705510802569918.
+Sonnentag, S. (2018). The recovery paradox: Portraying the complex interplay between job stressors, lack of recovery, and poor well-being. Research in Organizational
+     Behavior, 38, 169–185. https://doi.org/10.1016/j.riob.2018.11.002.
+Sonnentag, S., & Fritz, C. (2015). Recovery from job stress: The stressor-detachment model as an integrative framework. Journal of Organizational Behavior, 36(S1),
+     S72–S103. https://doi.org/10.1002/job.1924.
+Stajkovic, A. D., & Luthans, F. (2001). Differential effects of incentive motivators on work performance. Academy of Management Journal, 44(3), 580–590. https://doi.
+     org/10.2307/3069372.
+Tabancali, E., & Su, Y. (2021). Role ambiguity of school principals. Journal of Qualitative Research in Education, 25, 335–359. https://doi.org/10.14689/enad.25.15.
+Tein, J. Y., Coxe, S., & Cham, H. (2013). Statistical power to detect the correct number of classes in latent profile analysis. Structural Equation Modeling, 20(4),
+     640–657. https://doi.org/10.1080/10705511.2013.824781.
+Tóth-Király, I., Morin, A. J. S., & Salmela-Aro, K. (2021). Reciprocal associations between burnout and depression: An eight-year longitudinal study. Applied
+     Psychology: An International Review, 70(4), 1691–1727. https://doi.org/10.1111/apps.12295.
+University of Helsinki. (2025). The principal barometer (Finland) [data set]. Zenodo. https://doi.org/10.5281/zenodo.14770973.
+Vermunt, J. K. (2010). Mixture models for multilevel data sets. In J. J. Hox, & J. K. Roberts (Eds.), Handbook of advanced multilevel analysis (pp. 59–84). Routledge.
+Vullinghs, J. T., De Hoogh, A. H. B., Den Hartog, D. N., & Boon, C. (2020). Ethical and passive leadership and their joint relationships with burnout via role clarity and
+     role overload. Journal of Business Ethics, 165, 719–733. https://doi.org/10.1007/s10551-018-4084-y.
+Widlund, A., Tuominen, H., & Korhonen, J. (2021). Development of school engagement and burnout across lower and upper secondary education: Trajectory profiles
+     and educational outcomes. Contemporary Educational Psychology, 66, Article 101997. https://doi.org/10.1016/j.cedpsych.2021.101997.
+World Health Organization [WHO]. (2019). Burnout QD85. In International statistical classification of diseases and related health problems (11th ed.) https://icd.who.int/
+     browse11/lm/en#/http://id.who.int/icd/entity/129180281.
+World Medical Association. (2013). World Medical Association Declaration of Helsinki: Ethical principles for medical research involving human subjects. Journal of
+     the American Medical Association, 310(20), 2191–2194. https://doi.org/10.1001/jama.2013.281053.
+Wu, C., He, C., Zhang, H., Lin, Y., Li, L., He, J., … Lang, H. (2024). Trajectories and predictors of emotional exhaustion in clinical nurses in the context of healthcare
+     crisis: A case study in Xi’an, China. Current Psychology, 43, 24017–24027. https://doi.org/10.1007/s12144-024-06156-5.
+Xu, X., Jiang, L., Hong, P. Y., & Roche, M. (2021). Will mindful employees benefit from positive work reflection triggered by transformational leadership? A two-study
+     examination. International Journal of Stress Management, 28(1), 61–73. https://doi.org/10.1037/str0000222.
+Zettna, N., Yam, C., Kunzelmann, A., Forner, V. W., Dey, S., Askovic, M., Johnson, A., Nguyen, H., Jolly, A., & Parker, S. K. (2025). Crystal clear: How leaders and
+     coworkers together shape role clarity and well-being for employees in social care. Human Resource Management, 64(1), 5–20. https://doi.org/10.1002/hrm.
+     22245.
+Zhao, J.-L., Li, X.-H., & Shields, J. (2019). Managing job burnout: The effects of emotion-regulation ability, emotional labor, and positive and negative affect at work.
+     International Journal of Stress Management, 26(3), 315–320. https://doi.org/10.1037/str0000101.
+
+
+
+
+                                                                                   24
