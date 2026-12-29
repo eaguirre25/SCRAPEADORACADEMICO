@@ -64,6 +64,43 @@ jobs:
         run: |
           python main.py
 
+      - name: Verificar cobertura por fuente
+        continue-on-error: true
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+
+          try:
+              report = json.loads(Path("data/scraper_run_report.json").read_text(encoding="utf-8"))
+              sources = report["fuentes"]
+              if not isinstance(sources, dict) or not sources:
+                  raise ValueError("Informe vacío")
+          except (OSError, ValueError, KeyError, TypeError):
+              print("::warning title=Cobertura desconocida::Falta el informe de búsqueda o es inválido.")
+          else:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  print("### Cobertura de la búsqueda", file=summary)
+                  print("| Fuente | Consultados | Nuevos | Estado |", file=summary)
+                  print("|---|---:|---:|---|", file=summary)
+                  partial = report.get("completa") is not True
+                  for name, source in sources.items():
+                      errors = source.get("errores") or []
+                      if errors:
+                          status = "Con errores"
+                      elif source.get("truncada"):
+                          status = "Parcial por límite de consulta"
+                      elif source.get("completa") is not True:
+                          status = "Incompleta"
+                      else:
+                          status = "Completa"
+                      partial |= status != "Completa"
+                      print(f"| {name} | {source.get('consultados', '—')} | {source.get('nuevos', '—')} | {status} |", file=summary)
+                  if partial:
+                      print("::warning title=Búsqueda incompleta::Revisá el resumen por fuente y data/scraper_run_report.json.")
+                      print("\n**Cobertura parcial.** Consultar `data/scraper_run_report.json` para el detalle.", file=summary)
+
       - name: Filter by academic relevance
         run: |
           python relevance_filter.py

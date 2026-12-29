@@ -76,13 +76,13 @@ OAI_SOURCES = [
     {
         "name":          "SEDICI-UNLP",
         "url":           "https://sedici.unlp.edu.ar/oai/request",
-        "opensearch_url": "https://sedici.unlp.edu.ar/open-search/discover",
+        "recent_pages": 10,
         "max_pages":     60,
     },
     {
         "name":          "RIAA-UNSAM",
-        "url":           "https://repositorio.unsam.edu.ar/oai/request",
-        "opensearch_url": "https://repositorio.unsam.edu.ar/open-search/discover",
+        "url":           "https://ri.unsam.edu.ar/server/oai/request",
+        "alternate_url": "https://ri.unsam.edu.ar/oai/request",
         "max_pages":     30,
     },
 ]
@@ -95,9 +95,7 @@ OAI_SEARCH_TERMS: List[str] = [
     "director escolar", "liderazgo educativo",
     "liderazgo escolar", "director de escuela",
 ]
-# CONICET Digital: conviene usar el buscador Discovery/OpenSearch del repositorio.
-# La API REST clásica de DSpace no replica fielmente el buscador web en muchas instalaciones.
-CONICET_REST_URL = "https://ri.conicet.gov.ar/rest"
+CONICET_REST_URL = "https://ri.conicet.gov.ar/server/api/discover/search/objects"
 CONICET_OPENSEARCH_URL = "https://ri.conicet.gov.ar/open-search/discover"
 CONICET_SEARCH_TERMS: List[str] = [
     "gestión escolar", "gestion escolar",
@@ -291,7 +289,7 @@ def infer_source(row: Dict[str, Any]) -> str:
     openalex_id = str(row.get("openalex_id", "") or "").strip()
     if "ri.conicet" in url or "conicet" in origin:
         return "CONICET Digital"
-    if "repositorio.unsam" in url or "unsam" in origin:
+    if "ri.unsam.edu.ar" in url or "repositorio.unsam" in url or "unsam" in origin:
         return "RIAA-UNSAM"
     if "sedici.unlp.edu.ar" in url or "sedici" in origin:
         return "SEDICI-UNLP"
@@ -650,7 +648,7 @@ def openalex_get(params: Dict[str, Any], select: str = OPENALEX_SELECT) -> Dict[
     return data
 def query_openalex(search_term: str, from_date: str, run: Optional[SourceRun] = None,
                    recent: bool = False) -> List[Dict[str, Any]]:
-    """Recorre los resultados con cursor.
+    """Recorre los resultados con cursor o paginación básica.
 
     recent=False: las más relevantes desde `from_date` (hasta MAX_PAGES_PER_TERM).
     recent=True: todas las publicadas desde `from_date`, buscando el término en
@@ -669,9 +667,27 @@ def query_openalex(search_term: str, from_date: str, run: Optional[SourceRun] = 
     pages = 0
     total: Optional[int] = None
     capped = False
+    basic = False
     try:
         while True:
-            data = openalex_get({**params, "per-page": 200, "cursor": cursor})
+            # OpenAlex admite cursor=* sin clave, pero puede devolver 401 al
+            # seguir next_cursor. La paginación básica admite 10.000 obras.
+            if basic and (pages + 1) * 200 > 10000:
+                capped = True
+                break
+            paging = {"page": pages + 1} if basic else {"cursor": cursor}
+            try:
+                data = openalex_get({**params, "per-page": 200, **paging})
+            except SourceError as exc:
+                if exc.status != 401 or basic or not pages:
+                    raise
+                basic = True
+                warning = (f"«{search_term}»: HTTP 401 al seguir el cursor. "
+                           f"Se continúa por página {pages + 1}. Revisar OPENALEX_API_KEY.")
+                print(warning)
+                if run is not None:
+                    run.avisos.append(warning)
+                continue
             batch = data["results"]
             meta = as_dict(data.get("meta"))
             if total is None and isinstance(meta.get("count"), int):
@@ -679,7 +695,9 @@ def query_openalex(search_term: str, from_date: str, run: Optional[SourceRun] = 
             works.extend(batch)
             pages += 1
             cursor = meta.get("next_cursor")
-            if not cursor or not batch or (total is not None and len(works) >= total):
+            if (not basic and not cursor) or not batch or (total is not None and len(works) >= total):
+                break
+            if basic and total is None and len(batch) < 200:
                 break
             if max_pages is not None and pages >= max_pages:
                 capped = True
@@ -751,6 +769,7 @@ def query_oai_pmh(
     max_pages:    int = 50,
     run: Optional[SourceRun] = None,
     token: Optional[str] = None,
+    alternate_url: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """
     Consulta un repositorio OAI-PMH, descarga registros desde `from_date`
@@ -758,7 +777,7 @@ def query_oai_pmh(
     `token` reanuda una cosecha cortada; `run.token` deja el punto de reanudación.
     """
     run = run if run is not None else SourceRun()
-    terms_norm = [normalize_text(t) for t in search_terms]
+    terms_norm = [normalize_text(strip_accents(t)) for t in search_terms]
     records: List[Dict[str, Any]] = []
     page = 0
     print(f"  Consultando {source_name}...")
@@ -770,14 +789,19 @@ def query_oai_pmh(
         )
         try:
             resp = http_get(base_url, params, timeout=60)
-        except SourceError as e:
-            run.error(f"OAI-PMH página {page}: {e}")
-            run.token = token or ""
-            break
-        try:
             root = ET.fromstring(resp.content)
-        except ET.ParseError as e:
-            run.error(f"OAI-PMH página {page}: XML inválido ({e})")
+            if root.tag != "{" + OAI_NS["oai"] + "}OAI-PMH" or (
+                root.find("oai:error", OAI_NS) is None and
+                root.find("oai:ListRecords/oai:record", OAI_NS) is None
+            ):
+                raise SourceError("respuesta ajena a ListRecords")
+        except (SourceError, ET.ParseError) as exc:
+            detail = str(exc) if isinstance(exc, SourceError) else "XML inválido"
+            if page == 0 and alternate_url and getattr(exc, "status", 0) not in (401, 403, 429):
+                print(f"    {source_name}: {detail}; se prueba la ruta alternativa de OAI")
+                base_url, alternate_url = alternate_url, None
+                continue
+            run.error(f"OAI-PMH página {page}: {detail}")
             run.token = token or ""
             break
         # Verificar error OAI
@@ -813,7 +837,7 @@ def query_oai_pmh(
             types        = _dc_texts(metadata, "type")
             # Filtro por términos de búsqueda
             searchable = normalize_text(
-                " ".join(titles + subjects + descriptions[:1])
+                strip_accents(" ".join(titles + subjects + descriptions))
             )
             if not any(term in searchable for term in terms_norm):
                 continue
@@ -1016,6 +1040,8 @@ def query_dspace_opensearch(
             try:
                 resp = http_get(opensearch_url, {"format": "atom", "query": f'"{term}"', "rpp": rpp, "start": start})
                 root = ET.fromstring(resp.content)
+                if root.tag != "{http://www.w3.org/2005/Atom}feed":
+                    raise SourceError("respuesta ajena a Atom")
             except (SourceError, ET.ParseError) as e:
                 abandoned = run.term_failed(term, e)
                 break
@@ -1064,10 +1090,7 @@ def query_conicet_opensearch(from_year: Optional[int] = None, run: Optional[Sour
     )
 
 def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun] = None) -> List[Dict[str, Any]]:
-    """
-    Fallback sobre la API REST clásica de DSpace.
-    Se conserva por compatibilidad, pero el recolector principal prioriza OpenSearch.
-    """
+    """Búsqueda pública paginada de DSpace Discovery."""
     run = run if run is not None else SourceRun()
     all_records: List[Dict[str, Any]] = []
     seen_handles: Set[str] = set()
@@ -1080,20 +1103,19 @@ def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun]
         while True:
             try:
                 resp = http_get(
-                    f"{CONICET_REST_URL}/items",
-                    params={
-                        "query":  f'"{term}"',
-                        "limit":  limit,
-                        "offset": offset,
-                        "expand": "metadata",
-                    },
-                    headers={"Accept": "application/json", **build_headers()},
-                    timeout=30,
+                    CONICET_REST_URL,
+                    params={"query": f'"{term}"', "size": limit, "page": offset // limit},
+                    timeout=45,
                 )
-                items = resp.json()
-                if not isinstance(items, list):
-                    raise SourceError("respuesta inesperada")
-            except (SourceError, ValueError) as e:
+                result = resp.json()["_embedded"]["searchResult"]
+                page = result["page"]
+                if page["number"] != offset // limit:
+                    raise SourceError("página inesperada de Discovery")
+                items = [hit["_embedded"]["indexableObject"]
+                         for hit in result["_embedded"]["objects"]]
+                if not items and page["totalElements"]:
+                    raise SourceError("página vacía de Discovery")
+            except (SourceError, ValueError, TypeError, KeyError) as e:
                 abandoned = run.term_failed(term, e)
                 break
             run.term_ok()
@@ -1105,11 +1127,8 @@ def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun]
                 if not handle or handle in seen_handles:
                     continue
                 meta: Dict[str, List[str]] = {}
-                for m in item.get("metadata", []) or []:
-                    key = m.get("key", "")
-                    val = (m.get("value") or "").strip()
-                    if key and val:
-                        meta.setdefault(key, []).append(val)
+                for key, values in as_dict(item.get("metadata")).items():
+                    meta[key] = [v["value"].strip() for v in values if v.get("value")]
                 title = (meta.get("dc.title", [""]) or [""])[0].strip()
                 if not title:
                     continue
@@ -1123,7 +1142,7 @@ def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun]
                 if from_year is not None and year and int(year) < from_year:
                     continue
                 doi = ""
-                identifiers = meta.get("dc.identifier.uri", []) + meta.get("dc.identifier", [])
+                identifiers = meta.get("dc.identifier.uri", []) + meta.get("dc.identifier", []) + meta.get("dc.identifier.doi", [])
                 url = f"https://ri.conicet.gov.ar/handle/{handle}"
                 for ident in identifiers:
                     ident_lower = str(ident).lower()
@@ -1137,7 +1156,7 @@ def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun]
                 subjects_list = (meta.get("dc.subject", []) or [])[:10]
                 abstract_list = meta.get("dc.description.abstract", []) or meta.get("dc.description", []) or []
                 types_list    = meta.get("dc.type", []) or []
-                source_list   = meta.get("dc.relation.journal", []) or meta.get("dc.publisher", []) or []
+                source_list   = meta.get("dc.journal.title", []) or meta.get("dc.relation.journal", []) or meta.get("dc.publisher", []) or []
                 all_records.append({
                     "record_id":        record_id,
                     "first_seen_date":  date.today().isoformat(),
@@ -1159,7 +1178,7 @@ def query_conicet_rest(from_year: Optional[int] = None, run: Optional[SourceRun]
                     "pdf_url":          "",
                 })
                 term_count += 1
-            if len(items) < limit:
+            if page["number"] + 1 >= page["totalPages"]:
                 break
             offset += limit
             time.sleep(1)
@@ -1175,12 +1194,14 @@ def write_run_report(runs: Dict[str, SourceRun], previous: Dict[str, Dict[str, A
     """Informe por fuente. También es la memoria de la próxima corrida: la fecha de
     última corrida exitosa solo avanza si la fuente se recorrió completa."""
     stamp = started.strftime("%Y-%m-%dT%H:%M:%SZ")
-    sources: Dict[str, Any] = {k: v for k, v in previous.items() if k not in runs}
+    sources: Dict[str, Any] = {k: v for k, v in previous.items() if k not in runs
+                               and k not in ("SEDICI-UNLP (OpenSearch)", "RIAA-UNSAM (OpenSearch)")
+                               and not k.endswith(" novedades (OAI-PMH)")}
     for name, run in runs.items():
         state = previous.get(name, {})
         pending = as_dict(state.get("pendiente"))
         # Una cosecha OAI en varias corridas cubre hasta el día en que empezó.
-        resumed = bool(pending.get("token")) and not run.avisos
+        resumed = bool(pending.get("token")) and not any("venció" in a for a in run.avisos)
         harvest_start = pending.get("iniciada", stamp) if resumed else stamp
         entry: Dict[str, Any] = {
             "consultados": run.consultados, "nuevos": run.nuevos, "reingresados": run.reingresados,
@@ -1393,17 +1414,18 @@ def collect_new_records() -> Tuple[List[Dict[str, Any]], int]:
 
     def _conicet(run: SourceRun, state: Dict[str, Any]) -> None:
         records = query_conicet_opensearch(from_year=CONICET_START_YEAR, run=run)
-        if not records:
-            print("  Sin resultados por OpenSearch. Intentando fallback REST...")
-            rest = SourceRun()
-            records = query_conicet_rest(from_year=CONICET_START_YEAR, run=rest)
-            run.consultados += rest.consultados
-            if records and rest.completa:
-                run.avisos += [f"OpenSearch: {e}" for e in run.errores]
-                run.errores = []
-            else:
-                run.errores += [f"REST: {e}" for e in rest.errores]
         _ingest_all(records, run)
+        if not records or not run.completa:
+            rest = SourceRun()
+            recovered = query_conicet_rest(CONICET_START_YEAR, rest)
+            run.consultados += rest.consultados
+            if recovered and rest.completa:
+                run.avisos.extend(f"OpenSearch: {e}" for e in run.errores)
+                run.errores.clear()
+                run.truncada = False
+            else:
+                run.errores.extend(f"Discovery: {e}" for e in rest.errores)
+            _ingest_all(recovered, run)
 
     def _repo_opensearch(src: Dict[str, Any]) -> Any:
         sedici = "sedici" in src["name"].lower()
@@ -1420,7 +1442,7 @@ def collect_new_records() -> Tuple[List[Dict[str, Any]], int]:
     def _repo_oai(src: Dict[str, Any]) -> Any:
         def collect(run: SourceRun, state: Dict[str, Any]) -> None:
             last = state.get("ultima_corrida_exitosa")
-            since = window_start(last, OAI_OVERLAP_DAYS, date.today()) if last else START_DATE
+            since = window_start(last, OAI_OVERLAP_DAYS, date.today()) if last else src.get("start", START_DATE)
             pending = as_dict(state.get("pendiente"))
             run.desde = str(pending.get("desde") or since)
             _ingest_all(query_oai_pmh(
@@ -1431,15 +1453,26 @@ def collect_new_records() -> Tuple[List[Dict[str, Any]], int]:
                 max_pages    = src["max_pages"],
                 run          = run,
                 token        = pending.get("token"),
+                alternate_url = src.get("alternate_url"),
             ), run)
         return collect
 
     _harvest("OpenAlex", "OpenAlex", _openalex)
-    _harvest("CONICET Digital", "CONICET Digital (OpenSearch)", _conicet)
+    _harvest("CONICET Digital", "CONICET Digital (OpenSearch / Discovery)", _conicet)
     for src in OAI_SOURCES:
         if src.get("opensearch_url"):
             _harvest(f"{src['name']} (OpenSearch)", f"{src['name']} (OpenSearch)", _repo_opensearch(src))
         _harvest(f"{src['name']} (OAI-PMH)", f"{src['name']} (OAI-PMH)", _repo_oai(src))
+
+    # Las páginas históricas pueden demorar meses. No esperar para leer
+    # altas recientes mientras quede una cosecha de fondo pendiente.
+    for src in OAI_SOURCES:
+        name = src["name"]
+        key = f"{name} (OAI-PMH)"
+        if src.get("recent_pages") and runs[key].truncada:
+            recent = dict(src, start=window_start(None, OAI_OVERLAP_DAYS, date.today()),
+                          max_pages=src["recent_pages"])
+            _harvest(f"{name} novedades (OAI-PMH)", f"{name} novedades", _repo_oai(recent))
 
     if dirty_existing:
         write_all_records(existing_rows)
