@@ -83,6 +83,7 @@ OAI_SOURCES = [
         "name":          "RIAA-UNSAM",
         "url":           "https://ri.unsam.edu.ar/server/oai/request",
         "alternate_url": "https://ri.unsam.edu.ar/oai/request",
+        "recent_pages": 10,
         "max_pages":     30,
     },
 ]
@@ -647,7 +648,7 @@ def openalex_get(params: Dict[str, Any], select: str = OPENALEX_SELECT) -> Dict[
         raise SourceError("respuesta sin resultados")
     return data
 def query_openalex(search_term: str, from_date: str, run: Optional[SourceRun] = None,
-                   recent: bool = False) -> List[Dict[str, Any]]:
+                   recent: bool = False, until: Optional[str] = None) -> List[Dict[str, Any]]:
     """Recorre los resultados con cursor o paginación básica.
 
     recent=False: las más relevantes desde `from_date` (hasta MAX_PAGES_PER_TERM).
@@ -659,6 +660,8 @@ def query_openalex(search_term: str, from_date: str, run: Optional[SourceRun] = 
     if recent:
         params = {"filter": f'title_and_abstract.search:"{search_term}",from_publication_date:{from_date}',
                   "sort": "publication_date:desc"}
+        if until:
+            params["filter"] += f",to_publication_date:{until}"
         max_pages: Optional[int] = OPENALEX_WINDOW_PAGES
     else:
         params = {"search": f'"{search_term}"', "filter": f"from_publication_date:{from_date}"}
@@ -1226,6 +1229,58 @@ def write_run_report(runs: Dict[str, SourceRun], previous: Dict[str, Dict[str, A
         "total_antes_del_filtro": total,
         "fuentes": sources,
     }, ensure_ascii=False, indent=2), encoding="utf-8")
+def recover_openalex(ingest: Any, started: datetime) -> None:
+    """Barrido excepcional, de lo más reciente hacia atrás. Cada término
+    conserva su propio avance. El estado se publica junto con el maestro."""
+    path = DATA_DIR / "recuperacion_2026.json"
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "desde": START_DATE, "hasta": started.date().isoformat(), "terminos": {}}
+    first = date.fromisoformat(state["desde"])
+    deadline = time.monotonic() + 900
+    # Si se agota el cupo, priorizar los términos con menos períodos cubiertos.
+    def priority(term):
+        item = state["terminos"].get(term, {})
+        return (len(item.get("lotes", [])), item.get("intentos", 0))
+    for term in sorted(SEARCH_TERMS, key=priority):
+        if time.monotonic() >= deadline:
+            break
+        entry = state["terminos"].setdefault(term, {"hasta_pendiente": state["hasta"], "lotes": []})
+        if not entry["hasta_pendiente"]:
+            continue
+        end = date.fromisoformat(entry["hasta_pendiente"])
+        entry["intentos"] = entry.get("intentos", 0) + 1
+        start = max(first, end - timedelta(days=entry.get("dias", 120) - 1))
+        run = SourceRun()
+        quota = False
+        try:
+            works = query_openalex(term, start.isoformat(), run, True, until=end.isoformat())
+        except SourceError as exc:
+            works = getattr(exc, "partial", [])
+            run.error(str(exc))
+            quota = exc.quota
+        ingest(works, run, lambda w: extract_record_info(w, term))
+        count = run.terminos.get(term, {}).get("novedades", {}).get("disponibles")
+        unique = len({w["id"] for w in works if isinstance(w, dict) and w.get("id")})
+        batch = {"desde": start.isoformat(), "hasta": end.isoformat(),
+                 "disponibles": count, "unicos": unique, "omitidos": run.omitidos,
+                 "nuevos_antes_del_filtro": run.nuevos, "errores": run.errores}
+        if run.completa and not run.omitidos and count == unique:
+            entry["lotes"].append(batch)
+            entry.pop("incompleto", None)
+            entry["hasta_pendiente"] = (start - timedelta(days=1)).isoformat() if start > first else None
+            entry["dias"] = 120
+        else:
+            entry["incompleto"] = batch
+            if not quota and start < end and (run.truncada or works):
+                entry["dias"] = max(1, ((end - start).days + 1) // 2)
+            print(f"::warning::Recuperación parcial de {term} entre {start} y {end}")
+        if quota:
+            break
+    state["completa"] = all(t in state["terminos"] and not state["terminos"][t]["hasta_pendiente"]
+                            for t in SEARCH_TERMS)
+    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def collect_new_records() -> Tuple[List[Dict[str, Any]], int]:
     ensure_storage()
     seen_ids = load_seen_ids()
@@ -1473,6 +1528,9 @@ def collect_new_records() -> Tuple[List[Dict[str, Any]], int]:
             recent = dict(src, start=window_start(None, OAI_OVERLAP_DAYS, date.today()),
                           max_pages=src["recent_pages"])
             _harvest(f"{name} novedades (OAI-PMH)", f"{name} novedades", _repo_oai(recent))
+
+    if env_flag("RECUPERAR_2026"):
+        recover_openalex(_ingest_all, started)
 
     if dirty_existing:
         write_all_records(existing_rows)

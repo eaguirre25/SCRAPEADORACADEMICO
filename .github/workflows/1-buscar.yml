@@ -58,6 +58,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           SKIP_PDF_UPLOAD: "true"
+          RECUPERAR_2026: "true"
           SKIP_EMAIL: "true"
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENALEX_DESDE: ${{ inputs.openalex_desde || '' }}
@@ -148,7 +149,7 @@ jobs:
             data/seen_ids.json \
             data/publicaciones.xlsx
           # git add falla entero si un archivo todavía no existe.
-          for f in data/scraper_run_report.json data/openalex_references.csv.gz data/openalex_oa_locations.csv.gz; do
+          for f in data/recuperacion_2026.json data/scraper_run_report.json data/openalex_references.csv.gz data/openalex_oa_locations.csv.gz; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then
@@ -161,6 +162,7 @@ jobs:
           fi
 
       - name: Send curated email update
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

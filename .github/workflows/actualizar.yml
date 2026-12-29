@@ -3,6 +3,9 @@ name: Actualizar todo
 # Única automatización del repositorio: busca artículos y termina publicando la red.
 # Cada paso es un archivo aparte (1-buscar … 5-publicar) y también puede correrse solo.
 on:
+  push:
+    branches: [main]
+    paths: ["recuperacion/2026-12-29.txt"]
   schedule:
     - cron: '17 13 */3 * *'
   workflow_dispatch:

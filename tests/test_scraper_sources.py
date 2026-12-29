@@ -391,3 +391,29 @@ def test_enrichment_stores_the_license():
     enrich_metadata.apply_to_row(target, {"license": "cc-by"})
     assert target["license"] == "cc-by"
     assert "license" in enrich_metadata.ENRICHMENT_FIELDS and "license" in enrich_metadata.CANDIDATE_FIELDS
+
+
+def test_recovery_resume_and_no_duplicate(repo, monkeypatch):
+    monkeypatch.setenv("RECUPERAR_2026", "true")
+    def respond(params):
+        if "to_publication_date:" in params.get("filter", ""):
+            return page([work(1), work(2)])
+        return page([work(1)])
+    serve(monkeypatch, respond)
+    main.collect_new_records()
+    main.collect_new_records()
+    data = json.loads((repo / "recuperacion_2026.json").read_text())
+    a, b = data["terminos"]["gestión escolar"]["lotes"]
+    assert date.fromisoformat(b["hasta"]) + timedelta(days=1) == date.fromisoformat(a["desde"])
+    assert a["nuevos_antes_del_filtro"] == 1 and b["nuevos_antes_del_filtro"] == 0
+    assert len([r for r in main.read_all_records() if r["openalex_id"]]) == 2
+
+
+def test_recovery_partial_cannot_advance(repo, monkeypatch):
+    monkeypatch.setenv("RECUPERAR_2026", "true")
+    serve(monkeypatch, lambda p: page([work(1), work(1)], count=2))
+    main.collect_new_records()
+    data = json.loads((repo / "recuperacion_2026.json").read_text())
+    term = data["terminos"]["gestión escolar"]
+    assert term["hasta_pendiente"] == data["hasta"]
+    assert not term["lotes"] and term["incompleto"]["unicos"] == 1
