@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Operaciones · Dirección escolar</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1923;color:#f4f7fa;margin:auto;max-width:1120px;padding:4vw;font:16px/1.5 system-ui}header,footer,.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}h1{font-size:clamp(26px,4vw,43px);letter-spacing:-1px;margin:12px 0}h2{font-size:18px;margin:0}a,button{color:#71e3c6}button{font:inherit;cursor:pointer;background:none;border:1px solid #426578;border-radius:8px;padding:7px 15px}small,p,footer{color:#b0c6d6}section{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}article,aside{padding:20px;border:1px solid #304659;border-radius:14px;background:#152635}article p{margin:8px 0}span{color:#81e5c9;font-size:14px}strong{font-size:28px;display:block;font-variant-numeric:tabular-nums}#counts{grid-template-columns:repeat(4,1fr)}progress{width:100%;accent-color:#5be4bd;height:14px}aside{background:#132f36}li{padding:8px 0;border-bottom:1px solid #314655}ul{padding:0;list-style:none}#warn{color:#ffd18a}footer{font-size:14px;margin-top:25px}@media(max-width:650px){section{grid-template-columns:1fr}#counts{grid-template-columns:1fr 1fr}article,aside{padding:13px}body{font-size:14px}h2{font-size:16px}}
+</style>
+<header><small>DIRECCIÓN ESCOLAR　 /　 RECUPERACIÓN</small><button onclick="refresh()">Actualizar</button></header>
+<h1>Seguimiento del scrapeador</h1>
+<div class=top><small id=time>Consultando GitHub…</small><a href="recuperacion.html">Ver los 1.949 registros</a></div>
+<p id=warn role=status></p><section id=counts></section>
+<aside><div class=top><h2 id=phase>Reintentos del lote</h2><a id=run target=_blank rel=noopener>GitHub Actions ↗</a></div><progress max=1 value=0></progress><div id=detail>Sin parte de ejecución todavía.</div><small id=stamp></small></aside>
+<h2 style="margin-top:22px">Trabajo de los agentes</h2><small id=report></small><section id=agents></section>
+<h2>Ejecuciones recientes</h2><ul id=history></ul>
+<footer>Consultas automáticas cada 60 segundos. Los partes de los agentes se actualizan por hito.<a href="./">Biblioteca</a></footer>
+<script>
+const repo='eaguirre25/SCRAPEADORACADEMICO',gh='https://github.com/'+repo,raw='https://raw.githubusercontent.com/'+repo+'/main/',api='https://api.github.com/repos/'+repo+'/actions/runs?per_page=15',el=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('es-AR'),date=t=>new Date(t).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'}),states={success:'Completada',failure:'Error',pending:'En espera',queued:'En cola',in_progress:'En curso',cancelled:'Cancelada',running:'En curso',complete:'Tanda terminada',interrupted:'Interrumpida'};
+async function read(url){let r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+function node(type,msg,parent){let n=document.createElement(type);n.textContent=msg;parent.append(n);return n}
+async function refresh(){
+const [a,b,c]=await Promise.allSettled([read(raw+'docs/operaciones.json'),read(raw+'data/recuperacion_estado.json'),read(api)]);
+let issues=[],s=b.value,rows=c.value?.workflow_runs||[],job=rows.find(r=>r.path.endsWith('recuperar-lote.yml'));
+if(a.value){el('agents').replaceChildren();el('report').textContent='Último parte · '+date(a.value.at)+' ART';for(let [title,status,desc] of a.value.agents){let card=node('article','',el('agents'));node('span',status,card);node('h2',title,card);node('p',desc,card)}}else issues.push('Parte de agentes no disponible.');
+el('counts').replaceChildren();for(let [v,label] of [[1949,'Fallos iniciales'],[319,'Textos al 31/12 · 13 h'],[s?.total_uploaded??'—','Subidas en reintentos'],[s?.remaining??1630,s?'Pendientes del lote':'Pendientes al corte']]){let card=node('article','',el('counts'));node('strong',v==='—'?v:fmt(v),card);node('small',label,card)}
+let same=job&&s&&String(job.id)===String(s.run_id);
+el('run').href=job?.html_url||gh+'/actions';el('phase').textContent='Reintentos · '+(job?(states[job.conclusion||job.status]||job.status):states[s?.phase]||'Sin ejecución confirmada');
+if(s){let p=document.querySelector('progress');p.max=Math.max(1,s.eligible);p.value=s.processed;el('detail').textContent=[s.processed+' de '+s.eligible+' elegibles procesados',s.uploaded+' subidos',s.duplicates+' duplicados',s.review+' a revisar',s.failed+' fallidos'].join(' · ');el('stamp').textContent='Último registro de la tanda '+s.run_id+' · '+date(s.updated_at)+' ART';if(job&&!same)issues.push('Los contadores corresponden a la tanda anterior.')}else if(job||String(b.reason)!=='Error: 404')issues.push('Aún no se pudo leer un parte de la tanda.');
+if(c.value){el('history').replaceChildren();for(let r of rows.filter(r=>r.name!=='pages build and deployment').slice(0,5)){let li=node('li','',el('history'));node('a',r.name,li).href=r.html_url;node('small',' · '+(states[r.conclusion||r.status]||r.status)+' · '+date(r.created_at),li)}}else issues.push('GitHub Actions no respondió. Consultá el enlace de ejecución.');
+el('warn').textContent=issues.join(' ');el('time').textContent='Última consulta · '+date(Date.now())+' ART'
+}
+refresh();setInterval(refresh,60000)
+</script></html>
