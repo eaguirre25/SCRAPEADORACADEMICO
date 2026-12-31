@@ -9,6 +9,7 @@ Secretos necesarios en GitHub (reemplazan a GOOGLE_CREDENTIALS_JSON):
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import mimetypes
 import os
@@ -49,6 +50,7 @@ class DriveUploader:
         creds.refresh(Request())
 
         self.service = build("drive", "v3", credentials=creds, cache_discovery=False)
+        self._by_digest = {}
         self._uploaded: set[str] = self._list_existing_files()
         log.info("Drive conectado. Archivos existentes en carpeta: %d", len(self._uploaded))
 
@@ -59,11 +61,14 @@ class DriveUploader:
             while True:
                 request = self.service.files().list(
                     q=f"'{self.folder_id}' in parents and trashed=false",
-                    fields="nextPageToken,files(name)",
+                    fields="nextPageToken,files(id,name,md5Checksum)",
                     pageSize=1000,
                     pageToken=page_token,
                 )
                 result = request.execute()
+                for item in result.get("files", []):
+                    if item.get("md5Checksum") and item.get("id"):
+                        self._by_digest[item["md5Checksum"]] = item["id"]
                 names.update(f["name"] for f in result.get("files", []) if f.get("name"))
                 page_token = result.get("nextPageToken")
                 if not page_token:
@@ -87,6 +92,14 @@ class DriveUploader:
         """Indica si un archivo ya figura en la carpeta de Drive."""
         return file_name in self._uploaded
 
+    def same_content(self, file_path: Path) -> Optional[str]:
+        # Drive ofrece MD5 como dato de igualdad binaria, no para autenticación.
+        digest = hashlib.md5(usedforsecurity=False)
+        with file_path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return self._by_digest.get(digest.hexdigest())
+
     def upload(self, file_path: Path) -> Optional[str]:
         """Sube un archivo. Omite si ya existe con el mismo nombre."""
         if file_path.name in self._uploaded:
@@ -102,10 +115,14 @@ class DriveUploader:
         try:
             result = (
                 self.service.files()
-                .create(body=metadata, media_body=media, fields="id")
+                .create(body=metadata, media_body=media, fields="id,md5Checksum")
                 .execute()
             )
             file_id = result.get("id")
+            if not file_id:
+                return None
+            if result.get("md5Checksum"):
+                self._by_digest[result["md5Checksum"]] = file_id
             self._uploaded.add(file_path.name)
             print(f"  Subido a Drive: {file_path.name}")
             log.info("Subido a Drive: %s (id=%s)", file_path.name, file_id)

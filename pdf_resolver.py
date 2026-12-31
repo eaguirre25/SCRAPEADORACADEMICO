@@ -176,6 +176,9 @@ class _PageLinks(HTMLParser):
         data = {key: value or "" for key, value in attrs}
         if tag == "meta":
             name = (data.get("name") or data.get("property") or "").lower()
+            if name in {"dc.identifier", "dc.identifier.uri", "citation_fulltext_html_url"} and re.search(
+                    r"\.pdf(?:[?#]|$)|/bitstream/|/article/download/", data.get("content", ""), re.I):
+                self.declared.append(data["content"])
             if name in {"citation_pdf_url", "bepress_citation_pdf_url", "eprints.document_url"}:
                 self.declared.append(data.get("content", ""))
         elif tag == "link":
@@ -636,6 +639,8 @@ class PdfResolver:
         return self._openalex_places(data)
 
     def _openalex_params(self, **params: str) -> Dict[str, str]:
+        if self.unpaywall_email and self.openalex_api.startswith("https://api.openalex.org/"):
+            params["mailto"] = self.unpaywall_email
         return {**params, "api_key": self.openalex_key} if self.openalex_key else params
 
     @staticmethod

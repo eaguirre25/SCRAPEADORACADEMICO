@@ -36,7 +36,7 @@ from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
 from pdf_resolver import BUDGET, DRIVE_FAILED, NO_URL, OUT_OF_TIME, PdfResolver, PdfResult, RetryQueue, env_number
-from vinculos_pdf import PdfsEnDrive, leer_manifiesto
+from vinculos_pdf import PdfsEnDrive, leer_manifiesto, clave
 from publication_identity import canonical_url, same_publication_url, conflicting_dois, authors_compatible
 from typing import Any, Deque, Dict, Iterator, List, Optional, Set, Tuple
 from urllib.parse import urlparse
@@ -1742,6 +1742,17 @@ def in_parallel(jobs: List[Any], work: Callable[[Any], Any], site: Callable[[Any
         yield job, None
 
 
+def ambiguous_pdf_names(records):
+    owners = {}
+    conflicts = set()
+    for record in records:
+        name = clave(build_pdf_filename(record))
+        key = RetryQueue.key(record)
+        if owners.setdefault(name, key) != key:
+            conflicts.add(name)
+    return conflicts
+
+
 def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     upload_after = parse_iso_date(os.getenv("PDF_UPLOAD_AFTER_DATE", ""))
     if not upload_after and env_flag("UPLOAD_LATEST_RELEVANT_ONLY") and LATEST_RELEVANT_CSV.exists():
@@ -1778,7 +1789,9 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     deadline = time.monotonic() + 60 * env_number("PDF_TIME_BUDGET_MINUTES", 50)
     resolver = build_pdf_resolver(deadline)
     queue = RetryQueue(PDF_RETRY_QUEUE, int(env_number("PDF_RETRY_MAX_ATTEMPTS", 4)))
-    retries = queue.due(read_all_records(), {queue.key(record) for record in all_records})
+    master = read_all_records()
+    ambiguous = ambiguous_pdf_names(master)
+    retries = queue.due(master, {queue.key(record) for record in all_records})
     report["records_considered"] = len(all_records)
     report["retries"]["records_considered"] = len(retries)
     print(f"PDFs pendientes de corridas anteriores: {len(retries)}")
@@ -1787,7 +1800,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     live_names = uploader.existing_names() if hasattr(uploader, "existing_names") else set()
     known = PdfsEnDrive((r for r in leer_manifiesto() if r.get("filename") in live_names), live_names)
     if env_flag("PDF_RECOVER_MISSING"):
-        recovery = records_missing_pdf(read_all_records(), known, {queue.key(r) for r in all_records} | set(queue.rows))
+        recovery = records_missing_pdf(master, known, {queue.key(r) for r in all_records} | set(queue.rows))
     report["recovery"]["records_considered"] = len(recovery)
     print(f"Artículos sin PDF que nunca se intentaron: {len(recovery)}")
     if hasattr(uploader, "free_gb"):
@@ -1856,6 +1869,13 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
             report["sources"][result.source] = report["sources"].get(result.source, 0) + 1
         if uploader:
             try:
+                duplicate_id = uploader.same_content(result.path) if hasattr(uploader, "same_content") else None
+                if duplicate_id:
+                    item.update(drive_file_id=duplicate_id, drive_status="already_exists")
+                    totals["already_in_drive"] += 1
+                    report["items"].append(item)
+                    queue.discard(record)
+                    return
                 item["drive_file_id"] = uploader.upload(result.path) or ""
                 uploaded = bool(item["drive_file_id"])
                 item["drive_status"] = "uploaded" if uploaded else "failed"
@@ -1879,6 +1899,10 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     batch += [(record, report["retries"]) for record in retries]
     pending = []
     for job in batch:
+        if clave(build_pdf_filename(job[0])) in ambiguous:
+            # Dos DOI pueden producir el mismo nombre truncado: no descartar ni sobrescribir.
+            note_failure(job[0], "revisar_identidad", [])
+            continue
         if in_drive(job):
             finish(*job, None)
         else:

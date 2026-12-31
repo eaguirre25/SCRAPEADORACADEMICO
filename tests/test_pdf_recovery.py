@@ -97,3 +97,29 @@ def test_local_locations(tmp_path, monkeypatch):
     cached_locations.cache_clear()
     assert cached_locations()["r1"] == ["https://example.org/a.pdf"]
     cached_locations.cache_clear()
+
+
+def test_truncated_names_require_review():
+    from vinculos_pdf import clave
+    a, b = record(1, title="x" * 95 + "1"), record(2, title="x" * 95 + "2")
+    assert main.ambiguous_pdf_names([a, b]) == {clave(main.build_pdf_filename(a))}
+    assert not main.ambiguous_pdf_names([a, a])
+
+
+def test_dc_pdf_link():
+    from pdf_resolver import parse_page
+    _, links = parse_page('<meta name="DC.Identifier" content="/paper.pdf">', "https://example.org/p")
+    assert "https://example.org/paper.pdf" in links
+
+
+def test_drive_binary_identity(tmp_path):
+    import pytest
+    pytest.importorskip("googleapiclient")
+    from drive_uploader import DriveUploader
+    uploader = DriveUploader.__new__(DriveUploader)
+    uploader._by_digest = {"900150983cd24fb0d6963f7d28e17f72": "file123"}
+    f = tmp_path / "renamed.pdf"
+    f.write_bytes(b"abc")
+    assert uploader.same_content(f) == "file123"
+    f.write_bytes(b"def")
+    assert uploader.same_content(f) is None
