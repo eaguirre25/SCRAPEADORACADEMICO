@@ -1791,6 +1791,15 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     queue = RetryQueue(PDF_RETRY_QUEUE, int(env_number("PDF_RETRY_MAX_ATTEMPTS", 4)))
     master = read_all_records()
     ambiguous = ambiguous_pdf_names(master)
+    control = DATA_DIR / "extraccion_2026_12_31.csv"
+    verified_names, review_ids = set(), set()
+    if control.exists():
+        with control.open(encoding="utf-8-sig", newline="") as stream:
+            for entry in csv.DictReader(stream):
+                if entry["status"] == "ok":
+                    verified_names.add(entry["filename"])
+                else:
+                    review_ids.add(entry["record_id"])
     retries = queue.due(master, {queue.key(record) for record in all_records})
     report["records_considered"] = len(all_records)
     report["retries"]["records_considered"] = len(retries)
@@ -1798,6 +1807,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     # Artículos que entraron sin que se intentara bajar su PDF (p. ej. la carga masiva de octubre de 2026).
     recovery: List[Dict[str, Any]] = []
     live_names = uploader.existing_names() if hasattr(uploader, "existing_names") else set()
+    live_names = set(live_names) | verified_names
     known = PdfsEnDrive((r for r in leer_manifiesto() if r.get("filename") in live_names), live_names)
     if env_flag("PDF_RECOVER_MISSING"):
         recovery = records_missing_pdf(master, known, {queue.key(r) for r in all_records} | set(queue.rows))
@@ -1899,6 +1909,10 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     batch += [(record, report["retries"]) for record in retries]
     pending = []
     for job in batch:
+        if queue.key(job[0]) in review_ids:
+            # No cerrar casos con contenido incorrecto o pendiente de lectura por coincidencia de nombre.
+            totals["not_attempted"] += 1
+            continue
         if clave(build_pdf_filename(job[0])) in ambiguous:
             # Dos DOI pueden producir el mismo nombre truncado: no descartar ni sobrescribir.
             note_failure(job[0], "revisar_identidad", [])

@@ -60,6 +60,17 @@ manifest <- tibble(
     open_url = ifelse(drive_file_id != "", paste0("https://drive.google.com/file/d/", drive_file_id, "/view"), web_view_link)
   )
 
+# La credencial de Actions puede listar menos archivos que la conexión de Drive.
+# Conservar por ID los verificados en la conciliación y dar prioridad al listado actual.
+extra_path <- "data/drive_adicional_2026_12_31.csv"
+if (file.exists(extra_path)) {
+  extra <- read_csv(extra_path, col_types = cols(.default = col_character()), na = character())
+  faltantes <- anti_join(extra, manifest, by = "drive_file_id")
+  if (nrow(faltantes) > 0) {
+    cat(sprintf("::warning::%d archivos del inventario complementario no visibles en esta sesión de Drive. Verificar permisos y vigencia.\n", nrow(faltantes)))
+    manifest <- bind_rows(manifest, faltantes)
+  }
+}
 dir.create("data", showWarnings=FALSE)
 write_csv(manifest, "data/drive_manifest.csv")
 cat(sprintf("PDFs indexados en Drive: %d\n", nrow(manifest)))

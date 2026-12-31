@@ -128,6 +128,14 @@ archivos_drive <- drive_list_files(folder_id)
 cat(sprintf("PDFs encontrados: %d\n", nrow(archivos_drive)))
 
 archivos_pendientes <- archivos_drive[!archivos_drive$name %in% ya_procesados, ]
+control_path <- "data/extraccion_2026_12_31.csv"
+if (file.exists(control_path)) {
+  control <- read_csv(control_path, col_types = cols(.default = col_character()))
+  excluir <- control$drive_file_id[control$status == "otro_documento"]
+  archivos_pendientes <- archivos_pendientes[!archivos_pendientes$id %in% excluir, , drop = FALSE]
+  invisibles <- sum(!control$drive_file_id %in% archivos_drive$id)
+  if (invisibles > 0) cat(sprintf("::warning::Drive no enumeró %d PDF del lote auditado.\n", invisibles))
+}
 cat(sprintf("PDFs pendientes:  %d\n\n", nrow(archivos_pendientes)))
 
 # ── Funciones de extracción ───────────────────────────────────────────────────

@@ -5,8 +5,8 @@
 </style>
 <header><a href="./">Dirección escolar</a> &nbsp; / &nbsp; Lote del 29 de diciembre de 2026</header>
 <h1>Recuperación documental</h1>
-<p>El 31 de diciembre se cotejaron 1.949 descargas fallidas con 10.099 PDF en Drive. Se identificaron 323 archivos nuevos mediante nombres únicos. Otros dos casos requieren distinguir publicaciones con títulos similares y DOI diferentes.</p>
-<section><article><b>1.949</b>Lote original</article><article><b>323</b>PDF nuevos al corte</article><article><b id="queue">…</b>En la cola actual del lote</article><article><b id="texts">…</b>Textos del corte en el último registro de extracción</article></section>
+<p>El 31 de diciembre se cotejaron 1.949 descargas fallidas con 10.099 PDF en Drive. Se identificaron 323 archivos nuevos mediante nombres únicos. Se incorporaron 319 textos. Tres archivos contienen otros documentos y uno no se pudo leer. Otros dos casos requieren distinguir publicaciones con títulos similares y DOI diferentes.</p>
+<section><article><b>1.949</b>Lote original</article><article><b>323</b>PDF nuevos al corte</article><article><b id="queue">…</b>En la cola actual del lote</article><article><b id="texts">…</b>Textos incorporados al corpus en el corte</article></section>
 <p id="info">Consultando el repositorio…</p>
 <input id="query" placeholder="Buscar DOI o identificador" aria-label="Buscar"><select id="filter" aria-label="Estado"><option value="">Todos los registros</option><option>En cola</option><option>En Drive al corte</option><option>Revisar identidad</option><option>Fuera de cola sin verificar</option></select> <button id="download">Exportar CSV</button>
 <p id="count"></p><div id="list"><table><thead><tr><th>Identificador</th><th>Estado</th><th>Último motivo en cola</th><th>Reintento previsto</th></tr></thead><tbody></tbody></table></div>
@@ -28,15 +28,15 @@ el('download').onclick=()=>{const a=document.createElement('a');a.download='recu
 async function start(){
  const [origin,q]=await Promise.all([csv('conciliacion_2026_12_31'),csv('pdf_retry_queue')]);
  const pending=new Map(q.map(r=>[r.record_id,r]));
- rows=origin.map(r=>{const p=pending.get(r.record_id);return {id:r.record_id,estado:r.estado==='revisar_identidad'?'Revisar identidad':p?'En cola':r.drive_file_id?'En Drive al corte':'Fuera de cola sin verificar',motivo:p?.last_reason||'',fecha:p?.next_retry||''}});
+ rows=origin.map(r=>{const p=pending.get(r.record_id);return {id:r.record_id,estado:['revisar_identidad','otro_documento'].includes(r.estado)?'Revisar identidad':p?'En cola':r.estado==='ok'?'En Drive al corte':'Fuera de cola sin verificar',motivo:p?.last_reason||'',fecha:p?.next_retry||''}});
  el('queue').textContent=origin.filter(r=>pending.has(r.record_id)).length;
  render();
  el('info').textContent='Salir de la cola no confirma una descarga. La fecha indica cuándo vuelve a ser elegible el registro.';
- const [drive,log]=await Promise.all([csv('drive_manifest'),csv('extraction_log')]);
+ const [drive,log]=await Promise.all([csv('drive_manifest'),csv('extraccion_2026_12_31')]);
  const names=new Map(drive.map(r=>[r.drive_file_id,r.filename])),ok=new Set(log.filter(r=>r.status==='ok').map(r=>r.filename));
  const matches=origin.filter(r=>r.drive_file_id&&names.has(r.drive_file_id));
  el('texts').textContent=matches.length?matches.filter(r=>ok.has(names.get(r.drive_file_id))).length:'—';
- el('info').textContent+=' El manifiesto incluye '+matches.length+' de los 323 archivos. El registro de extracción cubre solo la última tanda.';
+ el('info').textContent+=' El manifiesto incluye '+matches.length+' de los 323 archivos. Los textos corresponden al control del 31 de diciembre.';
 }
 start().catch(()=>{el('info').textContent='No se pudieron leer todos los archivos públicos. Revisá la ejecución en GitHub.'});
 </script></html>
