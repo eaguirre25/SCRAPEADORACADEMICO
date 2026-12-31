@@ -35,7 +35,7 @@ from email.mime.text import MIMEText
 from email.utils import parsedate_to_datetime
 from functools import lru_cache
 from pathlib import Path
-from pdf_resolver import BUDGET, DRIVE_FAILED, NO_URL, OUT_OF_TIME, PdfResolver, PdfResult, RetryQueue, env_number
+from pdf_resolver import BUDGET, DEFERRED_REASONS, DRIVE_FAILED, NO_URL, OUT_OF_TIME, PdfResolver, PdfResult, RetryQueue, env_number
 from vinculos_pdf import PdfsEnDrive, leer_manifiesto, clave
 from publication_identity import canonical_url, same_publication_url, conflicting_dois, authors_compatible
 from typing import Any, Deque, Dict, Iterator, List, Optional, Set, Tuple
@@ -1653,7 +1653,9 @@ def build_pdf_filename(record: Dict[str, Any]) -> str:
     authors = sanitize_filename_part(author_label(record.get("authors", "")), 60)
     year = sanitize_filename_part(record.get("publication_year", "") or "s-f", 12)
     title = sanitize_filename_part(record.get("title", "") or record.get("record_id", ""), 90)
-    return f"{authors} - {year} - {title}.pdf"
+    # El sistema de archivos admite 255 bytes: en árabe, cirílico o tailandés cada letra ocupa dos o tres.
+    stem = f"{authors} - {year} - {title}".encode("utf-8")[:226].decode("utf-8", "ignore").strip()
+    return f"{stem}.pdf"
 
 
 def should_upload_record(record: Dict[str, Any], after_date: Optional[date]) -> bool:
@@ -1714,32 +1716,57 @@ def pdf_site(record: Dict[str, Any]) -> str:
     return host or str(record.get("doi") or "").split("/")[0]
 
 
+MAX_SITE_PAUSES = 3  # veces que una tanda espera a que un mismo sitio salga de su pausa
+
+
 def in_parallel(jobs: List[Any], work: Callable[[Any], Any], site: Callable[[Any], str], workers: int,
-                stop: Callable[[], bool]) -> Iterator[Tuple[Any, Any]]:
+                stop: Callable[[], bool], max_pauses: int = MAX_SITE_PAUSES) -> Iterator[Tuple[Any, Any]]:
     """Atiende varios trabajos a la vez, nunca dos del mismo sitio, respetando el orden de prioridad.
 
-    Entrega (trabajo, resultado) en el hilo principal. Los que no llegó a empezar salen con None."""
+    Entrega (trabajo, resultado) en el hilo principal. Los que no llegó a empezar salen con None.
+    Si un resultado trae `retry_at`, su sitio descansa hasta ese momento y el trabajo se repite al
+    final de su fila; mientras tanto se atienden los demás sitios. Cada sitio se espera hasta
+    `max_pauses` veces; después, o si se acaba el tiempo, vale el último resultado."""
     waiting: Dict[str, Deque[Tuple[int, Any]]] = {}
     for position, job in enumerate(jobs):
         waiting.setdefault(site(job), deque()).append((position, job))
     free = [(items[0][0], name) for name, items in waiting.items()]  # sitios sin pedidos en curso
     heapq.heapify(free)
-    running: Dict[Any, Tuple[str, Any]] = {}
+    paused: List[Tuple[float, str]] = []  # sitios en pausa, por hora de vuelta
+    pauses: Dict[str, int] = {}
+    partial: Dict[int, Any] = {}  # último resultado de los reprogramados
+    running: Dict[Any, Tuple[str, int, Any]] = {}
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        while free or running:
+        while free or running or paused:
+            while paused and paused[0][0] <= time.monotonic():
+                name = heapq.heappop(paused)[1]
+                heapq.heappush(free, (waiting[name][0][0], name))
             while free and len(running) < max(1, workers) and not stop():
                 name = heapq.heappop(free)[1]
-                job = waiting[name].popleft()[1]
-                running[pool.submit(work, job)] = (name, job)
+                position, job = waiting[name].popleft()
+                running[pool.submit(work, job)] = (name, position, job)
+            left = max(0.0, paused[0][0] - time.monotonic()) if paused else None
             if not running:
-                break
-            for future in wait(running, return_when=FIRST_COMPLETED).done:
-                name, job = running.pop(future)
+                if left is None or stop():
+                    break
+                time.sleep(min(left, 1))  # solo quedan sitios en pausa
+                continue
+            for future in wait(running, timeout=left, return_when=FIRST_COMPLETED).done:
+                name, position, job = running.pop(future)
+                result = future.result()
+                retry_at = getattr(result, "retry_at", 0)
+                if retry_at and pauses.get(name, 0) < max_pauses and not stop():
+                    pauses[name] = pauses.get(name, 0) + 1
+                    partial[position] = result
+                    waiting[name].append((position, job))
+                    heapq.heappush(paused, (retry_at, name))
+                    continue
+                partial.pop(position, None)
                 if waiting[name]:
                     heapq.heappush(free, (waiting[name][0][0], name))
-                yield job, future.result()
-    for _, job in sorted((item for items in waiting.values() for item in items), key=lambda item: item[0]):
-        yield job, None
+                yield job, result
+    for position, job in sorted((item for items in waiting.values() for item in items), key=lambda item: item[0]):
+        yield job, partial.get(position)
 
 
 def ambiguous_pdf_names(records):
@@ -1772,7 +1799,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
         print(f"\nDescarga masiva de PDFs validados: {len(all_records)} registros...")
     counters = (
         "records_considered", "with_pdf_url", "without_pdf_url", "downloaded_now", "already_local",
-        "download_failed", "uploaded_to_drive", "already_in_drive", "drive_upload_failed", "not_attempted",
+        "download_failed", "uploaded_to_drive", "already_in_drive", "drive_upload_failed", "not_attempted", "deferred",
     )
     # Las claves históricas del informe cuentan solo la tanda principal; "retries", la cola.
     report: Dict[str, Any] = {
@@ -1825,8 +1852,8 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
         PDF_UPLOAD_REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         queue.save()
 
-    def note_failure(record: Dict[str, Any], reason: str, tried: List[Dict[str, str]]) -> None:
-        attempts = queue.add(record, reason)
+    def note_failure(record: Dict[str, Any], reason: str, tried: List[Dict[str, str]], wait: float = 0) -> None:
+        attempts = queue.add(record, reason, wait)
         report["failure_reasons"][reason] = report["failure_reasons"].get(reason, 0) + 1
         report["failures"].append({
             "record_id": record.get("record_id", ""),
@@ -1860,16 +1887,18 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
             queue.discard(record)
             return
         if not result.path:
-            if result.reason == OUT_OF_TIME and time.monotonic() >= deadline:
+            if result.reason == BUDGET or (result.reason == OUT_OF_TIME and time.monotonic() >= deadline):
                 result.reason = BUDGET
                 totals["not_attempted"] += 1
+            elif result.reason in DEFERRED_REASONS:
+                totals["deferred"] += 1
             elif result.reason == NO_URL:
                 totals["without_pdf_url"] += 1
             else:
                 totals["with_pdf_url"] += 1
                 totals["download_failed"] += 1
             print(f"  Sin PDF ({result.reason}): {file_name}")
-            note_failure(record, result.reason, result.tried)
+            note_failure(record, result.reason, result.tried, result.wait)
             return
         totals["with_pdf_url"] += 1
         totals["already_local" if result.already_local else "downloaded_now"] += 1
@@ -1911,7 +1940,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     for job in batch:
         if queue.key(job[0]) in review_ids:
             # No cerrar casos con contenido incorrecto o pendiente de lectura por coincidencia de nombre.
-            totals["not_attempted"] += 1
+            job[1]["not_attempted"] += 1
             continue
         if clave(build_pdf_filename(job[0])) in ambiguous:
             # Dos DOI pueden producir el mismo nombre truncado: no descartar ni sobrescribir.
@@ -1952,7 +1981,8 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
             f"nuevos locales={totals['downloaded_now']} | ya locales={totals['already_local']} | "
             f"subidos a Drive={totals['uploaded_to_drive']} | ya estaban en Drive={totals['already_in_drive']} | "
             f"sin URL={totals['without_pdf_url']} | descarga fallida={totals['download_failed']} | "
-            f"subida fallida={totals['drive_upload_failed']} | sin tiempo={totals['not_attempted']}"
+            f"subida fallida={totals['drive_upload_failed']} | aplazados={totals['deferred']} | "
+            f"sin tiempo={totals['not_attempted']}"
         )
     print(f"Motivos: {report['failure_reasons']} | Cola: {report['retry_queue']}")
     write_pdf_summary(report)
@@ -1963,9 +1993,9 @@ def write_pdf_summary(report: Dict[str, Any]) -> None:
     path = os.getenv("GITHUB_STEP_SUMMARY", "")
     if not path:
         return
-    rows = ["### PDF de los artículos", "", "| Tanda | Considerados | Subidos a Drive | Sin versión accesible | Sin tiempo |", "|---|---|---|---|---|"]
+    rows = ["### PDF de los artículos", "", "| Tanda | Considerados | Subidos a Drive | Sin versión accesible | Aplazados | Sin tiempo |", "|---|---|---|---|---|---|"]
     for label, t in (("Novedades", report), ("Nunca intentados", report["recovery"]), ("Reintentos", report["retries"])):
-        rows.append(f"| {label} | {t['records_considered']} | {t['uploaded_to_drive']} | {t['download_failed'] + t['without_pdf_url']} | {t['not_attempted']} |")
+        rows.append(f"| {label} | {t['records_considered']} | {t['uploaded_to_drive']} | {t['download_failed'] + t['without_pdf_url']} | {t['deferred']} | {t['not_attempted']} |")
     for title, data in (("De dónde salieron", report["sources"]), ("Por qué no se pudo", report["failure_reasons"])):
         if data:
             rows += ["", f"**{title}:** " + ", ".join(f"{k} {v}" for k, v in sorted(data.items(), key=lambda kv: -kv[1]))]

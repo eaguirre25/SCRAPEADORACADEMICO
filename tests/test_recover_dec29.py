@@ -14,6 +14,7 @@ def test_filter_eligibility_and_scope(tmp_path):
     queue = recover.RetryQueue(tmp_path/'q.csv')
     for item in records:
         queue.add(item, 'dominio_pausado')
+        queue.rows[item['record_id']]['next_retry'] = '2026-12-31'  # como quedaron grabadas
     queue.rows['2']['next_retry']='2999-01-01'
     queue.rows['3']['last_reason']='robots_no_permite'
     queue.rows['5']['last_reason']='http_403'

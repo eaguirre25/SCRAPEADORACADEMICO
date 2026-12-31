@@ -54,16 +54,23 @@ HOST_FAILURE_LIMIT = 3
 NO_URL = "sin_url"
 NOT_PDF = "no_es_pdf"
 OUT_OF_TIME = "tiempo_agotado"
-HOST_PAUSED = "dominio_pausado"
+HOST_PAUSED = "dominio_pausado"  # el sitio del PDF está en pausa: el enlace no se pidió
+API_PAUSED = "api_no_disponible"  # ni OpenAlex ni Unpaywall pudieron decir si hay copia abierta
 ANTIBOT = "bloqueo_antibot"
 ROBOTS = "robots_no_permite"
 BUDGET = "sin_presupuesto"
 DRIVE_FAILED = "fallo_subida_drive"
 
 # Motivos en los que no llegó a haber un intento real: no gastan intentos.
-FREE_REASONS = {BUDGET, HOST_PAUSED, DRIVE_FAILED}
+FREE_REASONS = {BUDGET, HOST_PAUSED, API_PAUSED, DRIVE_FAILED}
+# De ellos, los que dejan el caso aplazado: nadie llegó a contestar por ese artículo.
+DEFERRED_REASONS = {BUDGET, HOST_PAUSED, API_PAUSED}
+# Espera máxima dentro de una tanda por un sitio en pausa; lo que exceda queda para otra corrida.
+MAX_PAUSE_IN_RUN = 900
 # Fallos que pueden arreglarse solos en días; los demás esperan más para reintentarse.
 TRANSIENT_REASONS = {"timeout", "error_conexion", "tiempo_agotado", "http_429", "http_500", "http_502", "http_503", "http_504"}
+# Fallos de una API que no dicen nada sobre el artículo consultado.
+API_DOWN = TRANSIENT_REASONS | {API_PAUSED, "http_401", "http_403", "bloqueo_antibot", "error_ssl", "respuesta_api_invalida"}
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
 CHALLENGE_TITLE = re.compile(
     r"just a moment|attention required|un momento|are you (a )?(human|robot)|captcha|access denied", re.I
@@ -86,6 +93,8 @@ class PdfResult:
     source: str = ""
     reason: str = ""
     already_local: bool = False
+    retry_at: float = 0  # instante (time.monotonic) en que conviene repetirlo en esta tanda; 0 = no
+    wait: float = 0  # segundos que falta esperar al sitio o a la API en pausa
     tried: List[Dict[str, str]] = field(default_factory=list)
 
 
@@ -331,6 +340,8 @@ class PdfResolver:
         self._next_request: Dict[str, float] = {}
         self._paused_until: Dict[str, float] = {}
         self._failures: Dict[str, int] = {}
+        self._blocked: Set[str] = set()  # sitios que rechazan el acceso: no se los espera para insistir
+        self._unfinished: Dict[str, Dict[str, Any]] = {}  # lo ya consultado de los artículos reprogramados
         self._robots: Dict[str, RobotFileParser] = {}
 
     @property
@@ -370,6 +381,8 @@ class PdfResolver:
                 raise FetchError(OUT_OF_TIME)
             self._next_request[host] = turn + delay
         self._wait(turn - now)
+        if self._paused_until.get(host, 0) > time.monotonic():  # se pausó mientras esperaba el turno
+            raise FetchError(HOST_PAUSED)
         remaining = self._deadline - time.monotonic()
         if remaining <= 0:
             raise FetchError(OUT_OF_TIME)
@@ -398,6 +411,7 @@ class PdfResolver:
         if response.status_code < 400:
             with self._lock:
                 self._failures.pop(host, None)
+                self._blocked.discard(host)
         return response
 
     @staticmethod
@@ -413,10 +427,12 @@ class PdfResolver:
             return FetchError("error_conexion", retries=1)
         return FetchError("url_invalida")
 
-    def _note_failure(self, host: str) -> None:
+    def _note_failure(self, host: str, blocked: bool = False) -> None:
         if host in ID_RESOLVERS:
             return
         with self._lock:
+            if blocked:
+                self._blocked.add(host)
             self._failures[host] = self._failures.get(host, 0) + 1
             if self._failures[host] >= HOST_FAILURE_LIMIT:
                 base, cap = (15, 180) if host in API_DELAYS else (30, 600)
@@ -467,10 +483,10 @@ class PdfResolver:
             if "html" in response.headers.get("content-type", "").lower():
                 title, _ = parse_page(self._read(response, 64 * 1024).decode("utf-8", "replace"), url)
             if response.headers.get("cf-mitigated") or CHALLENGE_TITLE.search(title):
-                self._note_failure(host)
+                self._note_failure(host, blocked=True)
                 raise FetchError(ANTIBOT)
         if status in {401, 403}:
-            self._note_failure(host)
+            self._note_failure(host, blocked=True)
         retry_after = parse_retry_after(response.headers.get("retry-after"))
         if status in TRANSIENT_HTTP:
             if retry_after is not None and retry_after > self.max_retry_after:
@@ -621,6 +637,8 @@ class PdfResolver:
         try:
             return self._with_retries(call)
         except FetchError as error:
+            if error.reason == HOST_PAUSED:
+                raise FetchError(API_PAUSED) from None
             if error.reason in TRANSIENT_REASONS and error.reason.startswith("http_"):
                 self._note_failure(urlsplit(url).netloc.lower())  # cupo agotado: no insistir en cada artículo
             raise
@@ -723,9 +741,14 @@ class PdfResolver:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.unlink(missing_ok=True)
         self._deadline = min(time.monotonic() + self.record_seconds, self.run_deadline or float("inf"))
-        result = PdfResult()
-        seen: Set[str] = set()
-        refused: Set[str] = set()
+        # Si es un artículo reprogramado, retoma lo averiguado: no repite consultas ni enlaces.
+        memory = self._unfinished.pop(str(dest), None) or {"seen": set(), "refused": set(), "tried": [], "answers": {}, "paused": []}
+        result = PdfResult(tried=memory["tried"])
+        seen: Set[str] = memory["seen"]
+        refused: Set[str] = memory["refused"]
+        answers: Dict[str, List[str]] = memory["answers"]
+        paused: List[Tuple[str, str, bool]] = []  # enlaces que no se pidieron por la pausa de su sitio
+        paused_hosts: Set[str] = set()
 
         def attempt(urls: Iterable[str], source: str, check: bool = False) -> bool:
             pending: Deque[str] = deque()
@@ -742,6 +765,10 @@ class PdfResolver:
                     links = self._with_retries(lambda: self._fetch(url, dest, others))
                 except FetchError as error:
                     result.tried.append({"url": url, "reason": error.reason})
+                    if self._paused_until.get(error.host or host, 0) > time.monotonic():
+                        paused_hosts.add(error.host or host)
+                    if error.reason == HOST_PAUSED:
+                        paused.append((url, source, check))
                     if error.reason in {"http_401", "http_403", ANTIBOT}:
                         refused.add(error.host or host)
                     if error.reason == OUT_OF_TIME:
@@ -767,12 +794,16 @@ class PdfResolver:
             # Enlaces a PDF sueltos en la página: solo valen si adentro figura el título.
             return bool(others) and not check and attempt(others[:3], source, check=True)
 
+        done = False
+        for url, source, check in memory["paused"]:
+            done = done or attempt([url], source, check)
         own_url = str(record.get("pdf_url") or "").strip()
         found_open = bool(own_url) or str(record.get("is_oa") or "").strip().lower() in {"true", "1", "yes", "si", "sí"}
         doi = _doi(record)
         page = str(record.get("url") or "").strip()
         doi_url = f"https://doi.org/{quote(doi, safe='/')}" if doi else ""
-        done = attempt([own_url], "enlace del registro") if own_url else False
+        if own_url and not done:
+            done = attempt([own_url], "enlace del registro")
         # Zenodo, Figshare, SciELO, Dialnet…: vía directa sin pasar por la página.
         direct = [link for link in (page, doi_url) if fuentes.direcciones_por_plataforma(link)]
         if not done and direct:
@@ -783,7 +814,7 @@ class PdfResolver:
             nonlocal found_open
             for source, lookup in lookups:
                 try:
-                    urls = lookup(record)
+                    urls = answers[source] = answers[source] if source in answers else lookup(record)
                 except FetchError as error:
                     result.tried.append({"url": source, "reason": error.reason})
                     continue
@@ -802,10 +833,45 @@ class PdfResolver:
 
         if not result.path:
             # Cuenta lo que pasó con los enlaces; el fallo de una API solo si no hubo ninguno.
-            reasons = ([item["reason"] for item in result.tried if "://" in item["url"]]
-                       or [item["reason"] for item in result.tried if item["url"] == "openalex"])
-            result.reason = min(reasons, key=_severity) if reasons else NO_URL
+            reasons = [item["reason"] for item in result.tried if "://" in item["url"]]
+            result.reason = min(reasons, key=_severity) if reasons else self._without_links(result.tried, bool(doi))
+            if result.reason in {OUT_OF_TIME, API_PAUSED} and self._deadline == self.run_deadline and any(
+                    item["reason"] == OUT_OF_TIME for item in result.tried):
+                result.reason = BUDGET  # se acabó la tanda, no el tiempo del artículo
+            self._plan_retry(result, paused_hosts)
+            if result.retry_at:
+                waiting = {url for url, _, _ in paused}
+                self._unfinished[str(dest)] = {
+                    "seen": seen - waiting, "refused": refused, "answers": answers, "paused": paused,
+                    "tried": [item for item in result.tried if "://" in item["url"] and item["reason"] != HOST_PAUSED]}
         return result
+
+    def _without_links(self, tried: List[Dict[str, str]], has_doi: bool) -> str:
+        """Motivo cuando no apareció ningún enlace.
+
+        Unpaywall y OpenAlex cubren lo mismo: alcanza con que una haya contestado. Si ninguna
+        pudo, no se sabe si hay copia abierta y el caso queda aplazado."""
+        failed = {item["url"]: item["reason"] for item in tried}
+        if "openalex" not in failed or (has_doi and self.unpaywall_email and "unpaywall" not in failed):
+            return NO_URL
+        return API_PAUSED if failed["openalex"] in API_DOWN else failed["openalex"]
+
+    def _plan_retry(self, result: PdfResult, hosts: Set[str]) -> None:
+        """Anota cuánto falta para que venza la pausa y si conviene esperarla en esta tanda."""
+        if result.reason == API_PAUSED:
+            hosts = hosts | {urlsplit(self.openalex_api).netloc.lower()}
+            if any(item["url"] == "unpaywall" for item in result.tried):
+                hosts.add(urlsplit(self.unpaywall_api).netloc.lower())
+        now = time.monotonic()
+        ends = {host: self._paused_until.get(host, 0) for host in hosts if self._paused_until.get(host, 0) > now}
+        if not ends:
+            return
+        result.wait = min(ends.values()) - now
+        # A un sitio que rechaza el acceso no se lo espera para volver a pedirle.
+        usable = [end for host, end in ends.items() if host not in self._blocked]
+        if usable and min(usable) < min(now + MAX_PAUSE_IN_RUN, self.run_deadline or float("inf")) and (
+                result.reason == API_PAUSED or any(item["reason"] == HOST_PAUSED for item in result.tried)):
+            result.retry_at = min(usable)
 
 
 def _doi(record: Dict[str, Any]) -> str:
@@ -827,6 +893,7 @@ class RetryQueue:
     # Días de espera: un error pasajero vuelve en la próxima corrida; un PDF que no está, a los
     # dos días y después al mes; los agotados, cada cuatro meses, porque los embargos vencen y las revistas migran.
     FIRST_WAIT_DAYS, WAIT_DAYS, EXHAUSTED_WAIT_DAYS = 2, 30, 120
+    MAX_DEFERRED_DAYS = 14
 
     def __init__(self, path: Path, max_attempts: int = 4) -> None:
         self.path = path
@@ -844,7 +911,8 @@ class RetryQueue:
     def key(record: Dict[str, Any]) -> str:
         return str(record.get("record_id") or record.get("doi") or record.get("title") or "").strip()
 
-    def add(self, record: Dict[str, Any], reason: str) -> int:
+    def add(self, record: Dict[str, Any], reason: str, wait: float = 0) -> int:
+        """`wait`: segundos de pausa que pidió el sitio; el reintento no se programa antes."""
         key = self.key(record)
         today = date.today().isoformat()
         row = self.rows.setdefault(key, {"attempts": 0, "first_failed": today, "last_attempt": ""})
@@ -855,6 +923,16 @@ class RetryQueue:
             row["last_attempt"] = today
         row["status"] = "agotado" if row["attempts"] >= self.max_attempts else "pendiente"
         row["next_retry"] = self._next(row)
+        if reason in {HOST_PAUSED, API_PAUSED}:
+            # Un aplazado no gasta intentos; para no repetirlo en cada corrida sin fin, la espera
+            # crece con su antigüedad en la cola: de un día a dos semanas.
+            try:
+                age = (date.today() - date.fromisoformat(row["first_failed"])).days
+            except ValueError:
+                age = 0
+            row["next_retry"] = (date.today() + timedelta(days=max(1, min(self.MAX_DEFERRED_DAYS, age // 4)))).isoformat()
+        if wait > 0:
+            row["next_retry"] = max(row["next_retry"], (datetime.now() + timedelta(seconds=min(wait, 366 * 86400))).date().isoformat())
         return row["attempts"]
 
     def discard(self, record: Dict[str, Any]) -> None:

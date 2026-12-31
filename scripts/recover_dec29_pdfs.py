@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from main import ambiguous_pdf_names, build_pdf_filename, build_pdf_resolver, in_parallel, pdf_site
-from pdf_resolver import RetryQueue, PdfResult, DRIVE_FAILED, is_local_pdf
+from pdf_resolver import RetryQueue, PdfResult, DEFERRED_REASONS, DRIVE_FAILED, is_local_pdf
 from fuentes_pdf import pdf_corresponde
 from vinculos_pdf import PdfsEnDrive, clave
 
@@ -76,7 +76,9 @@ def accept(record, result, uploader, queue):
     """Cierra la fila solo si Drive confirma la copia y su contenido."""
     if not result.path:
         reason = result.reason or 'sin_pdf'
-        queue.add(record, reason)
+        queue.add(record, reason, result.wait)
+        if reason in DEFERRED_REASONS:  # no se llegó a consultar: no es un fallo
+            return 'deferred', '', reason
         return ('review' if reason == 'otro_documento' else 'failed', '', reason)
     try:
         duplicate = uploader.same_content(result.path)
@@ -130,7 +132,7 @@ def run(args):
     deadline = time.monotonic() + args.minutes*60
     resolver = build_pdf_resolver(deadline)
     run_id = os.getenv('GITHUB_RUN_ID','local')
-    counts = Counter(uploaded=0, duplicates=0, review=0, failed=0)
+    counts = Counter(uploaded=0, duplicates=0, review=0, failed=0, deferred=0)
     def checkpoint(phase):
         totals = Counter(r['result'] for r in history.values())
         summary = dict(updated_at=now(), run_id=run_id, phase=phase, eligible=len(jobs),

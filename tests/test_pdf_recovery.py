@@ -77,7 +77,8 @@ def test_retry_dates_survive_restart(tmp_path):
     queue.add(record(3), ANTIBOT)
     queue.save()
     saved = RetryQueue(path)
-    assert saved._ready(saved.rows["r2"])
+    # Un aplazado no gasta intentos, pero vuelve recién en la corrida del día siguiente.
+    assert saved.rows["r2"]["next_retry"] == (date.today() + timedelta(days=1)).isoformat()
     assert saved.rows["r3"]["next_retry"] == (date.today() + timedelta(days=14)).isoformat()
 
 
