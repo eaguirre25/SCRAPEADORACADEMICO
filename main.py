@@ -1716,56 +1716,80 @@ def pdf_site(record: Dict[str, Any]) -> str:
     return host or str(record.get("doi") or "").split("/")[0]
 
 
-MAX_SITE_PAUSES = 3  # veces que una tanda espera a que un mismo sitio salga de su pausa
+MAX_PAUSES = 3  # veces que una tanda espera por un mismo artículo o por un mismo sitio
 
 
 def in_parallel(jobs: List[Any], work: Callable[[Any], Any], site: Callable[[Any], str], workers: int,
-                stop: Callable[[], bool], max_pauses: int = MAX_SITE_PAUSES) -> Iterator[Tuple[Any, Any]]:
+                stop: Callable[[], bool], max_pauses: int = MAX_PAUSES) -> Iterator[Tuple[Any, Any]]:
     """Atiende varios trabajos a la vez, nunca dos del mismo sitio, respetando el orden de prioridad.
 
     Entrega (trabajo, resultado) en el hilo principal. Los que no llegó a empezar salen con None.
-    Si un resultado trae `retry_at`, su sitio descansa hasta ese momento y el trabajo se repite al
-    final de su fila; mientras tanto se atienden los demás sitios. Cada sitio se espera hasta
-    `max_pauses` veces; después, o si se acaba el tiempo, vale el último resultado."""
+    Si un resultado trae `retry_at`, el trabajo se repite a partir de ese momento. Con `site_paused`
+    descansa toda la fila de su sitio; si lo que espera es otro servidor, la fila sigue sin él.
+    Cada trabajo y cada sitio se esperan hasta `max_pauses` veces; después, o si se acaba el
+    tiempo, vale el último resultado."""
     waiting: Dict[str, Deque[Tuple[int, Any]]] = {}
     for position, job in enumerate(jobs):
         waiting.setdefault(site(job), deque()).append((position, job))
     free = [(items[0][0], name) for name, items in waiting.items()]  # sitios sin pedidos en curso
     heapq.heapify(free)
+    idle: Set[str] = set()  # sitios sin trabajos por ahora: solo les quedan retenidos, o ninguno
     paused: List[Tuple[float, str]] = []  # sitios en pausa, por hora de vuelta
-    pauses: Dict[str, int] = {}
+    held: List[Tuple[float, int, str, Any]] = []  # trabajos que esperan a otro servidor
+    pauses: Dict[Tuple[str, Any], int] = {}  # esperas ya hechas por cada trabajo y cada sitio
     partial: Dict[int, Any] = {}  # último resultado de los reprogramados
     running: Dict[Any, Tuple[str, int, Any]] = {}
+
+    def release(name: str) -> None:
+        if waiting[name]:
+            idle.discard(name)
+            heapq.heappush(free, (waiting[name][0][0], name))
+        else:
+            idle.add(name)
+
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        while free or running or paused:
-            while paused and paused[0][0] <= time.monotonic():
-                name = heapq.heappop(paused)[1]
-                heapq.heappush(free, (waiting[name][0][0], name))
+        while free or running or paused or held:
+            now = time.monotonic()
+            while held and held[0][0] <= now:
+                _, position, name, job = heapq.heappop(held)
+                waiting[name].appendleft((position, job))
+                if name in idle:
+                    release(name)
+            while paused and paused[0][0] <= now:
+                release(heapq.heappop(paused)[1])
             while free and len(running) < max(1, workers) and not stop():
                 name = heapq.heappop(free)[1]
                 position, job = waiting[name].popleft()
                 running[pool.submit(work, job)] = (name, position, job)
-            left = max(0.0, paused[0][0] - time.monotonic()) if paused else None
+            back = min([item[0][0] for item in (paused, held) if item], default=None)
+            left = None if back is None else max(0.0, back - time.monotonic())
             if not running:
                 if left is None or stop():
                     break
-                time.sleep(min(left, 1))  # solo quedan sitios en pausa
+                time.sleep(min(left, 1))  # solo quedan esperas
                 continue
             for future in wait(running, timeout=left, return_when=FIRST_COMPLETED).done:
                 name, position, job = running.pop(future)
                 result = future.result()
                 retry_at = getattr(result, "retry_at", 0)
-                if retry_at and pauses.get(name, 0) < max_pauses and not stop():
-                    pauses[name] = pauses.get(name, 0) + 1
+                site_paused = getattr(result, "site_paused", False)
+                keys = [("trabajo", position), ("sitio", name)] if site_paused else [("trabajo", position)]
+                if retry_at and all(pauses.get(key, 0) < max_pauses for key in keys) and not stop():
+                    for key in keys:
+                        pauses[key] = pauses.get(key, 0) + 1
                     partial[position] = result
-                    waiting[name].append((position, job))
-                    heapq.heappush(paused, (retry_at, name))
+                    if site_paused:
+                        waiting[name].append((position, job))
+                        heapq.heappush(paused, (retry_at, name))
+                    else:
+                        heapq.heappush(held, (retry_at, position, name, job))
+                        release(name)
                     continue
                 partial.pop(position, None)
-                if waiting[name]:
-                    heapq.heappush(free, (waiting[name][0][0], name))
+                release(name)
                 yield job, result
-    for position, job in sorted((item for items in waiting.values() for item in items), key=lambda item: item[0]):
+    left_over = [item for items in waiting.values() for item in items] + [(position, job) for _, position, _, job in held]
+    for position, job in sorted(left_over, key=lambda item: item[0]):
         yield job, partial.get(position)
 
 
@@ -1852,8 +1876,8 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
         PDF_UPLOAD_REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         queue.save()
 
-    def note_failure(record: Dict[str, Any], reason: str, tried: List[Dict[str, str]], wait: float = 0) -> None:
-        attempts = queue.add(record, reason, wait)
+    def note_failure(record: Dict[str, Any], reason: str, tried: List[Dict[str, str]], wait: float = 0, asked: str = "") -> None:
+        attempts = queue.add(record, reason, wait, asked)
         report["failure_reasons"][reason] = report["failure_reasons"].get(reason, 0) + 1
         report["failures"].append({
             "record_id": record.get("record_id", ""),
@@ -1898,7 +1922,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
                 totals["with_pdf_url"] += 1
                 totals["download_failed"] += 1
             print(f"  Sin PDF ({result.reason}): {file_name}")
-            note_failure(record, result.reason, result.tried, result.wait)
+            note_failure(record, result.reason, result.tried, result.wait, result.asked)
             return
         totals["with_pdf_url"] += 1
         totals["already_local" if result.already_local else "downloaded_now"] += 1

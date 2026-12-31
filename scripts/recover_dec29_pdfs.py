@@ -76,7 +76,7 @@ def accept(record, result, uploader, queue):
     """Cierra la fila solo si Drive confirma la copia y su contenido."""
     if not result.path:
         reason = result.reason or 'sin_pdf'
-        queue.add(record, reason, result.wait)
+        queue.add(record, reason, result.wait, result.asked)
         if reason in DEFERRED_REASONS:  # no se llegó a consultar: no es un fallo
             return 'deferred', '', reason
         return ('review' if reason == 'otro_documento' else 'failed', '', reason)

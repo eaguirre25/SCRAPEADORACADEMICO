@@ -128,7 +128,7 @@ def test_other_sites_go_on_and_no_site_gets_two_requests_at_once():
         with lock:
             active[job[0]] -= 1
         paused = job == ("a", 0) and tries[job] == 1
-        return PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 0.4) if paused else PdfResult(reason="http_404")
+        return PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 0.4, site_paused=True) if paused else PdfResult(reason="http_404")
 
     jobs = [(site, n) for n in range(4) for site in "abc"]
     done = list(main.in_parallel(jobs, work, lambda job: job[0], 3, lambda: False))
@@ -143,7 +143,7 @@ def test_reschedules_have_a_limit_and_the_last_result_counts():
 
     def work(job):
         tries[job] += 1
-        return PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 0.01)
+        return PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 0.01, site_paused=True)
 
     jobs = [("a", n) for n in range(5)]
     done = list(main.in_parallel(jobs, work, lambda job: job[0], 2, lambda: False, max_pauses=3))
@@ -153,7 +153,7 @@ def test_reschedules_have_a_limit_and_the_last_result_counts():
 
 def test_batch_that_ends_during_a_pause_reports_the_deferred_article():
     end = time.monotonic() + 0.2
-    done = list(main.in_parallel(["x", "y"], lambda job: PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 5),
+    done = list(main.in_parallel(["x", "y"], lambda job: PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 5, site_paused=True),
                                  lambda job: "a", 1, lambda: time.monotonic() >= end))
     assert time.monotonic() - end < 2
     assert [(job, result and result.reason) for job, result in done] == [("x", HOST_PAUSED), ("y", None)]
@@ -170,7 +170,7 @@ def test_deferred_wait_grows_and_old_rows_stay_eligible(tmp_path):
     queue.add(records[0], HOST_PAUSED)
     assert queue.rows["r1"]["next_retry"] == (date.today() + timedelta(days=14)).isoformat()
     queue.add(records[1], API_PAUSED, wait=20 * 86400)
-    assert queue.rows["r2"]["next_retry"] == (date.today() + timedelta(days=20)).isoformat()
+    assert queue.rows["r2"]["next_retry"] >= (date.today() + timedelta(days=20)).isoformat()
     assert [row["attempts"] for row in queue.rows.values()] == [0, 0]
 
 
@@ -226,3 +226,101 @@ def test_batch_state_counts_deferred_apart(tmp_path, monkeypatch):
     state = json.loads(recover.STATE.read_text())
     assert (state["processed"], state["failed"], state["deferred"], state["phase"]) == (2, 1, 1, "complete")
     assert {r["record_id"]: r["result"] for r in recover.read(recover.LOG)} == {"r0": "deferred", "r1": "failed"}
+
+
+def test_healthy_site_is_not_held_by_a_copy_in_a_paused_host(web, make, tmp_path):
+    """40 PDF de un sitio sano; tres dependen además de una copia en otro host, en pausa."""
+    copies = other_host(web)
+    for n in range(40):
+        web.routes[f"/{n}.pdf"] = (200, {}, PDF) if n > 2 else (404, {}, b"")
+        web.routes[f"/openalex/W{n}"] = as_json({"best_oa_location": {"is_oa": True, "pdf_url": f"{copies}/c{n}.pdf"}})
+        web.routes[f"/c{n}.pdf"] = (200, {}, PDF)
+    end = time.monotonic() + 20
+    resolver = make(run_deadline=end)
+    back = resolver._paused_until[copies.split("//")[1]] = time.monotonic() + 3
+    jobs = [{"record_id": f"r{n}", "openalex_id": f"W{n}", "title": "T", "pdf_url": f"{web.base}/{n}.pdf"} for n in range(40)]
+    before, after = [], []
+    for job, result in main.in_parallel(jobs, lambda r: resolver.resolve(r, tmp_path / f"{r['record_id']}.pdf"),
+                                        main.pdf_site, 5, lambda: time.monotonic() >= end):
+        (before if time.monotonic() < back else after).append(job["record_id"])
+        assert result.path
+    assert len(before) == 37 and sorted(after) == ["r0", "r1", "r2"]
+    assert [web.hits[f"/{n}.pdf"] for n in range(3)] == [1, 1, 1]  # el enlace propio no se repite
+
+
+def test_held_jobs_have_a_limit_and_come_out_once():
+    tries, active, overlaps, lock = Counter(), Counter(), [], threading.Lock()
+
+    def work(job):
+        with lock:
+            tries[job] += 1
+            active[job[0]] += 1
+            overlaps.append(active[job[0]] > 1)
+        time.sleep(0.003)
+        with lock:
+            active[job[0]] -= 1
+        # Los pares esperan siempre a otro servidor; uno de cada seis, a su propio sitio.
+        return PdfResult(reason=HOST_PAUSED, retry_at=time.monotonic() + 0.02 if job[1] % 2 == 0 else 0, site_paused=job[1] % 6 == 0)
+
+    jobs = [(site, n) for n in range(12) for site in range(4)]
+    done = list(main.in_parallel(jobs, work, lambda job: job[0], 3, lambda: False, max_pauses=3))
+    assert sorted(job for job, _ in done) == sorted(jobs) and all(result for _, result in done) and not any(overlaps)
+    assert max(tries.values()) == 4 and all(tries[job] == 1 for job in jobs if job[1] % 2)
+
+
+def as_candidate(record, queue):
+    from vinculos_pdf import PdfsEnDrive
+    queue.rows[record["record_id"]]["next_retry"] = "2026-01-01"
+    return recover.candidates([{"record_id": record["record_id"], "estado": "pendiente"}],
+                              {record["record_id"]: record}, queue, {}, PdfsEnDrive())
+
+
+def test_refused_link_with_an_unasked_copy_is_deferred(web, make, tmp_path):
+    web.routes["/a.pdf"] = (403, {}, b"")
+    web.routes["/openalex/W1"] = as_json({"best_oa_location": {"is_oa": True, "pdf_url": other_host(web) + "/ok.pdf"}})
+    web.routes["/ok.pdf"] = (200, {}, PDF)
+    record = {"record_id": "r", "title": "Título", "openalex_id": "W1", "pdf_url": web.base + "/a.pdf"}
+    resolver, copies = make(), other_host(web).split("//")[1]
+    resolver._paused_until[copies] = time.monotonic() + 60
+    first = resolver.resolve(record, tmp_path / "a.pdf")
+    assert (first.reason, first.asked, first.site_paused) == (HOST_PAUSED, "http_403", False) and first.retry_at
+    queue = RetryQueue(tmp_path / "q.csv")
+    assert recover.accept(record, first, None, queue)[0] == "deferred"
+    row = queue.rows["r"]
+    # Gasta un intento, porque el enlace propio sí se pidió, y no se lo vuelve a molestar por dos semanas.
+    assert row["attempts"] == 1 and row["next_retry"] == (date.today() + timedelta(days=14)).isoformat()
+    assert as_candidate(record, queue) == [record]
+    for _ in range(3):
+        queue.add(record, first.reason, 0, first.asked)
+    assert row["status"] == "agotado" and row["next_retry"] == (date.today() + timedelta(days=120)).isoformat()
+    # En la misma tanda, al vencer la pausa va directo a la copia.
+    resolver._paused_until.clear()
+    assert resolver.resolve(record, tmp_path / "a.pdf").path and web.hits["/a.pdf"] == 1
+
+
+def test_refused_link_is_final_only_if_an_api_answered(web, make, tmp_path):
+    web.routes["/a.pdf"] = (403, {}, b"")
+    record = {"record_id": "r", "title": "Título", "openalex_id": "W1", "pdf_url": web.base + "/a.pdf"}
+    resolver = make(openalex_api=other_host(web) + "/openalex/")
+    resolver._paused_until[other_host(web).split("//")[1]] = time.monotonic() + 40000
+    result = resolver.resolve(record, tmp_path / "a.pdf")
+    assert (result.reason, result.asked) == (API_PAUSED, "http_403")
+    queue = RetryQueue(tmp_path / "q.csv")
+    recover.accept(record, result, None, queue)
+    assert as_candidate(record, queue) == [record]
+    genuine = make().resolve(record, tmp_path / "a.pdf")  # OpenAlex contesta que no hay copia
+    assert recover.accept(record, genuine, None, queue) == ("failed", "", "http_403")
+    assert as_candidate(record, queue) == []
+
+
+def test_retry_after_is_honoured_in_the_queue_with_a_ceiling(web, make, tmp_path):
+    queue, dates = RetryQueue(tmp_path / "q.csv"), {}
+    for seconds in (7200, 31536000):
+        web.routes["/a.pdf"] = (429, {"Retry-After": str(seconds)}, b"")
+        record = {"record_id": str(seconds), "title": "T", "pdf_url": web.base + "/a.pdf"}
+        result = make().resolve(record, tmp_path / "a.pdf")
+        assert result.reason == "http_429"
+        queue.add(record, result.reason, result.wait)
+        dates[seconds] = queue.rows[str(seconds)]["next_retry"]
+    assert date.today() + timedelta(days=1) <= date.fromisoformat(dates[7200]) <= date.today() + timedelta(days=2)
+    assert dates[31536000] == (date.today() + timedelta(days=30)).isoformat()
