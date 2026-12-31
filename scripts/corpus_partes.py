@@ -31,11 +31,20 @@ def parts(data: Path) -> list[Path]:
 def read(files: list[Path]) -> tuple[list[str], list[dict[str, str]]]:
     fields: list[str] = []
     rows: dict[str, dict[str, str]] = {}
+    excluded = set()
+    if files:
+        ledger = files[0].parent / "drive_quarantine.csv"
+        if ledger.exists():
+            with ledger.open(encoding="utf-8-sig", newline="") as stream:
+                excluded = {item["filename"] for item in csv.DictReader(stream)
+                            if item["reason"] in {"informe_incorrecto", "otro_documento"}}
     for file in files:
         with gzip.open(file, "rt", encoding="utf-8-sig", newline="") as handle:
             reader = csv.DictReader(handle)
             fields = fields or list(reader.fieldnames or [])
             for row in reader:
+                if row["filename"] in excluded:
+                    continue
                 previous = rows.get(row["filename"])
                 if previous is None or (previous.get("status") != "ok" and row.get("status") == "ok"):
                     rows[row["filename"]] = row

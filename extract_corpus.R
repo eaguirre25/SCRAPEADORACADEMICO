@@ -59,7 +59,7 @@ drive_list_files <- function(folder_id) {
   repeat {
     params <- list(
       q         = sprintf("'%s' in parents and trashed=false and mimeType='application/pdf'", folder_id),
-      fields    = "nextPageToken,files(id,name)",
+      fields    = "nextPageToken,incompleteSearch,files(id,name)",
       pageSize  = 1000
     )
     if (!is.null(page_token)) params$pageToken <- page_token
@@ -67,12 +67,14 @@ drive_list_files <- function(folder_id) {
     r <- RETRY("GET", FILES_URL, drive_headers(), query = params, times = 4)
     stop_for_status(r)
     data <- content(r)
+    if (isTRUE(data$incompleteSearch)) stop("Drive devolvió un listado parcial.")
     all_files <- c(all_files, data$files)
 
     page_token <- data$nextPageToken
     if (is.null(page_token)) break
   }
 
+  if (!length(all_files)) stop("La carpeta no devolvió ningún PDF. Revisar permisos o ubicación.")
   data.frame(
     id   = sapply(all_files, `[[`, "id"),
     name = sapply(all_files, `[[`, "name"),
@@ -128,6 +130,13 @@ archivos_drive <- drive_list_files(folder_id)
 cat(sprintf("PDFs encontrados: %d\n", nrow(archivos_drive)))
 
 archivos_pendientes <- archivos_drive[!archivos_drive$name %in% ya_procesados, ]
+quarantine_path <- "data/drive_quarantine.csv"
+if (file.exists(quarantine_path)) {
+  quarantine <- read_csv(quarantine_path, col_types = cols(.default = col_character()))
+  bloqueados <- archivos_pendientes$id %in% quarantine$drive_file_id
+  if (any(bloqueados)) cat(sprintf("::warning::Se omiten %d archivos por exclusión bibliográfica o de seguridad.\n", sum(bloqueados)))
+  archivos_pendientes <- archivos_pendientes[!bloqueados, , drop = FALSE]
+}
 control_path <- "data/extraccion_2026_12_31.csv"
 if (file.exists(control_path)) {
   control <- read_csv(control_path, col_types = cols(.default = col_character()))
@@ -147,7 +156,7 @@ doi_desde_nombre <- function(nombre) {
 }
 
 extraer_texto <- function(file_id, nombre) {
-  destino <- file.path(TEMP_DIR, nombre)
+  destino <- tempfile(tmpdir = TEMP_DIR, fileext = ".pdf")
   descarga <- tryCatch({
     drive_download_file(file_id, destino)
     ""
@@ -238,7 +247,11 @@ corpus_nuevo <- bind_rows(resultados)
 corpus_final <- if (!is.null(corpus_prev)) bind_rows(corpus_prev, corpus_nuevo) else corpus_nuevo
 
 write_csv(corpus_final, CORPUS_CSV, na = "")
-write_csv(bind_rows(log_rows), LOG_FILE)
+if (length(log_rows)) {
+  write_csv(bind_rows(log_rows), LOG_FILE)
+} else {
+  write_csv(tibble(filename = character(), status = character(), paginas = character(), chars = character()), LOG_FILE)
+}
 
 cat("\n=== Resumen ===\n")
 cat(sprintf("Total en corpus:  %d\n", nrow(corpus_final)))

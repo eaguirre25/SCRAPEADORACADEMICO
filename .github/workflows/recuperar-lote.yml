@@ -1,0 +1,65 @@
+name: Recuperar PDF del 29 de diciembre
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Máximo de solicitudes bibliográficas
+        type: number
+        default: 1630
+  push:
+    branches: [main]
+    paths: ['recuperacion/reintentar-lote.txt']
+
+permissions:
+  contents: write
+concurrency:
+  group: master-records
+  cancel-in-progress: false
+
+jobs:
+  recuperar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preparar dependencias
+        run: |
+          command -v pdftotext && command -v pdfinfo || { sudo apt-get update -qq && sudo apt-get install -y poppler-utils; }
+          python -m pip install -r requirements.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Resolver, verificar y registrar el lote
+        env:
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
+          CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          LIMIT: ${{ inputs.limit || '1630' }}
+        run: python -u scripts/recover_dec29_pdfs.py --publish --limit "$LIMIT"
+      - name: Conservar progreso si falla la sincronización
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recuperacion-lote
+          path: |
+            data/recuperacion_lote.csv
+            data/recuperacion_estado.json
+            data/pdf_retry_queue.csv
+          retention-days: 7
+
+  textos:
+    name: Integrar las recuperaciones al corpus
+    needs: recuperar
+    uses: ./.github/workflows/2-textos.yml
+    secrets: inherit

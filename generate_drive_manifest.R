@@ -19,6 +19,12 @@ resp <- POST(
 )
 stop_for_status(resp)
 access_token <- content(resp)$access_token
+# Solo se registra la categoría devuelta por OAuth. No se solicita otro alcance.
+scopes <- unlist(strsplit(as.character(content(resp)$scope), " ", fixed = TRUE))
+kind <- "sin_dato"
+if ("https://www.googleapis.com/auth/drive.file" %in% scopes) kind <- "drive.file"
+if (any(scopes %in% c("https://www.googleapis.com/auth/drive.metadata.readonly", "https://www.googleapis.com/auth/drive.metadata"))) kind <- "metadatos"
+if (any(scopes %in% c("https://www.googleapis.com/auth/drive", "https://www.googleapis.com/auth/drive.readonly"))) kind <- "lectura"
 headers <- add_headers(Authorization = paste("Bearer", access_token))
 folder_id <- Sys.getenv("DRIVE_FOLDER_ID")
 
@@ -27,13 +33,14 @@ page_token <- NULL
 repeat {
   params <- list(
     q = sprintf("'%s' in parents and trashed=false and mimeType='application/pdf'", folder_id),
-    fields = "nextPageToken,files(id,name,size,modifiedTime,webViewLink)",
+    fields = "nextPageToken,incompleteSearch,files(id,name,size,modifiedTime,webViewLink)",
     pageSize = 1000
   )
   if (!is.null(page_token)) params$pageToken <- page_token
-  r <- GET("https://www.googleapis.com/drive/v3/files", headers, query=params)
+  r <- RETRY("GET", "https://www.googleapis.com/drive/v3/files", headers, query=params, times=4, terminate_on=c(401,403))
   stop_for_status(r)
   dat <- content(r)
+  if (isTRUE(dat$incompleteSearch)) stop("Listado incompleto de Drive. Conservar el último manifiesto.")
   all_files <- c(all_files, dat$files)
   page_token <- dat$nextPageToken
   if (is.null(page_token)) break
@@ -60,17 +67,9 @@ manifest <- tibble(
     open_url = ifelse(drive_file_id != "", paste0("https://drive.google.com/file/d/", drive_file_id, "/view"), web_view_link)
   )
 
-# La credencial de Actions puede listar menos archivos que la conexión de Drive.
-# Conservar por ID los verificados en la conciliación y dar prioridad al listado actual.
-extra_path <- "data/drive_adicional_2026_12_31.csv"
-if (file.exists(extra_path)) {
-  extra <- read_csv(extra_path, col_types = cols(.default = col_character()), na = character())
-  faltantes <- anti_join(extra, manifest, by = "drive_file_id")
-  if (nrow(faltantes) > 0) {
-    cat(sprintf("::warning::%d archivos del inventario complementario no visibles en esta sesión de Drive. Verificar permisos y vigencia.\n", nrow(faltantes)))
-    manifest <- bind_rows(manifest, faltantes)
-  }
-}
 dir.create("data", showWarnings=FALSE)
-write_csv(manifest, "data/drive_manifest.csv")
-cat(sprintf("PDFs indexados en Drive: %d\n", nrow(manifest)))
+actual <- tempfile(fileext = ".csv")
+write_csv(manifest, actual)
+resultado <- system2("python3", c("scripts/reconcile_drive.py", shQuote(actual), kind))
+unlink(actual)
+if (resultado != 0L) stop("No se pudo conciliar el inventario de Drive.")

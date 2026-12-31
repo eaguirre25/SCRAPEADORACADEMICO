@@ -29,6 +29,8 @@ def save():
             legacy.unlink()
         corpus_partes.partir(Path("data"))
         run("git", "add", "data/corpus.csv.gz", "data/extraction_log.csv", "data/drive_manifest.csv")
+        if Path("data/drive_visibility.json").is_file():
+            run("git", "add", "data/drive_visibility.json")
         run("git", "add", "--all", ":(glob)data/corpus-parte-*.csv.gz", check=False)
         if run("git", "diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Sin cambios en el corpus/manifiesto.", flush=True)
