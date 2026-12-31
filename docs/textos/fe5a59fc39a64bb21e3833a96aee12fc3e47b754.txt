@@ -1,0 +1,1055 @@
+Artefactum – Revista de Estudos Interdisciplinares
+ISSN 1984-3852
+v. 25, n. 16, 2026
+
+1
+
+UM REPOSITÓRIO DE DADOS COM OS INDICADORES EDUCACIONAIS DO
+INEP PARA OS EDUCADORES
+A DATA REPOSITORY WITH INEP EDUCATIONAL INDICATORS FOR
+EDUCATORS
+UN REPOSITORIO DE DATOS CON INDICADORES EDUCATIVOS DEL INEP
+PARA EDUCADORES
+DOI: 10.23900/artefactum.v25i16.017
+Submitted on: 10.30.2026
+Accepted on: 11.23.2026
+Autor correspondente:
+lucianoilha75@gmail.com
+
+Luciano Brondani Ilha
+Mestre em Educação
+Instituição: Universidade Federal de Santa Maria (UFSM)
+Fernando de Jesus Moreira Junior
+Doutor em Estatística
+Instituição: Universidade Federal de Santa Maria (UFSM)
+RESUMO
+Este produto pertence a uma pesquisa na área da educação e das novas tecnologias aplicadas na
+gestão escolar, tem por objetivo disponibilizar os indicadores educacionais disponibilizados pelo
+Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP), em um repositório de
+dados. Assim, este produto reporta uma pesquisa exploratória, que utiliza como método a pesquisaação para elaborar um produto que facilite a extração e a utilização dos indicadores do INEP. Os
+resultados evidenciam que o produto transformou dados em conhecimento e contribui para a
+elaboração das estratégias a serem aplicadas nas escolas, buscando melhorias na qualidade do ensino
+com foco na aprendizagem do aluno. Em síntese, a proposta, instigou o uso de tecnologias digitais na
+gestão escolar, por meio do site desenvolvido para os gestores.
+Palavras-chave: dashboards; gestão escolar; indicadores educacionais.
+
+ABSTRACT
+This product belongs to a research in the area of education and new technologies applied in school
+management, which aims to make available the educational indicators made available by the National
+Institute of Educational Studies and Research Anísio Teixeira (INEP), in a data repository. Thus, this
+product reports an exploratory research, which uses action research as a method to develop a product
+that facilitates the extraction and use of INEP indicators. The results show that the product transformed
+data into knowledge and contributes to the elaboration of strategies to be applied in schools, seeking
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+2
+
+Artefactum
+
+improvements in the quality of teaching with a focus on student learning. In summary, the proposal
+instigated the use of digital technologies in school management, through the website developed for
+managers.
+Keywords: dashboards; school management; educational indicators.
+
+RESUMEN
+Este producto pertenece a una investigación en el área de educación y nuevas tecnologías aplicadas
+en la gestión escolar, que tiene como objetivo poner a disposición los indicadores educativos puestos
+a disposición por el Instituto Nacional de Estudios e Investigaciones Educativas Anísio Teixeira (INEP),
+en un repositorio de datos. Así, este producto reporta una investigación exploratoria, que utiliza la
+investigación acción como método para desarrollar un producto que facilite la extracción y uso de los
+indicadores del INEP. Los resultados muestran que el producto transformó datos en conocimiento y
+contribuye a la elaboración de estrategias para ser aplicadas en las escuelas, buscando mejoras en la
+calidad de la enseñanza con foco en el aprendizaje de los estudiantes. En resumen, la propuesta instigó
+el uso de tecnologías digitales en la gestión escolar, a través del sitio web desarrollado para directivos.
+Palabras clave: tableros; gestión escolar; indicadores educativos.
+
+1 INTRODUÇÃO
+Apresentamos neste artigo, o produto de uma pesquisa de mestrado “A
+construção de um Data Warehouse utilizando os indicadores educacionais do INEP”,
+que aborda o uso de ferramentas: de tecnologias digitais e de análise estatística e
+bem como de dados para a tomada de decisões na gestão escolar. Pescarini (2020)
+destaca no seu artigo que o uso de ferramentas estatísticas para tomada de decisões
+começa a se tornar comum na administração escolar. Estes mecanicismos podem
+informar intervenções pedagógicas, políticas educacionais e até mesmo decisões
+sobre a manutenção ou interrupção de certos investimentos na área de educação.
+A mineração de dados educacionais é uma área de pesquisa em expansão,
+onde a finalidade do tratamento dos dados é servir como uma ferramenta para o apoio
+a tomada de decisões no que envolve indicadores como: média de aluno por turma,
+média de horas-aula diária e taxas de rendimento e demais indicadores.
+Embora sejam palavras que aparentemente se confundem como sinônimos,
+dado, informação e conhecimento, apresentam definições diferentes quando se trata
+do contexto de mineração de dados. O dado é um fato, um valor documentado ou um
+resultado de medição, quando um sentido semântico ou um significado é atribuído aos
+dados, gera-se informação. Quando esses significados se tornam familiares, ou seja,
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+3
+
+Artefactum
+
+quando um agente os aprende, este se torna consciente e capaz de tomar decisões a
+partir deles e, assim, surge o conhecimento (Silva, 2016).
+Sendo assim, neste produto, utilizou-se como sustentação tecnológica o uso
+de uma ferramenta de Data Warehouse (DW), que Dalfovo e Schuhmacher (2011, p.
+264) explicam como um “[...] armazém de dados, sendo referido no Brasil como
+depósito de dados”.
+Além disso, também será utilizada a tecnologia de Business Intelligence (BI)
+que fornece “[...] aos tomadores de decisão informações valiosas e conhecimento,
+aproveitando uma variedade de fontes de dados [...]” que podem ser visualizadas em
+dashboards intuitivos aos usuários (Sabherwal; Becerra-Fernandez, 2013, p. 6).
+Para isso, é fundamental pesquisar e elaborar métodos que contribuam para a
+aprendizagem dos gestores educacionais, bem como incentivar o uso dos
+indicadores, associando-os ao seu meio escolar.
+Isso posto, o produto da pesquisa disponibilizou os indicadores educacionais
+disponibilizados pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio
+Teixeira (INEP) em um repositório de dados de forma clara e segura, aplicando
+técnicas de análise estatísticas nestes dados, proporcionado valor e conhecimento
+nos dados analisados em favor dos gestores educacionais.
+Os indicadores educacionais disponibilizados pelo INEP são informações
+importantes que devem ser aplicadas no momento da elaboração do plano diretor de
+ensino de cada escola. Em vista disso, por meio deste estudo, buscou-se resposta(s)
+ao seguinte questionamento: os gestores educacionais apresentam dificuldades na
+extração e utilização destes dados públicos voltados para a gestão educacional? A
+partir desse problema de pesquisa, surgiu, ainda, outra pergunta a ser investigada:
+como auxiliar os gestores escolares a utilizarem os indicadores do INEP?
+A finalidade da criação de um repositório de dados educacionais é contribuir
+com os gestores escolares, disponibilizando soluções para as questões ligadas aos
+resultados escolares e ao contexto econômico e social que constituem estes dados,
+de modo que podem ser tratados, transformando-os em informações. Em síntese,
+essas informações, depois de processadas, geram conhecimentos aos gestores,
+proporcionando futuras ações estratégicas para as melhorias na gestão escolar de
+cada comunidade.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+4
+
+Artefactum
+
+2 REFERENCIAL TEÓRICO
+
+A gestão escolar busca planejar e desenvolver um plano de gestão, tratando
+das suas metas e objetivos educacionais, para formar alunos para uma sociedade
+mais participativa e democrática. A gestão voltada para educação é uma ferramenta
+importante para a formação dos novos cidadãos, impulsionando-os para a
+transformação da atual sociedade em que se vive com tantas desigualdades e
+problemas.
+Para Sampaio (2012), a escola é uma organização que interage com o
+adolescente, evolui com ele e deve estar pronta para um diálogo esclarecido. Juntos
+construirão uma escola democrática e mais voltada para o real problema que a
+comunidade convive. Assim, Paro (2017, p. 25), ressalta-se a importância da gestão
+escolar democrática:
+A participação da comunidade na escola, como todo processo democrático,
+é um caminho que se faz ao caminhar, o que não elimina a necessidade de
+se refletir previamente a respeito dos obstáculos e potencialidades que a
+realidade apresenta para a ação.
+
+Ribeiro (2017) enfatiza que a escola do século XXI, os alunos e os professores
+não estão mais distantes após as aulas. A internet torna todos potencialmente
+presentes, todos os interessados podem participar diretamente das discussões. A
+democracia está presente mesmo com a distância.
+Conforme Marcacini et al. (2016), a popularização da internet tem sido muito
+importante para promover novas formas de participação social e colaboração de
+cidadãos em proveito de objetivos em comum. Quando esses objetivos envolvem
+ações para participação de cidadãos na gestão pública, com a fiscalização da origem
+e destino de recursos, representam uma cultura de colaboração social denominada
+Web cidadania.
+A Lei nº 12.527, de 18 de novembro de 2011, denominada a Lei de Acesso à
+Informação (LAI), garante a abertura e acesso dos dados governamentais para
+qualquer cidadão interessado, podendo receber e compartilhar, pela internet, os
+dados requisitados (Brasil, 2011).
+Dessa forma, surgem os Dados Governamentais Abertos (DGA) ou governo
+aberto, que são termos utilizados para denominar a “disponibilização, através da
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+5
+
+Artefactum
+
+internet, de informações e dados governamentais de domínio público para a livre
+utilização pela sociedade” (Agune, Gregorio Filho, Bolliger, 2010, p. 3).
+Portanto, a publicação dos DGAs, mesmo que não sejam diretamente
+interpretáveis pelas pessoas comuns, possibilita que tal informação pública possa ser
+utilizada em aplicativos e sítios desenvolvidos por diferentes setores da sociedade civil
+e organizações não governamentais.
+Nesse enfoque de dados abertos, trabalhar-se-á neste produto com os
+indicadores educacionais da instituição INEP, com base na Portaria n° 2.255, de 25
+de agosto de 2003, art. 1. O INEP foi criado para realizar um conjunto de objetivos
+referentes ao sistema de educação nacional. A partir de sua transformação em
+autarquia federal vinculada ao Ministério da Educação (MEC), foram estabelecidas
+suas finalidades, onde se cita a primeira: organizar e manter o sistema de informações
+e estatísticas educacionais (Brasil, 2020b).
+Os indicadores de performance são uma peça fundamental para a
+monitorização de desempenho das escolas, através dos dados disponibilizados pelo
+INEP, os gestores perceberão a importância da informação. Os Key Performance
+Indicators1 (KPI) ajudam a definir e a medir o progresso e os rumos dos resultados
+escolares.
+Abrucio (2018) defende que a gestão também diz respeito à organização
+escolar. Enfatiza a importância do papel dos gestores escolares e seu impacto nos
+resultados educacionais. No plano das práticas e ações governamentais, a formação
+de gestores é o elemento estratégico da política educacional.
+
+1Esse indicador é utilizado para medir o desempenho dos processos de uma empresa. Disponível
+em: https://www.internetinnovation.com.br/blog/saiba-o-que-e-kpi-e-entenda-sua-importancia-paraanalises-em-marketing-digital/. Acesso em: 21 abr. 2023.
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+6
+
+Artefactum
+
+Na Figura 1, apresentam-se os dados do censo escolar realizado em 2019,
+traçando o perfil dos profissionais a frente da gestão escolar.
+Figura 1 – Dados do censo escolar de 2019
+
+Fonte: (Brasil, 2020a).
+
+3 A TIC CONTRIBUINDO NA GESTÃO ESCOLAR
+
+Neste tópico, seguimos a discussão sobre as tecnologias digitais que são
+inseridas no meio escolar, criando um ambiente voltado para o diálogo, provocando a
+troca de informações. Assim, catalisando-se uma gestão escolar, que tem como base
+a integração das tecnologias digitais no apoio estratégico e pedagógico. Em seguida,
+apresentar-se-á a estrutura do Business Intelligence como ferramenta de apoio
+estratégico para o gestor escolar e o porquê da criação de um Data Warehouse para
+organizar os dados, possibilitando consultas das informações chaves. Após, serão
+sintetizados o conceito e as vantagens que os dashboards proporcionam na
+visualização das informações, permitindo, para o gestor escolar, monitorar os seus
+indicadores estratégicos com um formato visual simples e resumido.
+
+3.1 A INSERÇÃO DAS TECNOLOGIAS DIGITAIS NO MEIO ESCOLAR
+
+As Tecnologias Digitais (TDs) estão inseridas como um complemento das
+atividades pedagógicas e como ferramentas de apoio na área da gestão. Cabe ao
+gestor escolar achar uma configuração ideal para inserir as tecnologias de acordo com
+o perfil da sua escola.
+Basso (2004) enfatiza a relevância dada por Piaget referente ao “meio”, como
+uma ferramenta que contribui para o desempenho educacional, se o aluno convive em
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+7
+
+Artefactum
+
+um ambiente que incentiva o uso das tecnologias digitais, isso funciona como fator
+estimulante para fazer parte do mundo digital.
+As TDs proporcionam maior interação entre os elementos que compõem a
+comunidade escolar, pais, alunos, professores e gestores, proporcionando um
+ambiente que promove o diálogo e a troca de informações.
+O gestor deve incentivar a democratização das TDs na comunidade escolar, o
+seu papel é favorecer o processo pedagógico, fortalecendo novos formatos de
+aprendizagem, intensificando a comunicação compartilhada e a troca de
+conhecimentos em todos os espaços da escola.
+Essas novas TDs ampliaram a capacidade de armazenar dados, neste projeto
+ir-se-á dar ênfase a dois eixos: Representação de Dados e Software.
+Nesse sentindo, o gestor deve identificar as ferramentas mais adequadas, em
+conjunto com sua equipe escolar, de forma a mapear as necessidades de todas as
+áreas. As ferramentas do Google for Education são exemplos de instrumentos
+gratuitos, tanto para os professores e profissionais da educação, quanto para os
+alunos. O CEO da Google, Sundar Pichai cita “A tecnologia, sozinha, não vai melhorar
+a educação, mas ela pode ser uma parte importante da solução”.
+As TDs exigem que os gestores e professores mantenham-se atualizados
+constantemente, exigindo uma busca constante por novas formações que possibilite
+a utilização desses recursos com a realidade do educando. As TDs vieram para ficar
+na área pedagógica, favorecem a construção do conhecimento e estimulam a busca
+de novas técnicas de aprendizagem, principalmente com o convívio com a doença do
+coronavírus2 que afetou o mundo em todas as áreas a partir de dezembro de 2019.
+
+3.2 O CONCEITO DE BUSINESS INTELLIGENCE
+
+Braghittoni (2017, p. 6), cita a definição de BI realizada por Howard Dresner:
+“Uma metodologia pela qual se estabelecem ferramentas para obter, organizar,
+analisar e prover acesso às informações necessárias aos tomadores de decisão das
+empresas para analisarem os fenômenos acerca de seus negócios”.
+
+2 A COVID-19 é uma doença respiratória causada pelo vírus SARS-CoV-2 e apresenta como
+principais sintomas febre, tosse seca e dificuldade respiratória. Disponível em:
+https://www.biologianet.com/doencas/covid-19.htm. Acesso em: 20 abr. 2023.
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+8
+
+Artefactum
+
+Para existir um BI, ele precisa de uma base de dados que não pode ser
+modificada, assim, essa base se chama Data Warehouse. Braghittoni (2017) destaca
+4 motivos principais da criação dessa base de dados centralizada:
+a) os dados podem ser consultados sem atrapalhar o processamento diário dos
+sistemas transacionais;
+b) os dados, ao serem copiados para uma base unificada, são validados;
+c) os dados colocados no BI passam a ser “eternos”;
+d) os dados de sistemas diferentes se tornam “próximos”.
+Seguem os pilares do processo do BI: Armazenamento; Extração de dados;
+Recurso de relatório e consulta; Análise de Dados; Painéis digitais interativos e
+Visualização de dados e processos. Esses pilares estão encaixados na arquitetura de
+um BI, composta por 4 componentes principais, descritos por Braghittoni (2017):
+a) Extract, Transform and Load (ETL): processo de extração, transformação e
+carregamento dos dados (base de dados, arquivos e dentre outras fontes de
+dados) para a plataforma de BI;
+b) Data Warehouse: é o coração da plataforma do BI e é um banco de dados
+relacional como qualquer outro dos sistemas transacionais, associa o pilar
+Armazenamento;
+c) Cubos: é uma estrutura de dados multidimensional que suporta análises
+dinâmicas e consultas complexas com baixo tempo de resposta, associa os
+pilares Análise de dados e Visualização de dados e processos;
+d) Exibição: associa os pilares: Recurso de relatório e consulta e Painéis digitais
+interativos.
+
+3.3 O PAPEL DO DATA WAREHOUSE
+
+Conforme Souza, Oliveira e Moravia (2014), o termo Data Warehouse foi criado
+por Willian H. Inmon no início da década de 1990. Murillo (2017) descreve como “um
+repositório de dados históricos que é a principal fonte para atividades de análise de
+dados”, apresentando o termo Data Warehousing, da Figura 2, como o conjunto de
+atividades realizadas para mover dados da origem para o DW.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+9
+
+Artefactum
+
+Figura 2 – Visão do sistema Data Warehousing / Business Intelligence
+
+Fonte: (Murillo, 2016).
+
+Sharda, Delen e Turban (2019) apresentam as principais características
+fundamentais de um DW:
+a) Orientado por tema: os dados são organizados por temas, dividindo os
+assuntos em entidades, proporcionando uma visão mais abrangente;
+b) Integrado: os dados devem ter um formato consistente e correto, pois os dados
+podem vir por fontes diferentes, sendo assim integrados;
+c) Variável no tempo: a dimensão temporal é o ponto chave, os dados podem
+conter diversos pontos temporais (visões diárias, semanais, mensais, anuais,
+etc.);
+d) Não volátil: o dado é imutável no DW, depois de inserido não pode ser mais
+alterado ou atualizado, mantendo o histórico da informação.
+
+3.4 O DASBOARD MELHORANDO A VISUALIZAÇÃO DA INFORMAÇÃO
+
+Dasboards fornecem uma representação ilustrada do desempenho dos
+negócios em toda a organização. Usar dashboards é uma forma interessante de
+dinamizar o trabalho de gestão de um negócio. Eles estão inseridos nas ferramentas
+de BI, construídas com base em ferramentas analíticas, portanto, os dashboards são
+parte integrante e fundamental da área de BI.
+O termo painel de bordo ou dashboard é utilizado para indicar um painel de
+indicadores, como o painel de um automóvel que fornece informações essenciais para
+o motorista, assim como um BI que fornece informações para as organizações
+tomarem decisões estratégias.
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+10
+
+Artefactum
+
+Pode ser visualizado como um painel de informação, ou seja, um instrumento
+de gestão para a monitorização, que tem como principal objetivo a sustentabilidade
+na tomada de decisão (Caldeira, 2014).
+Few (2006) e Caldeira (2010) destacam algumas vantagens com a utilização
+dos painéis:
+a) São exibições visuais: as informações são uma combinação de texto e gráficos,
+mas com ênfase em gráficos;
+b) As informações devem ser exibidas em aplicações web: as informações
+disponíveis em tempo real;
+c) Monitorizar a performance dos principais indicadores;
+d) Conquistar os destinatários para o processo de monitorização;
+e) Aumentar a transparência na comunicação dos resultados.
+
+4 A TIC CONTRIBUINDO NA GESTÃO ESCOLAR
+
+Apresentam-se os procedimentos metodológicos definidos para orientar esta
+pesquisa, que envolveu a elaboração, aplicação e testagem de um Data Warehouse
+contendo os indicadores educacionais do INEP, com a finalidade de analisar as
+vantagens, com a utilização da ferramenta de Business Intelligence, para visualizar e
+manipular esses indicadores. Para isso, abordar-se-á o foco de estudo, seu contexto
+de investigação e os participantes da pesquisa, bem como os procedimentos
+metodológicos empregados.
+
+4.1 ABORDAGEM E FOCO DO ESTUDO
+
+Com o objetivo de investigar os benefícios proporcionados pela criação de um
+repositório de dados, com os indicadores educacionais do INEP, para os gestores
+educacionais, a presente pesquisa adota questionários para a coleta das vantagens
+da utilização da ferramenta de BI para a gestão escolar e emprega a abordagem
+qualitativa para a análise dos resultados com a utilização do produto desenvolvido,
+buscando uma melhor compreensão dos fenômenos estudados.
+Segundo Gerhardt e Silveira (2009, p. 32), “a pesquisa qualitativa preocupa-se,
+portanto, com aspectos da realidade que não podem ser quantificados, centrando-se
+na compreensão e explicação da dinâmica das relações sociais”.
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+11
+
+Artefactum
+
+Assim, o objetivo é desenvolver uma pesquisa de caráter exploratório e
+descritivo, conforme Gil (2007), como base nos objetivos da pesquisa. Ele cita a
+pesquisa exploratória, que visa proporcionar maior familiaridade com o problema com
+vistas a torná-lo mais esclarecido (GIL, 2007).
+Do ponto de vista da sua natureza, busca-se uma pesquisa aplicada, Gerhardt
+e Silveira (2009, p. 35) ressaltam que ela “objetiva gerar conhecimentos para
+aplicação prática, dirigidos à solução de problemas específicos”.
+Para o procedimento técnico, deste estudo, utilizou-se como método a
+pesquisa-ação. Esse método permite a interação entre o pesquisador e o grupo
+pesquisado, possibilitando mudanças nas ações envolvidas entre todos, assim, o
+produto da pesquisa foi modificado de acordo com a realidade do grupo.
+O canal disponibilizado para as solicitações das modificações ou para
+responder a qualquer dúvida sobre o uso do produto foi a ferramenta de e-mail,
+conforme descrito no produto.
+
+4.2 CONTEXTO E INVESTIGAÇÃO
+
+A Secretaria de Município da Educação (SMEd) de Santa Maria, RS, apresenta,
+através da sua página, no endereço: https://www.santamaria.rs.gov.br/smed/, a
+quantidade de 78 escolas municipais, divididas em: Escolas Municipais de Educação
+Infantil (EMEI) e Escolas Municipais de Educação Fundamental.
+O desenvolvimento deste estudo aplicou os indicadores educacionais referente
+às escolas municipais da cidade de Santa Maria, RS.
+O estudo foi desenvolvido com os indicadores escolares do INEP, que são:
+Média de alunos por turma; Média de horas-aula diária; Taxas de distorção idadesérie, Taxas de rendimento; Taxa de não resposta; Regularidade do corpo docente;
+Esforço docente e Complexidade de Gestão da Escola.
+Os
+
+dados
+
+utilizados
+
+estão
+
+disponíveis
+
+no
+
+endereço:
+
+http://portal.inep.gov.br/web/guest/indicadores-educacionais. A Tabela 1 apresenta as
+informações sobre os arquivos.
+Tabela 1 – Informações dos arquivos do INEP
+Característica
+Extensão
+Ano
+
+Descrição
+(.ods e .xlsx)
+2016, 2017, 2018 e 2019
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+12
+
+Artefactum
+
+Característica
+Tipo de Arquivo
+Código do Município
+
+Descrição
+Municípios e Escolas
+4316907
+
+Fonte: Do autor (2021).
+
+Esta pesquisa foi desenvolvida e aplicada nos gestores educacionais
+municipais de Santa Maria, RS, no período de 03/08/2020 a 31/12/2020, com
+autorização da Secretaria de Município da Educação (SMEd) de Santa Maria que
+disponibilizou a lista de e-mails das escolas.
+
+4.3 INSTRUMENTOS DE COLETA DE DADOS
+
+A coleta de dados foi realizada por meio de instrumentos que pudessem ser
+respondidos e analisados, sem a necessidade de contato físico entre pesquisados e
+pesquisador.
+O instrumento usado para a coleta de dados foi organizado em uma única fase:
+questionários. Os questionários foram divididos em:
+a) Perfil: busca coletar informações da escola e do gestor escolar.
+b) Diagnóstico: busca coletar informações sobra a importância e a usabilidade dos
+indicadores do INEP.
+c) Avaliação do produto: busca coletar informações sobre os benefícios da
+usabilidade do produto com os gestores.
+Este questionário foi disponibilizado via ferramenta Google Formulários,
+disponibilizado no link do produto da pesquisa.
+
+4.4 PROCEDIMENTOS DE ANÁLISE
+
+Os dados obtidos ao longo da pesquisa foram analisados e sistematizados ao
+longo da investigação de forma quantitativa e qualitativa. Desse modo, esta análise
+tem como objetivo apresentar uma proposta de visualização desses dados de uma
+forma que auxilie os gestores na tomada de decisão com base nas informações
+processadas, proporcionando conhecimento para a elaboração das estratégias para
+serem aplicadas em suas escolas, e buscando melhorias na qualidade do ensino, com
+foco na aprendizagem do aluno.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+13
+
+Artefactum
+
+Acredita-se que o método de pesquisa-ação, utilizado neste estudo, propiciou
+a investigação do problema, com o propósito de responder às questões da pesquisa,
+verificando os desafios dos gestores municipais com a abordagem dos indicadores
+com os gestores educacionais de cada escola deste município.
+
+5 PRODUTO TECNOLÓGICO GERADO PELA PESQUISA
+
+Os dados deste projeto foram importados e disponibilizados via ferramenta
+Power BI, apresentando 8 indicadores, distribuídos em 91 dashboards, que mostram
+as informações contidas nos indicadores do INEP para os gestores educacionais. Os
+dados estão atualizados até o ano de 2022.
+O produto digital elaborado na pesquisa foi desenvolvido no formato de site,
+utilizando a ferramenta Sites do Google. O site apresenta o título: Indicadores
+educacionais
+
+do
+
+INEP
+
+e
+
+está
+
+disponibilizado,
+
+no
+
+endereço:
+
+https://sites.google.com/view/indicadoreseducacionaisinep, conforme a Figura 3.
+Figura 3 – Dashboards do site do projeto
+
+Fonte: Do autor (2021).
+
+A Tabela 2 apresenta as quantidades de dashboards, que estão disponíveis
+para cada indicador educacional no site.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+14
+
+Artefactum
+
+Tabela 2 – Relação dos indicadores educacionais do site
+Indicador
+Média de Alunos por Turma
+Média de Horas-Aula Diária
+Taxas de distorção idade-série
+Taxas de Rendimento
+Taxa de Não Resposta
+Regularidade do Corpo Docente
+Esforço Docente
+Complexidade de Gestão da Escola
+TOTAL
+
+Quantidade de Dashboard
+10
+10
+8
+24
+8
+6
+16
+9
+91
+
+Fonte: Do autor (2021).
+
+Cada Dasboard contém os seguintes filtros: Ano, Código do Município,
+Localização, Dependência Administrativa e Escola. A Figura 4, apresenta as setas
+vermelhas, exibindo como está selecionado cada filtro. A seta apontada para a
+referência de “1 a 10”, exibe a quantidade de dasboards por indicador.
+Código do Município (Como Utilizar):
+a) Município padrão dos relatórios: 4316907 (Santa Maria /RS);
+b) Pode ser informado outro código de município para a pesquisa;
+c) É obrigatório digitar duas (02) vezes o mesmo código para a pesquisa;
+d)
+
+Link
+
+dos
+
+códigos
+
+dos
+
+municípios
+
+(IBGE).
+
+https://www.ibge.gov.br/explica/codigos-dos-municipios.php.
+Localização, Dependência e Escola (Como selecionar):
+a) Para selecionar mais de um item nestes campos, é necessário que a tecla
+(CTRL) esteja acionada no momento da seleção dos itens.
+Figura 4 – Apresenta o Dashbosrd
+
+Fonte: Do autor (2021).
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+15
+
+Artefactum
+
+6 DISCUSSÃO DOS RESULTADOS
+
+Para a discussão dos dados obtidos, analisou-se o perfil, os interesses e os
+conhecimentos prévios dos participantes sobre o tema da pesquisa, os quais foram
+analisados e avaliados com o objetivo de contribuir com os resultados obtidos com a
+proposta da construção e da utilização de um DW com os indicadores educacionais
+do INEP. Os dados completos da pesquisa estão disponibilizado, no endereço:
+https://repositorio.ufsm.br/handle/1/21897.
+Com o objetivo de avaliar o produto criado nesta pesquisa, foi aplicado o
+questionário que avalia o produto aos gestores escolares, desse modo, procurou-se
+discutir e analisar os dados das perguntas, buscando organizar os benefícios gerados
+pelo produto como:
+a) proporcionou um novo formato para a visualização dos indicadores;
+b) o produto agregou valor para a gestão escolar.
+A primeira perguntou abordou o quanto os gestores gostaram da ideia de
+visualizar os indicadores educacionais do INEP, através do produto da pesquisa,
+(39,3%) “muito satisfeito”, (50%) “satisfeito” e (10,7%) consideraram indiferente. Em
+relação ao layout do produto, ele foi considerado por 75% dos pesquisados como um
+produto de fácil entendimento e manuseio.
+Ainda em relação aos benefícios que a visualização dos indicadores
+educacionais proporcionou através do produto, destaca-se que os dashboards foram
+criados com o objetivo de distinguir a separação desses dados por município e por
+escola, e ambos obtiveram 75% de aprovação. Seguindo esse propósito de comparar
+estes indicadores com este grupo, o produto disponibiliza esta característica de avaliar
+os dados de uma escola com as demais, portanto, obteve 67,8% de aprovação.
+Para identificar o quanto o produto facilitou a visualização individual de cada
+indicador educacional do projeto, os dados são apresentados na Tabela 3.
+Tabela 3 – Dados que revelam a usabilidade do produto por indicador
+Nº
+
+Questão
+
+7
+
+O produto facilitou a visualização do indicador:
+“Média de Alunos por turma” da sua escola:
+
+8
+
+O produto facilitou a visualização do indicador:
+“Média de Horas-Aula diária” da sua escola:
+
+Alternativa de respostas
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+%
+0
+10,7
+17,9
+42,9
+28,6
+3,6
+7,1
+28,6
+
+16
+
+Artefactum
+
+Nº
+
+Questão
+
+9
+
+O produto facilitou a visualização do indicador:
+“Taxas de distorção idade-série” da sua escola:
+
+10
+
+O produto facilitou a visualização do indicador:
+“Taxas de Rendimento” da sua escola:
+
+11
+
+O produto facilitou a visualização do indicador:
+“Taxas de Não Resposta” da sua escola:
+
+12
+
+O produto facilitou a visualização do indicador:
+“Regularidade do Corpo Docente” da sua escola:
+
+13
+
+O produto facilitou a visualização do indicador:
+“Esforço Docente” da sua escola:
+
+14
+
+O produto facilitou a visualização do indicador:
+“Complexidade de Gestão da Escola” da sua escola:
+
+Alternativa de respostas
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+
+%
+32,1
+28,6
+3,6
+7,1
+21,4
+39,3
+28,6
+3,6
+10,7
+28,6
+28,6
+28,6
+3,6
+10,7
+35,7
+25
+25
+0
+10,7
+21,4
+39,3
+28,6
+3,6
+10,7
+25
+32,1
+28,6
+3,6
+10,7
+21,4
+35,7
+28,6
+
+Fonte: Do autor (2021).
+
+Pelos dados da Tabela 3, verifica-se que o produto proporcionou um novo
+formato de visualização dos indicadores, confirmando que a ferramenta agregou valor
+e facilitou o entendimento desses dados.
+E, por fim, a Tabela 4 apresenta os resultados do questionário, analisando o
+quanto o produto agregou valor para os gestores escolares.
+Tabela 4 – Dados que revelam o valor agregado pelo produto para os gestores
+Nº
+
+Questão
+
+17
+
+Na sua opinião, o produto vai proporcionar melhorias nos
+processos da gestão escolar da sua escola, através da
+utilização dos indicadores educacionais do INEP na
+tomada de decisões:
+
+18
+
+Na sua opinião, o produto vai proporcionar uma nova
+percepção do ambiente escolar da sua escola,
+proporcionando uma transparência para a comunidade
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+Alternativa de
+respostas
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+
+%
+3,6
+7,1
+17,9
+32,1
+39,3
+3,6
+7,1
+14,3
+
+17
+
+Artefactum
+
+Nº
+
+Questão
+escolar:
+
+19
+
+Na sua opinião, o produto proporcionou a comparação
+dos ambientes escolares do seu município,
+proporcionando a visualização da aplicabilidade de
+políticas públicas de acordo com o seu ambiente escolar:
+
+20
+
+Na sua opinião, o produto proporciona valor e
+conhecimento com o formato dos dados apresentados
+para o gestor educacional:
+
+21
+
+Na sua opinião, o produto proporciona conhecimento
+para a elaboração das estratégias para serem aplicadas
+nas escolas, buscando melhorias na qualidade do
+ensino, com foco na aprendizagem do aluno:
+
+22
+
+Qual a sua avaliação em indicar o produto para outros
+gestores escolares:
+
+Alternativa de
+respostas
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Discordo totalmente
+Discordo
+Indiferente
+Concordo
+Concordo totalmente
+Muito insatisfeito
+Insatisfeito
+Indiferente
+Satisfeito
+Muito satisfeito
+
+%
+28,6
+46,4
+3,6
+7,1
+21,4
+32,1
+35,7
+3,6
+7,1
+21,4
+32,1
+35,7
+3,6
+7,1
+10,7
+42,9
+35,7
+3,6
+10,7
+7,1
+25
+53,6
+
+Fonte: Do autor (2021).
+
+7 CONSIDERAÇÕES FINAIS
+
+Este artigo apresentou o produto da pesquisa desenvolvida e buscou-se
+responder sobre a finalidade dos indicadores educacionais do INEP, questionando a
+contribuição que eles proporcionam para a gestão educacional.
+Com finalidade de responder este questionamento, foi proposto investigar e
+desenvolver uma metodologia para importar esses indicadores para um repositório de
+dados, criando um produto que pudesse visualizar estes dados com um novo formato
+de percepção visual, que permita explorar os dados de forma fácil e rápida e que
+ofereça rotas para a definição de ações voltadas à melhoria dos resultados no
+processo de ensino-aprendizagem do grupo escolar da pesquisa.
+Julgou-se que o objetivo principal da pesquisa de desenvolver uma metodologia
+para importar estes indicadores e aplicar técnicas de análise estatísticas nestes dados
+foi atingido. Além disso, foram alcançados todos os objetivos específicos:
+a) aplicar técnicas de modelagem DW;
+b) carregar o DW com os indicadores educacionais;
+c) utilizar uma ferramenta de BI;
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+18
+
+Artefactum
+
+d) criar dashboards, com os indicadores;
+e) pesquisar a usabilidade da ferramenta de BI.
+Seguindo neste tema e em virtude dos resultados do produto criado nesta
+pesquisa, e pela busca de uma proposta de uma gestão escolar baseada no
+conhecimento dos seus dados escolares, e considerando os recursos tecnológicos
+disponíveis para proporcionar situações reais, com dados disponíveis para os
+gestores, a experiência com o produto confirmou a proposta de não demonstrar
+somente possibilidades de utilização das técnicas de Date Warehouse, para a
+construção de uma solução de BI. Pelo contrário, demonstrar, na prática, a grande
+valia que os dados públicos abertos proporcionam para a nossa sociedade e
+principalmente para a comunidade escolar.
+E, por fim, para responder à questão do projeto de “como auxiliar os gestores
+escolares a utilizarem os indicadores do INEP?”, o produto demonstrou à satisfação
+na sua utilização através de um site com todos estes indicadores.
+Com o objetivo de provocar a importância da ciência de dados na gestão
+educacional, espera-se que o projeto incentive os gestores na busca de soluções para
+as suas demandas. Diante disso, foi criado um produto que permitiu a interação deste
+volume de dados para os gestores escolares. As informações são dados tratados e é
+por meio da informação que os gestores podem tomar decisões assertivas, e, por isso,
+a reunião de informações dá lugar ao conhecimento, que se trata de um nível acima,
+pois é a compreensão da realidade de determinada informação.
+E para finalizar a resposta desta questão, foi aplicado o questionário de
+avaliação do produto, crendo que foi possível apontar um caminho prático na
+utilização de um DW. Conforme foi avaliado em outros projetos de dissertação,
+percebeu-se que todos apontavam somente em desenvolver e analisar técnicas de
+criação de um DW.
+Demonstrou, também, a concordância que os indicadores educacionais do
+INEP são importantes para a gestão escolar, que realmente existe uma dificuldade
+em acessar, extrair e utilizar os arquivos do INEP e que todas as questões
+relacionadas à visualização, layout e facilidade de manuseio com os indicadores
+através do produto superaram 70% de aprovação.
+Mediante o exposto, pode-se dizer que as experiências aplicadas com o
+produto contribuíram para promover a importância da base de dados do INEP, que
+contém informações importantes e que pode promover uma gestão participativa entras
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+19
+
+Artefactum
+
+as escolas, secretarias e as comunidades escolares. A partir da análise dessas
+informações, e indicadores, fica mais fácil realizar o acompanhamento e chegar à
+identificação de problemas na escola, como a evasão e o desempenho escolar, para,
+assim, criar ações para resolvê-los.
+Concluindo, vislumbra-se que há muito ainda para ser aprimorado em termos
+de estudos nas áreas de tecnologias, ciência de dados, gestão educacional e gestão
+escolar. Assim, pretende-se através deste artigo, divulgar e disponibilizar o produto
+da pesquisa para o meio educacional. Solicitamos a todos que acessem o site, deixem
+o seu comentário sobre a experiência com a ferramenta, o quanto o produto aqui
+apresentado, agregou valor para sua escola e para o seu trabalho como educador.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+20
+
+Artefactum
+
+REFERÊNCIAS
+ABRUCIO, F. L. A singularidade da gestão educacional. GV-Executivo, São Paulo,
+v. 17, n. 1, p. 16-19, 2018. Disponível em:
+http://bibliotecadigital.fgv.br/ojs/index.php/gvexecutivo/article/viewFile/74081/71074.
+Acesso em: 01 nov. 2018.
+AGUNE, R. M. et al. Governo aberto SP: disponibilização de bases de dados e
+informações em formato aberto. In: CONGRESSO CONSAD DE GESTÃO
+PÚBLICA, 3., 2010, Brasília. Anais [...]. Brasília: Consad, 2010. Disponível em:
+https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/controladoria_geral/arquiv
+os/C3_TP_GOVERNO%20ABERTO%20SP%20DISPONIBILIZACAO%20DE%20BA
+SES%20DE%20DADOS.pdf.>. Acesso em: 20 nov. 2020.
+BASSO, C. M. Algumas reflexões sobre o ensino mediado por computadores.
+2004. Disponível em: http://www.ufsm.br/lec/02_00/Cintia-L&C4.htm. Acesso em: 03
+abr. 2012.
+BRAGHITTONI, R. Business intelligence: implementar do jeito certo e a custo zero.
+São Paulo: Casa do Código, 2017.
+BRASIL. INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS
+ANÍSIO TEIXEIRA. Mulheres estão à frente da gestão escolar e da maior
+pesquisa estatística educacional do país. Brasília, 05 mar. 2020a. Disponível em:
+http://portal.inep.gov.br/artigo/-/asset_publisher/B4AQV9zFY7Bv/content/id/6842861.
+Acesso em: 28 abr. 2020.
+BRASIL. INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS
+ANÍSIO TEIXEIRA. Página Inicial. Disponível em:
+http://portal.inep.gov.br/web/guest/sobre-o-inep/institucional. Acesso em: 10 abr.
+2020b.
+BRASIL. Lei nº 12.527, de 18 de novembro de 2011. Regula o acesso a
+informações previsto no inciso XXXIII do art. 5º, no inciso II do § 3º do art. 37 e no §
+2º do art. 216 da Constituição Federal; altera a Lei nº 8.112, de 11 de dezembro de
+1990; revoga a Lei nº 11.111, de 5 de maio de 2005, e dispositivos da Lei nº 8.159,
+de 8 de janeiro de 1991; e dá outras providências. Diário Oficial da União: seção 1,
+Brasília, DF, p. 1, 18 nov. 2011. Disponível em:
+http://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm. Acesso em:
+06 nov. 2020.
+CALDEIRA, J. Dashboards - comunicar eficazmente a informação de gestão.
+São Paulo: Almedina, 2010.
+CALDEIRA, J. Monitorização da performance organizacional. Lisboa: Actual,
+2014.
+DALFOVO, O.; SCHUHMACHER, E. Observatório da educação: estudo de casos:
+da educação básica à pós-graduação. 1. ed. Blumenau: Edição do Autor, 2011.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
+
+21
+
+Artefactum
+
+FEW, S. Information Dashboard Design - the effective visual communication of
+data. Sebastopol: O'Really Media, 2006.
+MARCACINI, R. M. et al. Web@Cidadania: aplicativos sociais usando dados
+governamentais abertos. 1. ed. Scotts Valley: CreateSpace Independent Publishing
+Platform, 2016.
+MURILLO, M. Agile Data Warehousing and Business Intelligence in Action.
+ThoughtWorks Australia Pty. Ltd, Brisbane, 18 maio 2016. Disponível em:
+https://www.thoughtworks.com/insights/blog/agile-data-warehousing-and-businessintelligence-action. Acesso em: 14 abr. 2020.
+O QUE é BI Business Intelligence?. Siteware, [S. l.], 02 maio 2018. Disponível em:
+https://www.siteware.com.br/blog/gestao-estrategica/o-que-e-bi-businessintelligence/. Acesso em: 04 nov. 2020.
+PARO, VITOR HENRIQUE. Gestão democrática da escola pública. 4. ed. São
+Paulo: Cortez Editora, 2017.
+PESCARINI, T. Data Science: a ciência de dados avança na gestão educacional.
+Revista Educação, São Paulo, v. 263, 2020. Disponível em:
+https://revistaeducacao.com.br/2020/01/29/CIENCIA-DE-DADOS-GESTAO/. Acesso
+em: 22 mar. 2020.
+RIBEIRO, R. J. A boa política: ensaios sobre a democracia na era da internet. São
+Paulo: Companhia das Letras, 2017.
+SABHERWAL, R.; BECERRA-FERNANDEZ, I. Business Intelligence: practices,
+technologies, and management. Nova Jersey: John Wiley & Sons, 2013.
+SAMPAIO, D. Voltei à escola. Lisboa: Leya, 2012.
+SHARDA, R. et al. Business intelligence e análise de dados para gestão do
+negócio. 4. ed. Porto Alegre: Bookman, 2019.
+SILVA, L. A. Introdução à mineração de dados: com aplicações em R. 1. ed. Rio
+de Janeiro: Elsevier, 2016.
+SOUZA, W. P. S. et al. Data Warehouse como Instrumento de Gestão Estratégica.
+Revista de Administração & Ciências Contábeis, Belo Horizonte, v. 7, n. 1, p. 119, 2014. Disponível em:
+http://periodicos.redebatista.edu.br/index.php/ADMCC/article/view/52. Acesso em: 20
+nov. 2018.
+
+ISSN 1984-3852, v. 25, n. 16, 2026
