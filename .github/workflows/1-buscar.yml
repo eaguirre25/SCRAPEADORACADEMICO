@@ -60,7 +60,7 @@ jobs:
           SKIP_PDF_UPLOAD: "true"
           RECUPERAR_2026: "true"
           SKIP_EMAIL: "true"
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_NVO }}
           OPENALEX_DESDE: ${{ inputs.openalex_desde || '' }}
         run: |
           python main.py
@@ -123,7 +123,7 @@ jobs:
         timeout-minutes: 15
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_NVO }}
         run: |
           python scripts/backfill_openalex.py --apply --minutos 8
 
@@ -190,7 +190,7 @@ jobs:
           UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
           CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_NVO }}
           # Además de las novedades, baja los PDF de artículos anteriores que nunca se
           # intentaron. Usa hasta 4 horas; cuando no quedan pendientes, tarda minutos.
           PDF_RECOVER_MISSING: "true"

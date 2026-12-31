@@ -44,7 +44,7 @@ jobs:
           UNPAYWALL_EMAIL: ${{ secrets.UNPAYWALL_EMAIL }}
           CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_NVO }}
           LIMIT: ${{ inputs.limit || '1630' }}
         run: python -u scripts/recover_dec29_pdfs.py --publish --limit "$LIMIT"
       - name: Conservar progreso si falla la sincronización
