@@ -10,7 +10,22 @@ import fuentes_pdf
 import main
 from pdf_resolver import PdfResolver, RetryQueue, ojs_download_url, parse_page, parse_retry_after
 
-PDF = b"%PDF-1.4\n" + b"x" * 3000 + b"\n%%EOF"
+def sample_pdf():
+    data = bytearray(b"%PDF-1.4\n%" + b"x" * 1100 + b"\n")
+    offsets = []
+    for i, obj in enumerate([b"/Type /Catalog /Pages 2 0 R", b"/Type /Pages /Count 1 /Kids [3 0 R]",
+                             b"/Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources <<>>"], 1):
+        offsets.append(len(data))
+        data.extend(b"%d 0 obj\n<< %s >>\nendobj\n" % (i, obj))
+    start = len(data)
+    data.extend(b"xref\n0 4\n0000000000 65535 f \n")
+    for offset in offsets:
+        data.extend(b"%010d 00000 n \n" % offset)
+    data.extend(b"trailer\n<< /Root 1 0 R /Size 4 >>\nstartxref\n%d\n%%%%EOF\n" % start)
+    return bytes(data)
+
+
+PDF = sample_pdf()
 
 
 @pytest.fixture
@@ -179,8 +194,8 @@ def test_queue_attempt_limit_and_cleanup(tmp_path):
     one, two = {"record_id": "1", "title": "Á"}, {"record_id": "2", "title": "B"}
     queue.add(one, "http_403")
     queue.add(two, "sin_presupuesto")
-    assert [r["record_id"] for r in queue.due([one, two], set())] == ["2"]  # el 403 espera una semana
-    queue.rows["1"]["last_attempt"] = "2026-01-01"
+    assert [r["record_id"] for r in queue.due([one, two], set())] == ["2"]  # el 403 espera dos semanas
+    queue.rows["1"]["next_retry"] = queue.rows["1"]["last_attempt"] = "2026-01-01"
     queue.save()
     queue = RetryQueue(path, max_attempts=2)
     assert [r["record_id"] for r in queue.due([one, two], set())] == ["2", "1"]
@@ -254,7 +269,7 @@ def test_exhausted_articles_get_another_chance_months_later(tmp_path):
     one = {"record_id": "1", "title": "A"}
     queue.add(one, "http_404")
     assert queue.count("agotado") == 1 and queue.due([one], set()) == []
-    queue.rows["1"]["last_attempt"] = "2025-01-01"
+    queue.rows["1"]["next_retry"] = queue.rows["1"]["last_attempt"] = "2025-01-01"
     assert queue.due([one], set()) == [one]
 
 
@@ -300,7 +315,7 @@ def test_old_file_address_leads_to_the_current_one(web, make, tmp_path):
 
 @pytest.mark.parametrize("inside, found", [("Liderazgo directivo en escuelas secundarias rurales", True), ("Normas para autores de la revista", False)])
 def test_loose_pdf_is_kept_only_if_it_is_the_article(web, make, tmp_path, monkeypatch, inside, found):
-    monkeypatch.setattr(fuentes_pdf.shutil, "which", lambda name: "/usr/bin/pdftotext")
+    monkeypatch.setattr(fuentes_pdf.shutil, "which", lambda name: "/usr/bin/pdftotext" if name == "pdftotext" else None)
     monkeypatch.setattr(fuentes_pdf.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": inside.encode()})())
     web.routes["/n/5"] = html('<a href="/files/x.pdf">Descargar PDF</a>')
     web.routes["/files/x.pdf"] = (200, {}, PDF)

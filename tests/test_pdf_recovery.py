@@ -52,3 +52,48 @@ def test_corpus_is_split_joined_and_linked_without_losing_rows(tmp_path):
         joined = list(csv.DictReader(handle))
     assert [r["texto"] for r in joined] == [r["texto"] for r in rows]
     assert joined[3]["doi"] == "10.1/3" + "00000" and joined[3]["titulo"] == "Gestión escolar número 3" and joined[180]["doi"] == ""
+
+
+def test_pauses_expire_and_resolvers_are_independent():
+    import time
+    from pdf_resolver import PdfResolver, ID_RESOLVERS
+    resolver = PdfResolver({})
+    for host in [*ID_RESOLVERS, "example.org", "api.openalex.org"]:
+        for _ in range(10):
+            resolver._note_failure(host)
+    assert not ID_RESOLVERS.intersection(resolver._paused_until)
+    for host, limit in [("example.org", 600), ("api.openalex.org", 180)]:
+        assert 0 < resolver._paused_until[host] - time.monotonic() <= limit
+
+
+def test_retry_dates_survive_restart(tmp_path):
+    from datetime import date, timedelta
+    from pdf_resolver import RetryQueue, HOST_PAUSED, ANTIBOT
+    path = tmp_path / "queue.csv"
+    path.write_text("record_id,attempts,last_attempt,last_reason,status\nr1,1,2026-01-01,http_404,pendiente\n")
+    queue = RetryQueue(path)
+    assert queue.rows["r1"]["next_retry"] == "2026-01-03"
+    assert queue.add(record(2), HOST_PAUSED) == 0
+    queue.add(record(3), ANTIBOT)
+    queue.save()
+    saved = RetryQueue(path)
+    assert saved._ready(saved.rows["r2"])
+    assert saved.rows["r3"]["next_retry"] == (date.today() + timedelta(days=14)).isoformat()
+
+
+def test_truncated_pdf_is_rejected(tmp_path):
+    from pdf_resolver import is_local_pdf
+    f = tmp_path / "bad.pdf"
+    f.write_bytes(b"%PDF-1.4" + b"x" * 2000)
+    assert not is_local_pdf(f)
+
+
+def test_local_locations(tmp_path, monkeypatch):
+    from pdf_resolver import cached_locations
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "data").mkdir()
+    with gzip.open("data/openalex_oa_locations.csv.gz", "wt") as f:
+        f.write("record_id,pdf_urls\nr1,https://example.org/a.pdf\n")
+    cached_locations.cache_clear()
+    assert cached_locations()["r1"] == ["https://example.org/a.pdf"]
+    cached_locations.cache_clear()

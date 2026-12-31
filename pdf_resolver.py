@@ -8,7 +8,9 @@ bloqueo (403, CAPTCHA, desafío anti-bot) registra el motivo y no insiste.
 """
 from __future__ import annotations
 
-import csv
+import csv, gzip, random, shutil, subprocess
+from functools import lru_cache
+from datetime import timedelta
 import json
 import os
 import re
@@ -103,7 +105,35 @@ def is_local_pdf(path: Path) -> bool:
     if not path.exists():
         return False
     with path.open("rb") as handle:
-        return has_pdf_signature(handle.read(1024))
+        if not has_pdf_signature(handle.read(1024)):
+            return False
+        handle.seek(max(0, path.stat().st_size - 4096))
+        if b"%%EOF" not in handle.read():
+            return False
+    if not shutil.which("pdfinfo"):
+        return True
+    try:
+        info = subprocess.run(["pdfinfo", str(path.resolve())], capture_output=True, timeout=15,
+                              env={**os.environ, "LC_ALL": "C"})
+        return info.returncode == 0 and bool(re.search(rb"(?m)^Pages:\s+[1-9]", info.stdout))
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+@lru_cache(maxsize=1)
+def cached_locations():
+    locations = {}
+    path = Path("data/openalex_oa_locations.csv.gz")
+    if path.exists():
+        try:
+            with gzip.open(path, "rt", encoding="utf-8-sig") as f:
+                for row in csv.DictReader(f):
+                    urls = [u for u in row.get("pdf_urls", "").split() if u.startswith("https://")]
+                    if urls and row.get("record_id"):
+                        locations[row["record_id"]] = urls
+        except (OSError, EOFError, UnicodeError, csv.Error):
+            return {}
+    return locations
 
 
 def ojs_download_url(url: str) -> str:
@@ -363,7 +393,8 @@ class PdfResolver:
             self._note_failure(host)
             raise error from None
         if response.status_code < 400:
-            self._failures.pop(host, None)
+            with self._lock:
+                self._failures.pop(host, None)
         return response
 
     @staticmethod
@@ -380,10 +411,15 @@ class PdfResolver:
         return FetchError("url_invalida")
 
     def _note_failure(self, host: str) -> None:
+        if host in ID_RESOLVERS:
+            return
         with self._lock:
             self._failures[host] = self._failures.get(host, 0) + 1
             if self._failures[host] >= HOST_FAILURE_LIMIT:
-                self._paused_until[host] = float("inf")
+                base, cap = (15, 180) if host in API_DELAYS else (30, 600)
+                level = min(5, self._failures[host] - HOST_FAILURE_LIMIT)
+                delay = min(cap, base * 3 ** level * random.uniform(0.9, 1.1))
+                self._paused_until[host] = max(self._paused_until.get(host, 0), time.monotonic() + delay)
 
     @staticmethod
     def _origin(url: str) -> str:
@@ -435,7 +471,8 @@ class PdfResolver:
         retry_after = parse_retry_after(response.headers.get("retry-after"))
         if status in TRANSIENT_HTTP:
             if retry_after is not None and retry_after > self.max_retry_after:
-                self._paused_until[host] = time.monotonic() + retry_after
+                with self._lock:
+                    self._paused_until[host] = max(self._paused_until.get(host, 0), time.monotonic() + retry_after)
                 raise FetchError(reason)
             raise FetchError(reason, retries=2, retry_after=retry_after)
         raise FetchError(reason)
@@ -559,6 +596,8 @@ class PdfResolver:
                     raise FetchError("pdf_incompleto", retries=1)
                 if size < MIN_PDF_BYTES:
                     raise FetchError("pdf_demasiado_chico")
+                if not is_local_pdf(temporary):
+                    raise FetchError("pdf_incompleto", retries=1)
                 temporary.replace(dest)
             finally:
                 temporary.unlink(missing_ok=True)
@@ -748,7 +787,7 @@ class PdfResolver:
                     return True
             return False
 
-        done = done or look_up((("openalex", self.openalex_urls), ("unpaywall", self.unpaywall_urls)))
+        done = done or look_up((("openalex-cache", lambda r: cached_locations().get(r.get("record_id"), [])), ("openalex", self.openalex_urls), ("unpaywall", self.unpaywall_urls)))
         # La página del artículo solo se consulta si consta que es de acceso abierto.
         if not done and found_open:
             done = attempt(_unique([page, doi_url]), "página del artículo")
@@ -778,11 +817,11 @@ class RetryQueue:
     """CSV con los PDF no conseguidos. Los agotados se conservan como constancia."""
 
     FIELDS = ["record_id", "title", "doi", "pdf_url", "attempts", "last_reason",
-              "first_failed", "last_attempt", "status"]
+              "first_failed", "last_attempt", "status", "next_retry"]
 
-    # Días de espera: un error pasajero vuelve en la próxima corrida; un PDF que no está, a la
-    # semana y después al mes; los agotados, cada cuatro meses, porque los embargos vencen y las revistas migran.
-    FIRST_WAIT_DAYS, WAIT_DAYS, EXHAUSTED_WAIT_DAYS = 6, 30, 120
+    # Días de espera: un error pasajero vuelve en la próxima corrida; un PDF que no está, a los
+    # dos días y después al mes; los agotados, cada cuatro meses, porque los embargos vencen y las revistas migran.
+    FIRST_WAIT_DAYS, WAIT_DAYS, EXHAUSTED_WAIT_DAYS = 2, 30, 120
 
     def __init__(self, path: Path, max_attempts: int = 4) -> None:
         self.path = path
@@ -793,6 +832,7 @@ class RetryQueue:
                 for row in csv.DictReader(handle):
                     row = {name: row.get(name) or "" for name in self.FIELDS}
                     row["attempts"] = int(row["attempts"]) if row["attempts"].isdigit() else 0
+                    row["next_retry"] = row["next_retry"] or self._next(row)
                     self.rows[self.key(row)] = row
 
     @staticmethod
@@ -809,6 +849,7 @@ class RetryQueue:
             row["attempts"] += 1
             row["last_attempt"] = today
         row["status"] = "agotado" if row["attempts"] >= self.max_attempts else "pendiente"
+        row["next_retry"] = self._next(row)
         return row["attempts"]
 
     def discard(self, record: Dict[str, Any]) -> None:
@@ -841,14 +882,26 @@ class RetryQueue:
                 selected.append((row["attempts"], row["last_attempt"], len(selected), current))
         return [item[-1] for item in sorted(selected, key=lambda item: item[:3])]
 
-    def _ready(self, row: Dict[str, Any]) -> bool:
+    def _next(self, row):
+        reason = row["last_reason"]
         try:
-            days = (date.today() - date.fromisoformat(row["last_attempt"])).days
+            last = date.fromisoformat(row["last_attempt"])
         except ValueError:
-            return True
+            last = date.today()
+        if reason in FREE_REASONS:
+            return date.today().isoformat()
         if row["status"] == "agotado":
-            return days >= self.EXHAUSTED_WAIT_DAYS
-        return row["last_reason"] in TRANSIENT_REASONS | FREE_REASONS or days >= (self.FIRST_WAIT_DAYS if row["attempts"] < 2 else self.WAIT_DAYS)
+            delay = self.EXHAUSTED_WAIT_DAYS
+        elif reason in {ANTIBOT, ROBOTS, "http_401", "http_403"}:
+            delay = 14
+        elif reason in TRANSIENT_REASONS:
+            delay = 0 if row["attempts"] < 2 else 2 ** min(4, row["attempts"] - 1)
+        else:
+            delay = self.FIRST_WAIT_DAYS if row["attempts"] < 2 else self.WAIT_DAYS
+        return (last + timedelta(days=delay)).isoformat()
+
+    def _ready(self, row):
+        return (row.get("next_retry") or self._next(row)) <= date.today().isoformat()
 
     def count(self, status: str) -> int:
         return sum(row["status"] == status for row in self.rows.values())

@@ -1784,8 +1784,9 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
     print(f"PDFs pendientes de corridas anteriores: {len(retries)}")
     # Artículos que entraron sin que se intentara bajar su PDF (p. ej. la carga masiva de octubre de 2026).
     recovery: List[Dict[str, Any]] = []
+    live_names = uploader.existing_names() if hasattr(uploader, "existing_names") else set()
+    known = PdfsEnDrive((r for r in leer_manifiesto() if r.get("filename") in live_names), live_names)
     if env_flag("PDF_RECOVER_MISSING"):
-        known = PdfsEnDrive(leer_manifiesto(), uploader.existing_names() if hasattr(uploader, "existing_names") else ())
         recovery = records_missing_pdf(read_all_records(), known, {queue.key(r) for r in all_records} | set(queue.rows))
     report["recovery"]["records_considered"] = len(recovery)
     print(f"Artículos sin PDF que nunca se intentaron: {len(recovery)}")
@@ -1815,7 +1816,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
         })
 
     def in_drive(job: Tuple[Dict[str, Any], Dict[str, Any]]) -> bool:
-        return bool(uploader and hasattr(uploader, "exists") and uploader.exists(build_pdf_filename(job[0])))
+        return bool(uploader and (known.buscar(job[0]) or (hasattr(uploader, "exists") and uploader.exists(build_pdf_filename(job[0])))))
 
     def finish(record: Dict[str, Any], totals: Dict[str, Any], result: Optional[PdfResult]) -> None:
         """Anota el resultado y sube el archivo. Corre siempre en el hilo principal."""
@@ -1828,7 +1829,7 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
             "pdf_url": record.get("pdf_url", ""),
             "drive_status": "not_configured",
         }
-        if result is None:
+        if result is None or (result.path and in_drive((record, totals))):
             totals["with_pdf_url"] += 1
             totals["already_in_drive"] += 1
             item["drive_status"] = "already_exists"
@@ -1855,7 +1856,8 @@ def bulk_download_and_upload(uploader: Optional[Any]) -> None:
             report["sources"][result.source] = report["sources"].get(result.source, 0) + 1
         if uploader:
             try:
-                uploaded = bool(uploader.upload(result.path))
+                item["drive_file_id"] = uploader.upload(result.path) or ""
+                uploaded = bool(item["drive_file_id"])
                 item["drive_status"] = "uploaded" if uploaded else "failed"
             except Exception as exc:
                 print(f"  Error subiendo a Drive: {exc}")

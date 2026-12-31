@@ -1,6 +1,9 @@
 name: 2 · Extraer textos de los PDF
 
 on:
+  push:
+    branches: [main]
+    paths: ["recuperacion/extraer-textos.txt"]
   workflow_call:
   workflow_dispatch:
 
