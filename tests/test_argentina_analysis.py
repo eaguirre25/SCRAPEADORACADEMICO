@@ -1,3 +1,4 @@
+from datetime import date
 import importlib.util
 import json
 from pathlib import Path
@@ -16,9 +17,9 @@ def test_year_and_geographic_decisions_are_separate():
     assert check['evidence'][0]['field']=='title'
     r['publication_year']='2019'
     assert not argentina.screening(r,settings,{'test-1':{'decision':'include'}})['modeled']
-    r['publication_year']='2026'
+    r['publication_year']=str(date.today().year)
     assert argentina.screening(r,settings,{})['modeled']
-    r['publication_year']='2027'
+    r['publication_year']=str(date.today().year+1)
     assert not argentina.screening(r,settings,{})['modeled']
 
 def test_repository_is_not_study_country_and_missing_is_reviewable():
@@ -34,7 +35,7 @@ def test_exported_network_and_model_account_for_every_candidate():
     data=json.loads(path.read_text());candidates=[d for d in data['documents']if d['modeled']]
     assert len(candidates)==data['manifest']['modeled_candidates']==len(data['network']['nodes'])
     assert len({d['document_id']for d in candidates})==len(candidates)
-    assert all(2020<=int(d['publication_year'])<=2026 for d in candidates)
+    assert all(2020<=int(d['publication_year'])<=date.today().year for d in candidates)
     if data['status']=='fitted':
         assert sum(int(t['document_count'])for t in data['topics'])+data['outliers']==len(candidates)
         assert all(d['assignment'].get('model')=='BERTopic-ARGENTINA-2020-2026' for d in candidates)
