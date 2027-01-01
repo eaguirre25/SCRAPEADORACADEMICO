@@ -23,8 +23,6 @@ from googleapiclient.http import MediaFileUpload
 
 log = logging.getLogger(__name__)
 
-SCOPES = ["https://www.googleapis.com/auth/drive.file"]
-
 
 class DriveUploader:
     """Sube archivos a Google Drive usando OAuth2 (cuenta de usuario)."""
@@ -38,13 +36,14 @@ class DriveUploader:
         client_secret = os.environ["GOOGLE_CLIENT_SECRET"]
         refresh_token = os.environ["GOOGLE_REFRESH_TOKEN"]
 
+        # Sin pedir un alcance: vale todo lo autorizado al crear el token. Con drive.file solo se ven
+        # los archivos que subió la propia aplicación; para el resto hace falta drive.readonly.
         creds = Credentials(
             token=None,
             refresh_token=refresh_token,
             token_uri="https://oauth2.googleapis.com/token",
             client_id=client_id,
             client_secret=client_secret,
-            scopes=SCOPES,
         )
         # Refresca el access token automáticamente
         creds.refresh(Request())
