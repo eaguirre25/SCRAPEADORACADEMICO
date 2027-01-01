@@ -47,6 +47,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y \
             r-base \
+            r-base-dev \
+            gfortran \
+            libblas-dev \
+            liblapack-dev \
             libcurl4-openssl-dev \
             libssl-dev \
             libxml2-dev \
@@ -63,12 +67,16 @@ jobs:
         run: |
           sudo Rscript -e "
             options(repos = c(CRAN = 'https://cloud.r-project.org'))
-            install.packages(c(
+            paquetes <- c(
               'stm', 'tm', 'SnowballC',
               'readr', 'dplyr', 'tidyr',
               'ggplot2', 'scales', 'stringr',
               'yaml', 'jsonlite', 'digest', 'testthat'
-            ))
+            )
+            install.packages(paquetes)
+            # install.packages solo avisa si algo no compila: cortar acá y no media hora después.
+            faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(faltan)) stop('No se instalaron: ', paste(faltan, collapse = ', '))
             cat('Paquetes OK\n')
           "
 
