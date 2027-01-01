@@ -243,3 +243,25 @@ def test_published_model_keeps_its_fit_corpus():
     model = ROOT / "output/topic_models/bertopic/metadata_multilingual/preferred_solution"
     expected = json.loads((model / "effective_configuration.json").read_text(encoding="utf-8"))["corpus_hash"]
     assert hashlib.sha256(gzip.decompress((model / "fit_corpus.csv.gz").read_bytes())).hexdigest() == expected
+
+
+def test_al_rearmar_no_queda_la_serie_temporal_de_la_solucion_anterior(tmp_path, monkeypatch):
+    """Con la numeración vieja, align_topic_versions no encuentra el tema y se pierden horas de cálculo."""
+    import json
+    import sys
+
+    from scripts import run_bertopic
+
+    solucion = tmp_path / "bertopic/metadata_multilingual/preferred_solution"
+    solucion.mkdir(parents=True)
+    (solucion / "topics_over_time.csv").write_text("topic_id,year\n76,2020\n", encoding="utf-8")
+    elegido = {"n_neighbors": 5, "n_components": 5, "min_dist": 0, "min_cluster_size": 9, "min_samples": 3,
+               "cluster_selection_method": "eom"}
+    (solucion.parent / "selected_parameters.json").write_text(json.dumps({"selected": elegido}), encoding="utf-8")
+    config = {"paths": {"output_root": str(tmp_path)}, "bertopic": {"umap": {}, "hdbscan": {}}}
+    monkeypatch.setattr(run_bertopic, "load_config", lambda *_: config)
+    monkeypatch.setattr(run_bertopic, "run_bertopic", lambda *_, **__: {})
+    monkeypatch.setattr(sys, "argv", ["run_bertopic.py", "--use-selected-parameters",
+                                      "--output-name", "metadata_multilingual/preferred_solution"])
+    run_bertopic.main()
+    assert not (solucion / "topics_over_time.csv").exists()

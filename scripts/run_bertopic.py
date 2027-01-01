@@ -53,6 +53,8 @@ def main() -> None:
     if args.use_selected_parameters and args.corpus_unit == "metadata":
         base = Path(config["paths"]["output_root"]) / "bertopic" / args.search_output_name
         preferred = Path(config["paths"]["output_root"]) / "bertopic" / (args.output_name or "metadata_multilingual")
+        # Lo escribe después evaluate_topic_models.py: el de la solución anterior tiene otra numeración.
+        (preferred / "topics_over_time.csv").unlink(missing_ok=True)
         effective = preferred / "effective_configuration.json"
         if effective.exists():
             shutil.copy2(effective, base / "effective_configuration.json")
