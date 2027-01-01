@@ -31,7 +31,7 @@ def corpus_index() -> dict[str, dict]:
         return idx
     with opener() as f:
         for r in csv.DictReader(f):
-            k = key(r.get('doi'))
+            k = key(r.get('doi')) or s(r.get('doi'))  # sin DOI, el identificador del registro
             if not k: continue
             idx[k] = {
                 'text_status': s(r.get('status')) or ('ok' if s(r.get('texto')) else ''),
@@ -54,7 +54,7 @@ def records():
     keyword_rules = read_rules()
     for r in raw:
         doi = key(r.get('doi'))
-        c = cidx.get(doi, {})
+        c = cidx.get(doi or s(r.get('record_id')), {})
         title = clean_title(r.get('title')) or '[Sin título]'
         url = safe_url(r.get('url')) or (f'https://doi.org/{doi}' if doi else '')
         out.append({

@@ -89,7 +89,7 @@ Sobre los datos de `main` del 4 de octubre de 2026, el maestro pasa de 4.359 a 4
 
 El orden de los pasos está en el [README](../README.md). BERTopic queda congelado: solo se reajusta con la opción «reajustar_bertopic». Para que no queden datos de corridas anteriores:
 
-- `docs/textos/` publica solo textos de trabajos del maestro vigente y borra los demás.
+- `docs/textos/` publica, completos y comprimidos (`.txt.gz`), los textos de trabajos del maestro vigente, tengan o no DOI, y borra los demás.
 - `config/publicacion_textos.json` decide cuánto texto se publica. Con `"modo": "completo"` (valor actual) sale el texto completo de todos los artículos con PDF. Con `"modo": "segun_licencia"`, solo el de los que declaran una licencia de la lista; el resto muestra un extracto y el enlace a la fuente. `python licencias_textos.py` cuenta las licencias sin escribir nada. Cambiar el modo no borra lo ya publicado del historial de git ni toca `data/corpus.csv.gz` o los PDF de Drive.
 - La columna `license` del maestro guarda la licencia que informa OpenAlex. Vacía significa «desconocida», no «libre»; `is_oa` solo indica que el trabajo se puede leer gratis.
 - La base del asistente IA (`docs/fulltext_knowledge_base.json`) se reconstruye en cada regeneración y `update_assistant_counts.py` actualiza las cifras escritas en `docs/asistente_ia.html`.

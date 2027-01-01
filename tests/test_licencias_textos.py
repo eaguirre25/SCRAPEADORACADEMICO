@@ -87,8 +87,34 @@ def test_los_generadores_respetan_la_configuracion(tmp_path, modo, cerrado_compl
     biblioteca = {a["doi"]: a for a in json.loads((tmp_path / "docs/library_articles.json").read_text(encoding="utf-8"))}
     kb = {a["doi"]: a for a in json.loads((tmp_path / "docs/fulltext_knowledge_base.json").read_text(encoding="utf-8"))}
     for doi, completo in (("10.1/libre", True), ("10.1/cerrado", cerrado_completo)):
-        publicado = (tmp_path / "docs" / biblioteca[doi]["text_file"]).read_text(encoding="utf-8")
+        publicado = gzip.decompress((tmp_path / "docs" / biblioteca[doi]["text_file"]).read_bytes()).decode("utf-8")
         assert (publicado == dois[doi]) is completo
         assert ("FINAL" in publicado) is completo and ("FINAL" in "".join(kb[doi]["paragraphs"])) is completo
         assert ("text_partial" in biblioteca[doi]) is not completo and kb[doi]["has_fulltext"] is completo
         assert completo or publicado.endswith(f"https://doi.org/{doi}]")
+
+
+def test_se_publican_los_textos_sin_doi(tmp_path):
+    ident = "https://openalex.org/W123"
+    (tmp_path / "data").mkdir()
+    (tmp_path / "docs/textos").mkdir(parents=True)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/keyword_thesaurus.csv").write_bytes((ROOT / "config/keyword_thesaurus.csv").read_bytes())
+    (tmp_path / "docs/textos/viejo.txt").write_text("versión anterior sin comprimir", encoding="utf-8")
+    with gzip.open(tmp_path / "data/corpus.csv.gz", "wt", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["filename", "doi", "texto", "paginas", "status"])
+        w.writerow(["a.pdf", ident, LIBRE, 7, "ok"])
+        w.writerow(["b.pdf", "https://openalex.org/W999", LIBRE, 7, "ok"])
+    with (tmp_path / "data/master_records.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["record_id", "doi", "title"])
+        w.writerow([ident, "", "T"])
+    for script in ("generate_research_library.py", "generate_corpus_text_files.py"):
+        subprocess.run([sys.executable, str(ROOT / script)], cwd=tmp_path, check=True, capture_output=True,
+                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    [articulo] = json.loads((tmp_path / "docs/library_articles.json").read_text(encoding="utf-8"))
+    assert (articulo["text_status"], articulo["pages"], articulo["doi"]) == ("ok", "7", "")
+    [archivo] = (tmp_path / "docs/textos").iterdir()  # ni el de otro registro ni el viejo
+    assert articulo["text_file"] == f"textos/{archivo.name}"
+    assert gzip.decompress(archivo.read_bytes()).decode("utf-8") == LIBRE

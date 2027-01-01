@@ -18,7 +18,7 @@ js=r'''
   async function corpusText(a){
     if(!a.text_file)return'';
     if(textCache[a.text_file]!==undefined)return textCache[a.text_file];
-    try{const r=await fetch(a.text_file,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();textCache[a.text_file]=t;return t}catch(err){console.warn('No se pudo cargar texto completo',err);textCache[a.text_file]='';return''}
+    try{const r=await fetch(a.text_file,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=a.text_file.endsWith('.gz')?await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text():await r.text();textCache[a.text_file]=t;return t}catch(err){console.warn('No se pudo cargar texto completo',err);textCache[a.text_file]='';return''}
   }
   function driveUrl(a){return a.drive_preview_url||(a.drive_file_id?'https://drive.google.com/file/d/'+encodeURIComponent(a.drive_file_id)+'/preview':'')}
   function directPdf(a){return a.pdf_url||a.url||''}
