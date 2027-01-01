@@ -36,7 +36,7 @@ def read(path):
         return list(csv.DictReader(stream))
 
 
-def candidates(baseline, master, queue, history, known):
+def candidates(baseline, master, queue, history, known, extraordinary_sin_url=False):
     ambiguous = ambiguous_pdf_names(master.values())
     selected = []
     for initial in baseline:
@@ -49,7 +49,10 @@ def candidates(baseline, master, queue, history, known):
             continue
         if row['last_reason'] in RESTRICTED | {'otro_documento', 'revisar_identidad'}:
             continue
-        if not queue._ready(row):
+        if extraordinary_sin_url:
+            if row['last_reason'] != 'sin_url' or int(row['attempts']) != 1:
+                continue
+        elif not queue._ready(row):
             continue
         record = master[key]
         if clave(build_pdf_filename(record)) in ambiguous or known.buscar(record):
@@ -128,14 +131,14 @@ def run(args):
     history = {r['record_id']:r for r in read(LOG)} if LOG.exists() else {}
     queue = RetryQueue(QUEUE)
     known = PdfsEnDrive(read(DATA/'drive_manifest.csv'), uploader.existing_names())
-    jobs = candidates(baseline, master, queue, history, known)[:args.limit]
+    jobs = candidates(baseline, master, queue, history, known, args.extraordinary_sin_url)[:min(args.limit, 559) if args.extraordinary_sin_url else args.limit]
     deadline = time.monotonic() + args.minutes*60
     resolver = build_pdf_resolver(deadline)
     run_id = os.getenv('GITHUB_RUN_ID','local')
     counts = Counter(uploaded=0, duplicates=0, review=0, failed=0, deferred=0)
     def checkpoint(phase):
         totals = Counter(r['result'] for r in history.values())
-        summary = dict(updated_at=now(), run_id=run_id, phase=phase, eligible=len(jobs),
+        summary = dict(updated_at=now(), run_id=run_id, phase=phase, extraordinary_sin_url=args.extraordinary_sin_url, eligible=len(jobs),
                        processed=sum(counts.values()), remaining=len(ids.intersection(queue.rows)),
                        total_uploaded=totals['uploaded'], total_duplicates=totals['duplicates'], **counts)
         temporary = LOG.with_suffix('.tmp')
@@ -188,6 +191,8 @@ if __name__ == '__main__':
     parser.add_argument('--minutes', type=int, default=45, choices=range(1,46))
     parser.add_argument('--limit', type=int, default=1630)
     parser.add_argument('--publish', action='store_true')
+    parser.add_argument('--extraordinary-sin-url', action='store_true',
+                        help='Solo sin_url del lote original con un intento; adelanta la fecha una vez.')
     opts = parser.parse_args()
     if not 1 <= opts.limit <= 1630 or (opts.publish and os.getenv('GITHUB_ACTIONS') != 'true'):
         parser.error('Límite fuera de rango o publicación fuera de Actions')
