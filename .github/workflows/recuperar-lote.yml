@@ -46,7 +46,12 @@ jobs:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY || secrets.OPENALEX_NUEVO || secrets.OPENALEX_NVO }}
           LIMIT: ${{ inputs.limit || '1630' }}
-        run: python -u scripts/recover_dec29_pdfs.py --publish --limit "$LIMIT"
+        run: |
+          extra=()
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]] && grep -Fxq "extraordinary-sin-url:2027-01-01" recuperacion/reintentar-lote.txt; then
+            extra+=(--extraordinary-sin-url)
+          fi
+          python -u scripts/recover_dec29_pdfs.py --publish --limit "$LIMIT" "${extra[@]}"
       - name: Conservar progreso si falla la sincronización
         if: failure()
         uses: actions/upload-artifact@v4
