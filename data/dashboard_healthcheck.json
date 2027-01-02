@@ -1,25 +1,25 @@
 {
-  "generated_at_utc": "2027-01-01T18:25:09.082422+00:00",
+  "generated_at_utc": "2027-01-02T03:58:02.816733+00:00",
   "dashboard": {
     "path": "docs/index.html",
     "exists": true,
-    "size_bytes": 353698
+    "size_bytes": 347774
   },
   "article_table": {
     "path": "docs/articulos.html",
     "exists": true,
-    "size_bytes": 61298309
+    "size_bytes": 62264306
   },
   "records": {
-    "master_high_relevance": 15675,
+    "master_high_relevance": 15848,
     "review": 0,
-    "rejected": 3876
+    "rejected": 4057
   },
   "stm_inputs_outputs": {
     "corpus": {
       "path": "data/corpus.csv.gz",
       "exists": true,
-      "size_bytes": 229877331
+      "size_bytes": 237621768
     },
     "tabla_topicos": {
       "path": "output/tabla_topicos.csv",
@@ -45,7 +45,7 @@
   "stm_status": "ok",
   "note": "El workflow operativo genera docs/index.html desde data/master_records.csv. El STM requiere data/corpus.csv.gz y salida R en output/. Si esos archivos faltan, el dashboard de tres columnas funciona, pero la capa STM no queda actualizada.",
   "integrity": {
-    "records": 15675,
+    "records": 15848,
     "duplicate_identifiers": {
       "doi": 0,
       "record_id": 0
@@ -55,51 +55,51 @@
     "missing_titles": 0,
     "missing_years": 0,
     "export_counts": {
-      "dashboard": 15675,
-      "article_table": 15675,
-      "library": 15675
+      "dashboard": 15848,
+      "article_table": 15848,
+      "library": 15848
     },
     "models": {
       "bertopic-macros": {
-        "modeled": 11968,
-        "assigned": 7230,
-        "outliers": 4738,
-        "not_modeled": 3707,
+        "modeled": 12277,
+        "assigned": 7321,
+        "outliers": 4956,
+        "not_modeled": 3571,
         "unlinked": 0
       },
       "bertopic-subtopics": {
-        "modeled": 11968,
-        "assigned": 4706,
+        "modeled": 12277,
+        "assigned": 5088,
         "outliers": 0,
-        "not_modeled": 10969,
+        "not_modeled": 10760,
         "unlinked": 0
       },
       "stm-es": {
-        "modeled": 3077,
-        "assigned": 3077,
+        "modeled": 3109,
+        "assigned": 3109,
         "outliers": 0,
-        "not_modeled": 12598,
+        "not_modeled": 12739,
         "unlinked": 0
       },
       "stm-en": {
-        "modeled": 7305,
-        "assigned": 7305,
+        "modeled": 7374,
+        "assigned": 7374,
         "outliers": 0,
-        "not_modeled": 8370,
+        "not_modeled": 8474,
         "unlinked": 0
       },
       "stm-pt": {
-        "modeled": 1688,
-        "assigned": 1688,
+        "modeled": 1698,
+        "assigned": 1698,
         "outliers": 0,
-        "not_modeled": 13987,
+        "not_modeled": 14150,
         "unlinked": 0
       },
       "legacy-stm": {
         "modeled": 863,
         "assigned": 750,
         "outliers": 0,
-        "not_modeled": 14925,
+        "not_modeled": 15098,
         "unlinked": 109
       }
     },

@@ -4,9 +4,9 @@
       "id": "content",
       "label": "Semejanza de contenido",
       "file": "edges-content.json",
-      "edges": 6694,
-      "connected": 6703,
-      "isolated": 8972,
+      "edges": 6747,
+      "connected": 6760,
+      "isolated": 9088,
       "method": "TF-IDF de título y resumen (palabras y pares de palabras, sin vocabulario general del campo), coseno, vecinos recíprocos k=5, mínimo 2 palabras compartidas. Casi no une textos en idiomas distintos. Exploratorio, sin validación humana.",
       "threshold": 0.2
     },
@@ -14,10 +14,10 @@
       "id": "citation",
       "label": "Citas y referencias compartidas",
       "file": "edges-citation.json",
-      "edges": 40377,
-      "connected": 8526,
-      "isolated": 7149,
-      "method": "Citas directas (peso 1) y acoplamiento bibliográfico (coseno de Salton, mínimo 2 referencias compartidas y 5 por documento, hasta 10 por documento) con referencias de OpenAlex; 11920 registros con referencias.",
+      "edges": 41238,
+      "connected": 8652,
+      "isolated": 7196,
+      "method": "Citas directas (peso 1) y acoplamiento bibliográfico (coseno de Salton, mínimo 2 referencias compartidas y 5 por documento, hasta 10 por documento) con referencias de OpenAlex; 12085 registros con referencias.",
       "threshold": 0.1
     }
   ]
