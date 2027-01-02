@@ -11,6 +11,7 @@ Es preferible mostrar "PDF sin vincular" antes que abrir un trabajo incorrecto.
 """
 import csv, json, re, unicodedata
 from difflib import SequenceMatcher
+from collections import defaultdict
 from pathlib import Path
 
 from vinculos_pdf import PdfsEnDrive
@@ -103,10 +104,37 @@ def strict_score(a,r):
     auth_overlap=(sum(1 for t in at if t in hay)/len(at)) if at else 0.0
     return min(1.0, 0.88*title_score + 0.12*auth_overlap)
 
+LINK_FIELDS=('drive_file_id','drive_preview_url','drive_open_url','drive_filename','drive_match_method','drive_match_score')
+
+def revisar_vinculos(articles, manifest):
+    """Suspende solo vínculos dudosos. Conserva todos los artículos y archivos."""
+    groups=defaultdict(list)
+    for a in articles:
+        if a.get('drive_file_id'):
+            groups[a['drive_file_id']].append(a)
+    file_dois={r.get('drive_file_id'):doi_norm(r.get('doi')) for r in manifest}
+    conflicts=[]
+    for fid, group in groups.items():
+        file_doi=file_dois.get(fid,'')
+        article_dois={doi_norm(a.get('doi')) for a in group} - {''}
+        shared_conflict=len(article_dois)>1
+        for a in group:
+            d=doi_norm(a.get('doi'))
+            mismatch=bool(file_doi and d and file_doi!=d)
+            if not mismatch and not (shared_conflict and (not file_doi or d!=file_doi)):
+                continue
+            conflicts.append({'record_id':a.get('record_id',''), 'doi':d,
+                              'drive_file_id':fid,'drive_doi':file_doi,
+                              'reason':'doi_incompatible' if mismatch else 'archivo_compartido_doi_distintos'})
+            for key in LINK_FIELDS:
+                a.pop(key,None)
+            a['drive_link_review']='Identidad bibliográfica pendiente de verificar'
+    return conflicts
+
 linked=0; strict_linked=0; ambiguous=0; unmatched=0
 for a in articles:
     # limpiar cualquier vínculo heredado de builds previos antes de recalcular
-    for k in ('drive_file_id','drive_preview_url','drive_open_url','drive_filename','drive_match_method','drive_match_score'):
+    for k in (*LINK_FIELDS,'drive_link_review'):
         a.pop(k,None)
 
     m=None; method=''; score=0.0
@@ -118,6 +146,8 @@ for a in articles:
     elif rows:
         candidates=[]
         for r in rows:
+            if d and doi_norm(r.get('doi')) and d!=doi_norm(r.get('doi')):
+                continue
             sc=strict_score(a,r)
             if sc>0: candidates.append((sc,r))
         candidates.sort(key=lambda x:x[0], reverse=True)
@@ -142,5 +172,13 @@ for a in articles:
     else:
         unmatched+=1
 
+conflicts=revisar_vinculos(articles,rows)
+linked=sum(bool(a.get('drive_file_id')) for a in articles)
+strict_linked=sum(a.get('drive_match_method')=='strict_title_author_year' for a in articles)
+unmatched=len(articles)-linked
+audit=Path('docs/data/drive_link_conflicts.json')
+audit.parent.mkdir(parents=True,exist_ok=True)
+audit.write_text(json.dumps({'linked':linked,'unmatched':unmatched,'conflicts':conflicts},ensure_ascii=False,indent=2),encoding='utf-8')
+print(f'Vínculos suspendidos por conflicto de DOI: {len(conflicts)}')
 ART.write_text(json.dumps(articles,ensure_ascii=False),encoding='utf-8')
 print(f'PDFs Drive vinculados: {linked}; estrictos título+autor+año: {strict_linked}; ambiguos rechazados: {ambiguous}; sin vínculo: {unmatched}')
