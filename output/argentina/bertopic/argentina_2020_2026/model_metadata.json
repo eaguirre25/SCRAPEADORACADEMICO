@@ -1,19 +1,19 @@
 {
   "model": "BERTopic-ARGENTINA-2020-2026",
   "seed": 42,
-  "generated_at_utc": "2026-12-31T21:52:31.440820+00:00",
-  "git_commit": "17019bee89145aa728e10148cbd7477217eb6a3d",
+  "generated_at_utc": "2027-01-02T03:37:05.229575+00:00",
+  "git_commit": "282c74908ea918c0f20a965b7e90e8a690e2f5b6",
   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "documents": 217,
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "documents": 221,
   "discarded_documents": 0,
-  "elapsed_seconds": 35.466,
+  "elapsed_seconds": 34.628,
   "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "configuration": {
     "project": {
       "seed": 42,
       "start_year": 2020,
-      "end_year": 2026
+      "end_year": 2027
     },
     "paths": {
       "corpus_pdf": "data/corpus.csv.gz",
@@ -194,9 +194,9 @@
       "heterogeneous_topic_detection": true,
       "merge_candidate_similarity": 0.8,
       "umap": {
-        "n_neighbors": 30,
+        "n_neighbors": 10,
         "n_components": 10,
-        "min_dist": 0.0,
+        "min_dist": 0.1,
         "metric": "cosine"
       },
       "hdbscan": {
@@ -352,11 +352,11 @@
   "output_name": "argentina_2020_2026",
   "validation_status": "exploratory",
   "embedding_cache": {
-    "fingerprint": "a824295364a5f65f930cb670e849a42a1105b750ff45fb72fb145d28407e5ef9",
+    "fingerprint": "4ec3a40f1a3785e4e920eba5bd474a72bca79b472cffb6df5d67522bb145282b",
     "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "dimension": 768,
-    "documents": 217,
-    "created_at_utc": "2026-12-31T21:51:18.378305+00:00",
+    "documents": 221,
+    "created_at_utc": "2027-01-02T03:35:58.476887+00:00",
     "combination": "weighted_field_average",
     "variant": "weighted_fields",
     "weights": {
@@ -370,33 +370,33 @@
     "text_cleaning_version": "unicode-nfc-v2",
     "field_embedding_manifests": {
       "title_text": {
-        "fingerprint": "bc4e828c29f9ee0c228bc2074cf90d58db1d44ae6c83acb9f974d0fdc0efe055",
+        "fingerprint": "e92161b252bb0cc1a5cdf0018c61b01e9f7eb16222a265b2b550798f730bd6e9",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 217,
-        "created_at_utc": "2026-12-31T21:50:52.561391+00:00",
+        "documents": 221,
+        "created_at_utc": "2027-01-02T03:35:32.668802+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "abstract_text": {
-        "fingerprint": "da1c238e255fa7dfb3340dc8dbb1b7f56a8bcf61d52987a0d071dfdc7c46c692",
+        "fingerprint": "a533bb62d2e0cda2e9be2a01b992657d02c116e26144b2083a6ba0c27a8c0cf4",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 217,
-        "created_at_utc": "2026-12-31T21:51:10.503801+00:00",
+        "documents": 221,
+        "created_at_utc": "2027-01-02T03:35:50.605152+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "keywords_text": {
-        "fingerprint": "be4bc2d1dd64fc9bc8cad0c503f04293d17ed32aa435c923f8cbe530d51c3519",
+        "fingerprint": "40d4064d0b9d4d5359d7ab4e258d66facc306271d90dadc0b5f65d6d27d9d01f",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 217,
-        "created_at_utc": "2026-12-31T21:51:18.375790+00:00",
+        "documents": 221,
+        "created_at_utc": "2027-01-02T03:35:58.474569+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
@@ -404,13 +404,13 @@
       }
     },
     "available_field_counts": {
-      "title_text": 217,
-      "abstract_text": 214,
-      "keywords_text": 207
+      "title_text": 221,
+      "abstract_text": 219,
+      "keywords_text": 211
     }
   },
   "outlier_count": 69,
-  "outlier_percentage": 31.7972,
+  "outlier_percentage": 31.2217,
   "model_save_mode": "safetensors_without_ctfidf",
   "warnings": [
     "c-TF-IDF state was not serialized: Object of type int64 is not JSON serializable"
