@@ -1,13 +1,13 @@
 {
   "model": "BERTopic-METADATA-MULTILINGUAL",
   "seed": 42,
-  "generated_at_utc": "2027-01-01T21:59:36.731107+00:00",
-  "git_commit": "992f02aea7d91bbeb3a5459b46dbcaba3708cb29",
+  "generated_at_utc": "2027-01-02T03:27:12.110382+00:00",
+  "git_commit": "23195cde77bda8c2ee4ad6d7a5ea6ac4414ae5ca",
   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
   "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "documents": 12164,
+  "documents": 12277,
   "discarded_documents": 0,
-  "elapsed_seconds": 4843.995,
+  "elapsed_seconds": 4916.847,
   "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "configuration": {
     "project": {
@@ -324,11 +324,11 @@
   "output_name": "metadata_multilingual/preferred_solution",
   "validation_status": "exploratory",
   "embedding_cache": {
-    "fingerprint": "69700ab17f2087c06865722c95883c294bf5c60f60c48da66614a1c1f8472588",
+    "fingerprint": "8e53c6da63c1db7a868aa394d5b22ba4fa46354cd47d179f9652e1137dc07a88",
     "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "dimension": 768,
-    "documents": 12164,
-    "created_at_utc": "2027-01-01T21:22:39.952364+00:00",
+    "documents": 12277,
+    "created_at_utc": "2027-01-02T02:49:30.850146+00:00",
     "combination": "weighted_field_average",
     "variant": "weighted_fields",
     "weights": {
@@ -342,33 +342,33 @@
     "text_cleaning_version": "unicode-nfc-v2",
     "field_embedding_manifests": {
       "title_text": {
-        "fingerprint": "2ba8ed70af55abd5b41739f440e114495f0dc9cdac84c2a8867f80e1b34c662e",
+        "fingerprint": "7719757ed2a06a675f21b4ec90af668244da3cdb457ca3bde218f97cd19c63c9",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 12164,
-        "created_at_utc": "2027-01-01T20:47:22.347788+00:00",
+        "documents": 12277,
+        "created_at_utc": "2027-01-02T02:13:50.744120+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "abstract_text": {
-        "fingerprint": "f03ae6a2948bff8dd65c9ffcbfcbb38d68fc385124c0c28d156873220fa5e753",
+        "fingerprint": "be9eff8d9e4d1d62fda482e853dcacdc304bd41a0d5d7820c26a8864941a5a51",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 12164,
-        "created_at_utc": "2027-01-01T21:12:50.204275+00:00",
+        "documents": 12277,
+        "created_at_utc": "2027-01-02T02:39:32.898557+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "keywords_text": {
-        "fingerprint": "7239d6b50417e960dbe12ac989549bb97129405dc3b77ccc04fe97d890363d0f",
+        "fingerprint": "94ef0e293060c82b36f2ad4d7fcf2ea9c697584c09b012c6640adf22937239a2",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
-        "documents": 12164,
-        "created_at_utc": "2027-01-01T21:22:39.809931+00:00",
+        "documents": 12277,
+        "created_at_utc": "2027-01-02T02:49:30.707205+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
@@ -376,20 +376,20 @@
       }
     },
     "available_field_counts": {
-      "title_text": 12159,
-      "abstract_text": 11256,
-      "keywords_text": 12163
+      "title_text": 12272,
+      "abstract_text": 11369,
+      "keywords_text": 12276
     }
   },
-  "outlier_count": 4861,
-  "outlier_percentage": 39.9622,
+  "outlier_count": 4956,
+  "outlier_percentage": 40.3682,
   "model_save_mode": "safetensors_without_ctfidf",
   "warnings": [
     "c-TF-IDF state was not serialized: Object of type int64 is not JSON serializable"
   ],
   "outliers_reassigned_in_alternative": 0,
   "effective_configuration_path": "effective_configuration.json",
-  "macro_topics": 51,
-  "subtopics": 87,
+  "macro_topics": 59,
+  "subtopics": 71,
   "ambiguity_rule": "outlier OR low semantic margin OR low HDBSCAN membership OR low centroid similarity OR high outlier score"
 }
