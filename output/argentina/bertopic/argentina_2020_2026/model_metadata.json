@@ -1,13 +1,13 @@
 {
   "model": "BERTopic-ARGENTINA-2020-2026",
   "seed": 42,
-  "generated_at_utc": "2027-01-02T03:37:05.229575+00:00",
-  "git_commit": "282c74908ea918c0f20a965b7e90e8a690e2f5b6",
+  "generated_at_utc": "2027-01-02T10:11:00.032619+00:00",
+  "git_commit": "a85dcee35b9ee6988bd957f8a005db3f6e4cb7d4",
   "python_version": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
-  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
   "documents": 221,
   "discarded_documents": 0,
-  "elapsed_seconds": 34.628,
+  "elapsed_seconds": 14.134,
   "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
   "configuration": {
     "project": {
@@ -194,9 +194,9 @@
       "heterogeneous_topic_detection": true,
       "merge_candidate_similarity": 0.8,
       "umap": {
-        "n_neighbors": 10,
-        "n_components": 10,
-        "min_dist": 0.1,
+        "n_neighbors": 15,
+        "n_components": 5,
+        "min_dist": 0.0,
         "metric": "cosine"
       },
       "hdbscan": {
@@ -352,11 +352,11 @@
   "output_name": "argentina_2020_2026",
   "validation_status": "exploratory",
   "embedding_cache": {
-    "fingerprint": "4ec3a40f1a3785e4e920eba5bd474a72bca79b472cffb6df5d67522bb145282b",
+    "fingerprint": "a657f572ec42577b11c435a5c1bcef2950695b21cee50f863965a103b5cbc0a0",
     "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
     "dimension": 768,
     "documents": 221,
-    "created_at_utc": "2027-01-02T03:35:58.476887+00:00",
+    "created_at_utc": "2027-01-02T10:10:15.094344+00:00",
     "combination": "weighted_field_average",
     "variant": "weighted_fields",
     "weights": {
@@ -392,11 +392,11 @@
         "text_cleaning_version": "unicode-nfc-v2"
       },
       "keywords_text": {
-        "fingerprint": "40d4064d0b9d4d5359d7ab4e258d66facc306271d90dadc0b5f65d6d27d9d01f",
+        "fingerprint": "47978332caa839869ccc3cc10469662bc8a3dfefc0b6513fc8106b8dd4d268cc",
         "embedding_model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
         "dimension": 768,
         "documents": 221,
-        "created_at_utc": "2027-01-02T03:35:58.474569+00:00",
+        "created_at_utc": "2027-01-02T10:10:15.091972+00:00",
         "embedding_normalization": true,
         "batch_size": 64,
         "model_revision": null,
@@ -406,18 +406,18 @@
     "available_field_counts": {
       "title_text": 221,
       "abstract_text": 219,
-      "keywords_text": 211
+      "keywords_text": 213
     }
   },
-  "outlier_count": 69,
-  "outlier_percentage": 31.2217,
+  "outlier_count": 56,
+  "outlier_percentage": 25.3394,
   "model_save_mode": "safetensors_without_ctfidf",
   "warnings": [
     "c-TF-IDF state was not serialized: Object of type int64 is not JSON serializable"
   ],
   "outliers_reassigned_in_alternative": 0,
   "effective_configuration_path": "effective_configuration.json",
-  "macro_topics": 7,
+  "macro_topics": 9,
   "subtopics": 0,
   "ambiguity_rule": "outlier OR low semantic margin OR low HDBSCAN membership OR low centroid similarity OR high outlier score"
 }
